@@ -1,8 +1,13 @@
 package dev.cubism.worldgen;
 
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.MapLike;
+import com.mojang.serialization.codecs.OptionalFieldCodec;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,8 +22,15 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
 public interface PlanetGenerator {
-    MapCodec<Face> SPAWN_FACE = Direction.CODEC.xmap(direction -> Face.valueOf(direction.name()),
-        face -> Direction.valueOf(face.name())).optionalFieldOf("spawn_face", Face.UP);
+    MapCodec<Face> SPAWN_FACE = new OptionalFieldCodec<Direction>("spawn_face", Direction.CODEC) {
+        @Override
+        public <T> DataResult<Optional<Direction>> decode(DynamicOps<T> ops, MapLike<T> input) {
+            // DFU 6 treats an invalid optional value as absent, silently changing the landing face.
+            T value = input.get("spawn_face");
+            return value == null ? DataResult.success(Optional.empty()) : Direction.CODEC.parse(ops, value).map(Optional::of);
+        }
+    }.xmap(value -> Face.valueOf(value.orElse(Direction.UP).name()),
+        face -> face == Face.UP ? Optional.empty() : Optional.of(Direction.valueOf(face.name())));
 
     PlanetLayout layout();
     Face spawnFace();
