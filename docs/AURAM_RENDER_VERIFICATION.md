@@ -484,3 +484,19 @@ At world time 6000 and shader clock 1, `cloud-shadow-centered` drew a diagnostic
 The lower portion of the diagnostic sampled the production composite's actual terrain shadow factor. With the EAST near draw withheld, 5,949 corresponding screen pixels switched from near depth to Voxy depth. Mean attenuation was 42.76/255 on near terrain and 42.70/255 on Voxy. Median absolute difference was zero, p95 and p99 were 1/255, and the maximum was 25/255. This measured the shadow on the opaque surface in the water fixture. Direct light on individual Vapor voxels, weather-map continuity and exact edge tangencies remain separate cases.
 
 Both diagnostic clients used a direct teleport home after their scripted camera move interrupted pending entry. The uninstrumented `cloud-shadow-production` replay waited for confirmed planet entry before moving the camera. It completed the near, delayed, restored, NORTH and space views, then returned via `/cubism return` with AuramBliss active and GL error zero. All 953 production shader files match the pinned development shader directory.
+
+### Cold Voxy handoff at an EAST roof
+
+In `cold-server-handoff`, the UP camera looked through the EAST roof toward a second floor. The disposable client started without planet LOD data. The probe held the integrated server's LOD work for 1,873 ticks and disabled client ingest until after the first three observations. The regular roof was magenta. With its near draw withheld, all three center depths cleared to 1. Restoring the near draw brought back the same RGB (205, 93, 193) and packed depth. Withholding only client ingest in the comparison run left the integrated server's cache active. Its roof depth was 0.515400 while the near draw was withheld.
+
+| Stage at the same roof camera | Near | Voxy opaque | Voxy front | Center RGB |
+|---|---:|---:|---:|---|
+| Cold, near ready | 0.998533 | 1 | 1 | 205, 93, 193 |
+| Cold, near withheld | 1 | 1 | 1 | 159, 163, 169 |
+| Cold, near restored | 0.998533 | 1 | 1 | 205, 93, 193 |
+| Ingest and server work resumed, edited blue roof cached | 1 | 0.515075 | 0.515075 | 81, 87, 194 |
+| Open slot, roof column withheld, near yellow floor | 0.999017 | 1 | 1 | 178, 148, 69 |
+| Open slot, floor column withheld, cached yellow floor | 1 | 0.669787 | 0.669787 | 176, 146, 69 |
+| Repainted floor, near after shader reload | 0.999017 | 1 | 1 | 57, 67, 161 |
+
+At the water camera, cached opaque and front depths were 0.735942 and 0.680693. After draining the basin the first near read still had a far front value of 0.728294. The subsequent cached-only read gave matching opaque and front depths of 0.735580. The final reload capture had no accompanying depth request. The run used Cubism `48bf07f`, AuramBliss `5ac9fbbe`, a five-chunk near distance and 0.85 render scale. It returned to the Overworld with GL error zero. The held work reproduces empty cache ownership on demand; its duration is a fixture setting.
