@@ -140,6 +140,15 @@ Both development runs reached the planet and returned to the Overworld with zero
 
 Replay outputs are `full-flat-shipped`, `full-candidate-first`, `full-shipped-repeat` and `full-candidate-repeat` under the development cache. Each contains `profiles.json`, `benchmarks.json`, the game log and the scene captures.
 
+The two repeated full-pack copies have per-file SHA-256 manifests in `installed-sha256.json`. The control had 560 mod jars including its QA probe. Comparing the two manifests found only the following jar changes. Six shader source files changed; the saved shader option values were identical after ignoring the generated timestamp comment.
+
+| Artifact | Shipped SHA-256 | Full-pack flat-fixture candidate SHA-256 |
+|---|---|---|
+| AuramCore | `c384c6bf56296c1c09903ea66b179fe8d193cad6e1c1e08c35267d7d69437196` | `3ed03b7ec3d6088a90882de0683fb0f5dbd5b12702d4394452b3a4f5bae5da0b` |
+| Lighting companion | `5e377bd7ed788aed94ad4e4786a01cfef728dc02e79ca790ae8a0a76e5162a4e` | `573e69b85ee75c88b82bb20ef7a03c6b9319aff720f86695ec0b1d869906e21a` |
+| Cubism | Absent | `bdbe5b7577abb4041392fb8bafbb1b97ace3f8987499325a775bac4a0b2d8c43` |
+| Neo-Voxy | `18ac6e0814c4edd5bd993088514802c2ec163171a639d3799600c908688fbfa1` | `2e42e3da30ed483eb647079d71b436bfcac00f7f3a2446f687b569ca78b68f34` |
+
 ## Folded noise and climate
 
 The version 2 noise generator projects 2D fields onto a rounded cube surface, maps the height gradients to radial crust depth, and blends stretched 3D noises near ownership boundaries. The original generator settings holder stays serializable. Each level seeds its own transformed router at ChunkMap construction.
