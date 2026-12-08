@@ -260,3 +260,9 @@ The trace and exported table are in `ocean-survey.trace` and `ocean-metal-interv
 ## Seeing an entity across the fold
 
 Two focused hidden clients replayed the same scene separately. With the player on UP at (60.5, 70, 0.5), the server spawned a magenta block display on EAST at (578.5, 74, 0.5), replaced it with a stationary blaze and finally removed the blaze. The control already had folded server tracking. Neither model appeared in the control. With the camera and frustum projected into entity storage and the model rotated into the view, both models appeared at the seam with Bliss, and the magenta display also appeared with shaders disabled. After removal the model disappeared. Both clients returned to the Overworld. The block display exercises an entity renderer. A chest or machine uses the separate block entity dispatcher. [Control on the left and projected models on the right](auram-remote-entities.jpg)
+
+## Cooking on a neighboring face
+
+In `cooking-corner` the upper-face observer stood at (51.5, 70, 51.5). The east-face furnace at (578, 71, 62) started empty. After the operator inserted eight raw iron and two coal, the server reported a lit furnace with four iron ingots in the output slot. AuramCore delivered one `auram:furnace` source with the original anchor, vent (578, 72, 62) and rate 0.14. The fixture used the furnace's normal tick path.
+
+On the 260³ GPU Vapor texture the summed current density rose from 2 to 362. The scan found 360 units on the east face and two on the south face. After the furnace was removed, the observer received the matching source removal and density fell to 2, both units on the south face. This directly tests emission on the east face as seen from UP. The south-side residual also existed after removal and does not establish smoke transport from this furnace onto SOUTH. The observer returned to the Overworld with Bliss active and zero reported GL errors.
