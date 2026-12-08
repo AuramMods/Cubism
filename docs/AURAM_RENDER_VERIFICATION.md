@@ -100,3 +100,5 @@ The `vapor-lit-scatter` replay isolated the block-lit component of the planet fo
 Both clients first reported the ordinary Overworld. AuramTraveler entered the planet, quit the client process, rejoined in the planet, used the saved return point and traveled to the Nether. During the planet visit, reconnect and subsequent Nether visit, AuramObserver reported `minecraft:overworld` and the same pipeline identity (2044100046). All requested snapshots showed AuramBliss, a live light texture, an unfocused hidden window and GL error zero. Each destination opened its own Voxy multiplayer LOD stream. Run `python3 replay-dedicated-field.py <fresh-directory-name>` in the replay cache. The result is in `dedicated-field-two.log`, with independent server and client logs below `dedicated-field-two`.
 
 The original four-minute second-client launch timeout expired during startup at the original 90 FPS cap. The capped replay completed. These simultaneous-client measurements are functional checks, not a full-pack frame benchmark.
+
+![Isolated block-lit smoke from upper and east cameras with the lamp on and off](auram-vapor-seam.png)
