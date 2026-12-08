@@ -25,10 +25,17 @@ public final class PlanetTime {
     public static long offset(PlanetLayout layout, Vec3 position) {
         var face = layout.region(Mth.floor(position.x), Mth.floor(position.z));
         if (face == null) return 0;
+        return offset(surfaceNormal(layout, face, position));
+    }
+
+    public static Vec3 surfaceNormal(PlanetLayout layout, PlanetLayout.Face face, Vec3 position) {
         var p = layout.toCube(face, position);
         double inner = layout.radius() - 32;
         var normal = new Vec3(beyond(p.x, inner), beyond(p.y, inner), beyond(p.z, inner));
-        if (normal.lengthSqr() == 0) normal = face.rotate(new Vec3(0, 1, 0));
+        return normal.lengthSqr() == 0 ? face.rotate(new Vec3(0, 1, 0)) : normal;
+    }
+
+    public static long offset(Vec3 normal) {
         // The reference sun orbits the (1,1,1) diagonal. The rounded normal blends adjacent solar phases.
         double u = (-normal.x + 2 * normal.y - normal.z) * INV_SQRT_6;
         double v = (-normal.x + normal.z) * INV_SQRT_2;

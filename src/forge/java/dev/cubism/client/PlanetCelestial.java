@@ -3,11 +3,12 @@ package dev.cubism.client;
 import dev.cubism.network.PlanetLayouts;
 import dev.cubism.time.PlanetTime;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3f;
 import org.joml.Vector3f;
 
-public record PlanetCelestial(Matrix3f axes, float localPhase) {
+public record PlanetCelestial(Matrix3f axes, float localPhase, float solarElevation) {
     private static final Vec3 AXIS = new Vec3(1, 1, 1).normalize();
 
     public static PlanetCelestial atCamera() {
@@ -20,12 +21,23 @@ public record PlanetCelestial(Matrix3f axes, float localPhase) {
         var face = layout.region(block.getX(), block.getZ());
         if (face == null) return null;
         long ticks = game.level.getDayTime();
-        Vec3 sun = face.unrotate(PlanetTime.sunDirection(ticks));
+        Vec3 cubeSun = PlanetTime.sunDirection(ticks);
+        Vec3 sun = face.unrotate(cubeSun);
         Vec3 axis = face.unrotate(AXIS);
         var axes = new Matrix3f().setColumn(0, sun.cross(axis).toVector3f())
             .setColumn(1, sun.toVector3f()).setColumn(2, axis.toVector3f());
-        long local = ticks + PlanetTime.offset(layout, camera.getPosition());
-        return new PlanetCelestial(axes, Math.floorMod(local, 24000L) / 24000f);
+        Vec3 normal = PlanetTime.surfaceNormal(layout, face, camera.getPosition());
+        long local = ticks + PlanetTime.offset(normal);
+        return new PlanetCelestial(axes, Math.floorMod(local, 24000L) / 24000f, (float)normal.normalize().dot(cubeSun));
+    }
+
+    public static float skyTime(ClientLevel level, float partialTick) {
+        var frame = atCamera();
+        if (frame == null) return level.getTimeOfDay(partialTick);
+        // Vanilla uses the cosine of this turn for daylight and its sign around noon for dawn/dusk.
+        double elevation = Math.max(-1, Math.min(1, frame.solarElevation));
+        float turn = (float)(Math.acos(elevation) / (2 * Math.PI));
+        return frame.localPhase < 0.25f || frame.localPhase > 0.75f ? 1 - turn : turn;
     }
 
     public Vector3f light(float height) {
