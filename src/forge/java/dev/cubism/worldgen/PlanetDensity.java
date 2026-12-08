@@ -17,7 +17,7 @@ record PlanetDensity(PlanetLayout layout, DensityFunction input) implements Dens
             if (node instanceof DensityFunctions.MarkerOrMarked marker
                 && (marker.type() == DensityFunctions.Marker.Type.FlatCache || marker.type() == DensityFunctions.Marker.Type.Cache2D)) {
                 // Along the rounded edge a change in storage height also changes the climate sample.
-                return marker.wrapped();
+                return new PlanetDensityCache(marker.wrapped());
             }
             if (node instanceof DensityFunctions.Noise || node instanceof DensityFunctions.ShiftNoise
                 || node instanceof DensityFunctions.ShiftedNoise || node instanceof DensityFunctions.YClampedGradient
@@ -52,14 +52,17 @@ record PlanetDensity(PlanetLayout layout, DensityFunction input) implements Dens
         }
         if (input instanceof DensityFunctions.ShiftNoise shift) {
             Vec3 p = surface(face, u, h, z).scale(0.25);
-            if (shift instanceof DensityFunctions.ShiftB) return 4 * shift.offsetNoise().getValue(p.z, p.x, p.y);
-            return 4 * shift.offsetNoise().getValue(p.x, p.y, p.z);
+            if (shift instanceof DensityFunctions.ShiftB) return 4 * SurfaceNoiseCache.sample(shift.offsetNoise(), p.z, p.x, p.y);
+            return 4 * SurfaceNoiseCache.sample(shift.offsetNoise(), p.x, p.y, p.z);
         }
         if (input instanceof DensityFunctions.ShiftedNoise shifted) {
             Vec3 p = shifted.yScale() == 0 ? surface(face, u, h, z) : face.rotate(new Vec3(u, h, z));
             double sy = shifted.yScale() == 0 ? shifted.xzScale() : shifted.yScale();
-            return shifted.noise().getValue(p.x * shifted.xzScale() + shifted.shiftX().compute(ctx),
-                p.y * sy + shifted.shiftY().compute(ctx), p.z * shifted.xzScale() + shifted.shiftZ().compute(ctx));
+            double sx = p.x * shifted.xzScale() + shifted.shiftX().compute(ctx);
+            double vertical = p.y * sy + shifted.shiftY().compute(ctx);
+            double sz = p.z * shifted.xzScale() + shifted.shiftZ().compute(ctx);
+            return shifted.yScale() == 0 ? SurfaceNoiseCache.sample(shifted.noise(), sx, vertical, sz)
+                : shifted.noise().getValue(sx, vertical, sz);
         }
         if (input instanceof DensityFunctions.WeirdScaledSampler sampler) {
             Vec3 cube = face.rotate(new Vec3(u, h, z));
@@ -68,6 +71,8 @@ record PlanetDensity(PlanetLayout layout, DensityFunction input) implements Dens
         if (input instanceof DensityFunctions.Noise noise) {
             if (noise.yScale() == 0 || noise.yScale() == noise.xzScale()) {
                 Vec3 p = noise.yScale() == 0 ? surface(face, u, h, z) : face.rotate(new Vec3(u, h, z));
+                if (noise.yScale() == 0) return SurfaceNoiseCache.sample(noise.noise(),
+                    p.x * noise.xzScale(), p.y * noise.xzScale(), p.z * noise.xzScale());
                 return noise.noise().getValue(p.x * noise.xzScale(), p.y * noise.xzScale(), p.z * noise.xzScale());
             }
         }
