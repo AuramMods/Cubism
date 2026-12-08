@@ -10,13 +10,13 @@ Use this set for new disposable instances. The release rehearsal is in progress.
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
 | Neo-Voxy, Forge client edition | `93551205` | `925d3958ce7f3fcf24e42735fb34909521eae25e1f133eaafc3f7f6988c33202` |
 | Lighting companion | Auram `0123ba85` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
-| AuramBliss | Auram `5ac9fbbe17cea10582122fe96308c8a78e45eebd` | `e91fd485f24421100dc4674bd5fa2680301b09bc` |
+| AuramBliss | Auram `6bba8bba3f085426374dc50f01e1fdbe94c167b4` | Shader subtree `c7a26ea25ee8b9bf41e5d6689987c40091579547` |
 | Planet datapacks | Cubism `f23de23` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
 
-All 953 files under `minecraft/shaderpacks/AuramBliss` at the shader revision above match the tested cloud-deck production shaderpack byte for byte. This revision includes the lunar vertex shader. From the Auram repo, extract it into an empty development directory with:
+All 953 files under `minecraft/shaderpacks/AuramBliss` at the shader revision above match the tested cloud-shadow production shaderpack byte for byte. This revision includes the lunar vertex shader. From the Auram repo, extract it into an empty development directory with:
 
 ```sh
-git archive 5ac9fbbe minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
+git archive 6bba8bba minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
 ```
 
 Keep the candidate Core filename `AuramCore-1.0.314.jar` in the instance. Mods Optimizer selected the shipped jar during earlier runs when the candidate was given another name. Use the build commands below for the four jars. Copy the selected datapack directory into the disposable save's `datapacks` directory before opening it. The flat fixture uses `/cubism enter auram:planet` and the noise fixture uses `/cubism enter auram:noise_folded`. Use `/cubism return` for the saved departure point.
