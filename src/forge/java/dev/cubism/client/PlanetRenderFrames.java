@@ -21,6 +21,9 @@ import org.joml.Matrix4dc;
 
 @Mod.EventBusSubscriber(modid = Cubism.ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class PlanetRenderFrames {
+    private record Cached(PlanetLayout layout, int bottom, int top, List<Pair<AABB, Matrix4dc>> frames) {}
+    private static Cached cached;
+
     private PlanetRenderFrames() {}
 
     @SubscribeEvent
@@ -34,13 +37,18 @@ public final class PlanetRenderFrames {
     private static List<Pair<AABB, Matrix4dc>> frames(ClientLevel level) {
         var layout = PlanetLayouts.of(level);
         if (layout == null) return List.of();
+        int bottom = level.getMinBuildHeight(), top = level.getMaxBuildHeight();
+        var previous = cached;
+        if (previous != null && previous.layout.equals(layout) && previous.bottom == bottom && previous.top == top) {
+            return previous.frames;
+        }
         var result = new ArrayList<Pair<AABB, Matrix4dc>>();
         for (Face face : Face.values()) {
             int offset = layout.offsetX(face);
             int half = face == Face.SPACE ? PlanetLayout.SPACE_HALF : layout.spacing() / 2;
             int minX = offset - half + (face == Face.SPACE ? 1 : 0);
-            var bounds = new AABB(minX, level.getMinBuildHeight(), 1 - half,
-                offset + half, level.getMaxBuildHeight(), half);
+            var bounds = new AABB(minX, bottom, 1 - half,
+                offset + half, top, half);
             var origin = layout.toCube(face, Vec3.ZERO);
             var x = face.rotate(new Vec3(1, 0, 0));
             var y = face.rotate(new Vec3(0, 1, 0));
@@ -49,6 +57,7 @@ public final class PlanetRenderFrames {
                 origin.x, origin.y, origin.z, 1);
             result.add(Pair.of(bounds, matrix));
         }
-        return List.copyOf(result);
+        cached = new Cached(layout, bottom, top, List.copyOf(result));
+        return cached.frames;
     }
 }
