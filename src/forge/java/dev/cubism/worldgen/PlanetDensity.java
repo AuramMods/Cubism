@@ -11,8 +11,8 @@ import net.minecraft.world.level.levelgen.synth.BlendedNoise;
 import net.minecraft.world.phys.Vec3;
 
 /** Runtime nodes belong to one generator. Its save codec stores the original registered settings. */
-record PlanetDensity(PlanetLayout layout, DensityFunction input) implements DensityFunction {
-    static NoiseGeneratorSettings fold(NoiseGeneratorSettings settings, PlanetLayout layout) {
+record PlanetDensity(PlanetLayout layout, PlanetLayers layers, DensityFunction input) implements DensityFunction {
+    static NoiseGeneratorSettings fold(NoiseGeneratorSettings settings, PlanetLayout layout, PlanetLayers layers) {
         var router = settings.noiseRouter().mapAll(node -> {
             if (node instanceof DensityFunctions.MarkerOrMarked marker
                 && (marker.type() == DensityFunctions.Marker.Type.FlatCache || marker.type() == DensityFunctions.Marker.Type.Cache2D)) {
@@ -21,7 +21,7 @@ record PlanetDensity(PlanetLayout layout, DensityFunction input) implements Dens
             }
             if (node instanceof DensityFunctions.Noise || node instanceof DensityFunctions.ShiftNoise
                 || node instanceof DensityFunctions.ShiftedNoise || node instanceof DensityFunctions.YClampedGradient
-                || node instanceof DensityFunctions.WeirdScaledSampler || node instanceof BlendedNoise) return new PlanetDensity(layout, node);
+                || node instanceof DensityFunctions.WeirdScaledSampler || node instanceof BlendedNoise) return new PlanetDensity(layout, layers, node);
             return node;
         });
         return new NoiseGeneratorSettings(settings.noiseSettings(), settings.defaultBlock(), settings.defaultFluid(), router,
@@ -46,7 +46,8 @@ record PlanetDensity(PlanetLayout layout, DensityFunction input) implements Dens
             double virtualDepth = depth;
             // Preserve shallow rivers and squeeze the rest of the vanilla crust toward the core on small planets.
             int shallow = Math.min(16, crust / 4);
-            if (depth > shallow) virtualDepth = Math.min(128, shallow + (depth - shallow) * (128.0 - shallow) / (crust - shallow));
+            if (layers != null) virtualDepth = layers.vanillaDepth(depth);
+            else if (depth > shallow) virtualDepth = Math.min(128, shallow + (depth - shallow) * (128.0 - shallow) / (crust - shallow));
             return Mth.clampedMap(PlanetLayout.SURFACE_Y - virtualDepth, gradient.fromY(), gradient.toY(),
                 gradient.fromValue(), gradient.toValue());
         }
@@ -120,7 +121,7 @@ record PlanetDensity(PlanetLayout layout, DensityFunction input) implements Dens
 
     @Override
     public DensityFunction mapAll(Visitor visitor) {
-        return visitor.apply(new PlanetDensity(layout, input.mapAll(visitor)));
+        return visitor.apply(new PlanetDensity(layout, layers, input.mapAll(visitor)));
     }
 
     @Override

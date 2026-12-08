@@ -51,8 +51,9 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks()),
             RegistryCodecs.homogeneousList(Registries.STRUCTURE_SET).optionalFieldOf("structure_overrides").forGetter(g -> g.structures),
             BlockState.CODEC.optionalFieldOf("water_landing_block").forGetter(g -> g.waterLanding),
-            Codec.intRange(2, 512).optionalFieldOf("core_depth").forGetter(g -> g.coreDepth)
-        ).apply(instance, (biomes, settings, size, structures, landing, core) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures, landing, core)));
+            Codec.intRange(2, 512).optionalFieldOf("core_depth").forGetter(g -> g.coreDepth),
+            Codec.intRange(1, 511).optionalFieldOf("deepslate_depth").forGetter(g -> g.deepslateDepth)
+        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures, landing, core, deepslate)));
     }
 
     private final PlanetLayout layout;
@@ -60,22 +61,32 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     private final Optional<HolderSet<StructureSet>> structures;
     private final Optional<BlockState> waterLanding;
     private final Optional<Integer> coreDepth;
+    private final Optional<Integer> deepslateDepth;
+    private final PlanetLayers layers;
     private final int coreTop;
 
     private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks, boolean folded,
-                                 Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth) {
+                                 Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth,
+                                 Optional<Integer> deepslateDepth) {
         super(biomes, settings);
         layout = new PlanetLayout(diameterChunks);
         this.folded = folded;
         this.structures = structures;
         this.waterLanding = waterLanding;
         this.coreDepth = coreDepth;
-        coreTop = coreDepth.map(depth -> PlanetLayout.SURFACE_Y - Math.min(layout.radius() - 1, depth)).orElse(Integer.MIN_VALUE);
+        this.deepslateDepth = deepslateDepth;
+        int effectiveCore = Math.min(layout.radius() - 1, coreDepth.orElse(128));
+        layers = deepslateDepth.map(depth -> new PlanetLayers(Math.min(depth, effectiveCore - 1), effectiveCore)).orElse(null);
+        coreTop = coreDepth.isPresent() || layers != null ? PlanetLayout.SURFACE_Y - effectiveCore : Integer.MIN_VALUE;
+    }
+
+    public PlanetLayers layers() {
+        return layers;
     }
 
     public Holder<NoiseGeneratorSettings> randomSettings() {
         var settings = generatorSettings();
-        return folded ? Holder.direct(PlanetDensity.fold(settings.value(), layout)) : settings;
+        return folded ? Holder.direct(PlanetDensity.fold(settings.value(), layout, layers)) : settings;
     }
 
     @Override
@@ -146,7 +157,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
                 int z = chunk.getPos().getBlockZ(dz);
                 int floor = layout.firstOwnedY(x, z);
                 int shell = Math.max(chunk.getMinBuildHeight(), floor);
-                int end = coreDepth.isPresent() ? Math.max(floor, coreTop - 1) : floor;
+                int end = coreTop != Integer.MIN_VALUE ? Math.max(floor, coreTop - 1) : floor;
                 end = Math.min(chunk.getMaxBuildHeight(), end);
                 for (int y = chunk.getMinBuildHeight(); y < end; y++) {
                     if (chunk.getSection(chunk.getSectionIndex(y)).hasOnlyAir()) {
