@@ -33,17 +33,29 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator implements PlanetGenerator {
-    public static final Codec<NoisePlanetGenerator> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-        BiomeSource.CODEC.fieldOf("biome_source").forGetter(NoisePlanetGenerator::getBiomeSource),
-        NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoisePlanetGenerator::generatorSettings),
-        Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks())
-    ).apply(instance, NoisePlanetGenerator::new));
+    public static final Codec<NoisePlanetGenerator> CODEC = codec(false);
+    public static final Codec<NoisePlanetGenerator> FOLDED_CODEC = codec(true);
+
+    private static Codec<NoisePlanetGenerator> codec(boolean folded) {
+        return RecordCodecBuilder.create(instance -> instance.group(
+            BiomeSource.CODEC.fieldOf("biome_source").forGetter(NoisePlanetGenerator::getBiomeSource),
+            NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoisePlanetGenerator::generatorSettings),
+            Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks())
+        ).apply(instance, (biomes, settings, size) -> new NoisePlanetGenerator(biomes, settings, size, folded)));
+    }
 
     private final PlanetLayout layout;
+    private final boolean folded;
 
-    public NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks) {
+    private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks, boolean folded) {
         super(biomes, settings);
         layout = new PlanetLayout(diameterChunks);
+        this.folded = folded;
+    }
+
+    public Holder<NoiseGeneratorSettings> randomSettings() {
+        var settings = generatorSettings();
+        return folded ? Holder.direct(PlanetDensity.fold(settings.value(), layout)) : settings;
     }
 
     @Override
@@ -53,7 +65,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
 
     @Override
     protected Codec<? extends ChunkGenerator> codec() {
-        return CODEC;
+        return folded ? FOLDED_CODEC : CODEC;
     }
 
     private boolean intersectsWedge(ChunkAccess chunk) {

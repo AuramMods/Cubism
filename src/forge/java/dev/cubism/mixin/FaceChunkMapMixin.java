@@ -1,25 +1,37 @@
 package dev.cubism.mixin;
 
 import dev.cubism.tracking.FaceChunkTickets;
+import dev.cubism.worldgen.NoisePlanetGenerator;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import org.apache.commons.lang3.mutable.MutableObject;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ChunkMap.class)
 public abstract class FaceChunkMapMixin implements FaceChunkTickets.Tracking {
     @Shadow @Final private ServerLevel level;
+
+    // RandomState binds the runtime nodes to the seed. Other callers still see the registered settings holder.
+    @Redirect(method = "<init>", at = @At(value = "INVOKE",
+        target = "Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator;generatorSettings()Lnet/minecraft/core/Holder;"))
+    private Holder<NoiseGeneratorSettings> cubism$seedPlanetNoise(NoiseBasedChunkGenerator generator) {
+        return generator instanceof NoisePlanetGenerator planet ? planet.randomSettings() : generator.generatorSettings();
+    }
 
     @Shadow
     protected abstract void updateChunkTracking(ServerPlayer player, ChunkPos pos,

@@ -53,7 +53,7 @@ To exercise generation, add the following file to the fixture datapack at `data/
 {
   "type": "minecraft:overworld",
   "generator": {
-    "type": "cubism:noise_planet_v1",
+    "type": "cubism:noise_planet_v2",
     "diameter_chunks": 7,
     "settings": "minecraft:overworld",
     "biome_source": {"type": "minecraft:multi_noise", "preset": "minecraft:overworld"}
@@ -61,4 +61,4 @@ To exercise generation, add the following file to the fixture datapack at `data/
 }
 ```
 
-Use `/cubism enter auram:noise_lab` from an ordinary dimension with operator permission. The entry command checks the upper-face landing site, which can be underwater for some seeds. Use spectator mode for generation inspection. This stage uses vanilla noise, aquifers and biome sampling in storage coordinates. The generator clips terrain, carvers and surface materials to the owning wedge. Feature writes through the generation region observe the same boundary. Structure starts must fit their whole bounding box on one face. Folded climate, seam-continuous density, core layers and safe survival landings remain in development.
+Use `/cubism enter auram:noise_lab` from an ordinary dimension with operator permission. The entry command checks the upper-face landing site, which can be underwater for some seeds. Use spectator mode for generation inspection. Version 2 samples the seeded noise router in cube space. The original version 1 codec retains storage-coordinate noise for saves created with it. The generator clips terrain, carvers and surface materials to the owning wedge. Feature writes through the generation region observe the same boundary. Structure starts must fit their whole bounding box on one face. The aquifer grid, surface rules, core materials, feature placement and safe survival landing search still need work at seams.
