@@ -4,4 +4,6 @@ This branch targets Minecraft 1.20.1, Forge 47.4.10 and Java 17. The Forge imple
 
 Build with `./gradlew build`. The reobfuscated mod jar is in `build/libs`. Install matching versions on the client and server. Use a disposable instance while the port is in development.
 
+To enable the seven-chunk flat planet in one save, copy `datapacks/auram-cubism` into that save's `datapacks` directory before starting the server. Its dimension ID is `auram:planet`. From a player with command access, use `/execute in auram:planet run tp @s 0.5 65 0.5` to visit the upper face. The datapack chooses the layer blocks and planet diameter. The generator stores each face upright in its own X strip. For this diameter the six face centers are at X = 0, 640, 1280, 1920, 2560 and 3200, with Z = 0.
+
 The [Auram port plan](docs/AURAM_FORGE_PORT.md) covers opt-in planet generation, gravity, Embeddium, Neo-Voxy, AuramBliss, FloodFill and Vapor. [DESIGN.md](DESIGN.md) describes the upstream implementation. See [LICENSE](LICENSE) for the MIT license.

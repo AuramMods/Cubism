@@ -1,0 +1,107 @@
+package dev.cubism.cube;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.Vec3;
+
+public record PlanetLayout(int diameterChunks) {
+    public static final int SURFACE_Y = 64;
+    public static final int SPACE_X = -10_000_000;
+    public static final int SPACE_HALF = 8_000_000;
+
+    public PlanetLayout {
+        if (diameterChunks < 7 || diameterChunks > 62500) {
+            throw new IllegalArgumentException("Planet diameter must be between 7 and 62500 chunks");
+        }
+    }
+
+    public int radius() {
+        return diameterChunks * 8;
+    }
+
+    public int centerY() {
+        return SURFACE_Y - radius();
+    }
+
+    public int spacing() {
+        return ((radius() + 256) / 16 + 1) * 32;
+    }
+
+    public enum Face {
+        UP, EAST, DOWN, WEST, SOUTH, NORTH, SPACE;
+
+        public Vec3 rotate(Vec3 v) {
+            return switch (this) {
+                case UP, SPACE -> v;
+                case EAST -> new Vec3(v.y, -v.x, v.z);
+                case DOWN -> new Vec3(-v.x, -v.y, v.z);
+                case WEST -> new Vec3(-v.y, v.x, v.z);
+                case SOUTH -> new Vec3(v.x, -v.z, v.y);
+                case NORTH -> new Vec3(v.x, v.z, -v.y);
+            };
+        }
+
+        public Vec3 unrotate(Vec3 v) {
+            return switch (this) {
+                case EAST -> WEST.rotate(v);
+                case WEST -> EAST.rotate(v);
+                case SOUTH -> NORTH.rotate(v);
+                case NORTH -> SOUTH.rotate(v);
+                default -> rotate(v);
+            };
+        }
+    }
+
+    public int offsetX(Face face) {
+        return face == Face.SPACE ? SPACE_X : face.ordinal() * spacing();
+    }
+
+    public Face region(int x, int z) {
+        if (Math.abs((long)x - SPACE_X) < SPACE_HALF && Math.abs((long)z) < SPACE_HALF) {
+            return Face.SPACE;
+        }
+        int strip = Math.floorDiv(x + spacing() / 2, spacing());
+        if (strip < 0 || strip >= Face.SPACE.ordinal() || Math.abs((long)z) >= spacing() / 2) {
+            return null;
+        }
+        return switch (strip) {
+            case 0 -> Face.UP;
+            case 1 -> Face.EAST;
+            case 2 -> Face.DOWN;
+            case 3 -> Face.WEST;
+            case 4 -> Face.SOUTH;
+            default -> Face.NORTH;
+        };
+    }
+
+    // The center of the common block grid is the center of a block on every face.
+    public Vec3 toCube(Face face, Vec3 storage) {
+        return face.rotate(storage.subtract(offsetX(face) + 0.5, centerY() + 0.5, 0.5));
+    }
+
+    public Vec3 toStorage(Face face, Vec3 cube) {
+        return face.unrotate(cube).add(offsetX(face) + 0.5, centerY() + 0.5, 0.5);
+    }
+
+    public static Face owner(double x, double y, double z) {
+        double ax = Math.abs(x);
+        double ay = Math.abs(y);
+        double az = Math.abs(z);
+        if (ay >= ax && ay >= az) return y >= 0 ? Face.UP : Face.DOWN;
+        if (ax >= az) return x >= 0 ? Face.EAST : Face.WEST;
+        return z >= 0 ? Face.SOUTH : Face.NORTH;
+    }
+
+    public BlockPos ownerStorage(Face face, BlockPos pos) {
+        Vec3 cube = toCube(face, Vec3.atCenterOf(pos));
+        return BlockPos.containing(toStorage(owner(cube.x, cube.y, cube.z), cube));
+    }
+
+    public int firstOwnedY(int x, int z) {
+        Face face = region(x, z);
+        if (face == null || face == Face.SPACE) return Integer.MAX_VALUE;
+        int across = Math.max(Math.abs(x - offsetX(face)), Math.abs(z));
+        int floor = centerY() + across;
+        Vec3 edge = face.rotate(new Vec3(x - offsetX(face), across, z));
+        return owner(edge.x, edge.y, edge.z) == face ? floor : floor + 1;
+    }
+}
