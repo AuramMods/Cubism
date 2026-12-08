@@ -120,3 +120,22 @@ In the dedicated-server control, a loaded hopper at upper (64,72,0) aimed down a
 The dedicated 47.4.10 server generated a separate seven-chunk noise planet with seed 472001 and the Overworld biome source and noise settings. The original flat planet and ordinary dimensions coexisted in the same save. In `noise-world-two` the server generated six face centers, edge and corner columns and orbital chunks, placed three emeralds in a barrel, saved and stopped. A second process reopened the dimension and found the same inventory.
 
 An independent region-file scan decoded the palettes and packed block indices of all 225 full chunks. Of 1,124,868 non-air cells, zero occurred outside their owning wedge. The highest naturally occupied center cells in upper, east, lower, west, south and north order were Y=62, 66, 62, 62, 62 and 74. This validates stored ownership and persistence before remapping the density router. It does not measure continuity of biome or cave shapes across the fold. The tested Cubism jar SHA-256 is `ea62b8abb936c076af11450de436a8c8d906d99bea26ecc946b31dfac89635f7`. The raw evidence is in `noise-world-two/occupancy.json`, `console.log` and `reopened.log`. The replay and independent reader are `replay-noise-regenerate.py` and `read-noise-regions.py` in the replay cache.
+
+## Full-pack timings on macOS
+
+The shipped and development copies ran Kitchen Sink at 1280×720 with AuramBliss, 3 near chunks, simulation distance 5, a 120 FPS cap, vsync off and a 16 GiB Java heap. The renderer reported Apple M4 Max, OpenGL 4.6.0 Metal via GLA 1.0.1, 256³ compute colored lighting and compute Vapor. The development set used Cubism `f0d2d34`, Core `cc0fb4bb`, Voxy `c40d2202` and the companion and shader changes described above. Its planet was the seven-chunk **flat fixture**.
+
+Each frame measurement contains 90 samples. The ordinary-world rows give the median of three run medians and the median of the three p95 values. Each planet row is one stationary and one moving measurement. The initial run issued the pack's weather command from the console, which failed. The repeats invoked it as the player, confirmed weather shader effects hidden, disabled the weather and daylight cycles, and set time to 6000. These are shared-host observations. Background generation, another game process and concurrent CPU work varied during the runs. The timing differences do not isolate the cost of the port.
+
+| Full-pack scene | Still frame median / p95 (ms) | Moving frame median / p95 (ms) | Still / moving render-thread CPU median (ms) | Integrated server mean tick (ms) |
+|---|---:|---:|---:|---:|
+| Shipped Overworld | 21.66 / 33.11 | 22.27 / 44.34 | 17.13 / 20.34 | 16.47–38.74 |
+| Development Overworld | 14.34 / 28.18 | 15.59 / 29.63 | 13.82 / 14.99 | 8.57–16.28 |
+| Upper-face center | 18.78 / 31.24 | 19.33 / 28.82 | 16.26 / 17.67 | 9.07 |
+| Upper/east edge with Vapor | 14.91 / 29.43 | 17.47 / 30.64 | 14.14 / 15.84 | 8.88 |
+| Three-face corner | 15.91 / 25.35 | 15.83 / 29.36 | 15.35 / 15.32 | 7.56 |
+| Orbital view | 12.55 / 22.83 | 10.13 / 25.66 | 11.86 / 9.25 | 8.61 |
+
+Both development runs reached the planet and returned to the Overworld with zero GL errors at the dimension snapshots. The repeated edge readback had 337 occupied Vapor cells and summed density 2316 in the 260³ texture. The first run measured 336 cells and density 2314. Its composite capture shows the glowstone and plume against the sky. This view does not cover the roof, water or a machine body. GLA's LPV timer reported zero in these runs. GPU duration, cold/warm cache and effect-toggle costs need separate measurements.
+
+Replay outputs are `full-flat-shipped`, `full-candidate-first`, `full-shipped-repeat` and `full-candidate-repeat` under the development cache. Each contains `profiles.json`, `benchmarks.json`, the game log and the scene captures.
