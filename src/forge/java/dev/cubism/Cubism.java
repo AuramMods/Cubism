@@ -33,11 +33,14 @@ public final class Cubism {
 
     private void connectVoxy(InterModEnqueueEvent event) {
         Function<ChunkGenerator, String> encoding = generator -> generator instanceof FlatPlanetGenerator planet
-            ? "cubism:folded_v1/" + planet.layout().diameterChunks() : null;
+            ? "cubism:folded_v2/" + planet.layout().diameterChunks() : null;
         Function<ChunkGenerator, LongFunction<LongUnaryOperator>> owners = generator ->
             generator instanceof FlatPlanetGenerator planet ? planet.layout()::seamSection : null;
         Function<ChunkGenerator, BiConsumer<BlockPos, LongConsumer>> images = generator ->
             generator instanceof FlatPlanetGenerator planet ? planet.layout()::paddedColumns : null;
+        Function<ChunkGenerator, BiConsumer<Long, LongConsumer>> sections = generator ->
+            generator instanceof FlatPlanetGenerator planet ? planet.layout()::paddedSections : null;
+        InterModComms.sendTo("voxy", "cubism_padded_sections_v1", () -> sections);
         InterModComms.sendTo("voxy", "cubism_padded_columns_v1", () -> images);
         InterModComms.sendTo("voxy", "cubism_cache_encoding_v1", () -> encoding);
         InterModComms.sendTo("voxy", "cubism_section_owners_v1", () -> owners);

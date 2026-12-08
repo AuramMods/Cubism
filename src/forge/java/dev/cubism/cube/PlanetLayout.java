@@ -112,6 +112,34 @@ public record PlanetLayout(int diameterChunks) {
         return this::ownerNode;
     }
 
+    /** Sections in other strips whose mip padding can contain canonical cells from this section. */
+    public void paddedSections(long source, LongConsumer accept) {
+        int x = SectionPos.x(source) << 4, y = SectionPos.y(source) << 4, z = SectionPos.z(source) << 4;
+        Face face = region(x + 8, z + 8);
+        if (face == null || face == Face.SPACE) return;
+        int dx = x - offsetX(face);
+        int far = Math.max(Math.max(Math.abs(dx), Math.abs(dx + 15)), Math.max(Math.abs(z), Math.abs(z + 15)));
+        int near = Math.max(Math.max(0, Math.max(dx, -dx - 15)), Math.max(0, Math.max(z, -z - 15)));
+        if (y + 15 < centerY() + near || y > centerY() + far + 48) return;
+        var a = toCube(face, new Vec3(x + 0.5, y + 0.5, z + 0.5));
+        var b = toCube(face, new Vec3(x + 15.5, y + 15.5, z + 15.5));
+        for (Face target : Face.values()) {
+            if (target == face || target == Face.SPACE) continue;
+            // Face rotations only permute and negate coordinates. Opposite corners bound the whole section.
+            var first = SectionPos.of(BlockPos.containing(toStorage(target, a)));
+            var last = SectionPos.of(BlockPos.containing(toStorage(target, b)));
+            for (int sx = Math.min(first.x(), last.x()); sx <= Math.max(first.x(), last.x()); sx++) {
+                for (int sz = Math.min(first.z(), last.z()); sz <= Math.max(first.z(), last.z()); sz++) {
+                    if (region(sx * 16 + 8, sz * 16 + 8) != target) continue;
+                    for (int sy = Math.min(first.y(), last.y()); sy <= Math.max(first.y(), last.y()); sy++) {
+                        long key = SectionPos.asLong(sx, sy, sz);
+                        if (seamSection(key) != null) accept.accept(key);
+                    }
+                }
+            }
+        }
+    }
+
     public void paddedColumns(BlockPos pos, LongConsumer dirty) {
         Face face = region(pos.getX(), pos.getZ());
         if (face == null || face == Face.SPACE) return;
