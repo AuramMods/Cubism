@@ -11,6 +11,12 @@ public final class PlanetTime {
 
     private PlanetTime() {}
 
+    public static Vec3 sunDirection(long ticks) {
+        double phase = (Math.floorMod(ticks, 24000L) - 6000) * (2 * Math.PI / 24000);
+        double u = Math.cos(phase) * INV_SQRT_6, v = Math.sin(phase) * INV_SQRT_2;
+        return new Vec3(-u - v, 2 * u, -u + v);
+    }
+
     public static float angle(PlanetLayout layout, Level level, Vec3 position) {
         long offset = offset(layout, position);
         return level.dimensionType().timeOfDay(level.getDayTime() + offset) * Mth.TWO_PI;

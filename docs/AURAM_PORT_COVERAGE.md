@@ -60,7 +60,7 @@ Client presentation, controls and world lifecycle. Forge currently supplies grav
 | [sky.LightingMixin](../src/client/java/dev/cubism/client/mixin/sky/LightingMixin.java) | Lighting | `setupFor` | Open |
 | [sky.LightmapExtractorMixin](../src/client/java/dev/cubism/client/mixin/sky/LightmapExtractorMixin.java) | LightmapRenderStateExtractor | `extract` | Open |
 | [sky.LightmapMixin](../src/client/java/dev/cubism/client/mixin/sky/LightmapMixin.java) | Lightmap | `render` | Open |
-| [sky.SkyRendererMixin](../src/client/java/dev/cubism/client/mixin/sky/SkyRendererMixin.java) | SkyRenderer | `extractRenderState`, `render`, `renderSunMoonAndStars` | Open |
+| [sky.SkyRendererMixin](../src/client/java/dev/cubism/client/mixin/sky/SkyRendererMixin.java) | SkyRenderer | `extractRenderState`, `render`, `renderSunMoonAndStars` | Partial · The native 1.20.1 sky uses the local celestial basis. The noon sun was located on UP, WEST and NORTH. Orbital atmosphere and stellar appearance remain open. |
 | [sky.WeatherEffectRendererMixin](../src/client/java/dev/cubism/client/mixin/sky/WeatherEffectRendererMixin.java) | WeatherEffectRenderer | `extractRenderState`, `prepare` | Open |
 | [sound.MinecartSoundInstanceMixin](../src/client/java/dev/cubism/client/mixin/sound/MinecartSoundInstanceMixin.java) | MinecartSoundInstance | `tick` | Open |
 | [sound.RidingMinecartSoundInstanceMixin](../src/client/java/dev/cubism/client/mixin/sound/RidingMinecartSoundInstanceMixin.java) | RidingMinecartSoundInstance | `shoudlPlaySound`, `getEntitySpeed` | Open |
@@ -84,12 +84,12 @@ Oculus 1.8.0 and the maintained AuramBliss includes own shader behavior. Light t
 
 | Upstream hook | Upstream target | Upstream selectors | Forge status |
 |---|---|---|---|
-| [IrisCelestialUniformsMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisCelestialUniformsMixin.java) | CelestialUniforms | `addCelestialUniforms`, `getCelestialPosition`, `getCelestialPositionInWorldSpace` | Open |
+| [IrisCelestialUniformsMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisCelestialUniformsMixin.java) | CelestialUniforms | `addCelestialUniforms`, `getCelestialPosition`, `getCelestialPositionInWorldSpace` | Replaced by Oculus 1.8 celestial position and solar phase hooks. The lighting companion publishes cube field uniforms. The six-face draw and ordinary controls are in the render verification. |
 | [IrisCrossingMatrixMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisCrossingMatrixMixin.java) | net.irisshaders.iris.uniforms.MatrixUniforms$Previous | `get()Lorg/joml/Matrix4fc;` | Open |
 | [IrisCrossingPositionMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisCrossingPositionMixin.java) | net.irisshaders.iris.uniforms.CameraUniforms$CameraPositionTracker | `update`, `getPreviousCameraPosition`, `getPreviousCameraPositionUnshifted` | Open |
 | [IrisExtendedShaderMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisExtendedShaderMixin.java) | ExtendedShader | `iris$setupState` | Open |
 | [IrisIncludeGraphMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisIncludeGraphMixin.java) | IncludeGraph | `readFile`, `<init>(Ljava/nio/file/Path;Lcom/google/common/collect/ImmutableList;Z)V` | Replaced for AuramBliss · Maintained shader includes ship with the pack. |
-| [IrisShadowMatricesMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisShadowMatricesMixin.java) | ShadowMatrices | `createBaselineModelViewMatrix` | Open |
+| [IrisShadowMatricesMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisShadowMatricesMixin.java) | ShadowMatrices | `createBaselineModelViewMatrix` | Ported to the Oculus 1.8 PoseStack method. Linked-program readbacks matched the selected sun or moon on all six faces. |
 | [IrisShaderPackMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisShaderPackMixin.java) | ShaderPack | `readProperties` | Open · Bind the coarse planet map to the Oculus program where orbital coverage requires it. |
 | [IrisShadowRendererMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisShadowRendererMixin.java) | ShadowRenderer | `renderShadows` | Open |
 
