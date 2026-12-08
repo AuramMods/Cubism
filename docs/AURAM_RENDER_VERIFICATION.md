@@ -242,3 +242,17 @@ The hidden `planet-clock` client held an actual clock with world time fixed at 6
 ## Witchery and remote entity tracking
 
 The original folded tracker redirected the same player-position call as Witchery's scrying mixin. The full pack failed on player join. The revised tracker transforms the separation vector after Minecraft has obtained the observer position. The full Auram client joined the Overworld and surveyed all six ocean faces with Witchery installed. In the focused replay `entity-delta-debug`, the upper-face observer tracked one east-face blaze and sampled a Vapor source on all 64 queries. After removal the client tracked zero blazes and all 64 queries returned zero. An earlier seven-second sample missed the blaze. Active scrying through a Witchery device still needs an in-game check.
+
+## Orbital view after surveying all six faces
+
+The full-pack `surveyed-witchery` replay loaded 64 surface columns on each face and moved the player to each center for a capture. From SPACE at cube position (350, 244.5, 350), the screenshot still shows separated plates, exposed interior colors and sky through the expected silhouette. Visiting the faces did not resolve orbital coverage. The camera used a near distance of five chunks. The earlier cold capture used three. The client returned home with Bliss active and zero reported GL errors. The fixture forced columns through vanilla commands, which blocked the server during generation. Its elapsed time does not measure normal flight. [Orbital frame](auram-surveyed-orbit.jpg)
+
+A six-second Xcode Metal System Trace attached to the full-pack Java process during the survey. The exported `metal-gpu-intervals` table contains 34,097 rows attributed to that process. Active, depth-zero M4 Max GPU intervals had the following durations. Intervals can overlap and a frame contains multiple intervals.
+
+| Metal channel | Intervals | Median (ms) | p95 (ms) |
+|---|---:|---:|---:|
+| Vertex | 14,009 | 0.0056 | 0.0861 |
+| Fragment | 11,371 | 0.0160 | 0.5383 |
+| Compute | 3,360 | 0.0128 | 1.2990 |
+
+The trace and exported table are in `ocean-survey.trace` and `ocean-metal-intervals.xml` in the replay cache. These samples combine all work submitted by the game during a changing scene. Comparing individual effects requires matched runs with those effects toggled.
