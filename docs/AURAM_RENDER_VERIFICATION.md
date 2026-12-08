@@ -334,6 +334,8 @@ A tick function emitted six normal-range magenta dust particles at EAST (578.5,7
 
 The `billboard-arrival-baseline` captures had zero magenta pixels. In `billboard-arrival-folded`, the native frame had 8,257 and the Bliss frame had 8,039. Eight seconds after emission stopped, the Bliss frame had zero. The mask required red > 80, red > green + 30 and blue > green + 25. Both clients returned to the Overworld with Bliss active and GL error zero. This exercise covers billboard dust. Particle simulation crossing, custom mesh particles and item-pickup animation remain open.
 
+The full-pack replay `full-pack-dust-tick` used AsyncParticles 2.4.0-beta.3, Cubism `1094a04` and the temporal AuramBliss revision. The tick function ran for 397 enabled ticks and the last emission command succeeded. The same color mask found 6,605 pixels with native rendering, 7,146 with Bliss and zero after the source stopped. The client returned to the ordinary Overworld with Bliss active and GL error zero. An AsyncParticles negative-alpha warning originated in the Ars Nouveau sky pass before the player entered the planet.
+
 ![Baseline and projected dust in the native view, Bliss view and after emission stops](auram-particles.jpg)
 
 ### Mixed sections and drained water
