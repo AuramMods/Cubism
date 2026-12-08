@@ -508,3 +508,15 @@ The shader-off client now derives the vanilla daylight curve from solar elevatio
 At time 4000 a WEST camera facing the sun averaged (169.2, 108.2, 89.5) in a 320×100 sky patch. Turning 180 degrees gave (66.4, 90.0, 134.7). At time 8000 the neighboring UP and EAST cameras near the fold produced intermediate light-texture inputs of 0.425 and 0.295. The client restored Bliss and returned GL error zero. These camera readings cover local daylight and directional twilight. They do not measure the native light texture for multiple differently lit terrain faces in one draw.
 
 On a dedicated Forge server the probe invoked the registered natural zombie placement rule 1,024 times per position using the same random seed. Every test pad had raw sky light 15. At noon the unlit EAST, DOWN and SOUTH pads each passed 265 attempts. The other faces passed none. At midnight the result reversed. The ordinary Overworld gave zero at noon and 265 at midnight in both builds. Raising block light to 14 rejected all attempts on all pads. The earlier build gave every planet face the Overworld result. These are spawn eligibility checks, independent of a mob cap or a nearby player. See `monster-light-control`, `monster-light-local` and the rounded build replay.
+
+### Cached furnace and lamp at the selected pack settings
+
+In `selected-material-full` the hidden full-pack client used the selected three-chunk near distance, simulation distance 5, Voxy distance 64, VSync, 120 FPS limit, Oculus shadow distance 0 and LPV size 8. This replay used Cubism `48bf07f` and shader `5ac9fbbe`. GLA reported GL 4.6 Metal on M4 Max and Vapor selected OpenGL compute. The furnace produced five iron ingots. The client reported its source chunk unloaded at each observation.
+
+| Lamp state | Cached LPV material at (65, 62, 2) | Center Voxy opaque and front depth | Nonzero smoke cells | Summed density |
+|---|---:|---:|---:|---:|
+| Present | 196 | 0.824242 | 4 | 7 |
+| Removed | 0 | 0.824273 | 94 | 645 |
+| Replaced | 196 | 0.824320 | 98 | 741 |
+
+Near depth was 1 throughout. The furnace and wall materials settled at 194 and 1 respectively. The smoke field kept its 260-cell side and origin (-78, -38, -216). The lamp cell briefly held its previous material while the edit propagated. These observations establish that cached occupancy followed both edits while a live furnace supplied smoke. Measuring the smoke's RGB response requires a separate readback. The client returned to the Overworld with GL error zero and the runner exited successfully.

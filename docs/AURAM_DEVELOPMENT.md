@@ -6,7 +6,7 @@ Use this set for new disposable instances. The release rehearsal is in progress.
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `48bf07f` | `5c7ff69c789bf40eb485410d1be367241a3296bb64d47cbe7b8739c9b400cb18` |
+| Cubism, Forge 1.20.1 | `0560fea` | `c7330e4c68bfe62f865c1691d9e28c75cf3c989a3d9fade42c7f2f0e37442595` |
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
 | Neo-Voxy, Forge client edition | `93551205` | `925d3958ce7f3fcf24e42735fb34909521eae25e1f133eaafc3f7f6988c33202` |
 | Lighting companion | Auram `0123ba85` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
