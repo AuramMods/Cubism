@@ -1,0 +1,68 @@
+package dev.cubism.mixin;
+
+import dev.cubism.cube.PlanetLayout;
+import dev.cubism.cube.PlanetLayout.Face;
+import dev.cubism.network.PlanetLayouts;
+import dev.cubism.seam.SeamStates;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(Level.class)
+public abstract class LevelSeamMixin {
+    @Unique
+    private static @Nullable BlockPos cubism$owner(PlanetLayout layout, BlockPos pos) {
+        if (layout == null || pos.getY() >= layout.firstOwnedY(pos.getX(), pos.getZ())) return null;
+        Face from = layout.region(pos.getX(), pos.getZ());
+        if (from == null || from == Face.SPACE) return null;
+        BlockPos owner = layout.ownerStorage(from, pos);
+        return owner.equals(pos) ? null : owner;
+    }
+
+    @Inject(method = "getBlockState", at = @At("HEAD"), cancellable = true)
+    private void cubism$readBlock(BlockPos pos, CallbackInfoReturnable<BlockState> callback) {
+        Level level = (Level)(Object)this;
+        PlanetLayout layout = PlanetLayouts.of(level);
+        BlockPos real = cubism$owner(layout, pos);
+        if (real == null || level.isOutsideBuildHeight(real)) return;
+        var chunk = level.getChunkSource().getChunkNow(real.getX() >> 4, real.getZ() >> 4);
+        if (chunk != null) callback.setReturnValue(SeamStates.turn(chunk.getBlockState(real),
+            layout.region(real.getX(), real.getZ()), layout.region(pos.getX(), pos.getZ())));
+    }
+
+    @Inject(method = "getFluidState", at = @At("HEAD"), cancellable = true)
+    private void cubism$readFluid(BlockPos pos, CallbackInfoReturnable<FluidState> callback) {
+        Level level = (Level)(Object)this;
+        BlockPos real = cubism$owner(PlanetLayouts.of(level), pos);
+        if (real == null || level.isOutsideBuildHeight(real)) return;
+        var chunk = level.getChunkSource().getChunkNow(real.getX() >> 4, real.getZ() >> 4);
+        if (chunk != null) callback.setReturnValue(chunk.getFluidState(real));
+    }
+
+    @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",
+        at = @At("HEAD"), cancellable = true)
+    private void cubism$writeBlock(BlockPos pos, BlockState state, int flags, int limit, CallbackInfoReturnable<Boolean> callback) {
+        Level level = (Level)(Object)this;
+        PlanetLayout layout = PlanetLayouts.of(level);
+        BlockPos real = cubism$owner(layout, pos);
+        if (real == null) return;
+        callback.setReturnValue(false);
+        if (level.isClientSide || level.isOutsideBuildHeight(real)) return;
+        var chunk = level.getChunkSource().getChunkNow(real.getX() >> 4, real.getZ() >> 4);
+        if (chunk == null) return;
+        Face source = layout.region(pos.getX(), pos.getZ());
+        Face target = layout.region(real.getX(), real.getZ());
+        if (target == null || target == Face.SPACE) return;
+        BlockState before = chunk.getBlockState(real);
+        BlockState after = SeamStates.turn(state, source, target);
+        if ((!before.isAir() && SeamStates.turn(before, target, source).isAir()) || (!state.isAir() && after.isAir())) return;
+        callback.setReturnValue(level.setBlock(real, after, flags, limit));
+    }
+}

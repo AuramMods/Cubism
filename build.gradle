@@ -1,5 +1,6 @@
 plugins {
     id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'org.spongepowered.mixin' version '0.7.38'
 }
 
 group = 'dev.cubism'
@@ -15,12 +16,18 @@ minecraft {
     mappings channel: 'official', version: '1.20.1'
 }
 
+mixin {
+    add sourceSets.main, 'cubism.refmap.json'
+    config 'cubism.forge.mixins.json'
+}
+
 dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.10'
 }
 
 jar {
     from('LICENSE')
-    manifest.attributes('Implementation-Version': project.version)
+    manifest.attributes('Implementation-Version': project.version, 'MixinConfigs': 'cubism.forge.mixins.json')
     finalizedBy 'reobfJar'
 }
