@@ -1,6 +1,6 @@
 package dev.cubism.mixin;
 
-import dev.cubism.worldgen.NoisePlanetGenerator;
+import dev.cubism.worldgen.PlanetGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.WorldGenRegion;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +13,7 @@ public abstract class WorldGenWedgeMixin {
     @Inject(method = "ensureCanWrite", at = @At("HEAD"), cancellable = true)
     private void cubism$clipFeatures(BlockPos pos, CallbackInfoReturnable<Boolean> callback) {
         var level = ((WorldGenRegion)(Object)this).getLevel();
-        if (level.getChunkSource().getGenerator() instanceof NoisePlanetGenerator planet
+        if (level.getChunkSource().getGenerator() instanceof PlanetGenerator planet
             && !planet.canDecorate(pos)) callback.setReturnValue(false);
     }
 }

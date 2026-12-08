@@ -2,12 +2,16 @@ package dev.cubism.worldgen;
 
 import dev.cubism.cube.PlanetLayout;
 import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 
 public interface PlanetGenerator {
     PlanetLayout layout();
@@ -15,6 +19,39 @@ public interface PlanetGenerator {
     default boolean emptyRegion(ChunkPos position) {
         var face = layout().region(position.getMiddleBlockX(), position.getMiddleBlockZ());
         return face == null || face == PlanetLayout.Face.SPACE;
+    }
+
+    default boolean intersectsWedge(ChunkAccess chunk) {
+        var bounds = chunk.getPos();
+        var face = layout().region(bounds.getMinBlockX(), bounds.getMinBlockZ());
+        if (face == null || face == PlanetLayout.Face.SPACE) return false;
+        // The lowest owned cell is nearest the face axis on both horizontal axes.
+        int x = Mth.clamp(layout().offsetX(face), bounds.getMinBlockX(), bounds.getMaxBlockX());
+        int z = Mth.clamp(0, bounds.getMinBlockZ(), bounds.getMaxBlockZ());
+        return layout().firstOwnedY(x, z) < chunk.getMaxBuildHeight();
+    }
+
+    default boolean canDecorate(BlockPos pos) {
+        return pos.getY() >= layout().firstOwnedY(pos.getX(), pos.getZ());
+    }
+
+    default void discardClippedStarts(ChunkAccess chunk, RandomState random) {
+        chunk.getAllStarts().forEach((type, start) -> {
+            if (start.isValid() && !containsStart(start, chunk, random)) chunk.setStartForStructure(type, StructureStart.INVALID_START);
+        });
+    }
+
+    default boolean containsStart(StructureStart start, ChunkAccess chunk, RandomState random) {
+        return contains(start.getBoundingBox(), start.getBoundingBox().minY());
+    }
+
+    default boolean contains(BoundingBox box, int floor) {
+        var face = layout().region(box.minX(), box.minZ());
+        if (face == null || face == PlanetLayout.Face.SPACE || layout().region(box.maxX(), box.maxZ()) != face) return false;
+        return floor >= layout().firstOwnedY(box.minX(), box.minZ())
+            && floor >= layout().firstOwnedY(box.minX(), box.maxZ())
+            && floor >= layout().firstOwnedY(box.maxX(), box.minZ())
+            && floor >= layout().firstOwnedY(box.maxX(), box.maxZ());
     }
 
     default CompletableFuture<ChunkAccess> fillVoidBiomes(RandomState random, StructureManager structures, ChunkAccess chunk) {

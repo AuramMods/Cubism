@@ -15,7 +15,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.WorldGenRegion;
-import net.minecraft.util.Mth;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
@@ -35,9 +34,7 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
-import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator implements PlanetGenerator {
@@ -108,16 +105,6 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         return super.createState(sets, random, seed);
     }
 
-    private boolean intersectsWedge(ChunkAccess chunk) {
-        var bounds = chunk.getPos();
-        var face = layout.region(bounds.getMinBlockX(), bounds.getMinBlockZ());
-        if (face == null || face == PlanetLayout.Face.SPACE) return false;
-        // The lowest owned cell is nearest the face axis on both horizontal axes.
-        int x = Mth.clamp(layout.offsetX(face), bounds.getMinBlockX(), bounds.getMaxBlockX());
-        int z = Mth.clamp(0, bounds.getMinBlockZ(), bounds.getMaxBlockZ());
-        return layout.firstOwnedY(x, z) < chunk.getMaxBuildHeight();
-    }
-
     @Override
     public CompletableFuture<ChunkAccess> createBiomes(Executor executor, RandomState random, Blender blender,
                                                         StructureManager structures, ChunkAccess chunk) {
@@ -178,6 +165,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         return chunk;
     }
 
+    @Override
     public boolean canDecorate(BlockPos pos) {
         return pos.getY() > coreTop && pos.getY() >= layout.firstOwnedY(pos.getX(), pos.getZ());
     }
@@ -213,9 +201,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
                                  ChunkAccess chunk, StructureTemplateManager templates) {
         if (!intersectsWedge(chunk)) return;
         super.createStructures(registries, state, structures, chunk, templates);
-        chunk.getAllStarts().forEach((type, start) -> {
-            if (start.isValid() && !contains(start.getBoundingBox())) chunk.setStartForStructure(type, StructureStart.INVALID_START);
-        });
+        discardClippedStarts(chunk, state.randomState());
     }
 
     @Override
@@ -242,14 +228,5 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     @Override
     public void spawnOriginalMobs(WorldGenRegion level) {
         if (intersectsWedge(level.getChunk(level.getCenter().x, level.getCenter().z, ChunkStatus.EMPTY))) super.spawnOriginalMobs(level);
-    }
-
-    private boolean contains(BoundingBox box) {
-        var face = layout.region(box.minX(), box.minZ());
-        if (face == null || face == PlanetLayout.Face.SPACE || layout.region(box.maxX(), box.maxZ()) != face) return false;
-        return box.minY() >= layout.firstOwnedY(box.minX(), box.minZ())
-            && box.minY() >= layout.firstOwnedY(box.minX(), box.maxZ())
-            && box.minY() >= layout.firstOwnedY(box.maxX(), box.minZ())
-            && box.minY() >= layout.firstOwnedY(box.maxX(), box.maxZ());
     }
 }

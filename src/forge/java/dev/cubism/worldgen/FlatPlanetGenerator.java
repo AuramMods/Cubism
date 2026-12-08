@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
@@ -16,11 +17,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.structures.DesertPyramidStructure;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 public final class FlatPlanetGenerator extends FlatLevelSource implements PlanetGenerator {
     public static final Codec<FlatPlanetGenerator> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -28,13 +33,21 @@ public final class FlatPlanetGenerator extends FlatLevelSource implements Planet
         Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks())
     ).apply(instance, FlatPlanetGenerator::new));
 
+    private final FlatLevelGeneratorSettings settings;
     private final PlanetLayout layout;
     private final List<BlockState> layers;
 
     public FlatPlanetGenerator(FlatLevelGeneratorSettings settings, int diameterChunks) {
-        super(settings);
+        // The face fill owns every layer. Vanilla decoration may place structures but must not replay flat layers at its global floor.
+        super(new FlatLevelGeneratorSettings(settings.structureOverrides(), settings.getBiome(), List.of()));
+        this.settings = settings;
         layers = List.copyOf(settings.getLayers());
         layout = new PlanetLayout(diameterChunks);
+    }
+
+    @Override
+    public FlatLevelGeneratorSettings settings() {
+        return settings;
     }
 
     public PlanetLayout layout() {
@@ -107,8 +120,25 @@ public final class FlatPlanetGenerator extends FlatLevelSource implements Planet
     }
 
     @Override
+    public void createStructures(RegistryAccess registries, ChunkGeneratorStructureState state, StructureManager structures,
+                                 ChunkAccess chunk, StructureTemplateManager templates) {
+        if (!intersectsWedge(chunk)) return;
+        super.createStructures(registries, state, structures, chunk, templates);
+        discardClippedStarts(chunk, state.randomState());
+    }
+
+    @Override
+    public boolean containsStart(StructureStart start, ChunkAccess chunk, RandomState random) {
+        if (!(start.getStructure() instanceof DesertPyramidStructure)) return PlanetGenerator.super.containsStart(start, chunk, random);
+        var box = start.getBoundingBox();
+        // Vanilla lowers the entrance by up to two blocks and builds the burial chamber fourteen blocks below it.
+        int ground = getBaseHeight(box.minX(), box.minZ(), Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, chunk, random);
+        return contains(box, ground - 2 - 14);
+    }
+
+    @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
-        // Vanilla flat decoration places non-solid layers at fixed heights outside the wedge.
+        if (intersectsWedge(chunk)) super.applyBiomeDecoration(level, chunk, structures);
     }
 
     @Override
