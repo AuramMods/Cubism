@@ -9,11 +9,17 @@ import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.function.Predicate;
+
 import me.jellysquid.mods.sodium.client.gl.device.CommandList;
 import me.jellysquid.mods.sodium.client.render.chunk.ChunkRenderMatrices;
 import me.jellysquid.mods.sodium.client.render.chunk.ChunkRenderer;
 import me.jellysquid.mods.sodium.client.render.chunk.RenderSection;
 import me.jellysquid.mods.sodium.client.render.chunk.lists.ChunkRenderList;
+import me.jellysquid.mods.sodium.client.render.chunk.lists.ChunkRenderListIterable;
+import me.jellysquid.mods.sodium.client.render.chunk.terrain.DefaultTerrainRenderPasses;
 import me.jellysquid.mods.sodium.client.render.chunk.occlusion.OcclusionCuller;
 import me.jellysquid.mods.sodium.client.render.chunk.region.RenderRegion;
 import me.jellysquid.mods.sodium.client.render.chunk.terrain.TerrainRenderPass;
@@ -29,9 +35,20 @@ public final class FoldedSections {
     private final Map<Face, Batch> faces = new EnumMap<>(Face.class);
     private record Visible(RenderSection section, Face face, double distance) {}
 
+    public static Predicate<Object> auxiliaryBatch() {
+        return AuxiliaryLists.class::isInstance;
+    }
+
+    private record AuxiliaryLists(ObjectArrayList<ChunkRenderList> lists) implements ChunkRenderListIterable {
+        public Iterator<ChunkRenderList> iterator(boolean reverse) {
+            return new ReversibleObjectArrayIterator<>(lists, reverse);
+        }
+    }
+
     private static final class Batch {
         final Map<RenderRegion, ChunkRenderList> regions = new IdentityHashMap<>();
         final ObjectArrayList<ChunkRenderList> sorted = new ObjectArrayList<>();
+        final AuxiliaryLists auxiliary = new AuxiliaryLists(sorted);
         void add(RenderSection section) {
             var list = regions.computeIfAbsent(section.getRegion(), region -> {
                 var chunks = new ChunkRenderList(region);
@@ -78,6 +95,7 @@ public final class FoldedSections {
         Vec3 cube = layout.toCube(from, new Vec3(camera.x, camera.y, camera.z));
         for (var entry : faces.entrySet()) {
             Face face = entry.getKey();
+            if (face == from && pass == DefaultTerrainRenderPasses.CUTOUT) continue;
             var p = layout.toStorage(face, cube);
             var basis = new Matrix4f();
             for (int axis = 0; axis < 3; axis++) {
@@ -86,9 +104,14 @@ public final class FoldedSections {
                 basis.setColumn(axis, new org.joml.Vector4f((float)r.x, (float)r.y, (float)r.z, 0));
             }
             var modelView = new Matrix4f(matrices.modelView()).mul(basis);
-            var lists = entry.getValue().sorted;
             renderer.render(new ChunkRenderMatrices(matrices.projection(), modelView), commands,
-                reverse -> new ReversibleObjectArrayIterator<>(lists, reverse), pass, new CameraTransform(p.x, p.y, p.z));
+                entry.getValue().auxiliary, pass, new CameraTransform(p.x, p.y, p.z));
+        }
+        if (pass == DefaultTerrainRenderPasses.CUTOUT) {
+            // Voxy composites once, after all near depth writers, even from orbit with no near sections.
+            var primary = faces.get(from);
+            renderer.render(matrices, commands, reverse -> primary == null ? Collections.emptyIterator()
+                : new ReversibleObjectArrayIterator<>(primary.sorted, reverse), pass, camera);
         }
     }
 }
