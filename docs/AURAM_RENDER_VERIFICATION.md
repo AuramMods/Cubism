@@ -520,3 +520,11 @@ In `selected-material-full` the hidden full-pack client used the selected three-
 | Replaced | 196 | 0.824320 | 98 | 741 |
 
 Near depth was 1 throughout. The furnace and wall materials settled at 194 and 1 respectively. The smoke field kept its 260-cell side and origin (-78, -38, -216). The lamp cell briefly held its previous material while the edit propagated. These observations establish that cached occupancy followed both edits while a live furnace supplied smoke. Measuring the smoke's RGB response requires a separate readback. The client returned to the Overworld with GL error zero and the runner exited successfully.
+
+### Sampling surface light on EAST
+
+AuramBliss `0bbba27a` rotates the normal displacement into the cube field before sampling a surface's FloodFill light. The previous shader added a camera-face vector to a cube-grid position. On UP those axes coincide. On EAST that moved the sample along the wrong axis.
+
+In the diagnostic image the left half encoded the sampling displacement. The blue channel distinguished near opaque (96), cached opaque (191) and near translucent (159). On the EAST platform the corrected shader produced 58,128 near opaque pixels with a positive X displacement. Holding back the near mesh produced 429,994 cached pixels with that displacement. Adding glass produced 140,154 translucent pixels with it. The original shader produced zero positive X samples for those three groups. Both builds produced 183,921 positive Y near samples on UP. For these counts a positive axis encoded above 180 and the perpendicular axis was within two of 128. The EAST solid center happened to be Voxy-owned in the corrected run.
+
+The uninstrumented shader drew all five captures and returned to the ordinary Overworld with GL error zero at the final snapshot. Both comparison clients also logged a GL_INVALID_VALUE texture allocation message. These focused runs used Cubism `0560fea`; loading that jar with Citadel exposed a conflicting redirect in the native sky draw before the full-pack replay could reach a world.
