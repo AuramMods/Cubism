@@ -4,6 +4,6 @@
   "package": "dev.cubism.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "cubism.refmap.json",
-  "mixins": ["LevelSeamMixin"],
+  "mixins": ["LevelSeamMixin", "LivingGravityMixin", "ItemGravityMixin"],
   "injectors": {"defaultRequire": 1}
 }
