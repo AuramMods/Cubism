@@ -5,8 +5,10 @@ import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
 import dev.cubism.network.PlanetLayouts;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
@@ -61,8 +63,7 @@ public final class PlanetCrossing {
             return to.unrotate(from.rotate(v));
         }
 
-        private void apply(ServerLevel level, PlanetLayout layout) {
-            Vec3 feet = layout.toStorage(to, center).subtract(0, entity.getBbHeight() * 0.5, 0);
+        private Motion turn(Entity entity) {
             Vec3 velocity = rotate(entity.getDeltaMovement());
             Vec3 look = rotate(entity.getLookAngle());
             Vec3 heading = look.horizontalDistanceSqr() < 1.0E-6 ? rotate(new Vec3(0, -1, 0)) : look;
@@ -72,14 +73,45 @@ public final class PlanetCrossing {
                 yaw = (float)Math.toDegrees(Math.atan2(velocity.x, velocity.z));
                 pitch = (float)Math.toDegrees(Math.atan2(velocity.y, velocity.horizontalDistance()));
             }
+            return new Motion(entity, velocity, yaw, pitch);
+        }
+
+        private void apply(ServerLevel level, PlanetLayout layout) {
+            Vec3 feet = layout.toStorage(to, center).subtract(0, entity.getBbHeight() * 0.5, 0);
+            Motion root = turn(entity);
+            List<Motion> riders = List.of();
+            if (entity.isVehicle()) {
+                riders = new ArrayList<>();
+                for (Entity passenger : entity.getIndirectPassengers()) riders.add(turn(passenger));
+            }
             ChunkPos target = new ChunkPos(BlockPos.containing(feet));
             level.getChunkSource().addRegionTicket(TicketType.POST_TELEPORT, target, 0, entity.getId());
             level.getChunk(target.x, target.z);
-            if (entity.teleportTo(level, feet.x, feet.y, feet.z, Set.of(), yaw, pitch)) {
-                entity.setDeltaMovement(velocity);
-                entity.hasImpulse = true;
-                if (entity instanceof ServerPlayer) entity.hurtMarked = true;
+            if (entity.teleportTo(level, feet.x, feet.y, feet.z, Set.of(), root.yaw, root.pitch)) {
+                root.applyVelocity();
+                for (Motion rider : riders) rider.turnInSeat(entity);
             }
+        }
+    }
+
+    private record Motion(Entity entity, Vec3 velocity, float yaw, float pitch) {
+        private void applyVelocity() {
+            entity.setDeltaMovement(velocity);
+            entity.hasImpulse = true;
+            if (entity instanceof ServerPlayer) entity.hurtMarked = true;
+        }
+
+        private void turnInSeat(Entity vehicle) {
+            // Vanilla already moved the whole passenger tree into its seats. ServerPlayer.teleportTo would dismount it.
+            if (entity instanceof ServerPlayer player) {
+                player.connection.send(new ClientboundMoveVehiclePacket(vehicle));
+                player.connection.teleport(player.getX(), player.getY(), player.getZ(), yaw, pitch);
+            } else {
+                entity.setYRot(yaw);
+                entity.setXRot(pitch);
+            }
+            entity.setYHeadRot(yaw);
+            applyVelocity();
         }
     }
 }

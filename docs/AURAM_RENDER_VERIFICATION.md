@@ -93,6 +93,8 @@ The CPU solver and raster-lighting replay (`vapor-corner-cpu`) measured 205 at t
 
 The `vapor-lit-scatter` replay isolated the block-lit component of the planet fog output. Its diagnostic shader calls the same production ray clipping, Vapor marching, LPV lookup and scattering function, then displays just the colored smoke. The continuous source was on the upper face at (62,71,0), with a glowstone lamp across the seam at east storage (578,72,0). In a 1280×720 capture excluding the outer 40 pixels, 66,856 pixels from the upper camera and 50,752 from the east camera had red exceeding blue by more than 20. The center pixel was RGB 171,142,75 above and 160,131,67 on the east. Both unlit controls were black at the center and had zero pixels meeting the same threshold. Replay with `replay-vapor-light.sh`; captures are under `minecraft/bliss-frames` in the output. This diagnostic isolates light on smoke from light on the terrain behind it. It does not verify full-composite temporal stability.
 
+![Isolated block-lit smoke from upper and east cameras with the lamp on and off](auram-vapor-seam.png)
+
 ## Dedicated two-client route
 
 `dedicated-field-two` ran a loopback Forge 47.4.10 server and two separately launched hidden 800×450 GLA clients with different offline identities. The server used a disposable planet save and seeded Kitchen Sink player profiles. The clients used Cubism `7fbc8c4`, Core `cc0fb4bb`, Voxy `c40d2202`, the matched lighting companion and AuramBliss. This was the focused mod set. The client cap was 20 FPS for concurrent startup on the same Mac.
@@ -101,4 +103,8 @@ Both clients first reported the ordinary Overworld. AuramTraveler entered the pl
 
 The original four-minute second-client launch timeout expired during startup at the original 90 FPS cap. The capped replay completed. These simultaneous-client measurements are functional checks, not a full-pack frame benchmark.
 
-![Isolated block-lit smoke from upper and east cameras with the lamp on and off](auram-vapor-seam.png)
+## Crossing and passenger orientation
+
+A dedicated-server replay put a boat and passenger across the upper/east ownership boundary. Before the passenger fix, the boat reached east storage, but its pig kept the old (yaw 0°, pitch 45°) view. After the fix the pig remained mounted, with yaw −45° and pitch 0° in the new frame. A real Forge client riding a boat reproduced that rotation and stayed aboard on the east side at (577.719,75.769,0.5). It then dismounted and returned to the Overworld. The input was a server-commanded move across the boundary. Steering through the seam with latency is a separate test. Replays are `replay-mount.py` and `replay-mounted-player.py`, with captures in `mount-base`, `mount-turn` and `mount-player-turn`.
+
+The `crossing-matrix` server replay moved marker entities through all 12 edges in both directions, approached each of the eight corners from a non-owning face, and exercised orbital exit and re-entry. All 34 arrived within 0.01 blocks of independently computed destination positions. These assertions check server entity positions. Camera history, collisions and input prediction require a moving client.
