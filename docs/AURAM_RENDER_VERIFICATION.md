@@ -295,3 +295,21 @@ The tested saved-height jar SHA-256 was `c7fe3ff0078d64076f2a537bfb2aac135743328
 The dedicated replay `calendar-two-worlds` connected two hidden clients and confirmed their dimensions before bed use. With both clocks at tick 6000, AuramTraveler used a bed on DOWN while AuramObserver stayed in the ordinary Overworld. The server confirmed the traveler was asleep. At the normal sleep threshold the planet advanced to its local morning. When time was frozen for measurement, the Overworld was at 6132 and the planet at 12030. Both clients reported GL error zero and the traveler returned home.
 
 After stopping and reopening the dedicated server, independent time queries returned 6132 and 12030 again. The planet's `data/cubism_calendar.dat` contained the 5898-tick offset. The planet continues to follow the ordinary day clock between skips. If multiple planet faces have sleepers, the first sleeping player in the level's player list determines dawn. Simultaneous sleepers on opposing faces were not exercised.
+
+## A working furnace lights the wall and its plume
+
+Two hidden Forge clients ran the same furnace scene in an ordinary dimension and across the UP/EAST edge. Each furnace smelted six iron ingots while the observer stayed still. AuramCore reported one continuous source at the furnace’s storage position and removed it when the furnace was removed. The camera looked past the furnace toward a quartz wall. A glowstone block beside the working furnace supplied the additional light.
+
+| Sample, mean 8-bit RGB | Idle furnace | Smelting | Smelting + glowstone | After removing glowstone |
+|---|---|---|---|---|
+| Flat quartz, production Bliss | 26, 37, 51 | 153, 131, 38 | 188, 158, 80 | 163, 140, 51 |
+| Folded quartz, production Bliss | 19, 29, 41 | 149, 126, 30 | 186, 154, 76 | 159, 135, 43 |
+| Folded plume, isolated block-lit fog | 0, 0, 0 | 71, 63, 26 | 102, 84, 37 | 88, 77, 31 |
+
+The production samples cover pixels x=695–724, y=295–324 at 1280×720. The plume sample covers x=625–659, y=350–382 in the separate diagnostic replay. That replay used the production Vapor march and returned the block-light contribution from the planet fog pass. The ordinary control retained its normal composite. The lamp made both the wall and smoke brighter while the furnace continued burning. The removal capture was ten seconds later. Rain was visible in the flat capture, so the two production rows have different ambient conditions.
+
+The standard GPU readback found 72 occupied Vapor cells in the flat scene and 94 across the fold, both with and without glowstone. Summed density bytes were 367/364 on flat terrain and 732/742 at the edge. The difference in density between scenes remains measurable. Both clients used compute Vapor, returned to the Overworld with Bliss active and reported GL error zero. This replay covers a near wall. LOD-only walls, blocked cells behind a sealed wall and train emissions require their own fixtures.
+
+Rows show flat terrain, folded terrain and isolated folded smoke. Columns show the lit furnace alone, the added glowstone and its removal. Replay directories are `furnace-wall-standard` and `furnace-wall-scatter`.
+
+![Six terrain captures and three block-lit smoke captures from the furnace replay](auram-furnace-wall.jpg)
