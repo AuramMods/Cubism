@@ -72,3 +72,19 @@ On GLA, both 256³ backends gave these RGBA8 texture readbacks. The lamp occupie
 All five sampled cells went dark after removal. In the independent regular-shadow-material-only replay (`field-light-near`), an open trapdoor gave RGB 113,69,16 behind the gate from either camera face. The top-slab capture returned zero even at the lamp. Directional slab parity therefore remains open. These probes did not measure held-item shading, smoke density or full-pack frame cost.
 
 A second regular-only run (`field-light-pocket`) opened one air block behind the lamp at east storage (578,73,0), exposing a lamp face to the regular mesh even with a closed slab on its opposite side. At (64,62,0) the lamp then remained RGB 255,156,36 through all four captures. The top slab at (63,62,0) extinguished the four sampled cells toward the upper face. With an open north-facing trapdoor, RGB at (61,62,0) was 113,69,16 from both camera faces. A lamp with all emitting faces culled still depends on the cached material contributor. Replay `replay-field-pocket.sh`.
+
+## Vapor density and obstacles
+
+Cubism `7fbc8c4` sends the client strip transforms to AuramCore. Core `cc0fb4bb` retains storage positions for subscriptions, live section lookup and Voxy LOD-0 reads, then assembles canonical cells into one 260³ simulation texture. The pack shader at `b61f8b93` rotates its ray for density sampling and uses the original view-relative sample for FloodFill. The corner replay jars have SHA-256 `1cdb0a39f7c0319f186c7fcd994760bb01b9a7f188fc2f84a7f5d9bfe09914de` (Cubism) and `3ed03b7ec3d6088a90882de0683fb0f5dbd5b12702d4394452b3a4f5bae5da0b` (Core).
+
+In `vapor-planet-first` the server emitted smoke and local-up wind at east storage (584,75,1). The GLA compute backend published density 131 at cube (67,56,1) from both camera faces. The measured volume origins were (−78,−66,−130) and (−60,−70,−130). The density centroid moved outward along cube X. This earlier run used Core artifact `a10136bd8dfcc95947e3619b4562d049f57ce68b4d9d8959af215948cd47977e`.
+
+The corner replay used a continuous source at east storage (578,71,62), a one-shot pulse on startup and no machine wind. A stone obstacle at (578,71,63) touches the source at the seam. The detached-column variant withheld east storage column (36,3) from both regular-section queries in the Vapor session and suppressed live edit notifications for that column. The simulation could only recover its obstacle data from Voxy. The following values are unsigned bytes in the current-density channel, sampled from the actual OpenGL texture.
+
+| Cube cell | Live, stone present | Live, after removal | Cached, stone present | Cached, after removal |
+|---|---:|---:|---:|---:|
+| East source (63,62,62) | 205 | 183 | 205 | 183 |
+| Obstacle (63,62,63) | 0 | 23 | 0 | 23 |
+| Upper neighbor (62,63,62) | 8 | 7 | 8 | 7 |
+
+After removal, density reached the south face at (63,62,64). Turning the emitter off before moving the observer to the east strip left 23 occupied smoke cells in both replays. The texture moved from (−78,−66,−78) to (−64,−68,−68). The ordinary Overworld control produced an upright plume centered at X=53, Z=53. All texture reads returned GL error zero. Run `replay-vapor-corner.sh` and `replay-vapor-cache.sh` with fresh output directories. Read the original `vapor-corner-first` and `vapor-corner-cache` textures with `read-vapor-cells.py`. The controlled source exercises the public machine API. Production-machine visuals and weather-driven wind need separate replays.
