@@ -7,6 +7,7 @@ import dev.cubism.worldgen.NoisePlanetGenerator;
 import dev.cubism.worldgen.PlanetGenerator;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import java.util.function.IntBinaryOperator;
 import java.util.function.LongConsumer;
 import java.util.function.LongFunction;
 import java.util.function.LongUnaryOperator;
@@ -44,6 +45,9 @@ public final class Cubism {
             var layout = PlanetLayouts.of(level);
             return layout == null ? null : layout::fieldPosition;
         };
+        Function<ChunkGenerator, IntBinaryOperator> floor = generator -> generator instanceof NoisePlanetGenerator planet
+            ? planet.layout()::firstOwnedY : null;
+        InterModComms.sendTo("auram", "cubism_noise_column_floor_v1", () -> floor);
         InterModComms.sendTo("auram", "cubism_field_position_v1", () -> frames);
     }
 
