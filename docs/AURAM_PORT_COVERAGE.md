@@ -1,0 +1,290 @@
+# Forge port coverage by upstream mixin
+
+Reference revision `457704b`. Each row links the upstream implementation and lists its declared injection selectors or accessor names. An empty selector column indicates a source with no explicit method, accessor or invoker selector. An open row still needs a verified Forge implementation or a pack-specific decision. The integration notes above each table identify the owner.
+
+[In-game verification](AURAM_RENDER_VERIFICATION.md) · [Port and acceptance plan](AURAM_FORGE_PORT.md)
+
+## cubism.client.mixins.json
+
+Client presentation, controls and world lifecycle. Forge currently supplies gravity camera roll, debug cube coordinates and off-face client chunks. Entity, particle, sky and interaction parity remain open.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [debug.LevelLoadTrackerMixin](../src/client/java/dev/cubism/client/mixin/debug/LevelLoadTrackerMixin.java) | LevelLoadTracker | `start`, `finish`, `startClientLoad`, `loadingPacketsReceived`, `getPlayerCompiledSectionCallback` | Open |
+| [gui.AccessibilityOptionsScreenMixin](../src/client/java/dev/cubism/client/mixin/gui/AccessibilityOptionsScreenMixin.java) | AccessibilityOptionsScreen | `options` | Open |
+| [gui.CreateWorldScreenMixin](../src/client/java/dev/cubism/client/mixin/gui/CreateWorldScreenMixin.java) | CreateWorldScreen | `onCreate` | Open |
+| [gui.EffectsInInventoryMixin](../src/client/java/dev/cubism/client/mixin/gui/EffectsInInventoryMixin.java) | EffectsInInventory | `getEffectName` | Open |
+| [gui.LevelLoadingScreenAccessor](../src/client/java/dev/cubism/client/mixin/gui/LevelLoadingScreenAccessor.java) | LevelLoadingScreen | `COLORS` | Open |
+| [gui.LevelLoadingScreenMixin](../src/client/java/dev/cubism/client/mixin/gui/LevelLoadingScreenMixin.java) | LevelLoadingScreen | `<init>`, `update`, `extractRenderState`, `tick`, `onClose` | Open |
+| [gui.PresetEditorMixin](../src/client/java/dev/cubism/client/mixin/gui/PresetEditorMixin.java) | WorldCreationUiState | `getPresetEditor`, `updatePresetLists` | Open |
+| [gui.WorldTabMixin](../src/client/java/dev/cubism/client/mixin/gui/WorldTabMixin.java) | net.minecraft.client.gui.screens.worldselection.CreateWorldScreen$WorldTab | `<init>` | Open |
+| [navigation.ClientSuggestionProviderMixin](../src/client/java/dev/cubism/client/mixin/navigation/ClientSuggestionProviderMixin.java) | ClientSuggestionProvider | `getRelevantCoordinates`, `getAbsoluteCoordinates` | Open |
+| [navigation.CompassAngleStateMixin](../src/client/java/dev/cubism/client/mixin/navigation/CompassAngleStateMixin.java) | CompassAngleState | `getAngleFromEntityToPos` | Open |
+| [navigation.DebugEntryPositionMixin](../src/client/java/dev/cubism/client/mixin/navigation/DebugEntryPositionMixin.java) | DebugEntryPosition | `display` | Partial · Forge debug overlay reports the active face and cube coordinates. |
+| [navigation.KeyboardHandlerMixin](../src/client/java/dev/cubism/client/mixin/navigation/KeyboardHandlerMixin.java) | KeyboardHandler | `handleDebugKeys`, `copyCreateBlockCommand`, `copyCreateEntityCommand` | Open |
+| [player.AvatarRendererMixin](../src/client/java/dev/cubism/client/mixin/player/AvatarRendererMixin.java) | AvatarRenderer | `extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V`, `setupRotations(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;FF)V` | Open |
+| [player.CameraMixin](../src/client/java/dev/cubism/client/mixin/player/CameraMixin.java) | Camera | `tick`, `attributeProbe`, `alignWithEntity`, `setRotation` | Partial · PlanetSession aligns roll to the gravity vector. |
+| [player.ClientAvatarStateMixin](../src/client/java/dev/cubism/client/mixin/player/ClientAvatarStateMixin.java) | ClientAvatarState |  | Open |
+| [player.ElytraAnimationStateMixin](../src/client/java/dev/cubism/client/mixin/player/ElytraAnimationStateMixin.java) | ElytraAnimationState | `tick` | Open |
+| [player.EntityPickMixin](../src/client/java/dev/cubism/client/mixin/player/EntityPickMixin.java) | Entity | `pick` | Open |
+| [player.LocalPlayerMixin](../src/client/java/dev/cubism/client/mixin/player/LocalPlayerMixin.java) | LocalPlayer | `move`, `aiStep`, `pick(Lnet/minecraft/world/entity/Entity;DDF)Lnet/minecraft/world/phys/HitResult;` | Open |
+| [player.MinecraftMixin](../src/client/java/dev/cubism/client/mixin/player/MinecraftMixin.java) | Minecraft | `pick`, `doWorldLoad`, `renderFrame` | Open |
+| [player.MultiPlayerGameModeMixin](../src/client/java/dev/cubism/client/mixin/player/MultiPlayerGameModeMixin.java) | MultiPlayerGameMode | `interact`, `useItemOn`, `useItem` | Open |
+| [player.PlayerFlightMixin](../src/client/java/dev/cubism/client/mixin/player/PlayerFlightMixin.java) | Player | `travel` | Open |
+| [player.RiddenRotationMixin](../src/client/java/dev/cubism/client/mixin/player/RiddenRotationMixin.java) | AbstractHorse, HappyGhast, AbstractNautilus | `getRiddenRotation` | Open |
+| [render.AbstractMinecartRendererMixin](../src/client/java/dev/cubism/client/mixin/render/AbstractMinecartRendererMixin.java) | AbstractMinecartRenderer | `extractRenderState(Lnet/minecraft/world/entity/vehicle/minecart/AbstractMinecart;Lnet/minecraft/client/renderer/entity/state/MinecartRenderState;F)V` | Open |
+| [render.BlockModelLighterMixin](../src/client/java/dev/cubism/client/mixin/render/BlockModelLighterMixin.java) | BlockModelLighter | `prepareQuadAmbientOcclusion`, `prepareQuadFlat` | Open |
+| [render.CompileTaskMixin](../src/client/java/dev/cubism/client/mixin/render/CompileTaskMixin.java) | net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$CompileTask | `doTask` | Open |
+| [render.EntityHitboxDebugRendererMixin](../src/client/java/dev/cubism/client/mixin/render/EntityHitboxDebugRendererMixin.java) | EntityHitboxDebugRenderer | `emitGizmos` | Open |
+| [render.EntityRenderDispatcherMixin](../src/client/java/dev/cubism/client/mixin/render/EntityRenderDispatcherMixin.java) | EntityRenderDispatcher | `extractEntity`, `distanceToSqr(Lnet/minecraft/world/entity/Entity;)D` | Open |
+| [render.EntityRendererMixin](../src/client/java/dev/cubism/client/mixin/render/EntityRendererMixin.java) | EntityRenderer | `getPackedLightCoords`, `extractRenderState` | Open |
+| [render.IndigoAoCalculatorMixin](../src/client/java/dev/cubism/client/mixin/render/IndigoAoCalculatorMixin.java) | net.fabricmc.fabric.impl.client.indigo.renderer.aocalc.AoCalculator | `computeFace(Lnet/fabricmc/fabric/impl/client/indigo/renderer/aocalc/AoFaceData;Lnet/minecraft/core/Direction;ZLnet/minecraft/core/Direction;)V` | Version-inapplicable for Embeddium · Check Connector/Fabric rendering separately. |
+| [render.IndigoRendererMixin](../src/client/java/dev/cubism/client/mixin/render/IndigoRendererMixin.java) | net.fabricmc.fabric.impl.client.indigo.renderer.render.AltModelBlockRendererImpl | `shadeQuad` | Version-inapplicable for Embeddium · Check Connector/Fabric rendering separately. |
+| [render.LevelExtractorAccessor](../src/client/java/dev/cubism/client/mixin/render/LevelExtractorAccessor.java) | LevelExtractor | `setSectionDirty` | Open |
+| [render.LevelExtractorMixin](../src/client/java/dev/cubism/client/mixin/render/LevelExtractorMixin.java) | LevelExtractor | `blockChanged`, `setBlocksDirty`, `setSectionDirty(IIIZ)V`, `extract`, `extractVisibleBlockEntities`, `isEntityVisible`, `extractVisibleEntities`, `extractBlockDestroyAnimation` | Open |
+| [render.LevelRendererMixin](../src/client/java/dev/cubism/client/mixin/render/LevelRendererMixin.java) | LevelRenderer | `render`, `executeSolid`, `executeClassicTransparency`, `executeOit`, `resetLevelRenderData`, `submitBlockOutline`, `submitBlockDestroyAnimation`, `submitBlockEntities`, `submitEntities`, `prepareTranslucents`, `endFrame`, `close` | Open |
+| [render.ItemPickupParticleMixin](../src/client/java/dev/cubism/client/mixin/render/ItemPickupParticleMixin.java) | ItemPickupParticle | `<init>` | Open |
+| [render.ParticleEngineMixin](../src/client/java/dev/cubism/client/mixin/render/ParticleEngineMixin.java) | ParticleEngine | `tick`, `add` | Open |
+| [render.ParticleGroupAccessor](../src/client/java/dev/cubism/client/mixin/render/ParticleGroupAccessor.java) | ParticleGroup | `particles` | Open |
+| [render.ParticleMixin](../src/client/java/dev/cubism/client/mixin/render/ParticleMixin.java) | Particle | `move` | Open |
+| [render.RenderSectionAccessor](../src/client/java/dev/cubism/client/mixin/render/RenderSectionAccessor.java) | SectionRenderDispatcher.RenderSection | `setSectionMesh`, `uploadedTime` | Open |
+| [render.RenderSectionMixin](../src/client/java/dev/cubism/client/mixin/render/RenderSectionMixin.java) | SectionRenderDispatcher.RenderSection | `setSectionNode`, `checkSectionMesh` | Open |
+| [render.RenderSectionRegionMixin](../src/client/java/dev/cubism/client/mixin/render/RenderSectionRegionMixin.java) | RenderSectionRegion | `getBlockState`, `getFluidState` | Open |
+| [render.SectionCompilerMixin](../src/client/java/dev/cubism/client/mixin/render/SectionCompilerMixin.java) | SectionCompiler | `compile` | Open |
+| [sky.AtmosphericFogEnvironmentMixin](../src/client/java/dev/cubism/client/mixin/sky/AtmosphericFogEnvironmentMixin.java) | AtmosphericFogEnvironment | `getBaseColor` | Open |
+| [sky.CloudRendererAccessor](../src/client/java/dev/cubism/client/mixin/sky/CloudRendererAccessor.java) | CloudRenderer | `texture`, `packCellData` | Open |
+| [sky.CloudRendererMixin](../src/client/java/dev/cubism/client/mixin/sky/CloudRendererMixin.java) | CloudRenderer | `render(Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)V`, `renderOit` | Open |
+| [sky.FogRendererMixin](../src/client/java/dev/cubism/client/mixin/sky/FogRendererMixin.java) | FogRenderer | `computeFogColor`, `setupFog` | Open |
+| [sky.GameRendererLightmapMixin](../src/client/java/dev/cubism/client/mixin/sky/GameRendererLightmapMixin.java) | GameRenderer | `lightmap`, `levelLightmap` | Open |
+| [sky.LevelRainMixin](../src/client/java/dev/cubism/client/mixin/sky/LevelRainMixin.java) | Level | `getRainLevel` | Open |
+| [sky.LightingMixin](../src/client/java/dev/cubism/client/mixin/sky/LightingMixin.java) | Lighting | `setupFor` | Open |
+| [sky.LightmapExtractorMixin](../src/client/java/dev/cubism/client/mixin/sky/LightmapExtractorMixin.java) | LightmapRenderStateExtractor | `extract` | Open |
+| [sky.LightmapMixin](../src/client/java/dev/cubism/client/mixin/sky/LightmapMixin.java) | Lightmap | `render` | Open |
+| [sky.SkyRendererMixin](../src/client/java/dev/cubism/client/mixin/sky/SkyRendererMixin.java) | SkyRenderer | `extractRenderState`, `render`, `renderSunMoonAndStars` | Open |
+| [sky.WeatherEffectRendererMixin](../src/client/java/dev/cubism/client/mixin/sky/WeatherEffectRendererMixin.java) | WeatherEffectRenderer | `extractRenderState`, `prepare` | Open |
+| [sound.MinecartSoundInstanceMixin](../src/client/java/dev/cubism/client/mixin/sound/MinecartSoundInstanceMixin.java) | MinecartSoundInstance | `tick` | Open |
+| [sound.RidingMinecartSoundInstanceMixin](../src/client/java/dev/cubism/client/mixin/sound/RidingMinecartSoundInstanceMixin.java) | RidingMinecartSoundInstance | `shoudlPlaySound`, `getEntitySpeed` | Open |
+| [world.ClientChunkCacheMixin](../src/client/java/dev/cubism/client/mixin/world/ClientChunkCacheMixin.java) | ClientChunkCache | `<init>`, `updateViewRadius`, `updateViewCenter`, `replaceWithPacketData`, `getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/LevelChunk;`, `drop` | Partial · PlanetChunkCacheMixin holds adjacent strip columns. |
+| [world.ClientChunkCacheStorageMixin](../src/client/java/dev/cubism/client/mixin/world/ClientChunkCacheStorageMixin.java) | net.minecraft.client.multiplayer.ClientChunkCache$Storage |  | Partial · PlanetChunkCacheMixin supplies off-face chunk lookup. |
+| [world.ClientLevelMixin](../src/client/java/dev/cubism/client/mixin/world/ClientLevelMixin.java) | ClientLevel | `doAnimateTick`, `getSkyFlashTime`, `tickNonPassenger`, `shouldTickDeath` | Open |
+| [world.ClientPacketListenerMixin](../src/client/java/dev/cubism/client/mixin/world/ClientPacketListenerMixin.java) | ClientPacketListener | `handleLogin`, `handleLevelChunkWithLight`, `handleMovePlayer`, `handleTeleportEntity`, `setValuesFromPositionPacket`, `handleEntityPositionSync`, `handleMinecartAlongTrack` | Open |
+| [world.SoundEngineMixin](../src/client/java/dev/cubism/client/mixin/world/SoundEngineMixin.java) | SoundEngine | `play`, `tickInGameSound`, `updateSource` | Open |
+
+## cubism.compat.entityculling.mixins.json
+
+Auram installs EntityCulling 1.9.5. Compare occlusion from the side and underside with animated entities.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [CullTaskMixin](../src/client/java/dev/cubism/client/compat/entityculling/mixin/CullTaskMixin.java) | CullTask | `cullEntities`, `cullBlockEntities` | Open |
+
+## cubism.compat.iris.mixins.json
+
+Oculus 1.8.0 and the maintained AuramBliss includes own shader behavior. Light transport and plume readbacks are recorded in the renderer evidence. Sky and temporal matrices still need route captures.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [IrisCelestialUniformsMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisCelestialUniformsMixin.java) | CelestialUniforms | `addCelestialUniforms`, `getCelestialPosition`, `getCelestialPositionInWorldSpace` | Open |
+| [IrisCrossingMatrixMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisCrossingMatrixMixin.java) | net.irisshaders.iris.uniforms.MatrixUniforms$Previous | `get()Lorg/joml/Matrix4fc;` | Open |
+| [IrisCrossingPositionMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisCrossingPositionMixin.java) | net.irisshaders.iris.uniforms.CameraUniforms$CameraPositionTracker | `update`, `getPreviousCameraPosition`, `getPreviousCameraPositionUnshifted` | Open |
+| [IrisExtendedShaderMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisExtendedShaderMixin.java) | ExtendedShader | `iris$setupState` | Open |
+| [IrisIncludeGraphMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisIncludeGraphMixin.java) | IncludeGraph | `readFile`, `<init>(Ljava/nio/file/Path;Lcom/google/common/collect/ImmutableList;Z)V` | Replaced for AuramBliss · Maintained shader includes ship with the pack. |
+| [IrisShadowMatricesMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisShadowMatricesMixin.java) | ShadowMatrices | `createBaselineModelViewMatrix` | Open |
+| [IrisShaderPackMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisShaderPackMixin.java) | ShaderPack | `readProperties` | Open · Bind the coarse planet map to the Oculus program where orbital coverage requires it. |
+| [IrisShadowRendererMixin](../src/client/java/dev/cubism/client/compat/iris/mixin/IrisShadowRendererMixin.java) | ShadowRenderer | `renderShadows` | Open |
+
+## cubism.compat.sodium.mixins.json
+
+Embeddium 0.3.31 owns regular terrain. The new section manager folds batches and reports readiness. Confirm each remaining pass and culling case on the full pack.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [ChunkBuilderMeshingTaskMixin](../src/client/java/dev/cubism/client/compat/sodium/mixin/ChunkBuilderMeshingTaskMixin.java) | ChunkBuilderMeshingTask | `execute` | Open |
+| [ChunkTrackerMixin](../src/client/java/dev/cubism/client/compat/sodium/mixin/ChunkTrackerMixin.java) | ChunkTracker | `updateMerged` | Open |
+| [DefaultChunkRendererMixin](../src/client/java/dev/cubism/client/compat/sodium/mixin/DefaultChunkRendererMixin.java) | DefaultChunkRenderer | `render` | Open |
+| [LevelSliceMixin](../src/client/java/dev/cubism/client/compat/sodium/mixin/LevelSliceMixin.java) | LevelSlice | `cardinalLighting`, `getBlockState(III)Lnet/minecraft/world/level/block/state/BlockState;`, `getBrightness`, `getRawBrightness` | Open |
+| [RenderSectionManagerMixin](../src/client/java/dev/cubism/client/compat/sodium/mixin/RenderSectionManagerMixin.java) | RenderSectionManager | `finalizeRenderLists`, `readRenderListFromTree`, `renderOutOfGraph` | Partial · FoldedSectionManagerMixin submits regular face batches. |
+| [ShaderChunkRendererMixin](../src/client/java/dev/cubism/client/compat/sodium/mixin/ShaderChunkRendererMixin.java) | ShaderChunkRenderer | `<clinit>` | Open |
+| [ShaderManagerMixin](../src/client/java/dev/cubism/client/compat/sodium/mixin/ShaderManagerMixin.java) | ShaderManager | `loadShader` | Open |
+| [SodiumWorldRendererMixin](../src/client/java/dev/cubism/client/compat/sodium/mixin/SodiumWorldRendererMixin.java) | SodiumWorldRenderer | `initRenderer`, `deleteRendererState`, `processChunkEvents`, `setupTerrain`, `prepareChunkRendering`, `drawChunkLayer`, `endFrame`, `scheduleTerrainUpdate`, `scheduleRebuildForChunk`, `isSectionReady`, `extractBlockEntities` | Open |
+| [ViewportAccessor](../src/client/java/dev/cubism/client/compat/sodium/mixin/ViewportAccessor.java) | Viewport | `frustum` | Open |
+| [VisibleChunkCollectorMixin](../src/client/java/dev/cubism/client/compat/sodium/mixin/VisibleChunkCollectorMixin.java) | VisibleChunkCollector, FallbackVisibleChunkCollector | `visit(III)V` | Open |
+
+## cubism.compat.voxy.mixins.json
+
+The modified Neo-Voxy fork owns storage padding, mesh traversal, depth handoff and cached materials. The native multiplayer stream was exercised on Forge. Coarse-only orbital coverage still needs a comparison.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [VoxyBoundStoreMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyBoundStoreMixin.java) | StreamedBoundStore | `reset`, `put` | Open |
+| [VoxyIngestMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyIngestMixin.java) | VoxelIngestService | `processJob` | Replaced for LOD-0 · Neo-Voxy pads data from canonical neighbors and repairs dirty sections. |
+| [VoxyLightMapHelperMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyLightMapHelperMixin.java) | LightMapHelper | `bind` | Open · Verify the regular lightmap blend on Voxy geometry; the FloodFill material tests exercise another sampler. |
+| [VoxyPipelineMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyPipelineMixin.java) | AbstractRenderPipeline | `runPipeline`, `initDepthStencil`, `innerPrimaryWork` | Open |
+| [VoxyPreviousMatrixMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyPreviousMatrixMixin.java) | me.cortex.voxy.client.iris.VoxyUniforms$PreviousMat | `get()Lorg/joml/Matrix4fc;` | Open · Measure Voxy history across crossings and shader reload. |
+| [VoxyReadyColumnsMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyReadyColumnsMixin.java) | RenderSectionManager | `onChunkAdded`, `onChunkRemoved`, `renderOutOfGraph`, `readRenderListFromTree` | Replaced for tested passes · Regular batch readiness controls near and LOD handoff. |
+| [VoxyRenderDistanceTrackerAccessor](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyRenderDistanceTrackerAccessor.java) | RenderDistanceTracker | `addTopLevelNode`, `removeTopLevelNode`, `processRate`, `minSec`, `maxSec`, `renderDistance` | Open |
+| [VoxyRenderSystemMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyRenderSystemMixin.java) | VoxyRenderSystem | `renderOpaque`, `shutdown` | Open |
+| [VoxySectionManagerMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxySectionManagerMixin.java) | RenderSectionManager | `onChunkAdded` | Open |
+| [VoxySectionRendererMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxySectionRendererMixin.java) | MDICSectionRenderer | `renderTranslucent`, `uploadUniformBuffer` | Open |
+| [VoxyShaderLoaderMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyShaderLoaderMixin.java) | me.cortex.voxy.client.core.gl.shader.ShaderLoader$ShaderLoadingParser | `loadShaderAsset` | Open |
+| [VoxyViewportSelectorMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyViewportSelectorMixin.java) | ViewportSelector | `getViewport` | Open |
+
+## cubism.compat.xaerominimap.mixins.json
+
+The inspected Auram mods directory has no Xaero minimap jar. Map and waypoint behavior on the pack’s installed map remains an open integration choice.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [EntityUtilsMixin](../src/client/java/dev/cubism/client/compat/xaerominimap/mixin/EntityUtilsMixin.java) | xaero.hud.entity.EntityUtils | `getEntityX`, `getEntityZ`, `getEntityPos` | Optional mod absent from inspected pack. |
+| [WaypointTeleportMixin](../src/client/java/dev/cubism/client/compat/xaerominimap/mixin/WaypointTeleportMixin.java) | WaypointTeleport | `teleportToWaypoint(Lxaero/common/minimap/waypoints/Waypoint;Lxaero/hud/minimap/world/MinimapWorld;Lnet/minecraft/client/gui/screens/Screen;Z)V` | Optional mod absent from inspected pack. |
+| [WaypointWorldRendererMixin](../src/client/java/dev/cubism/client/compat/xaerominimap/mixin/WaypointWorldRendererMixin.java) | WaypointWorldRenderer | `renderElement(Lxaero/common/minimap/waypoints/Waypoint;ZZDFDDLxaero/hud/minimap/element/render/MinimapElementRenderInfo;Lxaero/hud/minimap/element/render/MinimapElementGraphics;Lxaero/lib/client/graphics/XaeroBufferProvider;)Z` | Optional mod absent from inspected pack. |
+| [WaypointWorldRenderReaderMixin](../src/client/java/dev/cubism/client/compat/xaerominimap/mixin/WaypointWorldRenderReaderMixin.java) | WaypointWorldRenderReader | `getRenderX`, `getRenderY`, `getRenderZ` | Optional mod absent from inspected pack. |
+
+## cubism.compat.xaeroworldmap.mixins.json
+
+The inspected Auram mods directory has no Xaero world map jar. Check the pack’s installed map during navigation acceptance.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [EntityUtilMixin](../src/client/java/dev/cubism/client/compat/xaeroworldmap/mixin/EntityUtilMixin.java) | xaero.map.entity.util.EntityUtil | `getEntityX`, `getEntityZ`, `getEntityPos` | Optional mod absent from inspected pack. |
+
+## cubism.compat.chunky.mixins.json
+
+Auram installs Chunky 1.3.146. Port the selection and per-face workload bounds to its Forge platform.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [FabricWorldMixin](../src/main/java/dev/cubism/compat/chunky/mixin/FabricWorldMixin.java) | FabricWorld | `getWorldBorder` | Open |
+| [SelectionBuilderMixin](../src/main/java/dev/cubism/compat/chunky/mixin/SelectionBuilderMixin.java) | Selection.Builder | `<init>`, `worldborder`, `world` | Open |
+
+## cubism.compat.lithostitched.mixins.json
+
+Auram installs Lithostitched 1.4.11. Resolve its jigsaw placement hook when porting structure clipping.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [StructurePoolGeneratorMixin](../src/main/java/dev/cubism/compat/lithostitched/mixin/StructurePoolGeneratorMixin.java) | dev.worldgen.lithostitched.impl.worldgen.structure.AlternateJigsawGenerator$StructurePoolGenerator | `findValidChildPiece` | Open |
+
+## cubism.compat.voxyworldgenv3.mixins.json
+
+Auram uses the managed Neo-Voxy server LOD service. Validate per-face pregeneration, ticket limits and cache identity there.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [EngineManagerMixin](../src/main/java/dev/cubism/compat/voxyworldgenv3/mixin/EngineManagerMixin.java) | com.ethan.voxyworldgenv3.engine.EngineManager | `collectTargets`, `needsRebuild`, `buildEngine` | Open · Compare Neo-Voxy server generation behavior. |
+| [TargetMixin](../src/main/java/dev/cubism/compat/voxyworldgenv3/mixin/TargetMixin.java) | com.ethan.voxyworldgenv3.engine.Target | `chunkDistSq` | Open · Compare Neo-Voxy server generation behavior. |
+| [TicketEngineMixin](../src/main/java/dev/cubism/compat/voxyworldgenv3/mixin/TicketEngineMixin.java) | TicketEngine | `dispatch`, `nextCandidate`, `countRemaining` | Open · Compare Neo-Voxy server generation behavior. |
+
+## cubism.mixins.json
+
+Server gameplay, geometry and world generation. Native Forge owns the flat generator, layout sync, block redirection, block and sky light, gravity and chunk delivery.
+
+| Upstream hook | Upstream target | Upstream selectors | Forge status |
+|---|---|---|---|
+| [block.CollectingNeighborUpdaterMixin](../src/main/java/dev/cubism/mixin/block/CollectingNeighborUpdaterMixin.java) | net.minecraft.world.level.redstone.CollectingNeighborUpdater$FullNeighborUpdate, net.minecraft.world.level.redstone.CollectingNeighborUpdater$MultiNeighborUpdate, net.minecraft.world.level.redstone.CollectingNeighborUpdater$SimpleNeighborUpdate | `runNext` | Open |
+| [block.CollectingShapeUpdateMixin](../src/main/java/dev/cubism/mixin/block/CollectingShapeUpdateMixin.java) | net.minecraft.world.level.redstone.CollectingNeighborUpdater$ShapeUpdate | `runNext` | Open |
+| [block.BlockUpdateHoldMixin](../src/main/java/dev/cubism/mixin/block/BlockUpdateHoldMixin.java) | BlockBehaviour.BlockStateBase | `handleNeighborChanged`, `updateShape` | Open |
+| [block.ComparatorInputMixin](../src/main/java/dev/cubism/mixin/block/ComparatorInputMixin.java) | ComparatorBlock | `getInputSignal` | Open |
+| [block.ContainerOpenersMixin](../src/main/java/dev/cubism/mixin/block/ContainerOpenersMixin.java) | ContainerOpenersCounter | `getEntitiesWithContainerOpen` | Open |
+| [block.DiodeInputMixin](../src/main/java/dev/cubism/mixin/block/DiodeInputMixin.java) | DiodeBlock, ComparatorBlock | `getInputSignal` | Open |
+| [block.GameEventMixin](../src/main/java/dev/cubism/mixin/block/GameEventMixin.java) | ServerLevel | `gameEvent(Lnet/minecraft/core/Holder;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/level/gameevent/GameEvent$Context;)V` | Open |
+| [block.FlowingFluidMixin](../src/main/java/dev/cubism/mixin/block/FlowingFluidMixin.java) | FlowingFluid | `spread`, `spreadToSides`, `getNewLiquid`, `getSpread`, `spreadTo`, `isWaterHole`, `getSlopeDistance` | Open |
+| [block.HopperContainerMixin](../src/main/java/dev/cubism/mixin/block/HopperContainerMixin.java) | HopperBlockEntity | `getContainerAt(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;DDD)Lnet/minecraft/world/Container;` | Open |
+| [block.InstantNeighborUpdaterMixin](../src/main/java/dev/cubism/mixin/block/InstantNeighborUpdaterMixin.java) | InstantNeighborUpdater | `neighborChanged(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/redstone/Orientation;Z)V`, `shapeUpdate` | Open |
+| [block.LevelMixin](../src/main/java/dev/cubism/mixin/block/LevelMixin.java) | Level | `tickBlockEntities`, `getBlockState`, `getFluidState`, `setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z`, `setBlockEntity`, `updateNeighbourForOutputSignal` | Partial · LevelSeamMixin redirects block/fluid access and block writes. |
+| [block.LightEngineSeamMixin](../src/main/java/dev/cubism/mixin/block/LightEngineSeamMixin.java) | BlockLightEngine, SkyLightEngine | `propagateIncrease`, `propagateDecrease`, `propagateFromEmptySections` | Partial · Block and sky neighbor steps run on Forge. |
+| [block.PistonStructureResolverMixin](../src/main/java/dev/cubism/mixin/block/PistonStructureResolverMixin.java) | PistonStructureResolver | `*` | Open |
+| [block.PoweredRailMixin](../src/main/java/dev/cubism/mixin/block/PoweredRailMixin.java) | PoweredRailBlock | `isSameRailWithPower` | Open |
+| [block.RailStateMixin](../src/main/java/dev/cubism/mixin/block/RailStateMixin.java) | RailState | `removeSoftConnections`, `hasNeighborRail`, `place` | Open |
+| [block.RedstoneWireEvaluatorMixin](../src/main/java/dev/cubism/mixin/block/RedstoneWireEvaluatorMixin.java) | RedstoneWireEvaluator | `getIncomingWireSignal` | Open |
+| [block.RedstoneWireMixin](../src/main/java/dev/cubism/mixin/block/RedstoneWireMixin.java) | RedstoneWireBlock | `getConnectingSide(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Z)Lnet/minecraft/world/level/block/state/properties/RedstoneSide;`, `shouldConnectTo(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z`, `updateIndirectNeighbourShapes`, `checkCornerChangeAt` | Open |
+| [block.ServerExplosionMixin](../src/main/java/dev/cubism/mixin/block/ServerExplosionMixin.java) | ServerExplosion | `hurtEntities`, `getSeenPercent` | Open |
+| [debug.ChunkStatusTasksMixin](../src/main/java/dev/cubism/mixin/debug/ChunkStatusTasksMixin.java) | ChunkStatusTasks | `buildTerrain`, `generateFeatures`, `light`, `full` | Open |
+| [entity.AbstractBoatMixin](../src/main/java/dev/cubism/mixin/entity/AbstractBoatMixin.java) | AbstractBoat | `floatBoat`, `isUnderwater` | Open |
+| [entity.AbstractMinecartMixin](../src/main/java/dev/cubism/mixin/entity/AbstractMinecartMixin.java) | AbstractMinecart | `tick` | Open |
+| [entity.BlockCollisionsMixin](../src/main/java/dev/cubism/mixin/entity/BlockCollisionsMixin.java) | BlockCollisions | `computeNext` | Open |
+| [entity.EntityContactMixin](../src/main/java/dev/cubism/mixin/entity/EntityContactMixin.java) | Entity | `getOnPos(F)Lnet/minecraft/core/BlockPos;`, `move`, `doCheckFallDamage`, `applyMovementEmissionAndPlaySound`, `applyEffectsFromBlocks(Ljava/util/List;)V`, `getBlockStateOnLegacy`, `getBlockStateOn`, `spawnSprintParticle`, `getBlockJumpFactor`, `getBlockSpeedFactor`, `checkFallDamage` | Open |
+| [entity.EntityTickHoldMixin](../src/main/java/dev/cubism/mixin/entity/EntityTickHoldMixin.java) | ServerLevel | `tickNonPassenger` | Open |
+| [entity.EntityAccessor](../src/main/java/dev/cubism/mixin/entity/EntityAccessor.java) | Entity | `position`, `bb`, `deltaMovement` | Open |
+| [entity.EntityFluidInteractionMixin](../src/main/java/dev/cubism/mixin/entity/EntityFluidInteractionMixin.java) | EntityFluidInteraction | `update` | Open |
+| [entity.EntityMixin](../src/main/java/dev/cubism/mixin/entity/EntityMixin.java) | Entity | `applyGravity`, `checkBelowWorld`, `maxUpStep`, `move`, `pick`, `distanceToSqr(DDD)D`, `distanceToSqr(Lnet/minecraft/world/phys/Vec3;)D`, `distanceTo(Lnet/minecraft/world/entity/Entity;)F`, `closerThan(Lnet/minecraft/world/entity/Entity;D)Z`, `collectCollidersIgnoringWorldBorder(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/Level;Ljava/util/List;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;` | Partial · PlanetCrossing transfers root entities and seated riders. |
+| [entity.ExperienceOrbMixin](../src/main/java/dev/cubism/mixin/entity/ExperienceOrbMixin.java) | ExperienceOrb | `followNearbyPlayer` | Open |
+| [entity.FallingBlockMixin](../src/main/java/dev/cubism/mixin/entity/FallingBlockMixin.java) | FallingBlock | `tick` | Partial · ItemGravityMixin rotates falling acceleration. |
+| [entity.LivingEntityMixin](../src/main/java/dev/cubism/mixin/entity/LivingEntityMixin.java) | LivingEntity | `travelInAir`, `hasLineOfSight(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/ClipContext$Block;Lnet/minecraft/world/level/ClipContext$Fluid;D)Z`, `dealDefaultKnockback`, `causeExtraKnockback` | Partial · LivingGravityMixin supplies planet gravity. |
+| [entity.NewMinecartBehaviorMixin](../src/main/java/dev/cubism/mixin/entity/NewMinecartBehaviorMixin.java) | NewMinecartBehavior | `calculateSlopeSpeed`, `moveAlongTrack` | Version-inapplicable · The experimental vanilla minecart behavior postdates 1.20.1. |
+| [entity.OldMinecartBehaviorMixin](../src/main/java/dev/cubism/mixin/entity/OldMinecartBehaviorMixin.java) | OldMinecartBehavior | `moveAlongTrack` | Open |
+| [entity.PlayerMixin](../src/main/java/dev/cubism/mixin/entity/PlayerMixin.java) | Player | `tick`, `isWithinBlockInteractionRange`, `isWithinEntityInteractionRange(Lnet/minecraft/world/phys/AABB;D)Z`, `isWithinAttackRange`, `causeExtraKnockback`, `doSweepAttack`, `aiStep` | Open |
+| [item.BlockItemMixin](../src/main/java/dev/cubism/mixin/item/BlockItemMixin.java) | BlockItem | `canPlace` | Open |
+| [item.BlockPlaceContextMixin](../src/main/java/dev/cubism/mixin/item/BlockPlaceContextMixin.java) | BlockPlaceContext | `<init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/BlockHitResult;)V`, `canPlace`, `getNearestLookingDirection`, `getNearestLookingDirections`, `getNearestLookingVerticalDirection` | Open |
+| [item.BucketItemMixin](../src/main/java/dev/cubism/mixin/item/BucketItemMixin.java) | BucketItem | `use` | Open |
+| [item.FireStarterItemMixin](../src/main/java/dev/cubism/mixin/item/FireStarterItemMixin.java) | FlintAndSteelItem, FireChargeItem | `useOn` | Open |
+| [item.ItemMixin](../src/main/java/dev/cubism/mixin/item/ItemMixin.java) | Item | `getPlayerPOVHitResult` | Open |
+| [item.UseOnContextMixin](../src/main/java/dev/cubism/mixin/item/UseOnContextMixin.java) | UseOnContext | `getClickedFace`, `getClickLocation`, `getHorizontalDirection`, `getRotation` | Open |
+| [loot.AbstractVillagerInvoker](../src/main/java/dev/cubism/mixin/loot/AbstractVillagerInvoker.java) | AbstractVillager | `addOffersFromTradeSet` | Open |
+| [loot.VillagerMixin](../src/main/java/dev/cubism/mixin/loot/VillagerMixin.java) | Villager | `updateTrades` | Open |
+| [loot.WanderingTraderMixin](../src/main/java/dev/cubism/mixin/loot/WanderingTraderMixin.java) | WanderingTrader | `updateTrades` | Open |
+| [mob.BlazeAttackGoalMixin](../src/main/java/dev/cubism/mixin/mob/BlazeAttackGoalMixin.java) | net.minecraft.world.entity.monster.Blaze$BlazeAttackGoal | `tick` | Open |
+| [mob.BreezeShootMixin](../src/main/java/dev/cubism/mixin/mob/BreezeShootMixin.java) | Shoot | `tick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/monster/breeze/Breeze;J)V` | Version-inapplicable · No vanilla Breeze in 1.20.1. |
+| [mob.GhastShootFireballGoalMixin](../src/main/java/dev/cubism/mixin/mob/GhastShootFireballGoalMixin.java) | net.minecraft.world.entity.monster.Ghast$GhastShootFireballGoal | `tick` | Open |
+| [mob.GroundPathNavigationMixin](../src/main/java/dev/cubism/mixin/mob/GroundPathNavigationMixin.java) | GroundPathNavigation | `createPath(Lnet/minecraft/core/BlockPos;I)Lnet/minecraft/world/level/pathfinder/Path;` | Open |
+| [mob.LookControlMixin](../src/main/java/dev/cubism/mixin/mob/LookControlMixin.java) | LookControl | `setLookAt(DDDFF)V` | Open |
+| [mob.MobMixin](../src/main/java/dev/cubism/mixin/mob/MobMixin.java) | Mob | `isWithinMeleeAttackRange` | Open |
+| [mob.MoveToTargetSinkMixin](../src/main/java/dev/cubism/mixin/mob/MoveToTargetSinkMixin.java) | MoveToTargetSink | `checkExtraStartConditions`, `tick`, `tryComputePath`, `reachedTarget` | Open |
+| [mob.NaturalSpawnerMixin](../src/main/java/dev/cubism/mixin/mob/NaturalSpawnerMixin.java) | NaturalSpawner | `isValidSpawnPostitionForType`, `spawnMobsForChunkGeneration` | Open |
+| [mob.NearestLivingEntitySensorMixin](../src/main/java/dev/cubism/mixin/mob/NearestLivingEntitySensorMixin.java) | NearestLivingEntitySensor | `doTick` | Open |
+| [mob.PathNavigationAccessor](../src/main/java/dev/cubism/mixin/mob/PathNavigationAccessor.java) | PathNavigation | `mob` | Open |
+| [mob.PathNavigationMixin](../src/main/java/dev/cubism/mixin/mob/PathNavigationMixin.java) | PathNavigation, GroundPathNavigation, FlyingPathNavigation, WallClimberNavigation | `createPath(Lnet/minecraft/world/entity/Entity;I)Lnet/minecraft/world/level/pathfinder/Path;` | Open |
+| [mob.PathNavigationRegionMixin](../src/main/java/dev/cubism/mixin/mob/PathNavigationRegionMixin.java) | PathNavigationRegion | `getBlockState`, `getFluidState`, `getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;` | Open |
+| [mob.RangedAttackMixin](../src/main/java/dev/cubism/mixin/mob/RangedAttackMixin.java) | RangedAttackGoal, RangedBowAttackGoal, RangedCrossbowAttackGoal, CrossbowAttack | `tick` | Open |
+| [mob.TargetSearchMixin](../src/main/java/dev/cubism/mixin/mob/TargetSearchMixin.java) | NearestAttackableTargetGoal | `findTarget` | Open |
+| [navigation.ChunkGeneratorDistanceMixin](../src/main/java/dev/cubism/mixin/navigation/ChunkGeneratorDistanceMixin.java) | ChunkGenerator | `findNearestMapStructure`, `getNearestGeneratedStructure` | Open |
+| [navigation.CommandSourceStackMixin](../src/main/java/dev/cubism/mixin/navigation/CommandSourceStackMixin.java) | CommandSourceStack | `sendSuccess` | Open |
+| [navigation.EyeOfEnderMixin](../src/main/java/dev/cubism/mixin/navigation/EyeOfEnderMixin.java) | EyeOfEnder | `signalTo` | Open |
+| [navigation.LocateCommandMixin](../src/main/java/dev/cubism/mixin/navigation/LocateCommandMixin.java) | LocateCommand | `showLocateResult(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/core/BlockPos;Lcom/mojang/datafixers/util/Pair;Ljava/lang/String;ZLjava/lang/String;Ljava/time/Duration;)I` | Open |
+| [navigation.MapItemSavedDataMixin](../src/main/java/dev/cubism/mixin/navigation/MapItemSavedDataMixin.java) | MapItemSavedData | `addDecoration` | Open |
+| [navigation.WorldCoordinatesMixin](../src/main/java/dev/cubism/mixin/navigation/WorldCoordinatesMixin.java) | WorldCoordinates | `getPosition` | Open |
+| [nether.NetherPortalBlockMixin](../src/main/java/dev/cubism/mixin/nether/NetherPortalBlockMixin.java) | NetherPortalBlock | `getPortalDestination` | Open |
+| [nether.PortalForcerMixin](../src/main/java/dev/cubism/mixin/nether/PortalForcerMixin.java) | PortalForcer | `canPortalReplaceBlock` | Open |
+| [structure.ChunkGeneratorInvoker](../src/main/java/dev/cubism/mixin/structure/ChunkGeneratorInvoker.java) | ChunkGenerator | `getStructureGeneratingAt` | Open |
+| [structure.ChunkGeneratorMixin](../src/main/java/dev/cubism/mixin/structure/ChunkGeneratorMixin.java) | ChunkGenerator | `createState`, `createStructures` | Open |
+| [structure.ChunkGeneratorStructureStateMixin](../src/main/java/dev/cubism/mixin/structure/ChunkGeneratorStructureStateMixin.java) | ChunkGeneratorStructureState | `generateRingPositions`, `possibleStructureSets` | Open |
+| [structure.JigsawPlacerMixin](../src/main/java/dev/cubism/mixin/structure/JigsawPlacerMixin.java) | net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement$Placer | `tryPlacingChildren` | Open |
+| [structure.JigsawStructureAccessor](../src/main/java/dev/cubism/mixin/structure/JigsawStructureAccessor.java) | JigsawStructure | `projectStartToHeightmap` | Open |
+| [structure.JigsawStructureMixin](../src/main/java/dev/cubism/mixin/structure/JigsawStructureMixin.java) | JigsawStructure | `findGenerationPoint` | Open |
+| [structure.PoolElementStructurePieceAccessor](../src/main/java/dev/cubism/mixin/structure/PoolElementStructurePieceAccessor.java) | PoolElementStructurePiece | `liquidSettings`, `structureTemplateManager` | Open |
+| [structure.RandomSpreadStructurePlacementMixin](../src/main/java/dev/cubism/mixin/structure/RandomSpreadStructurePlacementMixin.java) | RandomSpreadStructurePlacement | `getPotentialStructureChunk`, `isPlacementChunk` | Open |
+| [structure.SpreadingPlacementAccessor](../src/main/java/dev/cubism/mixin/structure/SpreadingPlacementAccessor.java) | AbstractSpreadingStructurePlacement | `frequency` | Open |
+| [structure.StructureMixin](../src/main/java/dev/cubism/mixin/structure/StructureMixin.java) | Structure | `findValidGenerationPoint`, `generate` | Open |
+| [structure.StructureStartMixin](../src/main/java/dev/cubism/mixin/structure/StructureStartMixin.java) | StructureStart | `placeInChunk`, `createTag`, `loadStaticStart` | Open |
+| [time.AttributeTrackSamplerAccessor](../src/main/java/dev/cubism/mixin/time/AttributeTrackSamplerAccessor.java) | AttributeTrackSampler | `clock`, `modifier`, `argumentSampler` | Open |
+| [time.EnvironmentAttributeSystemMixin](../src/main/java/dev/cubism/mixin/time/EnvironmentAttributeSystemMixin.java) | EnvironmentAttributeSystem | `addDynamicLayers` | Open |
+| [time.PhantomSpawnerMixin](../src/main/java/dev/cubism/mixin/time/PhantomSpawnerMixin.java) | PhantomSpawner | `tick` | Open |
+| [time.ServerChunkCacheMixin](../src/main/java/dev/cubism/mixin/time/ServerChunkCacheMixin.java) | ServerChunkCache | `tickSpawningChunk` | Open |
+| [time.ServerLevelMixin](../src/main/java/dev/cubism/mixin/time/ServerLevelMixin.java) | ServerLevel | `<init>`, `tickNonPassenger`, `tickChunk`, `tick`, `destroyBlockProgress`, `sendParticles(Lnet/minecraft/server/level/ServerPlayer;ZDDDLnet/minecraft/network/protocol/Packet;)Z`, `explode` | Open |
+| [time.ServerPlayerMixin](../src/main/java/dev/cubism/mixin/time/ServerPlayerMixin.java) | ServerPlayer | `doTick`, `startSleepInBed` | Open |
+| [tracking.ChunkMapAccessor](../src/main/java/dev/cubism/mixin/tracking/ChunkMapAccessor.java) | ChunkMap | `visibleChunkMap`, `pendingUnloads`, `unloadQueue`, `toDrop` | Open |
+| [tracking.ChunkMapMixin](../src/main/java/dev/cubism/mixin/tracking/ChunkMapMixin.java) | ChunkMap | `scheduleChunkLoad`, `save(Lnet/minecraft/world/level/chunk/ChunkAccess;)Z`, `updateChunkTracking`, `applyChunkTrackingView`, `playerIsCloseEnoughForSpawning`, `anyPlayerCloseEnoughForSpawning`, `getPlayersCloseForSpawning`, `collectSpawningChunks` | Partial · FaceChunkTickets and FaceChunkMapMixin deliver adjacent strips. |
+| [tracking.ChunkMapTrackedEntityMixin](../src/main/java/dev/cubism/mixin/tracking/ChunkMapTrackedEntityMixin.java) | net.minecraft.server.level.ChunkMap$TrackedEntity | `updatePlayer` | Open |
+| [tracking.PlayerListMixin](../src/main/java/dev/cubism/mixin/tracking/PlayerListMixin.java) | PlayerList | `placeNewPlayer`, `broadcast` | Open |
+| [tracking.ServerGamePacketListenerImplMixin](../src/main/java/dev/cubism/mixin/tracking/ServerGamePacketListenerImplMixin.java) | ServerGamePacketListenerImpl | `handleUseItem`, `handlePlayerPositionChange`, `handleMoveVehicle`, `noBlocksAround` | Open |
+| [worldgen.AboveBottomAnchorMixin](../src/main/java/dev/cubism/mixin/worldgen/AboveBottomAnchorMixin.java) | net.minecraft.world.level.levelgen.VerticalAnchor$AboveBottom | `resolveY` | Open |
+| [worldgen.BelowTopAnchorMixin](../src/main/java/dev/cubism/mixin/worldgen/BelowTopAnchorMixin.java) | net.minecraft.world.level.levelgen.VerticalAnchor$BelowTop | `resolveY` | Open |
+| [worldgen.StretchedAnchorMixin](../src/main/java/dev/cubism/mixin/worldgen/StretchedAnchorMixin.java) | net.minecraft.world.level.levelgen.VerticalAnchor$Absolute, net.minecraft.world.level.levelgen.VerticalAnchor$RelativeToSeaLevel | `resolveY` | Open |
+| [worldgen.TrapezoidHeightAccessor](../src/main/java/dev/cubism/mixin/worldgen/TrapezoidHeightAccessor.java) | TrapezoidHeight | `minInclusive`, `maxInclusive` | Open |
+| [worldgen.UniformHeightAccessor](../src/main/java/dev/cubism/mixin/worldgen/UniformHeightAccessor.java) | UniformHeight | `minInclusive`, `maxInclusive` | Open |
+| [worldgen.ChunkGeneratorAccessor](../src/main/java/dev/cubism/mixin/worldgen/ChunkGeneratorAccessor.java) | ChunkGenerator | `featuresPerStep` | Open |
+| [worldgen.ChunkGeneratorBiomesMixin](../src/main/java/dev/cubism/mixin/worldgen/ChunkGeneratorBiomesMixin.java) | ChunkGenerator | `doCreateBiomes` | Open |
+| [worldgen.FeaturePlacerMixin](../src/main/java/dev/cubism/mixin/worldgen/FeaturePlacerMixin.java) | FeaturePlacer | `place(Lnet/minecraft/world/level/levelgen/placement/PlacedFeature;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;Z)Z` | Open |
+| [worldgen.HeightRangePlacementMixin](../src/main/java/dev/cubism/mixin/worldgen/HeightRangePlacementMixin.java) | HeightRangePlacement | `modify` | Open |
+| [worldgen.MaterialSystemMixin](../src/main/java/dev/cubism/mixin/worldgen/MaterialSystemMixin.java) | MaterialSystem | `buildSurface`, `erodedBadlandsExtension`, `frozenOceanExtension` | Open |
+| [worldgen.MinecraftServerMixin](../src/main/java/dev/cubism/mixin/worldgen/MinecraftServerMixin.java) | MinecraftServer | `loadLevel`, `createLevels`, `prepareLevels`, `tickServer`, `stopServer` | Open |
+| [worldgen.MonsterRoomFeatureMixin](../src/main/java/dev/cubism/mixin/worldgen/MonsterRoomFeatureMixin.java) | MonsterRoomFeature | `place(Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)Z` | Open |
+| [worldgen.MultiNoiseBiomeSourceMixin](../src/main/java/dev/cubism/mixin/worldgen/MultiNoiseBiomeSourceMixin.java) | MultiNoiseBiomeSource | `lambda$createResolver$0`, `lambda$createResolverForChunk$0` | Open |
+| [worldgen.NoiseBasedChunkGeneratorMixin](../src/main/java/dev/cubism/mixin/worldgen/NoiseBasedChunkGeneratorMixin.java) | NoiseBasedChunkGenerator | `<clinit>`, `iterateNoiseColumn`, `buildTerrain`, `getGenDepth`, `getMinY`, `applyCarvingMask`, `<init>`, `doFill`, `getOrigin`, `spawnOriginalMobs`, `buildSurface`, `generateCarvers` | Open |
+| [worldgen.RandomStateAccessor](../src/main/java/dev/cubism/mixin/worldgen/RandomStateAccessor.java) | RandomState | `router` | Open |
+| [worldgen.RandomStateMixin](../src/main/java/dev/cubism/mixin/worldgen/RandomStateMixin.java) | RandomState | `getSampler` | Open |
+| [worldgen.RegionFileStorageMixin](../src/main/java/dev/cubism/mixin/worldgen/RegionFileStorageMixin.java) | RegionFileStorage | `getRegionFile` | Open |
+| [worldgen.SpaceChunksMixin](../src/main/java/dev/cubism/mixin/worldgen/SpaceChunksMixin.java) | ChunkGenerator | `createBiomes`, `applyBiomeDecoration`, `createStructures`, `createReferences` | Open |
+| [worldgen.WorldGenRegionMixin](../src/main/java/dev/cubism/mixin/worldgen/WorldGenRegionMixin.java) | WorldGenRegion | `getBlockState`, `getFluidState`, `setBlock` | Open |
+| [worldgen.WorldGenerationContextMixin](../src/main/java/dev/cubism/mixin/worldgen/WorldGenerationContextMixin.java) | WorldGenerationContext | `<init>(Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/world/level/LevelHeightAccessor;)V` | Open |
+| [worldgen.WorldPresetsMixin](../src/main/java/dev/cubism/mixin/worldgen/WorldPresetsMixin.java) | WorldPresets | `fromSettings` | Open |
