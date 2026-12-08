@@ -8,9 +8,12 @@ import java.util.function.Function;
 import java.util.function.LongConsumer;
 import java.util.function.LongFunction;
 import java.util.function.LongUnaryOperator;
+import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.InterModComms;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
@@ -29,6 +32,15 @@ public final class Cubism {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         GENERATORS.register(bus);
         bus.addListener(this::connectVoxy);
+        bus.addListener(this::connectFields);
+    }
+
+    private void connectFields(InterModEnqueueEvent event) {
+        Function<Level, UnaryOperator<Vec3>> frames = level -> {
+            var layout = PlanetLayouts.of(level);
+            return layout == null ? null : layout::fieldPosition;
+        };
+        InterModComms.sendTo("auram", "cubism_field_position_v1", () -> frames);
     }
 
     private void connectVoxy(InterModEnqueueEvent event) {

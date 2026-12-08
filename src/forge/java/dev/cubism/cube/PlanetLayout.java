@@ -82,6 +82,12 @@ public record PlanetLayout(int diameterChunks) {
         return face.rotate(storage.subtract(offsetX(face) + 0.5, centerY() + 0.5, 0.5));
     }
 
+    public Vec3 fieldPosition(Vec3 storage) {
+        var face = region(net.minecraft.util.Mth.floor(storage.x), net.minecraft.util.Mth.floor(storage.z));
+        // A block center maps to an integer in the cube geometry and to a half-integer in a voxel field.
+        return face == null ? null : toCube(face, storage).add(0.5, 0.5, 0.5);
+    }
+
     public Vec3 toStorage(Face face, Vec3 cube) {
         return face.unrotate(cube).add(offsetX(face) + 0.5, centerY() + 0.5, 0.5);
     }
