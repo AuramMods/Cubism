@@ -313,3 +313,17 @@ The standard GPU readback found 72 occupied Vapor cells in the flat scene and 94
 Rows show flat terrain, folded terrain and isolated folded smoke. Columns show the lit furnace alone, the added glowstone and its removal. Replay directories are `furnace-wall-standard` and `furnace-wall-scatter`.
 
 ![Six terrain captures and three block-lit smoke captures from the furnace replay](auram-furnace-wall.jpg)
+
+## Opaque roof, open slot and edited floor
+
+An UP observer looked at a magenta EAST roof in front of a lime floor. The scene cut a five-block slot in the roof, then replaced the visible stripe of floor with blue concrete. At each stage the probe sampled the center of the same camera view twice, first with the EAST near mesh available, then with its draw delayed. After the last edit it restored the near mesh and reloaded Bliss. The first setup had remained in Auram’s origin-selection dimension. In the successful replay the client selected Kitchen Sink, entered the planet, placed both surfaces and returned to the Overworld with GL error zero.
+
+| Center pixel | Regular RGB | Cached RGB | Regular packed near | Cached packed opaque | Voxy framebuffer depth |
+|---|---|---|---:|---:|---:|
+| Intact roof | 215, 103, 200 | 216, 103, 200 | 0.998533 | 0.515400 | 0.515183 |
+| Slot over lime floor | 138, 201, 84 | 141, 204, 85 | 0.999017 | 0.670084 | 0.669787 |
+| Slot over blue floor | 94, 98, 198 | 93, 97, 199 | 0.999018 | 0.670231 | 0.670084 |
+
+The regular and Voxy depths use different projections. Within each projection the floor is farther away than the roof. At render scale 0.85 the packed near channel cleared to 1 when EAST was delayed. The Voxy framebuffer was 1088×612. Reload restored the regular near depth of 0.999017 and the center stayed blue (93,97,197). This fixture checks opaque handoff and cache updates at one view. Its source and raw evidence are under `two-depth-origin` in the replay cache.
+
+![Regular and cached views of the roof before opening, after opening, and after replacing the deeper floor](auram-roof-floor.jpg)
