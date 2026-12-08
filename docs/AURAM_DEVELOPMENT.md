@@ -171,3 +171,5 @@ git show "ff3f0ae6d227949adcb9ef63eeb44d37cadf5614:$lunar_file" > "$shader_copy/
 ```
 
 Install the resulting AuramBliss directory in the disposable client alongside the pack’s `AuramBliss.txt` options. Keep the Core filename `AuramCore-1.0.314.jar` when replacing it in the full pack so the pack’s optimizer resolves the replacement.
+
+For the subsequent folded-water revision, use `0d4676e998742c1b9cff07c2a9b66bdc78242018` as the first shader archive in the reconstruction above. Keep the same lunar file and the same lighting companion jar. All 953 shader-pack files reconstructed exactly against the `water-color-shared` client input. That production replay ran the `1094a04` Cubism build.
