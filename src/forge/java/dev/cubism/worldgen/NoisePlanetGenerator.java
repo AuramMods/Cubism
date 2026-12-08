@@ -16,6 +16,7 @@ import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.Mth;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
@@ -48,20 +49,23 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(NoisePlanetGenerator::getBiomeSource),
             NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoisePlanetGenerator::generatorSettings),
             Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks()),
-            RegistryCodecs.homogeneousList(Registries.STRUCTURE_SET).optionalFieldOf("structure_overrides").forGetter(g -> g.structures)
-        ).apply(instance, (biomes, settings, size, structures) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures)));
+            RegistryCodecs.homogeneousList(Registries.STRUCTURE_SET).optionalFieldOf("structure_overrides").forGetter(g -> g.structures),
+            BlockState.CODEC.optionalFieldOf("water_landing_block").forGetter(g -> g.waterLanding)
+        ).apply(instance, (biomes, settings, size, structures, landing) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures, landing)));
     }
 
     private final PlanetLayout layout;
     private final boolean folded;
     private final Optional<HolderSet<StructureSet>> structures;
+    private final Optional<BlockState> waterLanding;
 
     private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks, boolean folded,
-                                 Optional<HolderSet<StructureSet>> structures) {
+                                 Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding) {
         super(biomes, settings);
         layout = new PlanetLayout(diameterChunks);
         this.folded = folded;
         this.structures = structures;
+        this.waterLanding = waterLanding;
     }
 
     public Holder<NoiseGeneratorSettings> randomSettings() {
@@ -172,7 +176,23 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
 
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
-        if (intersectsWedge(chunk)) super.applyBiomeDecoration(level, chunk, structures);
+        if (!intersectsWedge(chunk)) return;
+        super.applyBiomeDecoration(level, chunk, structures);
+        if (waterLanding.isPresent() && chunk.getPos().x == 0 && chunk.getPos().z == 0) {
+            placeWaterLanding(level, waterLanding.get());
+        }
+    }
+
+    private void placeWaterLanding(WorldGenLevel level, BlockState deck) {
+        int y = getSeaLevel();
+        if (y < level.getMinBuildHeight() || y + 2 >= level.getMaxBuildHeight()) return;
+        // Leave shorelines, vegetation, structures and non-water fluids in place.
+        for (BlockPos pos : BlockPos.betweenClosed(0, y, 0, 2, y, 2)) {
+            var water = level.getFluidState(pos.below());
+            if (!level.getBlockState(pos.below()).is(Blocks.WATER) || !water.is(FluidTags.WATER) || !water.isSource()
+                || !level.isEmptyBlock(pos) || !level.isEmptyBlock(pos.above()) || !level.isEmptyBlock(pos.above(2))) return;
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(0, y, 0, 2, y, 2)) level.setBlock(pos, deck, 2);
     }
 
     @Override

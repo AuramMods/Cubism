@@ -47,6 +47,10 @@ The code, shader and gameplay evidence are tracked separately in the [upstream h
 
 ## Noise terrain in a separate dimension
 
+To use the full-pack survival fixture, copy `datapacks/auram-noise-planet` into a disposable save's `datapacks` directory before starting the game. From the ordinary Overworld, run `/cubism enter auram:noise_folded` and use `/cubism return` to go home. Its definition matches the full Auram `full-noise-dock` survival run. The seven-chunk diameter and igloo structure set are development choices. The ordinary dimensions keep their own generators.
+
+The optional `water_landing_block` is a Minecraft block state. In a newly generated arrival chunk, it supplies a three-by-three deck at sea level if the center has nine open source-water columns and space above. It leaves occupied columns alone. A pack author can choose a solid block that suits the planet or omit the setting. Changing the setting does not regenerate an existing ocean landing. In an existing test save, building a dock in the arrival chunk also works.
+
 To exercise generation, add the following file to the fixture datapack at `data/auram/dimension/noise_lab.json` before starting a disposable world. The existing `auram:planet` remains available for exact comparisons against the seven-chunk flat fixture. Both generators publish their own layout to the same movement, chunk, Voxy and field integrations.
 
 ```json
