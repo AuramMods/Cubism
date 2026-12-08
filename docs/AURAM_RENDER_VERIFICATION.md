@@ -335,3 +335,9 @@ A tick function emitted six normal-range magenta dust particles at EAST (578.5,7
 The `billboard-arrival-baseline` captures had zero magenta pixels. In `billboard-arrival-folded`, the native frame had 8,257 and the Bliss frame had 8,039. Eight seconds after emission stopped, the Bliss frame had zero. The mask required red > 80, red > green + 30 and blue > green + 25. Both clients returned to the Overworld with Bliss active and GL error zero. This exercise covers billboard dust. Particle simulation crossing, custom mesh particles and item-pickup animation remain open.
 
 ![Baseline and projected dust in the native view, Bliss view and after emission stops](auram-particles.jpg)
+
+### Mixed sections and drained water
+
+The `mixed-depth-stage` replay withheld EAST section column 36 (roof) or 37 (floor) separately on the draw iterator. The intact cached roof won over the available near floor, RGB 215,107,199 and packed Voxy depth 0.515508. With the slot open, delaying the roof column exposed the regular floor at packed near depth 0.999017. Delaying the floor column exposed its cached surface at packed opaque depth 0.670084. Replacing lime with blue preserved those owners and produced center colors 96,100,200 and 93,97,198 respectively.
+
+The replay then filled a stone basin with water, switched between regular and cached EAST geometry, restored the regular mesh, drained the basin and reloaded Bliss. With water present, the packed cached front was 0.680254 and its opaque floor was 0.735580. The Voxy framebuffer independently read 0.680473 and 0.735761. After draining, the two packed depths coincided at 0.735942. The cached water center (58,72,99) had less blue than regular water (57,71,125). Depth ownership passed this check. Wave normals, reflections and water color across faces still need a visual match. The final Overworld snapshot showed GL error zero.
