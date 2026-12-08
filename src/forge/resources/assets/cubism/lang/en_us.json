@@ -1,0 +1,7 @@
+{
+  "cubism.create.planets": "Planet settings",
+  "cubism.create.dimension": "Dimension",
+  "cubism.create.diameter": "Face width in chunks",
+  "cubism.create.range": "7 to 62,500 chunks per side",
+  "cubism.create.error": "Could not save planet settings. See log."
+}
