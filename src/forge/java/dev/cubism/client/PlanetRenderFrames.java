@@ -30,6 +30,7 @@ public final class PlanetRenderFrames {
     public static void connect(InterModEnqueueEvent event) {
         Function<ClientLevel, List<Pair<AABB, Matrix4dc>>> frames = PlanetRenderFrames::frames;
         InterModComms.sendTo("voxy", "cubism_storage_frames_v1", () -> frames);
+        InterModComms.sendTo("auram", "cubism_storage_frames_v1", () -> frames);
         InterModComms.sendTo("auramphoton_compat", "cubism_storage_frames_v1", () -> frames);
     }
 
