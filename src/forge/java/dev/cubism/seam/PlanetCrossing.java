@@ -3,7 +3,7 @@ package dev.cubism.seam;
 import dev.cubism.Cubism;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
-import dev.cubism.worldgen.FlatPlanetGenerator;
+import dev.cubism.network.PlanetLayouts;
 import java.util.ArrayList;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -25,10 +25,10 @@ public final class PlanetCrossing {
 
     @SubscribeEvent
     public static void levelTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)
-            || !(level.getChunkSource().getGenerator() instanceof FlatPlanetGenerator generator)) return;
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
 
-        PlanetLayout layout = generator.layout();
+        PlanetLayout layout = PlanetLayouts.of(level);
+        if (layout == null) return;
         var crossings = new ArrayList<Crossing>();
         for (Entity entity : level.getAllEntities()) {
             if (entity.isRemoved() || entity.isPassenger()) continue;
