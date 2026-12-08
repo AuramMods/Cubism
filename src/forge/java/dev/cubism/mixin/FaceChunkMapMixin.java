@@ -2,8 +2,13 @@ package dev.cubism.mixin;
 
 import dev.cubism.tracking.FaceChunkTickets;
 import dev.cubism.worldgen.NoisePlanetGenerator;
+import dev.cubism.worldgen.PlanetGenerator;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.server.level.ChunkMap;
@@ -16,6 +21,7 @@ import org.apache.commons.lang3.mutable.MutableObject;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -39,6 +45,29 @@ public abstract class FaceChunkMapMixin implements FaceChunkTickets.Tracking {
 
     public void cubism$track(ServerPlayer player, ChunkPos pos, MutableObject<ClientboundLevelChunkWithLightPacket> packet,
             boolean before, boolean after) {
+        updateChunkTracking(player, pos, packet, before, after);
+    }
+
+    @Unique private final Map<ServerPlayer, LongSet> cubism$leaving = new WeakHashMap<>();
+
+    public LongSet cubism$takeDepartures(ServerPlayer player) {
+        var chunks = cubism$leaving.remove(player);
+        return chunks == null ? LongSet.of() : chunks;
+    }
+
+    @Redirect(method = "move", at = @At(value = "INVOKE", target =
+        "Lnet/minecraft/server/level/ChunkMap;updateChunkTracking(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/level/ChunkPos;Lorg/apache/commons/lang3/mutable/MutableObject;ZZ)V"))
+    private void cubism$moveWatch(ChunkMap map, ServerPlayer player, ChunkPos pos,
+            MutableObject<ClientboundLevelChunkWithLightPacket> packet, boolean before, boolean after) {
+        if (before != after && level.getChunkSource().getGenerator() instanceof PlanetGenerator) {
+            if (before) {
+                // The previous local column can become a folded neighbor on this very tick.
+                cubism$leaving.computeIfAbsent(player, unused -> new LongOpenHashSet()).add(pos.toLong());
+                return;
+            }
+            var leaving = cubism$leaving.get(player);
+            if (leaving != null && leaving.remove(pos.toLong())) return;
+        }
         updateChunkTracking(player, pos, packet, before, after);
     }
 

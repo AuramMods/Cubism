@@ -34,6 +34,7 @@ public final class FaceChunkTickets {
     private static final Map<ServerLevel, Map<UUID, LongSet>> views = new IdentityHashMap<>();
 
     public interface Tracking {
+        LongSet cubism$takeDepartures(ServerPlayer player);
         void cubism$track(ServerPlayer player, ChunkPos pos, MutableObject<ClientboundLevelChunkWithLightPacket> packet,
                           boolean before, boolean after);
     }
@@ -57,7 +58,9 @@ public final class FaceChunkTickets {
         for (ServerPlayer player : level.players()) {
             var section = SectionPos.of(player);
             var previous = players.get(player.getUUID());
-            if (previous != null && previous.section.equals(section) && previous.radius == radius && previous.viewRadius == viewRadius) continue;
+            var tracking = (Tracking)level.getChunkSource().chunkMap;
+            var departing = tracking.cubism$takeDepartures(player);
+            if (departing.isEmpty() && previous != null && previous.section.equals(section) && previous.radius == radius && previous.viewRadius == viewRadius) continue;
             var chunks = nearby(layout, section.center(), radius, level.getMaxBuildHeight());
             var prior = previous == null ? LongSet.of() : previous.chunks;
             for (long key : chunks) {
@@ -70,21 +73,25 @@ public final class FaceChunkTickets {
             neighbors.removeIf((long key) -> ChunkMap.isChunkInRange(ChunkPos.getX(key), ChunkPos.getZ(key),
                 section.x(), section.z(), viewRadius));
             var old = visible.getOrDefault(player.getUUID(), LongSet.of());
-            var tracking = (Tracking)level.getChunkSource().chunkMap;
             // Remove membership before invoking the same unwatch path as a vanilla range change.
             visible.remove(player.getUUID());
             for (long key : old) {
                 if (neighbors.contains(key)) continue;
                 var pos = new ChunkPos(key);
                 level.getChunkSource().removeRegionTicket(VIEW, pos, 2, player.getUUID());
-                if (!ChunkMap.isChunkInRange(pos.x, pos.z, section.x(), section.z(), viewRadius))
+                if (!departing.contains(key) && !ChunkMap.isChunkInRange(pos.x, pos.z, section.x(), section.z(), viewRadius))
                     tracking.cubism$track(player, pos, new MutableObject<>(), true, false);
             }
             for (long key : neighbors) {
                 if (old.contains(key)) continue;
                 var pos = new ChunkPos(key);
                 level.getChunkSource().addRegionTicket(VIEW, pos, 2, player.getUUID());
-                tracking.cubism$track(player, pos, new MutableObject<>(), false, true);
+                if (!departing.contains(key)) tracking.cubism$track(player, pos, new MutableObject<>(), false, true);
+            }
+            for (long key : departing) {
+                var pos = new ChunkPos(key);
+                if (!neighbors.contains(key) && !ChunkMap.isChunkInRange(pos.x, pos.z, section.x(), section.z(), viewRadius))
+                    tracking.cubism$track(player, pos, new MutableObject<>(), true, false);
             }
             visible.put(player.getUUID(), neighbors);
             players.put(player.getUUID(), new Window(section, radius, viewRadius, chunks));
