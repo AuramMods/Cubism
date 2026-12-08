@@ -38,3 +38,17 @@ Neo-Voxy revision `c78ea646` accumulates the coverage of every regular solid bat
 The slot removed 168 blocks at Z = −1 through +1. After the edit the previous renderer still showed 18,654 magenta pixels. Depths above are raw values from separate projections, sampled at the center of the upscaled active viewport. A value of 1 is clear. The local replays are `coverage-control` and `coverage-fixed`.
 
 The water replay used an east-face stone basin and a camera at `91.5 110 0.5` with yaw 90 and pitch 68.2. With the east mesh withheld, 30 upper-face sections remained ready. The packed opaque and front depths were 0.735393 and 0.680035 at the center. Direct reads from the matching opaque and translucent Voxy textures returned the same pair with GL error zero. With the east mesh restored, all 35 east-face sections returned and both packed Voxy channels cleared at the center. The local scene and capture directory are `handoff-water.txt` and `coverage-water`.
+
+## Server Vapor and wind subscriptions
+
+Cubism `25db9da` publishes the field transform for the player's actual level. AuramCore `8454e448` uses it to select Vapor emitters and pulses. AuramCore `649749ee` also selects continuous wind and gusts in that frame. Both retain the machine's storage position in the delivered update. Build Core from the 1.0.314 source line with `./gradlew --offline clean reobfJarJar "-PauramAdaptJar=<absolute path to AuramAdapt-3.0.4.jar>"`. The bundled production artifact is `build/libs/auram-1.0.314-all.jar`.
+
+The integrated-server fixture uses the Kitchen Sink origin, AuramBliss, GLA and a disposable save. At upper-face storage position `52.5 70 0.5`, the player subscribed to an explicit east-face source at `584 75 1`. Both the shipped and modified clients reported that the chunk was loaded and Vapor interest was enabled. A probe at the client receiver recorded the following updates.
+
+| Scene | Shipped AuramCore 1.0.314 | Folded subscriptions |
+|---|---|---|
+| Overworld source at `55 72 0` | One emitter and pulse, then one removal | Same payloads |
+| East-face source viewed from above | No Vapor payload | One emitter and pulse, then one removal at the original anchor |
+| Wind source on the east face | — | One continuous source and one gust. Moving to `0.5 70 0.5` cleared the wind frame. Returning restored the source without repeating the gust. Stopping it cleared the frame. |
+
+The raw logs and replay scripts are in the cache directory above. Replay `replay-field-control.sh`, `replay-field-distance.sh` and `replay-field-wind.sh` with a new output directory name. The captured runs are `field-control-origin`, `field-folded-origin` and `field-wind-clean`. Each ended in the planet on AuramBliss with a zero GL error in the snapshot. These captures measure source delivery. Smoke density, obstacle placement, GPU wind direction and lighting need separate cell and image readbacks.
