@@ -78,15 +78,17 @@ public final class PlanetCrossing {
 
         private void apply(ServerLevel level, PlanetLayout layout) {
             Vec3 feet = layout.toStorage(to, center).subtract(0, entity.getBbHeight() * 0.5, 0);
+            ChunkPos target = new ChunkPos(BlockPos.containing(feet));
+            var chunks = level.getChunkSource();
+            chunks.addRegionTicket(TicketType.POST_TELEPORT, target, 0, entity.getId());
+            // Recompute the crossing from live motion on the next tick while the ticket brings the owner in.
+            if (chunks.getChunkNow(target.x, target.z) == null) return;
             Motion root = turn(entity);
             List<Motion> riders = List.of();
             if (entity.isVehicle()) {
                 riders = new ArrayList<>();
                 for (Entity passenger : entity.getIndirectPassengers()) riders.add(turn(passenger));
             }
-            ChunkPos target = new ChunkPos(BlockPos.containing(feet));
-            level.getChunkSource().addRegionTicket(TicketType.POST_TELEPORT, target, 0, entity.getId());
-            level.getChunk(target.x, target.z);
             if (entity.teleportTo(level, feet.x, feet.y, feet.z, Set.of(), root.yaw, root.pitch)) {
                 root.applyVelocity();
                 for (Motion rider : riders) rider.turnInSeat(entity);
