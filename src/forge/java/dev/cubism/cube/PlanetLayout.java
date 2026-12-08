@@ -96,6 +96,17 @@ public record PlanetLayout(int diameterChunks) {
         return BlockPos.containing(toStorage(owner(cube.x, cube.y, cube.z), cube));
     }
 
+    public long ownerNode(long node) {
+        int x = BlockPos.getX(node);
+        int y = BlockPos.getY(node);
+        int z = BlockPos.getZ(node);
+        Face face = region(x, z);
+        if (face == null || face == Face.SPACE) return node;
+        int up = y - centerY();
+        if (up > Math.abs(x - offsetX(face)) && up > Math.abs(z)) return node;
+        return ownerStorage(face, BlockPos.of(node)).asLong();
+    }
+
     public int firstOwnedY(int x, int z) {
         Face face = region(x, z);
         if (face == null || face == Face.SPACE) return Integer.MAX_VALUE;
