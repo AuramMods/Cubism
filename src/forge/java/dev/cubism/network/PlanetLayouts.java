@@ -3,9 +3,12 @@ package dev.cubism.network;
 import com.mojang.logging.LogUtils;
 import dev.cubism.Cubism;
 import dev.cubism.cube.PlanetLayout;
+import dev.cubism.worldgen.OrbitalSurface;
 import dev.cubism.worldgen.PlanetGenerator;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.network.FriendlyByteBuf;
@@ -14,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.NetworkDirection;
@@ -24,16 +28,21 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 @Mod.EventBusSubscriber(modid = Cubism.ID)
 public final class PlanetLayouts {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(Cubism.ID, "planet_layouts"), () -> VERSION, VERSION::equals, VERSION::equals);
     private static volatile Map<ResourceLocation, PlanetLayout> client = Map.of();
+
+    private static final Map<ServerLevel, OrbitalMaps> surfaces = new IdentityHashMap<>();
+    private static final Map<ResourceLocation, OrbitalSurface> clientSurfaces = new HashMap<>();
 
     private PlanetLayouts() {}
 
     public static void register() {
         CHANNEL.messageBuilder(Snapshot.class, 0, NetworkDirection.PLAY_TO_CLIENT)
             .encoder(Snapshot::write).decoder(Snapshot::read).consumerMainThread(Snapshot::install).add();
+        CHANNEL.messageBuilder(SurfacePacket.class, 1, NetworkDirection.PLAY_TO_CLIENT)
+            .encoder(SurfacePacket::write).decoder(SurfacePacket::read).consumerMainThread(SurfacePacket::install).add();
     }
 
     @Nullable
@@ -47,6 +56,92 @@ public final class PlanetLayouts {
 
     public static void clearClient() {
         client = Map.of();
+        clientSurfaces.clear();
+    }
+
+    @Nullable
+    public static OrbitalSurface surface(Level level) {
+        return clientSurfaces.get(level.dimension().location());
+    }
+
+    @SubscribeEvent
+    public static void unload(LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            var maps = surfaces.remove(level);
+            if (maps != null) maps.closed = true;
+        }
+    }
+
+    @SubscribeEvent
+    public static void changedLevel(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) sendSurface(player);
+    }
+
+    @SubscribeEvent
+    public static void respawned(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) sendSurface(player);
+    }
+
+    private static void sendSurface(ServerPlayer player) {
+        var level = player.serverLevel();
+        var layout = of(level);
+        if (layout == null) return;
+        var maps = surfaces.computeIfAbsent(level, key -> new OrbitalMaps(key, layout));
+        if (!maps.detailed.isDone()) sendWhenReady(player, level, maps, maps.preview);
+        sendWhenReady(player, level, maps, maps.detailed);
+    }
+
+    private static final class OrbitalMaps {
+        volatile boolean closed;
+        final CompletableFuture<OrbitalSurface> preview;
+        final CompletableFuture<OrbitalSurface> detailed;
+
+        OrbitalMaps(ServerLevel level, PlanetLayout layout) {
+            var worker = net.minecraft.Util.backgroundExecutor();
+            preview = CompletableFuture.supplyAsync(() -> sample(level, layout, 1), worker);
+            detailed = preview.thenApplyAsync(first -> sample(level, layout, OrbitalSurface.SIDE), worker);
+        }
+
+        private OrbitalSurface sample(ServerLevel level, PlanetLayout layout, int samples) {
+            long start = System.nanoTime();
+            var map = OrbitalSurface.sample(level, layout, samples, () -> closed);
+            LogUtils.getLogger().info("Sampled {}x{} orbital surface per face for {} in {} ms", samples,
+                samples, level.dimension().location(), (System.nanoTime() - start) / 1_000_000);
+            return map;
+        }
+    }
+
+    private static void sendWhenReady(ServerPlayer player, ServerLevel level, OrbitalMaps maps,
+                                     CompletableFuture<OrbitalSurface> result) {
+        var server = level.getServer();
+        result.whenCompleteAsync((surface, error) -> {
+            if (surfaces.get(level) != maps) return;
+            if (error != null) {
+                surfaces.remove(level);
+                LogUtils.getLogger().error("Sampling orbital surface for {}", level.dimension().location(), error);
+                return;
+            }
+            if (result == maps.preview && maps.detailed.isDone() && !maps.detailed.isCompletedExceptionally()) return;
+            if (server.getPlayerList().getPlayer(player.getUUID()) == player && player.serverLevel() == level) {
+                CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SurfacePacket(level.dimension().location(), surface));
+            }
+        }, server);
+    }
+
+    private record SurfacePacket(ResourceLocation dimension, OrbitalSurface surface) {
+        void write(FriendlyByteBuf buf) {
+            buf.writeResourceLocation(dimension);
+            surface.write(buf);
+        }
+
+        static SurfacePacket read(FriendlyByteBuf buf) {
+            return new SurfacePacket(buf.readResourceLocation(), OrbitalSurface.read(buf));
+        }
+
+        void install(Supplier<NetworkEvent.Context> context) {
+            if (client.containsKey(dimension)) clientSurfaces.put(dimension, surface);
+            context.get().setPacketHandled(true);
+        }
     }
 
     @SubscribeEvent
@@ -58,6 +153,7 @@ public final class PlanetLayouts {
             if (layout != null) layouts.put(level.dimension().location(), layout);
         }
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Snapshot(layouts));
+        sendSurface(player);
     }
 
     private record Snapshot(Map<ResourceLocation, PlanetLayout> layouts) {

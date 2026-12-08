@@ -276,3 +276,16 @@ The full-pack runs named `surveyed-witchery`, `orbit-map-first` and `orbit-map-s
 ## Local bed eligibility
 
 In the focused Forge replay `local-bed-eligibility`, the player used a red bed on UP and another on DOWN at global tick 6000. The server reported the player awake on UP and sleeping on DOWN. Holding the sleep percentage at 101 prevented an automatic night skip. Changing the global time to 18000 then woke the DOWN sleeper. The final Overworld snapshot reported Bliss active and GL error zero. This exercises bed use and the sleeping player's tick. Skipping time to the local dawn with an ordinary-world player online is a separate case.
+
+## Orbital surface from the surveyed save
+
+At seed 84756342, the upper, south and east faces form a continuous ocean silhouette from SPACE at cube (350, 244.5, 350). The server sends a six-sample preview and a dimension-keyed 16×16 map per face. The client draws their shared-corner mesh in the sky pass while the player is in SPACE. [Surveyed ocean before and after enabling the map](auram-orbital-map.jpg)
+
+| Full Auram replay | Preview sampling | Detailed sampling | Detailed result |
+|---|---:|---:|---|
+| `ocean-map-stages`, generator only | 4,637 ms | 666,146 ms | All 1,536 cells at height −2 relative to Y=64 |
+| `ocean-saved-heights`, saved heightmaps with generator fallback | 15 ms | 417 ms | 1,529 cells at −2 and seven higher cells on EAST or DOWN |
+
+An independent region-file decode matched all 1,536 client heights across 384 saved full chunks. These elapsed values measure map sampling on this save. New terrain still incurs generator sampling. Both runs captured Bliss, native and reloaded Bliss, then returned to the Overworld with zero GL errors. The fast run had already received the detailed map when its first screenshot was taken.
+
+The tested saved-height jar SHA-256 was `c7fe3ff0078d64076f2a537bfb2aac135743328aa920fcef4a11540db406b569`. Its installed partners were Neo-Voxy `b321a07648eecb85ec03c7d2d9879296af6828e86cb759df01382c0f6a30047f`, AuramCore `7d7582e8f77cf90b7ba3a56ac87f6339ae454d3111b312b1368f061e6a19b5a1`, and lighting companion `573e69b85ee75c88b82bb20ef7a03c6b9319aff720f86695ec0b1d869906e21a`. The committed sampler also checks for level unload between cells. This map uses stored heights and biome colors as a backdrop. Newly placed blocks are sampled after the chunk is saved and a fresh map is generated. Near/LOD depth ownership, day-dependent face shading, native clouds and re-entry still need their own rendering checks.
