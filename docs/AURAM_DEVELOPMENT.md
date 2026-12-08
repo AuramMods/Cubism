@@ -62,3 +62,9 @@ To exercise generation, add the following file to the fixture datapack at `data/
 ```
 
 Use `/cubism enter auram:noise_lab` from an ordinary dimension with operator permission. The entry command checks the upper-face landing site, which can be underwater for some seeds. Use spectator mode for generation inspection. Version 2 samples the seeded noise router in cube space. The original version 1 codec retains storage-coordinate noise for saves created with it. The generator clips terrain, carvers and surface materials to the owning wedge. Feature writes through the generation region observe the same boundary. Structure starts must fit their whole bounding box on one face. The aquifer grid, surface rules, core materials, feature placement and safe survival landing search still need work at seams.
+
+## Dedicated flat-planet rollback rehearsal
+
+The `restore-flat-development` replay started with a stopped Forge 47.4.10 server, its Cubism jar and a save with one barrel on each face. It copied the save and mod directory and recorded a SHA-256 manifest before upgrading. On the upgraded server it resolved the new noise dimension, replaced the upper barrel's contents with 37 diamonds, verified the change and flushed the save.
+
+After shutdown, the replay archived the upgraded save and mods, restored the original pair and compared all 87 save files and the original jar to the manifest before restarting. On the restored server, six block-data queries confirmed the original north-facing barrels held one through six diamonds respectively. The replay directory contains `backup-manifest.json`, `upgraded.log`, `restored.log` and both snapshots. This rehearsal covered the dedicated flat save. Recovery of the full pack's client artifacts, shaders, Voxy cache and ordinary save still needs a matched rehearsal.
