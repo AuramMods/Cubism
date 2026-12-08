@@ -38,11 +38,17 @@ public final class FlatPlanetGenerator extends FlatLevelSource implements Planet
     private final List<BlockState> layers;
 
     public FlatPlanetGenerator(FlatLevelGeneratorSettings settings, int diameterChunks) {
-        // The face fill owns every layer. Vanilla decoration may place structures but must not replay flat layers at its global floor.
-        super(new FlatLevelGeneratorSettings(settings.structureOverrides(), settings.getBiome(), List.of()));
+        super(decorationSettings(settings));
         this.settings = settings;
         layers = List.copyOf(settings.getLayers());
         layout = new PlanetLayout(diameterChunks);
+    }
+
+    private static FlatLevelGeneratorSettings decorationSettings(FlatLevelGeneratorSettings original) {
+        // Preserve the biome features and lake choices. The folded terrain fill already owns every layer.
+        var copy = original.withBiomeAndLayers(List.of(), original.structureOverrides(), original.getBiome());
+        if (original.getLayers().stream().allMatch(BlockState::isAir)) copy.updateLayers();
+        return copy;
     }
 
     @Override
