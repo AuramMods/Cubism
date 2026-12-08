@@ -14,6 +14,6 @@ public abstract class WorldGenWedgeMixin {
     private void cubism$clipFeatures(BlockPos pos, CallbackInfoReturnable<Boolean> callback) {
         var level = ((WorldGenRegion)(Object)this).getLevel();
         if (level.getChunkSource().getGenerator() instanceof NoisePlanetGenerator planet
-            && pos.getY() < planet.layout().firstOwnedY(pos.getX(), pos.getZ())) callback.setReturnValue(false);
+            && !planet.canDecorate(pos)) callback.setReturnValue(false);
     }
 }

@@ -50,22 +50,27 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoisePlanetGenerator::generatorSettings),
             Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks()),
             RegistryCodecs.homogeneousList(Registries.STRUCTURE_SET).optionalFieldOf("structure_overrides").forGetter(g -> g.structures),
-            BlockState.CODEC.optionalFieldOf("water_landing_block").forGetter(g -> g.waterLanding)
-        ).apply(instance, (biomes, settings, size, structures, landing) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures, landing)));
+            BlockState.CODEC.optionalFieldOf("water_landing_block").forGetter(g -> g.waterLanding),
+            Codec.intRange(2, 512).optionalFieldOf("core_depth").forGetter(g -> g.coreDepth)
+        ).apply(instance, (biomes, settings, size, structures, landing, core) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures, landing, core)));
     }
 
     private final PlanetLayout layout;
     private final boolean folded;
     private final Optional<HolderSet<StructureSet>> structures;
     private final Optional<BlockState> waterLanding;
+    private final Optional<Integer> coreDepth;
+    private final int coreTop;
 
     private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks, boolean folded,
-                                 Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding) {
+                                 Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth) {
         super(biomes, settings);
         layout = new PlanetLayout(diameterChunks);
         this.folded = folded;
         this.structures = structures;
         this.waterLanding = waterLanding;
+        this.coreDepth = coreDepth;
+        coreTop = coreDepth.map(depth -> PlanetLayout.SURFACE_Y - Math.min(layout.radius() - 1, depth)).orElse(Integer.MIN_VALUE);
     }
 
     public Holder<NoiseGeneratorSettings> randomSettings() {
@@ -139,7 +144,10 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             int x = chunk.getPos().getBlockX(dx);
             for (int dz = 0; dz < 16; dz++) {
                 int z = chunk.getPos().getBlockZ(dz);
-                int end = Math.min(chunk.getMaxBuildHeight(), layout.firstOwnedY(x, z));
+                int floor = layout.firstOwnedY(x, z);
+                int shell = Math.max(chunk.getMinBuildHeight(), floor);
+                int end = coreDepth.isPresent() ? Math.max(floor, coreTop - 1) : floor;
+                end = Math.min(chunk.getMaxBuildHeight(), end);
                 for (int y = chunk.getMinBuildHeight(); y < end; y++) {
                     if (chunk.getSection(chunk.getSectionIndex(y)).hasOnlyAir()) {
                         y |= 15;
@@ -148,15 +156,29 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
                     pos.set(x, y, z);
                     if (!chunk.getBlockState(pos).isAir()) chunk.setBlockState(pos, Blocks.AIR.defaultBlockState(), false);
                 }
+                if (shell <= coreTop) {
+                    for (int y = Math.max(shell, coreTop - 1); y <= Math.min(coreTop, chunk.getMaxBuildHeight() - 1); y++) {
+                        pos.set(x, y, z);
+                        chunk.setBlockState(pos, Blocks.BEDROCK.defaultBlockState(), false);
+                    }
+                }
             }
         }
         return chunk;
     }
 
+    public boolean canDecorate(BlockPos pos) {
+        return pos.getY() > coreTop && pos.getY() >= layout.firstOwnedY(pos.getX(), pos.getZ());
+    }
+
     @Override
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor heights, RandomState random) {
         int height = super.getBaseHeight(x, z, type, heights, random);
-        return height > layout.firstOwnedY(x, z) ? height : heights.getMinBuildHeight();
+        int floor = layout.firstOwnedY(x, z);
+        if (coreTop >= floor && coreTop >= heights.getMinBuildHeight() && coreTop < heights.getMaxBuildHeight()) {
+            return Math.max(height, coreTop + 1);
+        }
+        return height > floor ? height : heights.getMinBuildHeight();
     }
 
     @Override
@@ -167,7 +189,11 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             return new NoiseColumn(noise.minY(), new BlockState[0]);
         }
         NoiseColumn column = super.getBaseColumn(x, z, heights, random);
-        for (int y = noise.minY(); y < floor; y++) column.setBlock(y, Blocks.AIR.defaultBlockState());
+        int end = Math.min(noise.minY() + noise.height(), Math.max(floor, coreTop + 1));
+        for (int y = noise.minY(); y < end; y++) {
+            boolean shell = y >= floor && y + 1 >= coreTop;
+            column.setBlock(y, shell ? Blocks.BEDROCK.defaultBlockState() : Blocks.AIR.defaultBlockState());
+        }
         return column;
     }
 
