@@ -4,7 +4,7 @@
   "package": "dev.cubism.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "cubism.refmap.json",
-  "mixins": ["FaceChunkMapMixin", "TrackedEntityMixin", "PlanetUsePacketMixin", "PlanetBreakReachMixin", "PlanetReachMixin", "WorldGenWedgeMixin", "PlanetHeightContextMixin", "UniformHeightRangeMixin", "TrapezoidHeightRangeMixin", "PlanetPlacementDensityMixin", "PlanetAbsoluteHeightMixin", "PlanetAboveBottomHeightMixin", "PlanetBelowTopHeightMixin", "ChunkPostProcessMixin", "LevelSeamMixin", "InventorySeamMixin", "LightSeamMixin", "SkyLightSeamMixin", "DaylightDetectorMixin", "DerivedClockMixin", "SleepClockMixin", "LivingGravityMixin", "ItemGravityMixin"],
-  "client": ["BlockEntityRangeMixin", "FoldedBlockEntityMixin", "EntityViewMixin", "EntityViewCullingMixin", "FoldedSectionManagerMixin", "PlanetChunkCacheMixin", "PlanetClockMixin"],
+  "mixins": ["ParticleAudienceMixin", "FaceChunkMapMixin", "TrackedEntityMixin", "PlanetUsePacketMixin", "PlanetBreakReachMixin", "PlanetReachMixin", "WorldGenWedgeMixin", "PlanetHeightContextMixin", "UniformHeightRangeMixin", "TrapezoidHeightRangeMixin", "PlanetPlacementDensityMixin", "PlanetAbsoluteHeightMixin", "PlanetAboveBottomHeightMixin", "PlanetBelowTopHeightMixin", "ChunkPostProcessMixin", "LevelSeamMixin", "InventorySeamMixin", "LightSeamMixin", "SkyLightSeamMixin", "DaylightDetectorMixin", "DerivedClockMixin", "SleepClockMixin", "LivingGravityMixin", "ItemGravityMixin"],
+  "client": ["BillboardParticleMixin", "ParticleBoundsMixin", "ParticleCameraAccessor", "ParticleSpawnRangeMixin", "BlockEntityRangeMixin", "FoldedBlockEntityMixin", "EntityViewMixin", "EntityViewCullingMixin", "FoldedSectionManagerMixin", "PlanetChunkCacheMixin", "PlanetClockMixin"],
   "injectors": {"defaultRequire": 1}
 }

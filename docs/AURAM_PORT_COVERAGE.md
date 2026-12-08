@@ -6,7 +6,7 @@ Reference revision `457704b`. Each row links the upstream implementation and lis
 
 ## cubism.client.mixins.json
 
-Client presentation, controls and world lifecycle. Forge currently supplies gravity camera roll, debug cube coordinates and off-face client chunks. Entity, particle, sky and interaction parity remain open.
+Client presentation, controls and world lifecycle. Forge currently supplies gravity camera roll, debug cube coordinates and off-face client chunks. Billboard dust has native and Bliss captures across one edge. Entity, particle simulation, sky and interaction parity remain open.
 
 | Upstream hook | Upstream target | Upstream selectors | Forge status |
 |---|---|---|---|
@@ -260,7 +260,7 @@ Server gameplay, geometry and world generation. Native Forge owns the flat gener
 | [time.EnvironmentAttributeSystemMixin](../src/main/java/dev/cubism/mixin/time/EnvironmentAttributeSystemMixin.java) | EnvironmentAttributeSystem | `addDynamicLayers` | Open |
 | [time.PhantomSpawnerMixin](../src/main/java/dev/cubism/mixin/time/PhantomSpawnerMixin.java) | PhantomSpawner | `tick` | Open |
 | [time.ServerChunkCacheMixin](../src/main/java/dev/cubism/mixin/time/ServerChunkCacheMixin.java) | ServerChunkCache | `tickSpawningChunk` | Open |
-| [time.ServerLevelMixin](../src/main/java/dev/cubism/mixin/time/ServerLevelMixin.java) | ServerLevel | `<init>`, `tickNonPassenger`, `tickChunk`, `tick`, `destroyBlockProgress`, `sendParticles(Lnet/minecraft/server/level/ServerPlayer;ZDDDLnet/minecraft/network/protocol/Packet;)Z`, `explode` | Open |
+| [time.ServerLevelMixin](../src/main/java/dev/cubism/mixin/time/ServerLevelMixin.java) | ServerLevel | `<init>`, `tickNonPassenger`, `tickChunk`, `tick`, `destroyBlockProgress`, `sendParticles(Lnet/minecraft/server/level/ServerPlayer;ZDDDLnet/minecraft/network/protocol/Packet;)Z`, `explode` | Partial · ParticleAudienceMixin delivers normal-range particles across an edge. Remaining selectors need individual checks. |
 | [time.ServerPlayerMixin](../src/main/java/dev/cubism/mixin/time/ServerPlayerMixin.java) | ServerPlayer | `doTick`, `startSleepInBed` | Replaced for bed eligibility and waking by Forge SleepingTimeCheckEvent. The first sleeper determines local dawn. A dedicated two-player test verified the separate planet clock across a restart. |
 | [tracking.ChunkMapAccessor](../src/main/java/dev/cubism/mixin/tracking/ChunkMapAccessor.java) | ChunkMap | `visibleChunkMap`, `pendingUnloads`, `unloadQueue`, `toDrop` | Open |
 | [tracking.ChunkMapMixin](../src/main/java/dev/cubism/mixin/tracking/ChunkMapMixin.java) | ChunkMap | `scheduleChunkLoad`, `save(Lnet/minecraft/world/level/chunk/ChunkAccess;)Z`, `updateChunkTracking`, `applyChunkTrackingView`, `playerIsCloseEnoughForSpawning`, `anyPlayerCloseEnoughForSpawning`, `getPlayersCloseForSpawning`, `collectSpawningChunks` | Partial · FaceChunkTickets and FaceChunkMapMixin deliver adjacent strips. |

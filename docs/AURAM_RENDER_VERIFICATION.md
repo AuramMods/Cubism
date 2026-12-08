@@ -327,3 +327,11 @@ An UP observer looked at a magenta EAST roof in front of a lime floor. The scene
 The regular and Voxy depths use different projections. Within each projection the floor is farther away than the roof. At render scale 0.85 the packed near channel cleared to 1 when EAST was delayed. The Voxy framebuffer was 1088×612. Reload restored the regular near depth of 0.999017 and the center stayed blue (93,97,197). This fixture checks opaque handoff and cache updates at one view. Its source and raw evidence are under `two-depth-origin` in the replay cache.
 
 ![Regular and cached views of the roof before opening, after opening, and after replacing the deeper floor](auram-roof-floor.jpg)
+
+## Billboard particles across an edge
+
+A tick function emitted six normal-range magenta dust particles at EAST (578.5,74.5,0.5) per tick. A spectator on UP at (60.5,70,0.5) watched the source using Embeddium with shaders off, then with Bliss. The original server found zero eligible recipients. A first change delivered the packet but missed Embeddium’s fast billboard draw. The Forge port now projects recipient distance, client spawn distance and frustum bounds and supplies the projected camera origin during the actual sprite draw. Particle simulation and light lookup keep their original storage coordinates.
+
+The `billboard-arrival-baseline` captures had zero magenta pixels. In `billboard-arrival-folded`, the native frame had 8,257 and the Bliss frame had 8,039. Eight seconds after emission stopped, the Bliss frame had zero. The mask required red > 80, red > green + 30 and blue > green + 25. Both clients returned to the Overworld with Bliss active and GL error zero. This exercise covers billboard dust. Particle simulation crossing, custom mesh particles and item-pickup animation remain open.
+
+![Baseline and projected dust in the native view, Bliss view and after emission stops](auram-particles.jpg)
