@@ -23,3 +23,18 @@ The fixture uses the seven-chunk flat planet in `datapacks/auram-cubism`. From i
 The two marker masks had 99.13% intersection over union. In the control build with folded demand and the previous GPU transforms, the same placed wall produced zero magenta pixels with regular geometry suppressed. Every reported depth read returned GL error zero. This scene covers one opaque edit viewed from the upper face. Water, a late near mesh over a deeper surface, orbital views, Vapor, and FloodFill require separate replays.
 
 The local runner inputs, screenshots and raw logs are in `~/Library/Caches/CubismForgeBaseline.zHANSGry`. The Voxy-only replay command from that directory is `zsh replay-fold-gpu.sh <new-work-directory-name>`. Its scene is `fold-lod-scene.txt`; the recorded run is `gpu-marker-verification`. The previous GPU control is `gpu-marker-control` and the regular reference is `near-fold-1`.
+
+## Near mesh handoff and water
+
+Neo-Voxy revision `c78ea646` accumulates the coverage of every regular solid batch in the layer. The QA probe delayed only the east strip's geometry iterator. This kept the upper face active while testing whether cached geometry filled the missing near mesh. On the previous build the published readiness set contained zero upper-face and zero east-face sections with the marker mesh present.
+
+| East mesh state | Ready upper / east sections | Regular depth at the marker | Packed Voxy opaque depth | Magenta pixels |
+|---|---:|---:|---:|---:|
+| Ready | 20 / 21 | 0.998584 | 1.000000 | 18,512 |
+| Delayed | 20 / 0 | 1.000000 | 0.531653 | 18,492 |
+| Restored | 20 / 21 | — | — | 18,529 |
+| Restored with a three-block slot removed | 20 / 21 | 1.000000 | 1.000000 | 13,200 |
+
+The slot removed 168 blocks at Z = −1 through +1. After the edit the previous renderer still showed 18,654 magenta pixels. Depths above are raw values from separate projections, sampled at the center of the upscaled active viewport. A value of 1 is clear. The local replays are `coverage-control` and `coverage-fixed`.
+
+The water replay used an east-face stone basin and a camera at `91.5 110 0.5` with yaw 90 and pitch 68.2. With the east mesh withheld, 30 upper-face sections remained ready. The packed opaque and front depths were 0.735393 and 0.680035 at the center. Direct reads from the matching opaque and translucent Voxy textures returned the same pair with GL error zero. With the east mesh restored, all 35 east-face sections returned and both packed Voxy channels cleared at the center. The local scene and capture directory are `handoff-water.txt` and `coverage-water`.
