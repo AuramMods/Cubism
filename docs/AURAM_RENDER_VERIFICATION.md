@@ -52,3 +52,21 @@ The integrated-server fixture uses the Kitchen Sink origin, AuramBliss, GLA and 
 | Wind source on the east face | — | One continuous source and one gust. Moving to `0.5 70 0.5` cleared the wind frame. Returning restored the source without repeating the gust. Stopping it cleared the frame. |
 
 The raw logs and replay scripts are in the cache directory above. Replay `replay-field-control.sh`, `replay-field-distance.sh` and `replay-field-wind.sh` with a new output directory name. The captured runs are `field-control-origin`, `field-folded-origin` and `field-wind-clean`. Each ended in the planet on AuramBliss with a zero GL error in the snapshot. These captures measure source delivery. Smoke density, obstacle placement, GPU wind direction and lighting need separate cell and image readbacks.
+
+## FloodFill across the upper/east seam
+
+Neo-Voxy `c40d2202` supplied material 196 at cube cell (67,56,1) after placing glowstone and zero after removal. The adjacent control cell stayed empty and an upper-face lamp remained present. Both `field-lpv-scan2` (live section) and `field-lpv-cache2` (east live column withheld from the LPV reader) reproduced the transitions with GL error zero. Replay with `replay-field-lpv-scan.sh` and `replay-field-lpv-cache.sh` in the cache directory.
+
+The lighting source is on the pack's local branch `auram/planet-lighting`, commit `2d84142f`, based on the shipped companion source at `75e22373`. The captures used the disposable copy of the installed shader, including the existing local deferred vertex shader. The tested companion jar SHA-256 is `573e69b85ee75c88b82bb20ef7a03c6b9319aff720f86695ec0b1d869906e21a`, Cubism is `e5fbb2356ce4f2d2e55b303ba4560668fc9e5999803197f95f8d1380648727e7`, and Voxy is `2e42e3da30ed483eb647079d71b436bfcac00f7f3a2446f687b569ca78b68f34`.
+
+On GLA, both 256³ backends gave these RGBA8 texture readbacks. The lamp occupied east cell (64,62,0), and the gate occupied upper cell (62,62,0). RGB at (61,62,0) measures transport through that gate. Replay with `replay-field-chamber.sh` or `replay-field-raster.sh`.
+
+| Gate | Compute RGB | Raster RGB |
+|---|---|---|
+| Open | 126,77,18 | 126,77,18 |
+| Red glass | 126,2,1 | 126,2,1 |
+| Stone | 0,0,0 | 0,0,0 |
+| Reopened | 126,77,18 | 126,77,18 |
+| Lamp removed | 0,0,0 | 0,0,0 |
+
+All five sampled cells went dark after removal. In the independent regular-shadow-material-only replay (`field-light-near`), an open trapdoor gave RGB 113,69,16 behind the gate from either camera face. The top-slab capture returned zero even at the lamp. Directional slab parity therefore remains open. These probes did not measure held-item shading, smoke density or full-pack frame cost.
