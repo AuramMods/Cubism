@@ -44,6 +44,12 @@ public record PlanetLayout(int diameterChunks) {
             };
         }
 
+        public float yawFrom(Face previous, Vec3 localLook) {
+            Vec3 heading = localLook.horizontalDistanceSqr() < 1.0E-6
+                ? unrotate(previous.rotate(new Vec3(0, -1, 0))) : localLook;
+            return (float)Math.toDegrees(Math.atan2(-heading.x, heading.z));
+        }
+
         public Vec3 unrotate(Vec3 v) {
             return switch (this) {
                 case EAST -> WEST.rotate(v);

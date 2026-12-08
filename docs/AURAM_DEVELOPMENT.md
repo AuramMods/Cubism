@@ -145,7 +145,7 @@ In `compass-surface-one`, a Forge client evaluated the registered Minecraft comp
 
 ### Player markers on carried maps
 
-A filled map keeps its saved center and scale. Player markers on another face use the shortest unfolded surface path for both position and heading. The `player-map-validated` dedicated server exercised Minecraft’s carried-map update with a Forge fake player holding a filled map. At scale 2, the probe checked the emitted decoration type, both signed position bytes and the rotation nibble for all 36 ordered face pairs and four cardinal headings. An independent calculation rotated about the physical hinges before applying vanilla’s map quantization. The earlier build misplaced all 120 cross-face samples. The new build matched all 144 planet samples and all 144 ordinary Overworld controls. These checks cover the carried-player decoration. Banners, frames, terrain colors and player icons during the delayed movement handoff require separate checks.
+A filled map keeps its saved center and scale. Player markers on another face use the shortest unfolded surface path for both position and heading. The `player-map-validated` dedicated server exercised Minecraft’s carried-map update with a Forge fake player holding a filled map. At scale 2, the probe checked the emitted decoration type, both signed position bytes and the rotation nibble for all 36 ordered face pairs and four cardinal headings. An independent calculation rotated about the physical hinges before applying vanilla’s map quantization. The earlier build misplaced all 120 cross-face samples. The new build matched all 144 planet samples and all 144 ordinary Overworld controls. These checks cover the carried-player decoration. Banners, frames and terrain colors require separate checks.
 
 ## Rebuild the compass and cached-light development stack
 
@@ -173,3 +173,9 @@ git show "ff3f0ae6d227949adcb9ef63eeb44d37cadf5614:$lunar_file" > "$shader_copy/
 Install the resulting AuramBliss directory in the disposable client alongside the pack’s `AuramBliss.txt` options. Keep the Core filename `AuramCore-1.0.314.jar` when replacing it in the full pack so the pack’s optimizer resolves the replacement.
 
 For the subsequent folded-water revision, use `0d4676e998742c1b9cff07c2a9b66bdc78242018` as the first shader archive in the reconstruction above. Keep the same lunar file and the same lighting companion jar. All 953 shader-pack files reconstructed exactly against the `water-color-shared` client input. That production replay ran the `1094a04` Cubism build.
+
+### Carried maps while a destination chunk loads
+
+The dedicated-server replay `player-map-delay-before` sampled a filled map on either side of the same UP-to-EAST transfer. It positioned a Forge fake player in the pending and transferred poses, covering six map centers, eight headings and three pitches. Before the fix, 109 of 144 pairs changed their decoration bytes on transfer. The map now uses the same body center and look rotation as the teleport. In `player-map-delay-after` all 144 pairs matched. The 288 ordinary Overworld decorations matched the prior build byte for byte. The separate `player-map-crossing-regression` replay matched the original hinge calculation for all 144 planet and 144 ordinary samples. The pose-pair replay exercises Minecraft’s carried-map update independently of network or destination ticket latency.
+
+The reobfuscated jar for these dedicated runs was `map-crossing-candidate.jar`, SHA-256 `13bfaab6553482103c1554b7cf2943b9205766fa4dba9c061d45394f146a915a`. The earlier graphics evidence uses the builds named in its respective replay.

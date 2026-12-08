@@ -55,32 +55,30 @@ public final class PlanetSurfacePaths {
 
     public record MapMarker(Vec3 position, double yaw) {}
 
-    public static MapMarker playerMarker(PlanetLayout layout, Vec3 center, Vec3 position, double yaw) {
+    public static MapMarker playerMarker(PlanetLayout layout, Vec3 center, Vec3 position, double halfHeight, Vec3 look, double yaw) {
         Face source = layout.region(Mth.floor(center.x), Mth.floor(center.z));
         Face stored = layout.region(Mth.floor(position.x), Mth.floor(position.z));
         if (source == null || stored == null || source == Face.SPACE || stored == Face.SPACE) {
             return new MapMarker(position, yaw);
         }
 
-        Vec3 cube = layout.toCube(stored, position);
-        Face owner = PlanetLayout.owner(cube.x, cube.y, cube.z);
-        if (stored == owner && owner == source) return new MapMarker(position, yaw);
-        double angle = Math.toRadians(yaw);
-        Vec3 heading = stored.rotate(new Vec3(-Math.sin(angle), 0, Math.cos(angle)));
+        // A crossing maps the center of the player's bounds, then restores feet on the new face.
+        Vec3 body = layout.toCube(stored, position.add(0, halfHeight, 0));
+        Face owner = PlanetLayout.owner(body.x, body.y, body.z);
+        Vec3 marker = position;
         if (owner != stored) {
-            // A player can stand beyond the diagonal before the server transfers storage ownership.
-            Vec3 oldUp = stored.rotate(new Vec3(0, 1, 0));
-            Vec3 newUp = owner.rotate(new Vec3(0, 1, 0));
-            if (oldUp.dot(newUp) == 0) heading = heading.subtract(oldUp.add(newUp).scale(heading.dot(newUp)));
+            marker = layout.toStorage(owner, body).subtract(0, halfHeight, 0);
+            yaw = owner.yawFrom(stored, owner.unrotate(stored.rotate(look)));
         }
-        Vec3 marker = layout.toStorage(owner, cube);
-        if (owner != source) {
-            Vec3 viewer = onPlane(layout.toCube(source, center), source.rotate(new Vec3(0, 1, 0)), layout.radius());
-            Vec3 point = onPlane(cube, owner.rotate(new Vec3(0, 1, 0)), layout.radius());
-            Route path = route(source, owner, viewer, point, layout.radius());
-            marker = project(center, marker, source, viewer, path, point);
-            heading = path.project(point.add(heading)).subtract(path.project(point));
-        }
+        if (owner == source) return new MapMarker(marker, yaw);
+        Vec3 cube = layout.toCube(owner, marker);
+        double angle = Math.toRadians(yaw);
+        Vec3 heading = owner.rotate(new Vec3(-Math.sin(angle), 0, Math.cos(angle)));
+        Vec3 viewer = onPlane(layout.toCube(source, center), source.rotate(new Vec3(0, 1, 0)), layout.radius());
+        Vec3 point = onPlane(cube, owner.rotate(new Vec3(0, 1, 0)), layout.radius());
+        Route path = route(source, owner, viewer, point, layout.radius());
+        marker = project(center, marker, source, viewer, path, point);
+        heading = path.project(point.add(heading)).subtract(path.project(point));
         Vec3 local = source.unrotate(heading);
         return new MapMarker(marker, Math.toDegrees(Math.atan2(-local.x, local.z)));
     }

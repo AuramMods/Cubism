@@ -66,8 +66,7 @@ public final class PlanetCrossing {
         private Motion turn(Entity entity) {
             Vec3 velocity = rotate(entity.getDeltaMovement());
             Vec3 look = rotate(entity.getLookAngle());
-            Vec3 heading = look.horizontalDistanceSqr() < 1.0E-6 ? rotate(new Vec3(0, -1, 0)) : look;
-            float yaw = (float)Math.toDegrees(Math.atan2(-heading.x, heading.z));
+            float yaw = to.yawFrom(from, look);
             float pitch = (float)Math.toDegrees(Math.asin(Mth.clamp(-look.y, -1, 1)));
             if (entity instanceof Projectile && velocity.lengthSqr() > 1.0E-7) {
                 yaw = (float)Math.toDegrees(Math.atan2(velocity.x, velocity.z));

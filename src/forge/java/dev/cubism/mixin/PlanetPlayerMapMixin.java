@@ -43,7 +43,8 @@ public abstract class PlanetPlayerMapMixin {
             }
             if (player != null && player.level() == accessor && player.getX() == x && player.getZ() == z) {
                 var center = new Vec3(centerX, PlanetLayout.SURFACE_Y, centerZ);
-                var marker = PlanetSurfacePaths.playerMarker(layout, center, player.position(), yaw);
+                var marker = PlanetSurfacePaths.playerMarker(layout, center, player.position(),
+                    player.getBbHeight() * 0.5, player.getLookAngle(), yaw);
                 x = marker.position().x;
                 z = marker.position().z;
                 yaw = marker.yaw();
