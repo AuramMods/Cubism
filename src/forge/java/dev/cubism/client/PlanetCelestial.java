@@ -33,11 +33,14 @@ public record PlanetCelestial(Matrix3f axes, float localPhase, float solarElevat
 
     public static float skyTime(ClientLevel level, float partialTick) {
         var frame = atCamera();
-        if (frame == null) return level.getTimeOfDay(partialTick);
+        return frame == null ? level.getTimeOfDay(partialTick) : frame.skyTime();
+    }
+
+    public float skyTime() {
         // Vanilla uses the cosine of this turn for daylight and its sign around noon for dawn/dusk.
-        double elevation = Math.max(-1, Math.min(1, frame.solarElevation));
+        double elevation = Math.max(-1, Math.min(1, solarElevation));
         float turn = (float)(Math.acos(elevation) / (2 * Math.PI));
-        return frame.localPhase < 0.25f || frame.localPhase > 0.75f ? 1 - turn : turn;
+        return localPhase < 0.25f || localPhase > 0.75f ? 1 - turn : turn;
     }
 
     public Vector3f light(float height) {
