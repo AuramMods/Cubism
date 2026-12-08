@@ -2,11 +2,31 @@ package dev.cubism.worldgen;
 
 import dev.cubism.cube.PlanetLayout;
 import javax.annotation.Nullable;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.WorldGenerationContext;
 
 /** Maps the two vanilla 64-block crust bands into the saved planet's stone and deepslate bands. */
 public record PlanetLayers(int deepslateDepth, int coreDepth) {
     public interface Context {
         @Nullable PlanetLayers cubism$layers();
+    }
+
+    public interface Anchor {
+        int cubism$vanillaY();
+    }
+
+    public interface Range {
+        VerticalAnchor cubism$min();
+        VerticalAnchor cubism$max();
+
+        default double cubism$stretch(WorldGenerationContext context) {
+            VerticalAnchor low = cubism$min();
+            VerticalAnchor high = cubism$max();
+            if (!(low instanceof Anchor min) || !(high instanceof Anchor max)) return 1;
+            int original = max.cubism$vanillaY() - min.cubism$vanillaY();
+            int folded = high.resolveY(context) - low.resolveY(context);
+            return original > 0 && folded > 0 ? (double)folded / original : 1;
+        }
     }
 
     private double shallow() {
