@@ -2,11 +2,11 @@
 
 ## Current development build
 
-Cubism `0560fea` works in the focused fixture and fails to start the full pack with Citadel. The full-pack replacement is in verification. The sections below document earlier builds by replay name so their measurements can be reproduced.
+Cubism `f64e480` fixes the Citadel sky-time conflict in `0560fea`. The replacement ran with Citadel in the native sky fixture. The full-pack distribution rehearsal is in progress. The sections below document earlier builds by replay name so their measurements can be reproduced.
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `0560fea` | `c7330e4c68bfe62f865c1691d9e28c75cf3c989a3d9fade42c7f2f0e37442595` |
+| Cubism, Forge 1.20.1 | `f64e480` | `469387f298adc04fb5a7628e01707469add6f325376f3f4871f888a625e7cc8e` |
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
 | Neo-Voxy, Forge client edition | `93551205` | `925d3958ce7f3fcf24e42735fb34909521eae25e1f133eaafc3f7f6988c33202` |
 | Lighting companion | Auram `0123ba85` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
@@ -243,4 +243,4 @@ With the game closed, the drill archived the upgraded directories and restored t
 
 The upgrade in `compass-pack-restore-planet` used Cubism `f23de23` and the production water-column shader at `6e210f79`. Its server confirmed that a newly placed barrel at planet storage (0, 104, 0) held 37 diamonds. After the player returned home and the server flushed the save, the drill archived the upgraded save, including 39 Voxy-related save files, and restored the complete matched backup. All 7,577 files matched the pre-upgrade manifest, including 107 Voxy-related paths. The SHA-256 of `backup-manifest.json` was `598a79c53502dea698572fb2a94faab98b4c960718830b0d80223ed6991c40d7`. The manifest contains each original jar digest. The original Cubism jar digest was `bdbe5b7577abb4041392fb8bafbb1b97ace3f8987499325a775bac4a0b2d8c43`.
 
-A second full-pack process loaded the restored save, entered the planet and returned to the Overworld with AuramBliss active and GL error zero. Its negative NBT command emitted no confirmation because the restored cell had no block entity to query. Direct decoding of chunk (0, 0), section Y 6, verified air and no block entity in both the pre-upgrade backup and the reopened save. The archived upgraded chunk contained the barrel and its 37-diamond stack. Use a positive block-state check for restored air in a repeat of this drill.
+A second full-pack process loaded the restored save, entered the planet and returned to the Overworld with AuramBliss active and GL error zero. Its negative NBT command emitted no confirmation because the restored cell had no block entity to query. Direct decoding of chunk (0, 0), section Y 6, verified air and no block entity in both the pre-upgrade backup and the reopened save. The archived upgraded chunk contained the barrel and its 37-diamond stack. A subsequent full-pack process ran a positive block-state check at (0, 104, 0). The restored server broadcast `QA_OLD_PLANET_AIR`, and the client returned to the Overworld with GL error zero.
