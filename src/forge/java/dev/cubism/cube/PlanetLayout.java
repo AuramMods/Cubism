@@ -1,6 +1,10 @@
 package dev.cubism.cube;
 
+import java.util.function.LongConsumer;
+import java.util.function.LongUnaryOperator;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.world.phys.Vec3;
 
 public record PlanetLayout(int diameterChunks) {
@@ -94,6 +98,34 @@ public record PlanetLayout(int diameterChunks) {
     public BlockPos ownerStorage(Face face, BlockPos pos) {
         Vec3 cube = toCube(face, Vec3.atCenterOf(pos));
         return BlockPos.containing(toStorage(owner(cube.x, cube.y, cube.z), cube));
+    }
+
+    /** LOD-0 padding around the cut. Interior sections use Voxy's ordinary palette and mip builder. */
+    public LongUnaryOperator seamSection(long section) {
+        int x = SectionPos.x(section) << 4, y = SectionPos.y(section) << 4, z = SectionPos.z(section) << 4;
+        Face face = region(x + 8, z + 8);
+        if (face == null || face == Face.SPACE) return null;
+        int dx = x - offsetX(face);
+        int near = Math.max(Math.max(0, Math.max(dx, -dx - 15)), Math.max(0, Math.max(z, -z - 15)));
+        int far = Math.max(Math.max(Math.abs(dx), Math.abs(dx + 15)), Math.max(Math.abs(z), Math.abs(z + 15)));
+        if (y > centerY() + far + 1 || y + 15 < centerY() + near - 16) return null;
+        return this::ownerNode;
+    }
+
+    public void paddedColumns(BlockPos pos, LongConsumer dirty) {
+        Face face = region(pos.getX(), pos.getZ());
+        if (face == null || face == Face.SPACE) return;
+        // Outside the 16-block mip halo plus a section's diagonal no other face samples this edit.
+        if (pos.getY() - firstOwnedY(pos.getX(), pos.getZ()) > 48) return;
+        Vec3 cube = toCube(face, Vec3.atCenterOf(pos));
+        if (owner(cube.x, cube.y, cube.z) != face) return;
+        for (Face neighbor : Face.values()) {
+            if (neighbor == face || neighbor == Face.SPACE) continue;
+            var target = BlockPos.containing(toStorage(neighbor, cube));
+            if (region(target.getX(), target.getZ()) == neighbor && seamSection(SectionPos.asLong(target)) != null) {
+                dirty.accept(ChunkPos.asLong(target.getX() >> 4, target.getZ() >> 4));
+            }
+        }
     }
 
     public long ownerNode(long node) {
