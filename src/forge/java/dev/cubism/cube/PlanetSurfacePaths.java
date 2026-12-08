@@ -17,26 +17,72 @@ public final class PlanetSurfacePaths {
         Vec3 other = destination.rotate(new Vec3(0, 1, 0));
         Vec3 viewer = onPlane(layout.toCube(source, from), up, radius);
         Vec3 point = onPlane(layout.toCube(destination, target), other, radius);
-        Vec3 unfolded;
+        return project(from, target, source, viewer, route(source, destination, viewer, point, radius), point);
+    }
+
+    private record Route(Vec3 source, Vec3 middle, Vec3 destination, int radius) {
+        Vec3 project(Vec3 point) {
+            if (middle == null) return unfold(source, destination, point, radius);
+            return unfold(source, middle, unfold(middle, destination, point, radius), radius);
+        }
+    }
+
+    private static Route route(Face source, Face destination, Vec3 viewer, Vec3 point, int radius) {
+        Vec3 up = source.rotate(new Vec3(0, 1, 0));
+        Vec3 other = destination.rotate(new Vec3(0, 1, 0));
         if (up.dot(other) == 0) {
-            unfolded = unfold(up, other, point, radius);
-        } else {
-            // Opposite faces have four possible routes. Choose the shortest on the unfolded surface.
-            unfolded = null;
-            double shortest = Double.POSITIVE_INFINITY;
-            for (Face side : Face.values()) {
-                if (side == Face.SPACE || side == source || side == destination) continue;
-                Vec3 normal = side.rotate(new Vec3(0, 1, 0));
-                Vec3 candidate = unfold(up, normal, unfold(normal, other, point, radius), radius);
-                double distance = candidate.distanceToSqr(viewer);
-                if (distance < shortest) {
-                    shortest = distance;
-                    unfolded = candidate;
-                }
+            return new Route(up, null, other, radius);
+        }
+        // Opposite faces have four possible routes. Choose the shortest on the unfolded surface.
+        Route best = null;
+        double shortest = Double.POSITIVE_INFINITY;
+        for (Face side : Face.values()) {
+            if (side == Face.SPACE || side == source || side == destination) continue;
+            var candidate = new Route(up, side.rotate(new Vec3(0, 1, 0)), other, radius);
+            double distance = candidate.project(point).distanceToSqr(viewer);
+            if (distance < shortest) {
+                shortest = distance;
+                best = candidate;
             }
         }
-        Vec3 direction = source.unrotate(unfolded.subtract(viewer));
+        return best;
+    }
+
+    private static Vec3 project(Vec3 from, Vec3 target, Face source, Vec3 viewer, Route route, Vec3 point) {
+        Vec3 direction = source.unrotate(route.project(point).subtract(viewer));
         return new Vec3(from.x + direction.x, target.y, from.z + direction.z);
+    }
+
+    public record MapMarker(Vec3 position, double yaw) {}
+
+    public static MapMarker playerMarker(PlanetLayout layout, Vec3 center, Vec3 position, double yaw) {
+        Face source = layout.region(Mth.floor(center.x), Mth.floor(center.z));
+        Face stored = layout.region(Mth.floor(position.x), Mth.floor(position.z));
+        if (source == null || stored == null || source == Face.SPACE || stored == Face.SPACE) {
+            return new MapMarker(position, yaw);
+        }
+
+        Vec3 cube = layout.toCube(stored, position);
+        Face owner = PlanetLayout.owner(cube.x, cube.y, cube.z);
+        if (stored == owner && owner == source) return new MapMarker(position, yaw);
+        double angle = Math.toRadians(yaw);
+        Vec3 heading = stored.rotate(new Vec3(-Math.sin(angle), 0, Math.cos(angle)));
+        if (owner != stored) {
+            // A player can stand beyond the diagonal before the server transfers storage ownership.
+            Vec3 oldUp = stored.rotate(new Vec3(0, 1, 0));
+            Vec3 newUp = owner.rotate(new Vec3(0, 1, 0));
+            if (oldUp.dot(newUp) == 0) heading = heading.subtract(oldUp.add(newUp).scale(heading.dot(newUp)));
+        }
+        Vec3 marker = layout.toStorage(owner, cube);
+        if (owner != source) {
+            Vec3 viewer = onPlane(layout.toCube(source, center), source.rotate(new Vec3(0, 1, 0)), layout.radius());
+            Vec3 point = onPlane(cube, owner.rotate(new Vec3(0, 1, 0)), layout.radius());
+            Route path = route(source, owner, viewer, point, layout.radius());
+            marker = project(center, marker, source, viewer, path, point);
+            heading = path.project(point.add(heading)).subtract(path.project(point));
+        }
+        Vec3 local = source.unrotate(heading);
+        return new MapMarker(marker, Math.toDegrees(Math.atan2(-local.x, local.z)));
     }
 
     private static Vec3 onPlane(Vec3 point, Vec3 normal, int radius) {

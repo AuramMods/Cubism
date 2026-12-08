@@ -143,6 +143,10 @@ A lodestone compass on a planet unfolds the target face into the observer’s su
 
 In `compass-surface-one`, a Forge client evaluated the registered Minecraft compass model property on an actual lodestone-tagged compass stack and an armor stand with a fixed rotation. The probe used all 36 ordered pairs of surface faces. An independent calculation rotated targets 90 degrees about their shared edge lines and compared the resulting angles. Maximum error across the planet samples and 72 ordinary samples before entry and after return was below 0.00000008 turns. This exercise covers the model property; hand animation, recovery-compass target selection and map markers have separate paths.
 
+### Player markers on carried maps
+
+A filled map keeps its saved center and scale. Player markers on another face use the shortest unfolded surface path for both position and heading. The `player-map-validated` dedicated server exercised Minecraft’s carried-map update with a Forge fake player holding a filled map. At scale 2, the probe checked the emitted decoration type, both signed position bytes and the rotation nibble for all 36 ordered face pairs and four cardinal headings. An independent calculation rotated about the physical hinges before applying vanilla’s map quantization. The earlier build misplaced all 120 cross-face samples. The new build matched all 144 planet samples and all 144 ordinary Overworld controls. These checks cover the carried-player decoration. Banners, frames, terrain colors and player icons during the delayed movement handoff require separate checks.
+
 ## Rebuild the compass and cached-light development stack
 
 The hidden `compass-surface-one` client entered the planet and returned home with the four artifacts below together. The earlier cached-light test used the same Voxy, Core, lighting companion and shader files. The complete pack release rehearsal remains open.

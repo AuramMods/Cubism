@@ -241,7 +241,7 @@ Server gameplay, geometry and world generation. Native Forge owns the flat gener
 | [navigation.CommandSourceStackMixin](../src/main/java/dev/cubism/mixin/navigation/CommandSourceStackMixin.java) | CommandSourceStack | `sendSuccess` | Open |
 | [navigation.EyeOfEnderMixin](../src/main/java/dev/cubism/mixin/navigation/EyeOfEnderMixin.java) | EyeOfEnder | `signalTo` | Open |
 | [navigation.LocateCommandMixin](../src/main/java/dev/cubism/mixin/navigation/LocateCommandMixin.java) | LocateCommand | `showLocateResult(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/core/BlockPos;Lcom/mojang/datafixers/util/Pair;Ljava/lang/String;ZLjava/lang/String;Ljava/time/Duration;)I` | Open |
-| [navigation.MapItemSavedDataMixin](../src/main/java/dev/cubism/mixin/navigation/MapItemSavedDataMixin.java) | MapItemSavedData | `addDecoration` | Open |
+| [navigation.MapItemSavedDataMixin](../src/main/java/dev/cubism/mixin/navigation/MapItemSavedDataMixin.java) | MapItemSavedData | `addDecoration` | Partial · Player markers use their face and shortest surface route. Frame and banner markers remain open. |
 | [navigation.WorldCoordinatesMixin](../src/main/java/dev/cubism/mixin/navigation/WorldCoordinatesMixin.java) | WorldCoordinates | `getPosition` | Open |
 | [nether.NetherPortalBlockMixin](../src/main/java/dev/cubism/mixin/nether/NetherPortalBlockMixin.java) | NetherPortalBlock | `getPortalDestination` | Open |
 | [nether.PortalForcerMixin](../src/main/java/dev/cubism/mixin/nether/PortalForcerMixin.java) | PortalForcer | `canPortalReplaceBlock` | Open |
