@@ -1,6 +1,7 @@
 package dev.cubism.client;
 
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.JsonOps;
 import dev.cubism.mixin.PlanetCreationAccess;
@@ -36,6 +37,7 @@ public final class PlanetCreationScreen extends Screen {
     private ResourceLocation selected;
     private String diameter;
     private EditBox size;
+    private JsonObject editedGenerator;
     private Component error;
 
     public PlanetCreationScreen(CreateWorldScreen parent, List<ResourceLocation> planets) {
@@ -53,6 +55,7 @@ public final class PlanetCreationScreen extends Screen {
 
     private void select(ResourceLocation id) {
         selected = id;
+        editedGenerator = null;
         var stem = parent.getUiState().getSettings().datapackDimensions().get(id);
         diameter = Integer.toString(((PlanetGenerator)stem.generator()).layout().diameterChunks());
         error = null;
@@ -61,7 +64,7 @@ public final class PlanetCreationScreen extends Screen {
     @Override
     protected void init() {
         int left = width / 2 - 105;
-        int top = height / 2 - 58;
+        int top = height / 2 - 69;
         var chooser = addRenderableWidget(CycleButton.<ResourceLocation>builder(id -> Component.literal(id.toString()))
             .withValues(planets).withInitialValue(selected)
             .create(left, top, 210, 20, Component.translatable("cubism.create.dimension"), (button, id) -> {
@@ -72,16 +75,25 @@ public final class PlanetCreationScreen extends Screen {
         size = addRenderableWidget(new EditBox(font, left, top + 46, 210, 20, Component.translatable("cubism.create.diameter")));
         size.setMaxLength(5);
         size.setValue(diameter);
+        var advanced = addRenderableWidget(Button.builder(Component.translatable("cubism.create.generator"), button -> {
+            var json = currentStem().getAsJsonObject("generator");
+            if (editedGenerator != null) json = editedGenerator.deepCopy();
+            json.addProperty("diameter_chunks", Integer.parseInt(diameter));
+            minecraft.setScreen(new PlanetGeneratorEditor(this, parent.getUiState().getSettings(), json, result -> {
+                editedGenerator = result;
+                diameter = Integer.toString(result.get("diameter_chunks").getAsInt());
+            }));
+        }).bounds(left, top + 93, 210, 20).build());
         var apply = addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> apply())
-            .bounds(left, top + 98, 100, 20).build());
+            .bounds(left, top + 119, 100, 20).build());
         addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, button -> onClose())
-            .bounds(left + 110, top + 98, 100, 20).build());
+            .bounds(left + 110, top + 119, 100, 20).build());
         size.setResponder(value -> {
             diameter = value;
             error = null;
-            apply.active = validSize();
+            advanced.active = apply.active = validSize();
         });
-        apply.active = validSize();
+        advanced.active = apply.active = validSize();
         setInitialFocus(size);
     }
 
@@ -94,11 +106,19 @@ public final class PlanetCreationScreen extends Screen {
         }
     }
 
+    private JsonObject currentStem() {
+        var context = parent.getUiState().getSettings();
+        var ops = RegistryOps.create(JsonOps.INSTANCE, context.worldgenLoadContext());
+        return LevelStem.CODEC.encodeStart(ops, context.datapackDimensions().get(selected))
+            .getOrThrow(false, message -> LogUtils.getLogger().error("Encoding planet {}: {}", selected, message))
+            .getAsJsonObject();
+    }
+
     private void apply() {
         var context = parent.getUiState().getSettings();
         var stem = context.datapackDimensions().get(selected);
         int chunks = Integer.parseInt(diameter);
-        if (((PlanetGenerator)stem.generator()).layout().diameterChunks() == chunks) {
+        if (editedGenerator == null && ((PlanetGenerator)stem.generator()).layout().diameterChunks() == chunks) {
             onClose();
             return;
         }
@@ -107,8 +127,8 @@ public final class PlanetCreationScreen extends Screen {
         var packs = access.cubism$packs(config);
         if (packs == null) return;
         try {
-            var ops = RegistryOps.create(JsonOps.INSTANCE, context.worldgenLoadContext());
-            var json = LevelStem.CODEC.encodeStart(ops, stem).getOrThrow(false, message -> {}).getAsJsonObject();
+            var json = currentStem();
+            if (editedGenerator != null) json.add("generator", editedGenerator.deepCopy());
             json.getAsJsonObject("generator").addProperty("diameter_chunks", chunks);
             String pack = writeOverride(packs.getFirst(), selected, new GsonBuilder().setPrettyPrinting().create().toJson(json));
             var repo = packs.getSecond();
@@ -151,11 +171,11 @@ public final class PlanetCreationScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
         renderBackground(graphics);
-        graphics.drawCenteredString(font, title, width / 2, height / 2 - 83, 0xffffff);
+        graphics.drawCenteredString(font, title, width / 2, height / 2 - 88, 0xffffff);
         int left = width / 2 - 105;
-        graphics.drawString(font, Component.translatable("cubism.create.diameter"), left, height / 2 - 25, 0xffffff);
+        graphics.drawString(font, Component.translatable("cubism.create.diameter"), left, height / 2 - 36, 0xffffff);
         graphics.drawString(font, error == null ? Component.translatable("cubism.create.range") : error,
-            left, height / 2 + 15, error == null && validSize() ? 0xaaaaaa : 0xff8888);
+            left, height / 2 + 5, error == null && validSize() ? 0xaaaaaa : 0xff8888);
         super.render(graphics, mouseX, mouseY, partial);
     }
 
