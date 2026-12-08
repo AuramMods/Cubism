@@ -63,6 +63,12 @@ To exercise generation, add the following file to the fixture datapack at `data/
 
 Use `/cubism enter auram:noise_lab` from an ordinary dimension with operator permission. The entry command checks the upper-face landing site, which can be underwater for some seeds. Use spectator mode for generation inspection. Version 2 samples the seeded noise router in cube space. The original version 1 codec retains storage-coordinate noise for saves created with it. The generator clips terrain, carvers and surface materials to the owning wedge. Feature writes through the generation region observe the same boundary. Structure starts must fit their whole bounding box on one face. The aquifer grid, surface rules, core materials, feature placement and safe survival landing search still need work at seams.
 
+### Choosing structures for a noise planet
+
+Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.
+
+The dedicated `structure-set-reopen/first.log` records the registry state for three planet dimensions in the same world. The tagged planet exposed exactly `minecraft:igloos`, the empty planet exposed zero sets and the default planet exposed the same sets as its ordinary Overworld. This measures structure eligibility. Actual placement also depends on the seed and terrain.
+
 ## Dedicated flat-planet rollback rehearsal
 
 The `restore-flat-development` replay started with a stopped Forge 47.4.10 server, its Cubism jar and a save with one barrel on each face. It copied the save and mod directory and recorded a SHA-256 manifest before upgrading. On the upgraded server it resolved the new noise dimension, replaced the upper barrel's contents with 37 diamonds, verified the change and flushed the save.

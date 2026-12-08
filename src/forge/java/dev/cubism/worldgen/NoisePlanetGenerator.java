@@ -3,11 +3,17 @@ package dev.cubism.worldgen;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.cubism.cube.PlanetLayout;
+import java.util.Optional;
+import java.util.stream.Collectors;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -29,6 +35,7 @@ import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
@@ -40,17 +47,21 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         return RecordCodecBuilder.create(instance -> instance.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(NoisePlanetGenerator::getBiomeSource),
             NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoisePlanetGenerator::generatorSettings),
-            Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks())
-        ).apply(instance, (biomes, settings, size) -> new NoisePlanetGenerator(biomes, settings, size, folded)));
+            Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks()),
+            RegistryCodecs.homogeneousList(Registries.STRUCTURE_SET).optionalFieldOf("structure_overrides").forGetter(g -> g.structures)
+        ).apply(instance, (biomes, settings, size, structures) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures)));
     }
 
     private final PlanetLayout layout;
     private final boolean folded;
+    private final Optional<HolderSet<StructureSet>> structures;
 
-    private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks, boolean folded) {
+    private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks, boolean folded,
+                                 Optional<HolderSet<StructureSet>> structures) {
         super(biomes, settings);
         layout = new PlanetLayout(diameterChunks);
         this.folded = folded;
+        this.structures = structures;
     }
 
     public Holder<NoiseGeneratorSettings> randomSettings() {
@@ -66,6 +77,15 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     @Override
     protected Codec<? extends ChunkGenerator> codec() {
         return folded ? FOLDED_CODEC : CODEC;
+    }
+
+    @Override
+    public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> sets, RandomState random, long seed) {
+        if (structures.isPresent()) {
+            var allowed = structures.get().stream().map(Holder::value).collect(Collectors.toSet());
+            sets = sets.filterElements(allowed::contains);
+        }
+        return super.createState(sets, random, seed);
     }
 
     private boolean intersectsWedge(ChunkAccess chunk) {
