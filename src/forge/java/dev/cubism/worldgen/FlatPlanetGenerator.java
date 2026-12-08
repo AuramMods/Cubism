@@ -51,6 +51,13 @@ public final class FlatPlanetGenerator extends FlatLevelSource implements Planet
     }
 
     @Override
+    public CompletableFuture<ChunkAccess> createBiomes(Executor executor, RandomState random, Blender blender,
+                                                        StructureManager structures, ChunkAccess chunk) {
+        if (emptyRegion(chunk.getPos())) return fillVoidBiomes(random, structures, chunk);
+        return super.createBiomes(executor, random, blender, structures, chunk);
+    }
+
+    @Override
     public CompletableFuture<ChunkAccess> fillFromNoise(Executor executor, Blender blender, RandomState random,
                                                         StructureManager structures, ChunkAccess chunk) {
         int base = layerBase();
