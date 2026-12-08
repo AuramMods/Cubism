@@ -12,8 +12,13 @@ public final class PlanetTime {
     private PlanetTime() {}
 
     public static float angle(PlanetLayout layout, Level level, Vec3 position) {
+        long offset = offset(layout, position);
+        return level.dimensionType().timeOfDay(level.getDayTime() + offset) * Mth.TWO_PI;
+    }
+
+    public static long offset(PlanetLayout layout, Vec3 position) {
         var face = layout.region(Mth.floor(position.x), Mth.floor(position.z));
-        if (face == null) return level.getSunAngle(1);
+        if (face == null) return 0;
         var p = layout.toCube(face, position);
         double inner = layout.radius() - 32;
         var normal = new Vec3(beyond(p.x, inner), beyond(p.y, inner), beyond(p.z, inner));
@@ -21,8 +26,7 @@ public final class PlanetTime {
         // The reference sun orbits the (1,1,1) diagonal. The rounded normal blends adjacent solar phases.
         double u = (-normal.x + 2 * normal.y - normal.z) * INV_SQRT_6;
         double v = (-normal.x + normal.z) * INV_SQRT_2;
-        long offset = Math.round(-Math.atan2(v, u) * (24000 / (2 * Math.PI)));
-        return level.dimensionType().timeOfDay(level.getDayTime() + offset) * Mth.TWO_PI;
+        return Math.round(-Math.atan2(v, u) * (24000 / (2 * Math.PI)));
     }
 
     private static double beyond(double value, double inner) {
