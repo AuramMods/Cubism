@@ -158,6 +158,8 @@ The hidden `compass-surface-one` client entered the planet and returned home wit
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
 | AuramBliss lighting companion | pack `0123ba856bd1f2896cc51e911a1c7aa9d08ae7f7` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
 
+For the subsequent map and AsyncParticles changes, build Cubism at `1094a04` using the same Forge command. The reobfuscated `map-bounds.jar` used by the carried-map replay and the assembled two-bogey train replay has SHA-256 `9ac03783012feffe7fac5e01e7756dd8ca2b3a6bcac415fbb823bc73ca536416`. The other three jars and the shader revisions in this section also apply to those replays. The dedicated two-client death and restart replay used the earlier compass jar in the table.
+
 All 951 shader-pack files used in the run can be recovered from two pack commits. The first contains the temporal shader tree. The second supplies the pack’s matching lunar exposure vertex shader. This reconstruction matched every shader-pack file byte for byte, excluding Finder metadata. From the pack repository, run the following in a shell. The output is a fresh temporary directory.
 
 ```sh
