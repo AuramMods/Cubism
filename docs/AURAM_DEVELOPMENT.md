@@ -6,7 +6,7 @@ Use this set for new disposable instances. The release rehearsal is in progress.
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `f23de23` | `c96162285fa8c9b937b307c0a9ef36b6df00b56e558a1c2bdb6044853a858d15` |
+| Cubism, Forge 1.20.1 | `48bf07f` | `5c7ff69c789bf40eb485410d1be367241a3296bb64d47cbe7b8739c9b400cb18` |
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
 | Neo-Voxy, Forge client edition | `93551205` | `925d3958ce7f3fcf24e42735fb34909521eae25e1f133eaafc3f7f6988c33202` |
 | Lighting companion | Auram `0123ba85` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
@@ -238,3 +238,9 @@ The `strict-face-editor` replay exercised the field through the generator editor
 In `compass-pack-restore-ordinary`, the pre-upgrade copy contained the shipped Core, Neo-Voxy and companion, the original shader and an ordinary save. The upgrade used Cubism `4f6bdfe`, Core `66e820c3`, Neo-Voxy `93551205`, companion `0123ba85` and the shader bytes now available at `6e210f79`. The player entered the new planet, the server verified a barrel holding 37 diamonds, and the player returned to the Overworld before saving.
 
 With the game closed, the drill archived the upgraded directories and restored the pre-upgrade mods, shaderpacks, configs, options, saves, Voxy data and patched shaders. All 7,419 restored files matched the backup manifest, including 90 Voxy-related paths. The upgraded save archive retained 30 Voxy-related files. The manifest itself had SHA-256 `e6b03e85e0d1646dd21ac77f2de4e6ce00af065e49bbcbf14fd2f7e2b2751a09`. A second process opened the restored ordinary save with AuramBliss at 1280×720, reported GL error zero, and received the server's player-presence confirmation in the Overworld. This drill covers the ordinary save and the stated upgrade revision.
+
+## Existing planet save rollback on the full pack
+
+The upgrade in `compass-pack-restore-planet` used Cubism `f23de23` and the production water-column shader at `6e210f79`. Its server confirmed that a newly placed barrel at planet storage (0, 104, 0) held 37 diamonds. After the player returned home and the server flushed the save, the drill archived the upgraded save, including 39 Voxy-related save files, and restored the complete matched backup. All 7,577 files matched the pre-upgrade manifest, including 107 Voxy-related paths. The SHA-256 of `backup-manifest.json` was `598a79c53502dea698572fb2a94faab98b4c960718830b0d80223ed6991c40d7`. The manifest contains each original jar digest. The original Cubism jar digest was `bdbe5b7577abb4041392fb8bafbb1b97ace3f8987499325a775bac4a0b2d8c43`.
+
+A second full-pack process loaded the restored save, entered the planet and returned to the Overworld with AuramBliss active and GL error zero. Its negative NBT command emitted no confirmation because the restored cell had no block entity to query. Direct decoding of chunk (0, 0), section Y 6, verified air and no block entity in both the pre-upgrade backup and the reopened save. The archived upgraded chunk contained the barrel and its 37-diamond stack. Use a positive block-state check for restored air in a repeat of this drill.
