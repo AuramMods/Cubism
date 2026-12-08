@@ -67,3 +67,20 @@ The probe queried the light volume’s two light textures, occupancy and palette
 | No Voxy draw | 168,312,832 | 70,304,000 | 15,851,248 | 0–587 | 0–1 |
 
 All 68 frame windows and the endpoint reads reported GL error zero. The memory totals cover the named resources. Terrain meshes, Voxy cache storage, shader attachments and driver allocation overhead fall outside those totals. Raw logs and frame profiles are in `ocean-cost-cold` and `ocean-cost-warm` under the replay cache. Both used the saved-height orbital build and matched companion jars listed in the [orbital replay](AURAM_RENDER_VERIFICATION.md#orbital-surface-from-the-surveyed-save).
+
+## Separate client starts for each cache state
+
+Each row used a separate full-pack client and integrated server, the saved-height orbital build, a five-chunk near distance and both effects enabled. Cold starts removed the disposable client's and server's Voxy caches. Each warm start copied only the Voxy caches from its matching cold run. Both started from the same terrain save. After arrival, each client recorded 90 stationary frames and 90 moving frames, then returned to the ordinary Overworld. Frame and render-thread CPU times are median / p95 in milliseconds.
+
+| Scene | Voxy cache | Frame still | Frame moving | CPU still | CPU moving | Mean server tick (ms) | Chunks received |
+|---|---|---:|---:|---:|---:|---:|---:|
+| center | cold | 24.7 / 37.6 | 26.7 / 41.2 | 21.7 / 27.9 | 23.9 / 31.4 | 76.5 | 0 |
+| center | warm | 32.5 / 96.0 | 35.6 / 93.1 | 25.1 / 78.6 | 24.2 / 71.4 | 755.7 | 0 |
+| edge | cold | 27.2 / 75.3 | 38.4 / 50.7 | 26.0 / 54.5 | 36.2 / 43.7 | 59.3 | 215 |
+| edge | warm | 41.5 / 103.9 | 38.7 / 55.1 | 37.1 / 96.8 | 34.3 / 46.0 | 92.8 | 0 |
+| corner | cold | 28.9 / 58.4 | 30.9 / 53.5 | 23.3 / 31.0 | 23.4 / 29.4 | 378.3 | 0 |
+| corner | warm | 21.0 / 34.9 | 21.6 / 37.5 | 17.3 / 24.8 | 18.3 / 27.4 | 65.9 | 0 |
+| orbit | cold | 24.4 / 43.9 | 22.2 / 97.5 | 22.7 / 34.2 | 20.6 / 93.0 | 6.8 | 13 |
+| orbit | warm | 35.3 / 109.6 | 42.2 / 140.6 | 34.0 / 108.6 | 39.2 / 117.4 | 9.7 | 13 |
+
+Other graphics or QA workloads overlapped parts of this sweep, including the center, warm edge and corner runs. The warm center server reported 755.7 ms mean ticks and 1.32 TPS. These measurements describe those launches. They do not isolate the effect of cache warmth or establish a release budget. The orbit server reported 20 TPS on both launches. Each frame window returned GL error zero. Endpoint queue counts, allocation sizes and raw samples are in the corresponding `isolated-<scene>-<state>` replay directory.
