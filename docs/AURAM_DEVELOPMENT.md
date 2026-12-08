@@ -134,3 +134,9 @@ The dedicated `flat-basement-final` fixture created two desert planets, saved th
 
 
 The `flat-vegetation-final-world` replay used the same forest biome and seed on three planets. The decorated grass planet generated 9,127 oak logs, 2,444 birch logs and four bee nests across its six sampled faces. With features disabled, the saved palettes contained only grass blocks, dirt, stone, bedrock and air. With features enabled and an empty layer list the sampled forest dimension remained empty. Each scan covered 751 full chunks after a dedicated restart, with zero occupied cells outside their owner. This replay kept the lake option off. The previous flat structure control, on the jar before structure placement, recorded 54 pyramid starts with zero chest or TNT blocks.
+
+### Lodestone compass bearings
+
+A lodestone compass on a planet unfolds the target face into the observer’s surface plane. Adjacent faces share one hinge. For opposite faces the shortest of four two-hinge paths supplies the bearing. Targets on the same face use their ordinary storage positions. SPACE retains the storage bearing.
+
+In `compass-surface-one`, a Forge client evaluated the registered Minecraft compass model property on an actual lodestone-tagged compass stack and an armor stand with a fixed rotation. The probe used all 36 ordered pairs of surface faces. An independent calculation rotated targets 90 degrees about their shared edge lines and compared the resulting angles. Maximum error across the planet samples and 72 ordinary samples before entry and after return was below 0.00000008 turns. This exercise covers the model property; hand animation, recovery-compass target selection and map markers have separate paths.
