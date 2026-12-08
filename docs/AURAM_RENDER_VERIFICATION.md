@@ -376,3 +376,11 @@ In `cached-material-confirm` the player saw the folded room close up with the la
 | Block-lit scattering diagnostic | 8.2, 7.5, 5.3 | 7.0, 7.0, 4.6 | 9.0, 8.2, 5.5 |
 
 All six density readbacks had zero current-density bytes beyond the wall plane at cube X=70. The viewport remained at 1088×612 inside the 1280×720 output, and both clients returned home with GL error zero in their in-world readbacks. The two runs used Core `66e820c3`, Neo-Voxy `93551205`, Cubism `40ccd5e` and the companion/shader pair from pack revision `0123ba85`. The diagnostic changed the fog output in the disposable shader copy. These runs establish the effect after the edited material reaches the GPU. In the earlier fixed-wait replay, the 16-second read after removal still saw glowstone.
+
+## Dedicated reconnect, death and ordinary respawn
+
+In `settled-multiplayer`, two hidden clients joined a focused Forge 47.4.10 dedicated server using the four artifacts pinned in the development guide. The observer entered Zero through fresh-player onboarding, selected Kitchen Sink, then visited the Nether and the ordinary Overworld. At every stop their client reported no planet descriptor, surface map or planet furnace. The traveler stayed on the planet and saw one furnace source at (578, 71, 0). The client logs recorded AuramBliss, Voxy's multiplayer stream and its Iris terrain pipeline. Vapor used the OpenGL compute backend.
+
+The traveler disconnected on the planet and rejoined before the server stopped. The initial authoritative Vapor packet included the furnace. The server inventory then contained ten iron ingots. After death, the traveler respawned at their ordinary Overworld spawnpoint with an empty source list and no planet layout or surface. The observer remained in their ordinary field session. The server saved and stopped, then a new process opened the same save. The traveler joined at home again with empty sources, ordinary geometry and GL error zero.
+
+These connections used a loopback relay with a one-second delay on the first server reply. Earlier direct and relayed attempts intermittently timed out during Forge login. This run exercises successful game-session transitions. It does not establish login reliability or measure frame/tick performance.
