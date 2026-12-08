@@ -365,3 +365,14 @@ At the center of the active 1088×612 viewport, packed near depth was 1.0 and pa
 The full texture read also exposed 94 stale density cells displaced from the source by the camera move. They retained the same summed density of 732 in all three captures. The solver had moved its working bounds while the previously written texture region kept its old values. The readback establishes stale published texels. Whether a particular frame samples them also depends on its active ray bounds.
 
 Core `66e820c3` clears the previously written texture region on a grid move. The solver still reads the prior density from its working buffer. The otherwise identical `lod-furnace-clear-one` run produced nine ingots and 94 current-density cells in each capture. An independent scan of all 260³ cells found them all at X=64–69, Y=58–66, Z=−4–4 with summed density 734, 745 and 746. The old footprint at Z≈−86 was empty in all three captures. The client cache still lacked the furnace chunk and the player returned to the ordinary Overworld with Bliss active. Core jar SHA-256 is `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44`. Both runs logged the same earlier `glTexImage2D` error while Minecraft constructed its main target. The in-world texture and depth readbacks reported GL error zero.
+
+### Cached lamp edits with a burning furnace
+
+In `cached-material-confirm` the player saw the folded room close up with the lamp on, then observed it from (52.5,98,−85.5) while the server removed and replaced the lamp. Each distant capture followed a read of the actual Voxy LPV material texture at cube (65,62,2). It changed from glowstone 196 to air 0 and back to 196 while FULL client chunk (36,0) stayed absent. The standard shader kept the near depth at 1 and the Voxy opaque/front depth near 0.9122. The furnace produced eight ingots. A second run with the block-lit Vapor scattering diagnostic produced eleven.
+
+| Fixed 75×55 room crop at screen (605,335), mean RGB | Lamp on | Removed | Replaced |
+|---|---:|---:|---:|
+| Production AuramBliss | 48.3, 48.5, 43.4 | 36.8, 41.5, 38.4 | 48.2, 48.6, 42.9 |
+| Block-lit scattering diagnostic | 8.2, 7.5, 5.3 | 7.0, 7.0, 4.6 | 9.0, 8.2, 5.5 |
+
+All six density readbacks had zero current-density bytes beyond the wall plane at cube X=70. The viewport remained at 1088×612 inside the 1280×720 output, and both clients returned home with GL error zero in their in-world readbacks. The two runs used Core `66e820c3`, Neo-Voxy `93551205`, Cubism `40ccd5e` and the companion/shader pair from pack revision `0123ba85`. The diagnostic changed the fog output in the disposable shader copy. These runs establish the effect after the edited material reaches the GPU. In the earlier fixed-wait replay, the 16-second read after removal still saw glowstone.
