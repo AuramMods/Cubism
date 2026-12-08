@@ -3,6 +3,7 @@ package dev.cubism.worldgen;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.cubism.cube.PlanetLayout;
+import dev.cubism.cube.PlanetLayout.Face;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.concurrent.CompletableFuture;
@@ -49,11 +50,13 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             RegistryCodecs.homogeneousList(Registries.STRUCTURE_SET).optionalFieldOf("structure_overrides").forGetter(g -> g.structures),
             BlockState.CODEC.optionalFieldOf("water_landing_block").forGetter(g -> g.waterLanding),
             Codec.intRange(2, 512).optionalFieldOf("core_depth").forGetter(g -> g.coreDepth),
-            Codec.intRange(1, 511).optionalFieldOf("deepslate_depth").forGetter(g -> g.deepslateDepth)
-        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures, landing, core, deepslate)));
+            Codec.intRange(1, 511).optionalFieldOf("deepslate_depth").forGetter(g -> g.deepslateDepth),
+            SPAWN_FACE.forGetter(NoisePlanetGenerator::spawnFace)
+        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures, landing, core, deepslate, spawnFace)));
     }
 
     private final PlanetLayout layout;
+    private final Face spawnFace;
     private final boolean folded;
     private final Optional<HolderSet<StructureSet>> structures;
     private final Optional<BlockState> waterLanding;
@@ -64,9 +67,10 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
 
     private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks, boolean folded,
                                  Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth,
-                                 Optional<Integer> deepslateDepth) {
+                                 Optional<Integer> deepslateDepth, Face spawnFace) {
         super(biomes, settings);
         layout = new PlanetLayout(diameterChunks);
+        this.spawnFace = spawnFace;
         this.folded = folded;
         this.structures = structures;
         this.waterLanding = waterLanding;
@@ -87,6 +91,10 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     }
 
     @Override
+    public Face spawnFace() {
+        return spawnFace;
+    }
+
     public PlanetLayout layout() {
         return layout;
     }
@@ -208,21 +216,22 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
         if (!intersectsWedge(chunk)) return;
         super.applyBiomeDecoration(level, chunk, structures);
-        if (waterLanding.isPresent() && chunk.getPos().x == 0 && chunk.getPos().z == 0) {
+        if (waterLanding.isPresent() && chunk.getPos().equals(arrivalChunk())) {
             placeWaterLanding(level, waterLanding.get());
         }
     }
 
     private void placeWaterLanding(WorldGenLevel level, BlockState deck) {
+        int x = layout.offsetX(spawnFace);
         int y = getSeaLevel();
         if (y < level.getMinBuildHeight() || y + 2 >= level.getMaxBuildHeight()) return;
         // Leave shorelines, vegetation, structures and non-water fluids in place.
-        for (BlockPos pos : BlockPos.betweenClosed(0, y, 0, 2, y, 2)) {
+        for (BlockPos pos : BlockPos.betweenClosed(x, y, 0, x + 2, y, 2)) {
             var water = level.getFluidState(pos.below());
             if (!level.getBlockState(pos.below()).is(Blocks.WATER) || !water.is(FluidTags.WATER) || !water.isSource()
                 || !level.isEmptyBlock(pos) || !level.isEmptyBlock(pos.above()) || !level.isEmptyBlock(pos.above(2))) return;
         }
-        for (BlockPos pos : BlockPos.betweenClosed(0, y, 0, 2, y, 2)) level.setBlock(pos, deck, 2);
+        for (BlockPos pos : BlockPos.betweenClosed(x, y, 0, x + 2, y, 2)) level.setBlock(pos, deck, 2);
     }
 
     @Override

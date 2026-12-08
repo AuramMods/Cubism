@@ -4,6 +4,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import dev.cubism.Cubism;
 import dev.cubism.network.PlanetLayouts;
+import dev.cubism.worldgen.PlanetGenerator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -34,9 +35,9 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = Cubism.ID)
 public final class PlanetTravel {
     private static final String RETURN = "cubism_return";
-    private static final ChunkPos ARRIVAL_CHUNK = new ChunkPos(0, 0);
+    private record Arrival(ServerLevel level, ChunkPos chunk) {}
     private static final TicketType<UUID> ARRIVAL = TicketType.create("cubism_arrival", UUID::compareTo);
-    private static final Map<ServerPlayer, ServerLevel> pending = new HashMap<>();
+    private static final Map<ServerPlayer, Arrival> pending = new HashMap<>();
     private PlanetTravel() {}
 
     @SubscribeEvent
@@ -49,28 +50,29 @@ public final class PlanetTravel {
 
     private static int enter(CommandSourceStack source, ServerLevel target) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        if (PlanetLayouts.of(target) == null) throw error("This dimension has no planet generator.");
+        if (!(target.getChunkSource().getGenerator() instanceof PlanetGenerator planet)) throw error("This dimension has no planet generator.");
         if (PlanetLayouts.of(player.serverLevel()) != null) throw error("Return from this planet before entering another.");
-        if (target.getChunkSource().getChunkNow(0, 0) == null) {
-            if (pending.get(player) != target) {
+        Arrival arrival = new Arrival(target, planet.arrivalChunk());
+        if (target.getChunkSource().getChunkNow(arrival.chunk.x, arrival.chunk.z) == null) {
+            if (!arrival.equals(pending.get(player))) {
                 cancelArrival(player);
-                target.getChunkSource().addRegionTicket(ARRIVAL, ARRIVAL_CHUNK, 1, player.getUUID());
-                pending.put(player, target);
+                target.getChunkSource().addRegionTicket(ARRIVAL, arrival.chunk, 1, player.getUUID());
+                pending.put(player, arrival);
             }
             player.sendSystemMessage(Component.literal("Preparing the planet landing site…"));
             return 1;
         }
         cancelArrival(player);
-        return land(player, target);
+        return land(player, arrival);
     }
 
     @SubscribeEvent
     public static void ready(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
-        ServerLevel target = pending.get(player);
-        if (target == null || target.getChunkSource().getChunkNow(0, 0) == null) return;
+        Arrival arrival = pending.get(player);
+        if (arrival == null || arrival.level.getChunkSource().getChunkNow(arrival.chunk.x, arrival.chunk.z) == null) return;
         try {
-            land(player, target);
+            land(player, arrival);
         } catch (CommandSyntaxException error) {
             player.sendSystemMessage(Component.literal(error.getRawMessage().getString()));
         } finally {
@@ -79,8 +81,8 @@ public final class PlanetTravel {
     }
 
     private static void cancelArrival(ServerPlayer player) {
-        ServerLevel target = pending.remove(player);
-        if (target != null) target.getChunkSource().removeRegionTicket(ARRIVAL, ARRIVAL_CHUNK, 1, player.getUUID());
+        Arrival arrival = pending.remove(player);
+        if (arrival != null) arrival.level.getChunkSource().removeRegionTicket(ARRIVAL, arrival.chunk, 1, player.getUUID());
     }
 
     @SubscribeEvent
@@ -103,9 +105,10 @@ public final class PlanetTravel {
         for (ServerPlayer player : event.getServer().getPlayerList().getPlayers()) cancelArrival(player);
     }
 
-    private static int land(ServerPlayer player, ServerLevel target) throws CommandSyntaxException {
-        Vec3 pos = findPlanetLanding(player, target);
-        if (pos == null) throw error("No safe landing surface was found in the upper-face arrival chunk.");
+    private static int land(ServerPlayer player, Arrival arrival) throws CommandSyntaxException {
+        ServerLevel target = arrival.level;
+        Vec3 pos = findPlanetLanding(player, target, arrival.chunk);
+        if (pos == null) throw error("No safe landing surface was found in the configured arrival chunk.");
         CompoundTag origin = new CompoundTag();
         origin.putString("level", player.level().dimension().location().toString());
         origin.putDouble("x", player.getX());
@@ -120,11 +123,11 @@ public final class PlanetTravel {
         return 1;
     }
 
-    private static Vec3 findPlanetLanding(ServerPlayer player, ServerLevel level) {
+    private static Vec3 findPlanetLanding(ServerPlayer player, ServerLevel level, ChunkPos chunk) {
         // The arrival ticket guarantees this chunk. Search from the face center without generating neighbors.
         for (int distance = 0; distance <= 30; distance++) {
             for (int x = Math.max(0, distance - 15); x <= Math.min(15, distance); x++) {
-                var column = new BlockPos(x, 0, distance - x);
+                var column = new BlockPos(chunk.getMinBlockX() + x, 0, chunk.getMinBlockZ() + distance - x);
                 BlockPos feet = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
                 if (feet.getY() <= level.getMinBuildHeight()) continue;
                 Vec3 landing = Vec3.atBottomCenterOf(feet);

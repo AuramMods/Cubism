@@ -3,6 +3,7 @@ package dev.cubism.worldgen;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.cubism.cube.PlanetLayout;
+import dev.cubism.cube.PlanetLayout.Face;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -30,18 +31,25 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public final class FlatPlanetGenerator extends FlatLevelSource implements PlanetGenerator {
     public static final Codec<FlatPlanetGenerator> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         FlatLevelGeneratorSettings.CODEC.fieldOf("settings").forGetter(FlatPlanetGenerator::settings),
-        Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks())
+        Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks()),
+        SPAWN_FACE.forGetter(FlatPlanetGenerator::spawnFace)
     ).apply(instance, FlatPlanetGenerator::new));
 
     private final FlatLevelGeneratorSettings settings;
     private final PlanetLayout layout;
+    private final Face spawnFace;
     private final List<BlockState> layers;
 
     public FlatPlanetGenerator(FlatLevelGeneratorSettings settings, int diameterChunks) {
+        this(settings, diameterChunks, Face.UP);
+    }
+
+    private FlatPlanetGenerator(FlatLevelGeneratorSettings settings, int diameterChunks, Face spawnFace) {
         super(decorationSettings(settings));
         this.settings = settings;
         layers = List.copyOf(settings.getLayers());
         layout = new PlanetLayout(diameterChunks);
+        this.spawnFace = spawnFace;
     }
 
     private static FlatLevelGeneratorSettings decorationSettings(FlatLevelGeneratorSettings original) {
@@ -54,6 +62,10 @@ public final class FlatPlanetGenerator extends FlatLevelSource implements Planet
     @Override
     public FlatLevelGeneratorSettings settings() {
         return settings;
+    }
+
+    public Face spawnFace() {
+        return spawnFace;
     }
 
     public PlanetLayout layout() {

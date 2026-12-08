@@ -1,8 +1,11 @@
 package dev.cubism.worldgen;
 
+import com.mojang.serialization.MapCodec;
 import dev.cubism.cube.PlanetLayout;
+import dev.cubism.cube.PlanetLayout.Face;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
@@ -14,7 +17,15 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
 public interface PlanetGenerator {
+    MapCodec<Face> SPAWN_FACE = Direction.CODEC.xmap(direction -> Face.valueOf(direction.name()),
+        face -> Direction.valueOf(face.name())).optionalFieldOf("spawn_face", Face.UP);
+
     PlanetLayout layout();
+    Face spawnFace();
+
+    default ChunkPos arrivalChunk() {
+        return new ChunkPos(layout().offsetX(spawnFace()) >> 4, 0);
+    }
 
     default boolean emptyRegion(ChunkPos position) {
         var face = layout().region(position.getMiddleBlockX(), position.getMiddleBlockZ());
