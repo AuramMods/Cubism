@@ -1,0 +1,46 @@
+# Building the Auram planet fixture
+
+The current fixture is an opt-in seven-chunk flat planet. The following source set produced the dedicated-server and GLA replay jars. Each companion repo uses a local development branch.
+
+| Component | Branch and code revision | Where to edit |
+|---|---|---|
+| Cubism | `forge-1.20.1`, `f0d2d34` | `src/forge/java/dev/cubism` for geometry, physics, networking and near terrain. The save datapack is under `datapacks/auram-cubism`. |
+| Neo-Voxy | `work/auram-offscreen-lod`, `c40d2202` | `editions/forge-1.20.1-client` for cache ingest and repair, per-face draws, near readiness and LOD-0 LPV input. |
+| AuramCore | `auram/planet-fields`, `cc0fb4bb` | `field/FieldCoordinates` for server range, `vapor/client/VaporPlanet` for the physical window, `VaporVolume` and `shaders/fields/vapor.comp` for transport. |
+| Auram pack | `auram/planet-lighting`, `b61f8b93` | `tools/auramphoton-compat` supplies the Oculus camera and replay uniforms. `minecraft/shaderpacks/AuramBliss/shaders/lib` contains the cube transforms, LPV sampling and Vapor march. |
+
+Cubism sends immutable storage-to-cube transforms for the active client level through Forge IMC. A machine keeps its storage position in AuramCore's registry. Vapor converts the final selected source to cube cells, and both Vapor and Voxy read obstacles from the owning strip. The shader transforms each view ray once; it keeps the view-relative sample for the LPV lookup. A new draw pass or emitter must respect those frame boundaries.
+
+## Build
+
+Use the Prism instance root as `PACK` and its library directory as `LIBS`. Run each command from the named source directory. The tested Minecraft runtime is Java 17.
+
+```sh
+PACK="$HOME/Library/Application Support/PrismLauncher/instances/Auram"
+LIBS="$PACK/../../libraries"
+```
+
+| Working directory | Command | Artifact under `build/libs` |
+|---|---|---|
+| Cubism | `./gradlew --offline build` | `cubism-0.4.0-auram.1.jar` |
+| Neo-Voxy Forge edition | `./gradlew --offline test slimJar` | `neo-voxy-0.4.56-beta.1-mc1.20.1-forge-client.jar` |
+| AuramCore | `./gradlew --offline clean reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.314-all.jar` |
+| Pack lighting companion | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
+
+The companion build used Gradle 8.8 and the historically shipped Distant Horizons 3.3.3 compile input. To recover it locally, use a new temporary directory.
+
+```sh
+DH333="$(mktemp -d)/dh333.jar"
+git -C "$PACK" show be0d314f:minecraft/mods/DistantHorizons-3.3.3-1.20.1-fabric-forge.jar > "$DH333"
+```
+
+## Run and restore a development copy
+
+1. Clone the Prism instance into a disposable location. Keep a separate pre-upgrade copy of the save, including player data and dimension caches.
+2. Install one jar per mod ID. Replace the Core, Voxy and lighting-companion jars in the disposable client's `minecraft/mods`, then add Cubism. The dedicated replay server used the same Cubism, Core and Voxy jars.
+3. Apply the AuramBliss changes from the pack branch to the disposable instance's selected shader. The captured runs kept the installed local `dimensions/deferred.vsh`, SHA-256 `9f4378265e0ef80599126af37f02de33cc848dd16c771d2778eb4e65d4842bbc`. Keep the GLA/Connector launch arrangement and the instance's shader options.
+4. Copy `datapacks/auram-cubism` into the destination save's `datapacks` directory before opening it. Select a pack origin and enter the ordinary Overworld. With operator permission, run `/cubism enter auram:planet`. Use `/cubism return` to reach the saved departure point.
+5. For a paired flat control, start from the pre-planet save and its original installed stack. A save containing the registered planet generator fails to load on the shipped stack because the registry cannot resolve `cubism:flat_planet_v1`.
+6. To restore the development copy, stop the server and clients and restore the corresponding pre-upgrade save and matched artifacts together. The final full-pack release rehearsal is still pending.
+
+The code, shader and gameplay evidence are tracked separately in the [upstream hook inventory](AURAM_PORT_COVERAGE.md) and [in-game verification](AURAM_RENDER_VERIFICATION.md).
