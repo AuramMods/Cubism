@@ -61,7 +61,7 @@ To exercise generation, add the following file to the fixture datapack at `data/
 }
 ```
 
-Use `/cubism enter auram:noise_lab` from an ordinary dimension with operator permission. The entry command checks the upper-face landing site, which can be underwater for some seeds. Use spectator mode for generation inspection. Version 2 samples the seeded noise router in cube space. The original version 1 codec retains storage-coordinate noise for saves created with it. The generator clips terrain, carvers and surface materials to the owning wedge. Feature writes through the generation region observe the same boundary. Structure starts must fit their whole bounding box on one face. The aquifer grid, surface rules, core materials, feature placement and safe survival landing search still need work at seams.
+Use `/cubism enter auram:noise_lab` from an ordinary dimension with operator permission. Cold entry queues an arrival chunk ticket. You can move while it loads or use `/cubism return` to cancel. Once the destination is ready, entry searches its 16×16 upper-face chunk for a dry, supported landing, starting at the face center. If the whole chunk is unsafe, the player stays home. Version 2 samples the seeded noise router in cube space. The original version 1 codec retains storage-coordinate noise for saves created with it. The generator clips terrain, carvers and surface materials to the owning wedge. Feature writes through the generation region observe the same boundary. Structure starts must fit their whole bounding box on one face. The aquifer grid, surface rules, core materials, and feature placement still need work at seams.
 
 ### Choosing structures for a noise planet
 

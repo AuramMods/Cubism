@@ -4,6 +4,9 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import dev.cubism.Cubism;
 import dev.cubism.network.PlanetLayouts;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.DimensionArgument;
@@ -16,16 +19,24 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = Cubism.ID)
 public final class PlanetTravel {
     private static final String RETURN = "cubism_return";
+    private static final ChunkPos ARRIVAL_CHUNK = new ChunkPos(0, 0);
+    private static final TicketType<UUID> ARRIVAL = TicketType.create("cubism_arrival", UUID::compareTo);
+    private static final Map<ServerPlayer, ServerLevel> pending = new HashMap<>();
     private PlanetTravel() {}
 
     @SubscribeEvent
@@ -40,11 +51,61 @@ public final class PlanetTravel {
         ServerPlayer player = source.getPlayerOrException();
         if (PlanetLayouts.of(target) == null) throw error("This dimension has no planet generator.");
         if (PlanetLayouts.of(player.serverLevel()) != null) throw error("Return from this planet before entering another.");
-        target.getChunkAt(BlockPos.ZERO);
-        BlockPos landing = target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.ZERO);
-        if (landing.getY() <= target.getMinBuildHeight()) throw error("The upper face has no landing surface.");
-        Vec3 pos = Vec3.atBottomCenterOf(landing);
-        if (!safe(player, target, pos)) throw error("The upper-face landing site is obstructed or hazardous.");
+        if (target.getChunkSource().getChunkNow(0, 0) == null) {
+            if (pending.get(player) != target) {
+                cancelArrival(player);
+                target.getChunkSource().addRegionTicket(ARRIVAL, ARRIVAL_CHUNK, 1, player.getUUID());
+                pending.put(player, target);
+            }
+            player.sendSystemMessage(Component.literal("Preparing the planet landing site…"));
+            return 1;
+        }
+        cancelArrival(player);
+        return land(player, target);
+    }
+
+    @SubscribeEvent
+    public static void ready(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+        ServerLevel target = pending.get(player);
+        if (target == null || target.getChunkSource().getChunkNow(0, 0) == null) return;
+        try {
+            land(player, target);
+        } catch (CommandSyntaxException error) {
+            player.sendSystemMessage(Component.literal(error.getRawMessage().getString()));
+        } finally {
+            cancelArrival(player);
+        }
+    }
+
+    private static void cancelArrival(ServerPlayer player) {
+        ServerLevel target = pending.remove(player);
+        if (target != null) target.getChunkSource().removeRegionTicket(ARRIVAL, ARRIVAL_CHUNK, 1, player.getUUID());
+    }
+
+    @SubscribeEvent
+    public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) cancelArrival(player);
+    }
+
+    @SubscribeEvent
+    public static void changedLevel(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) cancelArrival(player);
+    }
+
+    @SubscribeEvent
+    public static void clone(PlayerEvent.Clone event) {
+        if (event.getOriginal() instanceof ServerPlayer player) cancelArrival(player);
+    }
+
+    @SubscribeEvent
+    public static void stop(ServerStoppingEvent event) {
+        for (ServerPlayer player : event.getServer().getPlayerList().getPlayers()) cancelArrival(player);
+    }
+
+    private static int land(ServerPlayer player, ServerLevel target) throws CommandSyntaxException {
+        Vec3 pos = findPlanetLanding(player, target);
+        if (pos == null) throw error("No safe landing surface was found in the upper-face arrival chunk.");
         CompoundTag origin = new CompoundTag();
         origin.putString("level", player.level().dimension().location().toString());
         origin.putDouble("x", player.getX());
@@ -59,8 +120,27 @@ public final class PlanetTravel {
         return 1;
     }
 
+    private static Vec3 findPlanetLanding(ServerPlayer player, ServerLevel level) {
+        // The arrival ticket guarantees this chunk. Search from the face center without generating neighbors.
+        for (int distance = 0; distance <= 30; distance++) {
+            for (int x = Math.max(0, distance - 15); x <= Math.min(15, distance); x++) {
+                var column = new BlockPos(x, 0, distance - x);
+                BlockPos feet = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
+                if (feet.getY() <= level.getMinBuildHeight()) continue;
+                Vec3 landing = Vec3.atBottomCenterOf(feet);
+                if (safe(player, level, landing, true)) return landing;
+            }
+        }
+        return null;
+    }
+
     private static int leave(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
+        if (pending.containsKey(player)) {
+            cancelArrival(player);
+            player.sendSystemMessage(Component.literal("Cancelled planet travel."));
+            return 1;
+        }
         CompoundTag data = persistent(player);
         if (!data.contains(RETURN, Tag.TAG_COMPOUND)) throw error("This player has no saved return point.");
         CompoundTag origin = data.getCompound(RETURN);
@@ -78,27 +158,30 @@ public final class PlanetTravel {
     }
 
     private static Vec3 returnLanding(ServerPlayer player, ServerLevel level, Vec3 original) {
-        if (safe(player, level, original)) return original;
+        if (safe(player, level, original, false)) return original;
         for (BlockPos candidate : BlockPos.withinManhattan(BlockPos.containing(original), 4, 4, 4)) {
             Vec3 pos = Vec3.atBottomCenterOf(candidate);
-            if (safe(player, level, pos)) return pos;
+            if (safe(player, level, pos, false)) return pos;
         }
         // Dimension rules may disable flight. Land below an airborne departure point.
         for (int y = BlockPos.containing(original).getY() - 1; y > level.getMinBuildHeight(); y--) {
             Vec3 below = new Vec3(original.x, y, original.z);
-            if (safe(player, level, below)) return below;
+            if (safe(player, level, below, false)) return below;
         }
         return null;
     }
 
-    private static boolean safe(ServerPlayer player, ServerLevel level, Vec3 pos) {
+    private static boolean safe(ServerPlayer player, ServerLevel level, Vec3 pos, boolean requireGround) {
         BlockPos feet = BlockPos.containing(pos);
         var box = player.getBoundingBox().move(pos.subtract(player.position()));
         if (!level.getWorldBorder().isWithinBounds(box) || box.minY < level.getMinBuildHeight()
             || box.maxY > level.getMaxBuildHeight() || !level.noCollision(player, box)
             || level.containsAnyLiquid(box)) return false;
-        if (player.getAbilities().flying) return true;
+        if (player.getType().isBlockDangerous(level.getBlockState(feet))
+            || player.getType().isBlockDangerous(level.getBlockState(feet.above()))) return false;
+        if (!requireGround && player.getAbilities().flying) return true;
         return !level.noCollision(player, box.move(0, -0.0625, 0))
+            && !player.getType().isBlockDangerous(level.getBlockState(feet.below()))
             && !level.getBlockState(feet.below()).isBurning(level, feet.below());
     }
 
