@@ -208,3 +208,11 @@ A separate upper-face observer stayed at (60.5, 70, 0.5) while the server summon
 The upgraded hidden client placed a barrel containing 37 diamonds at (0, 104, 0), returned home, and saved. Restoring the prior development stack and its save reproduced the pre-upgrade SHA-256 manifest for all 7,577 files, including 107 paths containing “voxy”. Reading the region files independently showed air in the backup and a barrel with the 37 diamonds in the archived upgraded save. A restored client joined the same planet and returned to the Overworld with AuramBliss active and GL error zero.
 
 The first restored client used an inventory-data command at the old barrel location. It produced no success marker. A second client run checked for the actual expected block, received the server marker `QA_OLD_PLANET_AIR`, and returned home. The comparison covers mods, shaders, patched shaders, configs, options, saves and caches in the disposable instance. The manifests and both game logs are in `matched-planet-restore`.
+
+## Generated ocean, native rendering and orbital coverage
+
+The full-pack replay `true-orbit-resized` used the four ocean-route builds in the [development guide](AURAM_DEVELOPMENT.md). At the same upper-face camera position, the client captured first AuramBliss and then the actual Voxy `NormalRenderPipeline` with shaders disabled. Both show the dock. The native capture shows abrupt rectangular changes beneath the water. Pixel ownership and water-depth parity in that frame remain open.
+
+The client resized the native viewport to 1024×576, enabled AuramBliss again, returned to 1280×720 and reloaded the shader. The snapshots reported the requested renderer, dimensions and GL error zero. A cold spectator teleport took 56.37 seconds and triggered the integrated-server watchdog. After 30 seconds, the server confirmed the player within two blocks of (−9999649.5, 253, 350.5). The HUD independently reported SPACE. The orbital capture shows a top patch with disconnected terrain underneath. A continuous orbital silhouette remains open. The client returned to the ordinary Overworld with AuramBliss active and saved. This run used a copy of the previously generated planet dimension without a full six-face Voxy cache.
+
+![The same ocean dock with Bliss on and off, restored Bliss after resizing, and partial orbital terrain](auram-ocean-orbit.jpg)
