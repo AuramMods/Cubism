@@ -140,3 +140,26 @@ The `flat-vegetation-final-world` replay used the same forest biome and seed on 
 A lodestone compass on a planet unfolds the target face into the observer’s surface plane. Adjacent faces share one hinge. For opposite faces the shortest of four two-hinge paths supplies the bearing. Targets on the same face use their ordinary storage positions. SPACE retains the storage bearing.
 
 In `compass-surface-one`, a Forge client evaluated the registered Minecraft compass model property on an actual lodestone-tagged compass stack and an armor stand with a fixed rotation. The probe used all 36 ordered pairs of surface faces. An independent calculation rotated targets 90 degrees about their shared edge lines and compared the resulting angles. Maximum error across the planet samples and 72 ordinary samples before entry and after return was below 0.00000008 turns. This exercise covers the model property; hand animation, recovery-compass target selection and map markers have separate paths.
+
+## Rebuild the compass and cached-light development stack
+
+The hidden `compass-surface-one` client entered the planet and returned home with the four artifacts below together. The earlier cached-light test used the same Voxy, Core, lighting companion and shader files. The complete pack release rehearsal remains open.
+
+| Artifact | Source revision | SHA-256 of the jar used |
+|---|---|---|
+| Cubism | `a02166b` | `bfd84dc30ab55d59b2c682bb712ce91165daf0608065b6d1029af3c1ca022e78` |
+| Neo-Voxy | `93551205` | `925d3958ce7f3fcf24e42735fb34909521eae25e1f133eaafc3f7f6988c33202` |
+| AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
+| AuramBliss lighting companion | pack `0123ba856bd1f2896cc51e911a1c7aa9d08ae7f7` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
+
+All 951 shader-pack files used in the run can be recovered from two pack commits. The first contains the temporal shader tree. The second supplies the pack’s matching lunar exposure vertex shader. This reconstruction matched every shader-pack file byte for byte, excluding Finder metadata. From the pack repository, run the following in a shell. The output is a fresh temporary directory.
+
+```sh
+shader_copy="$(mktemp -d)"
+shader_dir=minecraft/shaderpacks/AuramBliss
+lunar_file="$shader_dir/shaders/dimensions/deferred.vsh"
+git archive 0123ba856bd1f2896cc51e911a1c7aa9d08ae7f7 "$shader_dir" | tar -x -C "$shader_copy"
+git show "ff3f0ae6d227949adcb9ef63eeb44d37cadf5614:$lunar_file" > "$shader_copy/$lunar_file"
+```
+
+Install the resulting AuramBliss directory in the disposable client alongside the pack’s `AuramBliss.txt` options. Keep the Core filename `AuramCore-1.0.314.jar` when replacing it in the full pack so the pack’s optimizer resolves the replacement.
