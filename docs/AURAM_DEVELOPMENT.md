@@ -11,6 +11,21 @@ The reference fixture is an opt-in seven-chunk flat planet. The table identifies
 
 Cubism sends immutable storage-to-cube transforms for the active client level through Forge IMC. A machine keeps its storage position in AuramCore's registry. Vapor converts the final selected source to cube cells, and both Vapor and Voxy read obstacles from the owning strip. The shader transforms each view ray once; it keeps the view-relative sample for the LPV lookup. A new draw pass or emitter must respect those frame boundaries.
 
+## Builds used on the generated ocean route
+
+The hidden full-pack replay `combined-ocean-route` used seed `84756342`. These are the SHA-256 digests of the four installed development jars. Use the build commands below from the corresponding code revisions.
+
+| Component | Code revision | Jar SHA-256 |
+|---|---|---|
+| Cubism | `8e7dae9` | `589b9feefc7018c8c294ae05648e56576444afb20a3c82d2edc2b8fccde709bc` |
+| Neo-Voxy | `8264d07d` | `b321a07648eecb85ec03c7d2d9879296af6828e86cb759df01382c0f6a30047f` |
+| AuramCore | `e44d9d71` | `4d1f817ef203a88547f27411836f8490a555cee57b59230285778c6c84563bd4` |
+| Lighting companion | Auram `b61f8b93` | `573e69b85ee75c88b82bb20ef7a03c6b9319aff720f86695ec0b1d869906e21a` |
+
+Use the AuramBliss tree `a270da46b0a306bdc1bbcd8666e0e4ecd3d9ed46` from the pack revision above with the local deferred vertex shader specified in step 3. The noise datapack tree is `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` in the Cubism revision above.
+
+The player cancelled a pending entry, entered again in survival, and landed between the server-verified corners of the generated dock. After the center, corner and east-face captures, the client returned to the ordinary Overworld with AuramBliss active at 1280×720 and GL error 0. The cold spectator teleport took 93.65 seconds and triggered the integrated-server watchdog twice. Its destination crossed back to the east face. Voxy reported 15 pending LOD edits at shutdown. This replay does not establish orbit rendering, cold-travel performance or persistence of those pending edits.
+
 ## Build
 
 Use the Prism instance root as `PACK` and its library directory as `LIBS`. Run each command from the named source directory. The tested Minecraft runtime is Java 17.
