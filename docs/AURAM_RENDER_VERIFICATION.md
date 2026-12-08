@@ -453,3 +453,16 @@ The `reentry-before-62` and `reentry-after-62` clients left the wall's subscript
 The space camera stood 3,000 blocks along the positive cube X axis, outside all three configured cloud decks. Looking up and away at pitch −45°, the old shader still rendered the infinite horizontal Overworld deck. In the central 640×360 pixels, 193,706 pixels had cloud opacity above 8/255. Pack revision `5ac9fbbe` intersects the view ray with the owning face wedges, marches each deck within its segment, and combines the segments front to back. The outward view then had zero pixels above the threshold. Facing back toward the planet at pitch 0°, 61,561 pixels contained cloud.
 
 The diagnostic sampled the cloud march before atmospheric and cave blending, with a constant green attachment marker present in all 230,400 pixels. Mean opacity on the upper planet face changed from 121.1 to 120.9 on the 0–255 scale. The ordinary Overworld controls before entry and after return stayed within 0.2 of their original means. The uninstrumented production run also captured all five views and returned home with AuramBliss active and GL error zero. Replay directories are `cloud-deck-control`, `cloud-deck-folded` and `cloud-deck-production`. The projected shadows and weather fields have separate sampling paths and remain under verification.
+
+### Voxy mesh levels visible in orbit
+
+In `current-mips-full`, the hidden full pack opened a surveyed ocean save. The diagnostic opaque fragment wrote a marker and the mesh's encoded level from bits 8–11 of `interData.w` into the specular attachment. Immediately before each measured frame the probe cleared both alternate attachments. It then counted only freshly drawn tags and matched them against the opaque Voxy depth texture from the same rendering pass. An earlier run without the clear retained old tags after the camera moved.
+
+| Camera | Fresh level-1 pixels | Level-1 pixels with same-frame Voxy depth | Center packed near / opaque / front |
+|---|---:|---:|---|
+| SPACE at storage (−9999649.5, 253, 350.5) | 231 | 231 | 1 / 0.969836 / 0.969584 |
+| SPACE at storage (−9999299.5, 506, 700.5) | 54 | 54 | 1 / 0.985467 / 0.984591 |
+| Higher camera, repeated | 56 | 56 | |
+| Same position facing empty sky | 0 | 0 | |
+
+The orbital samples contained no opaque level-0 tags. At surface re-entry both the fresh opaque count and the Voxy opaque depth count were zero. Packed depths were separate reads at the active 0.85 viewport scale. The probe used Cubism `f23de23`, Neo-Voxy `93551205` and the production water-column shader with only its opaque Voxy specular output tagged. The client returned to the ordinary Overworld with GL error zero. This measures mesh selection and depth. It leaves the baked-light fallback, cold-cache handoff and translucent mesh levels as separate checks.
