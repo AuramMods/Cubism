@@ -3,7 +3,7 @@ package dev.cubism.network;
 import com.mojang.logging.LogUtils;
 import dev.cubism.Cubism;
 import dev.cubism.cube.PlanetLayout;
-import dev.cubism.worldgen.FlatPlanetGenerator;
+import dev.cubism.worldgen.PlanetGenerator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -40,7 +40,7 @@ public final class PlanetLayouts {
     public static PlanetLayout of(Level level) {
         if (level instanceof ServerLevel server) {
             var source = server.getChunkSource();
-            return source != null && source.getGenerator() instanceof FlatPlanetGenerator planet ? planet.layout() : null;
+            return source != null && source.getGenerator() instanceof PlanetGenerator planet ? planet.layout() : null;
         }
         return client.get(level.dimension().location());
     }

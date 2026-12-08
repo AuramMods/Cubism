@@ -1,0 +1,159 @@
+package dev.cubism.worldgen;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.cubism.cube.PlanetLayout;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.blending.Blender;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+
+public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator implements PlanetGenerator {
+    public static final Codec<NoisePlanetGenerator> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        BiomeSource.CODEC.fieldOf("biome_source").forGetter(NoisePlanetGenerator::getBiomeSource),
+        NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoisePlanetGenerator::generatorSettings),
+        Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks())
+    ).apply(instance, NoisePlanetGenerator::new));
+
+    private final PlanetLayout layout;
+
+    public NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks) {
+        super(biomes, settings);
+        layout = new PlanetLayout(diameterChunks);
+    }
+
+    @Override
+    public PlanetLayout layout() {
+        return layout;
+    }
+
+    @Override
+    protected Codec<? extends ChunkGenerator> codec() {
+        return CODEC;
+    }
+
+    private boolean intersectsWedge(ChunkAccess chunk) {
+        var bounds = chunk.getPos();
+        var face = layout.region(bounds.getMinBlockX(), bounds.getMinBlockZ());
+        if (face == null || face == PlanetLayout.Face.SPACE) return false;
+        // The lowest owned cell is nearest the face axis on both horizontal axes.
+        int x = Mth.clamp(layout.offsetX(face), bounds.getMinBlockX(), bounds.getMaxBlockX());
+        int z = Mth.clamp(0, bounds.getMinBlockZ(), bounds.getMaxBlockZ());
+        return layout.firstOwnedY(x, z) < chunk.getMaxBuildHeight();
+    }
+
+    @Override
+    public CompletableFuture<ChunkAccess> fillFromNoise(Executor executor, Blender blender, RandomState random,
+                                                        StructureManager structures, ChunkAccess chunk) {
+        if (!intersectsWedge(chunk)) {
+            return CompletableFuture.completedFuture(chunk);
+        }
+        return super.fillFromNoise(executor, blender, random, structures, chunk).thenApply(this::clip);
+    }
+
+    @Override
+    public void buildSurface(WorldGenRegion level, StructureManager structures, RandomState random, ChunkAccess chunk) {
+        if (!intersectsWedge(chunk)) return;
+        super.buildSurface(level, structures, random, chunk);
+        clip(chunk);
+    }
+
+    @Override
+    public void applyCarvers(WorldGenRegion level, long seed, RandomState random, BiomeManager biomes,
+                             StructureManager structures, ChunkAccess chunk, GenerationStep.Carving step) {
+        if (!intersectsWedge(chunk)) return;
+        super.applyCarvers(level, seed, random, biomes, structures, chunk, step);
+        clip(chunk);
+    }
+
+    private ChunkAccess clip(ChunkAccess chunk) {
+        var pos = new BlockPos.MutableBlockPos();
+        for (int dx = 0; dx < 16; dx++) {
+            int x = chunk.getPos().getBlockX(dx);
+            for (int dz = 0; dz < 16; dz++) {
+                int z = chunk.getPos().getBlockZ(dz);
+                int end = Math.min(chunk.getMaxBuildHeight(), layout.firstOwnedY(x, z));
+                for (int y = chunk.getMinBuildHeight(); y < end; y++) {
+                    if (chunk.getSection(chunk.getSectionIndex(y)).hasOnlyAir()) {
+                        y |= 15;
+                        continue;
+                    }
+                    pos.set(x, y, z);
+                    if (!chunk.getBlockState(pos).isAir()) chunk.setBlockState(pos, Blocks.AIR.defaultBlockState(), false);
+                }
+            }
+        }
+        return chunk;
+    }
+
+    @Override
+    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor heights, RandomState random) {
+        int height = super.getBaseHeight(x, z, type, heights, random);
+        return height > layout.firstOwnedY(x, z) ? height : heights.getMinBuildHeight();
+    }
+
+    @Override
+    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor heights, RandomState random) {
+        var noise = generatorSettings().value().noiseSettings().clampToHeightAccessor(heights);
+        int floor = layout.firstOwnedY(x, z);
+        if (noise.height() < noise.getCellHeight() || floor >= noise.minY() + noise.height()) {
+            return new NoiseColumn(noise.minY(), new BlockState[0]);
+        }
+        NoiseColumn column = super.getBaseColumn(x, z, heights, random);
+        for (int y = noise.minY(); y < floor; y++) column.setBlock(y, Blocks.AIR.defaultBlockState());
+        return column;
+    }
+
+    @Override
+    public void createStructures(RegistryAccess registries, ChunkGeneratorStructureState state, StructureManager structures,
+                                 ChunkAccess chunk, StructureTemplateManager templates) {
+        if (!intersectsWedge(chunk)) return;
+        super.createStructures(registries, state, structures, chunk, templates);
+        chunk.getAllStarts().forEach((type, start) -> {
+            if (start.isValid() && !contains(start.getBoundingBox())) chunk.setStartForStructure(type, StructureStart.INVALID_START);
+        });
+    }
+
+    @Override
+    public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
+        if (intersectsWedge(chunk)) super.applyBiomeDecoration(level, chunk, structures);
+    }
+
+    @Override
+    public void spawnOriginalMobs(WorldGenRegion level) {
+        if (intersectsWedge(level.getChunk(level.getCenter().x, level.getCenter().z, ChunkStatus.EMPTY))) super.spawnOriginalMobs(level);
+    }
+
+    private boolean contains(BoundingBox box) {
+        var face = layout.region(box.minX(), box.minZ());
+        if (face == null || face == PlanetLayout.Face.SPACE || layout.region(box.maxX(), box.maxZ()) != face) return false;
+        return box.minY() >= layout.firstOwnedY(box.minX(), box.minZ())
+            && box.minY() >= layout.firstOwnedY(box.minX(), box.maxZ())
+            && box.minY() >= layout.firstOwnedY(box.maxX(), box.minZ())
+            && box.minY() >= layout.firstOwnedY(box.maxX(), box.maxZ());
+    }
+}

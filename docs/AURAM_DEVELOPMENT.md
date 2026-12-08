@@ -44,3 +44,21 @@ git -C "$PACK" show be0d314f:minecraft/mods/DistantHorizons-3.3.3-1.20.1-fabric-
 6. To restore the development copy, stop the server and clients and restore the corresponding pre-upgrade save and matched artifacts together. The final full-pack release rehearsal is still pending.
 
 The code, shader and gameplay evidence are tracked separately in the [upstream hook inventory](AURAM_PORT_COVERAGE.md) and [in-game verification](AURAM_RENDER_VERIFICATION.md).
+
+## Noise terrain in a separate dimension
+
+To exercise generation, add the following file to the fixture datapack at `data/auram/dimension/noise_lab.json` before starting a disposable world. The existing `auram:planet` remains available for exact comparisons against the seven-chunk flat fixture. Both generators publish their own layout to the same movement, chunk, Voxy and field integrations.
+
+```json
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "cubism:noise_planet_v1",
+    "diameter_chunks": 7,
+    "settings": "minecraft:overworld",
+    "biome_source": {"type": "minecraft:multi_noise", "preset": "minecraft:overworld"}
+  }
+}
+```
+
+Use `/cubism enter auram:noise_lab` from an ordinary dimension with operator permission. The entry command checks the upper-face landing site, which can be underwater for some seeds. Use spectator mode for generation inspection. This stage uses vanilla noise, aquifers and biome sampling in storage coordinates. The generator clips terrain, carvers and surface materials to the owning wedge. Feature writes through the generation region observe the same boundary. Structure starts must fit their whole bounding box on one face. Folded climate, seam-continuous density, core layers and safe survival landings remain in development.

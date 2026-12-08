@@ -22,7 +22,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 
-public final class FlatPlanetGenerator extends FlatLevelSource {
+public final class FlatPlanetGenerator extends FlatLevelSource implements PlanetGenerator {
     public static final Codec<FlatPlanetGenerator> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         FlatLevelGeneratorSettings.CODEC.fieldOf("settings").forGetter(FlatPlanetGenerator::settings),
         Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks())
