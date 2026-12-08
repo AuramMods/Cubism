@@ -406,3 +406,16 @@ An earlier diagnostic used alpha 0.85 to identify water. The regular pass blende
 Auram pack revision `0d4676e9` samples the planet wave field in fixed cube axes. The regular pass and the Voxy pass reconstruct a position, use the surface normal to choose its two tangent axes, and apply the resulting bump to the normal used for reflection. The ordinary shader path retains its existing wave basis. In the matched `water-unblended-after` GPU readback, the difference between mean regular and cached normal vectors decreased from 0.0097 to 0.0022. Comparing cached against restored regular geometry gave 0.0150 before and 0.0027 after. The returned client reported the ordinary Overworld with Bliss active and GL error zero.
 
 In the production `water-color-shared` capture, mean absolute RGB differences in the central 9×9 patch were 5.1, 3.0 and 2.3 intensity levels between regular and cached water. Across 65×65 pixels they were 16.6, 13.5 and 8.8. Two regular captures alone differed by 4.7, 2.3 and 8.6 in the larger patch. Waving water, reflections and other time-dependent shading remain active in that route. This change verifies the wave-normal handoff at the EAST basin. Final water color, refraction and other face orientations remain open.
+
+### Moving carriage viewed across a fold
+
+In `train-driver-counted`, the EAST station assembled one carriage with bogeys at offsets 0 and 4. The UP observer moved beyond entity tracking. A Forge fake player then operated the carriage through Create's control method. The server accepted 32 consecutive forward inputs. Its carriage X moved from 587.5 at the first input to 583.78 at the last. The distant snapshot moved from 587.5 to 581.0 and retained that position in the settled sample. It kept the same ID and mesh, with no live client carriage at all three distant samples.
+
+| Interval ending at sample | Distant body draws | Distant bogey draws |
+|---|---:|---:|
+| Near, live carriage | 0 | 0 |
+| Far, before input | 913 | 1,826 |
+| Far, after input | 657 | 1,314 |
+| Far, settled | 702 | 1,404 |
+
+The counters cover completed draw calls between samples. The observer returned to the ordinary Overworld with AuramBliss active. This focused-stack route exercised manual controls on straight track. Timetabled travel and crossing a track joint between faces remain unverified.
