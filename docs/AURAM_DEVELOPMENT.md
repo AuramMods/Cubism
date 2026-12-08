@@ -145,7 +145,7 @@ In `compass-surface-one`, a Forge client evaluated the registered Minecraft comp
 
 ### Player markers on carried maps
 
-A filled map keeps its saved center and scale. Player markers on another face use the shortest unfolded surface path for both position and heading. The `player-map-validated` dedicated server exercised Minecraft’s carried-map update with a Forge fake player holding a filled map. At scale 2, the probe checked the emitted decoration type, both signed position bytes and the rotation nibble for all 36 ordered face pairs and four cardinal headings. An independent calculation rotated about the physical hinges before applying vanilla’s map quantization. The earlier build misplaced all 120 cross-face samples. The new build matched all 144 planet samples and all 144 ordinary Overworld controls. These checks cover the carried-player decoration. Banners, frames and terrain colors require separate checks.
+A filled map keeps its saved center and scale. Player markers on another face use the shortest unfolded surface path for both position and heading. The `player-map-validated` dedicated server exercised Minecraft’s carried-map update with a Forge fake player holding a filled map. At scale 2, the probe checked the emitted decoration type, both signed position bytes and the rotation nibble for all 36 ordered face pairs and four cardinal headings. An independent calculation rotated about the physical hinges before applying vanilla’s map quantization. The earlier build misplaced all 120 cross-face samples. The new build matched all 144 planet samples and all 144 ordinary Overworld controls. These checks cover the carried-player decoration. Terrain colors require a separate check. Banner and frame results follow below.
 
 ## Rebuild the compass and cached-light development stack
 
@@ -181,3 +181,9 @@ The dedicated-server replay `player-map-delay-before` sampled a filled map on ei
 The reobfuscated jar for these dedicated runs was `map-crossing-candidate.jar`, SHA-256 `13bfaab6553482103c1554b7cf2943b9205766fa4dba9c061d45394f146a915a`. The earlier graphics evidence uses the builds named in its respective replay.
 
 For the subsequent planet refraction change, reconstruct AuramBliss using pack revision `93e4991f6237f93bf5a50be261eb6b27750dd4ca` and the same lunar vertex shader from `ff3f0ae6`. The resulting 953 files matched the tested shader tree. The water replay used Cubism `1094a04`. The next matched restore rehearsal pairs this shader with the map update at `78137b3`.
+
+### Banner and frame markers
+
+The Forge map keeps the banner block and hanging frame at their original storage coordinates. It unfolds their decorations onto the map face for range, position and heading. The NBT loader uses the map's saved dimension to reconstruct those decorations.
+
+In `player-map-fixed-after`, a dedicated Forge server toggled a real red banner, updated a framed filled map, reloaded its NBT and removed both markers. Across all 36 ordered face pairs, the three stages matched an independent hinge calculation in 108 planet checks. The earlier jar failed 90 of those checks. All 108 ordinary checks passed on both builds. In `player-map-fixed-reopen`, a second server process reopened four map files from disk. At scale 2 the planet map retained its EAST banner and east-facing frame at (53, −12) with rotations 8 and 12 modulo 16. At scale 0 the markers lay outside its range. The two ordinary maps also retained their original results. These runs used `fixed-marker-candidate.jar`, SHA-256 `d052ee9fcdbde4e4db894f95e6dcd4dba69819fa18e2ee74a6f588e18cfa59d2`.

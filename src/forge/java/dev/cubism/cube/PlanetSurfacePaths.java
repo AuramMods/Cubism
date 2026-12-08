@@ -70,6 +70,19 @@ public final class PlanetSurfacePaths {
             marker = layout.toStorage(owner, body).subtract(0, halfHeight, 0);
             yaw = owner.yawFrom(stored, owner.unrotate(stored.rotate(look)));
         }
+        return surfaceMarker(layout, center, marker, source, owner, yaw);
+    }
+
+    public static MapMarker fixedMarker(PlanetLayout layout, Vec3 center, Vec3 position, double yaw) {
+        Face source = layout.region(Mth.floor(center.x), Mth.floor(center.z));
+        Face face = layout.region(Mth.floor(position.x), Mth.floor(position.z));
+        if (source == null || face == null || face == Face.SPACE || source == Face.SPACE) {
+            return new MapMarker(position, yaw);
+        }
+        return surfaceMarker(layout, center, position, source, face, yaw);
+    }
+
+    private static MapMarker surfaceMarker(PlanetLayout layout, Vec3 center, Vec3 marker, Face source, Face owner, double yaw) {
         if (owner == source) return new MapMarker(marker, yaw);
         Vec3 cube = layout.toCube(owner, marker);
         double angle = Math.toRadians(yaw);
