@@ -1,7 +1,7 @@
 package dev.cubism.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import dev.cubism.client.EntityView;
+import dev.cubism.client.StorageView;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.entity.Entity;
@@ -17,9 +17,9 @@ public abstract class EntityViewMixin {
         "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;render(Lnet/minecraft/world/entity/Entity;DDDFFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"))
     private void cubism$projectModel(Args args, Entity entity, double x, double y, double z, float partial,
                                      PoseStack pose, MultiBufferSource buffers) {
-        var view = EntityView.between(entity, x, z);
+        var view = StorageView.between(entity.level(), entity.getBlockX(), entity.getBlockZ(), x, z);
         if (view == null) return;
-        var camera = view.cameraInEntityFrame(new Vec3(x, y, z));
+        var camera = view.cameraInObjectFrame(new Vec3(x, y, z));
         args.set(1, args.<Double>get(1) + (x - camera.x));
         args.set(2, args.<Double>get(2) + (y - camera.y));
         args.set(3, args.<Double>get(3) + (z - camera.z));
