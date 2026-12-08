@@ -28,7 +28,7 @@ public final class SeamStates {
         return CACHE.computeIfAbsent(new Turn(state, from, to), SeamStates::compute);
     }
 
-    private static Direction rotate(Face from, Face to, Direction direction) {
+    public static Direction rotate(Face from, Face to, Direction direction) {
         Vec3 v = to.unrotate(from.rotate(Vec3.atLowerCornerOf(direction.getNormal())));
         return Direction.getNearest(v.x, v.y, v.z);
     }
