@@ -431,3 +431,9 @@ An ordinary Overworld pool exercised the same handoff. The first candidate captu
 ### Full-pack stationary carriage
 
 `station-pack-counted` assembled a carriage with two bogeys on EAST. During the stationary near window, Voxy reported a live carriage and issued zero distant body or bogey draws. Beyond near range it retained one non-live mesh. In the stationary Bliss window it issued 165 body draws and 330 bogey draws. With the native renderer the counts were 167 and 334. Create then disassembled the train. After settling, the observer had zero snapshots and the distant renderer issued zero draws of either kind. The client returned to the Overworld with Bliss active.
+
+### Water depth on a neighboring face
+
+In the EAST pool, the camera on UP saw through four water blocks along a ray about 10.6 blocks long. The volumetric pass projected that ray onto the observer's Y axis. Its reported vertical thickness at the center pixel was 9.85 blocks for regular terrain, 9.79 for cached terrain and 9.85 after restoring the near mesh. Deriving local up from the reconstructed water surface gave 3.89 blocks at all three samples. The measured ray lengths stayed at 10.60, 10.54 and 10.54. The sun-path estimate changed from 12.05 to 26.10 blocks. The diagnostic encoded these three quantities into the fog attachment and displayed it through the final pass.
+
+The production replay returned to the Overworld on GLA with Bliss active. Its 65×65 near-to-cache RGB difference at noon was 2.42/2.16/2.00. The saved ordinary pool again gave settled Voxy front and floor depths of 0.500563 and 0.558372. The readbacks reported GL error zero. Raw runs are `column-planet-water-refract-column-diagnostic`, `column-planet-water-column-column-diagnostic`, `column-planet-water-column` and `ordinary-column-saved`.
