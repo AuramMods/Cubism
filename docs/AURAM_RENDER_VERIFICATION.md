@@ -70,3 +70,5 @@ On GLA, both 256³ backends gave these RGBA8 texture readbacks. The lamp occupie
 | Lamp removed | 0,0,0 | 0,0,0 |
 
 All five sampled cells went dark after removal. In the independent regular-shadow-material-only replay (`field-light-near`), an open trapdoor gave RGB 113,69,16 behind the gate from either camera face. The top-slab capture returned zero even at the lamp. Directional slab parity therefore remains open. These probes did not measure held-item shading, smoke density or full-pack frame cost.
+
+A second regular-only run (`field-light-pocket`) opened one air block behind the lamp at east storage (578,73,0), exposing a lamp face to the regular mesh even with a closed slab on its opposite side. At (64,62,0) the lamp then remained RGB 255,156,36 through all four captures. The top slab at (63,62,0) extinguished the four sampled cells toward the upper face. With an open north-facing trapdoor, RGB at (61,62,0) was 113,69,16 from both camera faces. A lamp with all emitting faces culled still depends on the cached material contributor. Replay `replay-field-pocket.sh`.
