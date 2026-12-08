@@ -135,6 +135,8 @@ The dedicated `flat-basement-final` fixture created two desert planets, saved th
 
 The `flat-vegetation-final-world` replay used the same forest biome and seed on three planets. The decorated grass planet generated 9,127 oak logs, 2,444 birch logs and four bee nests across its six sampled faces. With features disabled, the saved palettes contained only grass blocks, dirt, stone, bedrock and air. With features enabled and an empty layer list the sampled forest dimension remained empty. Each scan covered 751 full chunks after a dedicated restart, with zero occupied cells outside their owner. This replay kept the lake option off. The previous flat structure control, on the jar before structure placement, recorded 54 pyramid starts with zero chest or TNT blocks.
 
+The `flat-lakes-selection` dedicated replay isolated the lake switch on two seven-chunk-diameter forest planets with identical terrain layers, biome decoration disabled and empty structure overrides. After saving and reopening, the lake-enabled planet contained 233 lava blocks and 534 cave-air cells. The dry control contained neither. Each scan covered 121 full chunks per face and 25 space chunks. Both saved worlds had zero occupied cells outside their owning wedges. The region counts are in `flat-lakes-counts.txt` in the replay cache.
+
 ### Lodestone compass bearings
 
 A lodestone compass on a planet unfolds the target face into the observer’s surface plane. Adjacent faces share one hinge. For opposite faces the shortest of four two-hinge paths supplies the bearing. Targets on the same face use their ordinary storage positions. SPACE retains the storage bearing.
