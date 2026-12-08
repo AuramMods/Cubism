@@ -256,3 +256,7 @@ A six-second Xcode Metal System Trace attached to the full-pack Java process dur
 | Compute | 3,360 | 0.0128 | 1.2990 |
 
 The trace and exported table are in `ocean-survey.trace` and `ocean-metal-intervals.xml` in the replay cache. These samples combine all work submitted by the game during a changing scene. Comparing individual effects requires matched runs with those effects toggled.
+
+## Seeing an entity across the fold
+
+Two focused hidden clients replayed the same scene separately. With the player on UP at (60.5, 70, 0.5), the server spawned a magenta block display on EAST at (578.5, 74, 0.5), replaced it with a stationary blaze and finally removed the blaze. The control already had folded server tracking. Neither model appeared in the control. With the camera and frustum projected into entity storage and the model rotated into the view, both models appeared at the seam with Bliss, and the magenta display also appeared with shaders disabled. After removal the model disappeared. Both clients returned to the Overworld. The block display exercises an entity renderer. A chest or machine uses the separate block entity dispatcher. [Control on the left and projected models on the right](auram-remote-entities.jpg)
