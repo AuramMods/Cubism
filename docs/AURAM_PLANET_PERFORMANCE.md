@@ -1,0 +1,69 @@
+# Auram planet rendering costs on the M4 Max
+
+Two sequential hidden full-pack clients followed the same route in separate copies of the surveyed ocean save, seed 84756342. Each stationary and moving window contains 90 frames. The client ran Forge 47.4.10 and GLA on Metal, with AuramBliss at 1280×720, five chunks of near render distance, simulation distance five, vsync off and a 120 FPS cap. The moving window displaced the observer four blocks in X and turned the camera 12 degrees. The ordinary control used Kitchen Sink. The planet route used a furnace, glowstone and the same center, edge, corner and SPACE camera positions for each effect setting.
+
+The first launch cleared Voxy caches. The second used the first run’s 35 world cache files and five server cache files. File-name and content digests matched before the second client joined. Neither run had an instance-level `.voxy` directory at that point. Each route warms its own caches as the player travels, so later positions include earlier visits. The survey region files existed at both starts. These measurements describe cold and warm *launches*.
+
+## Frame and render-thread times
+
+Each cell reports median / p95 milliseconds. “Both” enables the pack’s FloodFill and volumetric Vapor options with Voxy rendering enabled. “No Vapor” switches off the shader option. “No FloodFill” switches off LPV lighting. “No Voxy draw” disables the Voxy renderer while its ingest service can still process chunks. The probe read the active flags in every scene.
+
+### Cold launch
+
+| Scene | Frame still | Frame moving | CPU still | CPU moving | Server mean tick (ms) | Chunks received |
+|---|---:|---:|---:|---:|---:|---:|
+| ordinary | 22.2 / 48.3 | 45.2 / 95.2 | 21.6 / 47.2 | 36.8 / 93.6 | 19.8 | 0 |
+| Both · center | 36.1 / 127.4 | 34.3 / 67.0 | 34.9 / 126.8 | 33.6 / 66.6 | 86.8 | 62 |
+| Both · edge | 29.0 / 40.1 | 31.1 / 48.6 | 27.3 / 35.0 | 30.5 / 44.2 | 16.8 | 34 |
+| Both · corner | 30.5 / 39.5 | 22.1 / 35.8 | 30.0 / 36.6 | 21.8 / 31.2 | 12.3 | 7 |
+| Both · orbit | 15.9 / 24.6 | 16.2 / 23.4 | 15.4 / 21.9 | 15.7 / 23.0 | 5.2 | 27 |
+| No Vapor · center | 25.6 / 38.6 | 25.0 / 38.3 | 24.7 / 29.4 | 23.9 / 30.2 | 61.1 | 21 |
+| No Vapor · edge | 20.9 / 25.9 | 21.8 / 34.5 | 20.1 / 25.3 | 20.8 / 27.1 | 13.4 | 0 |
+| No Vapor · corner | 19.0 / 25.4 | 21.4 / 30.2 | 18.3 / 22.3 | 19.9 / 25.3 | 13.6 | 0 |
+| No Vapor · orbit | 13.0 / 25.9 | 13.7 / 25.6 | 12.4 / 15.8 | 13.4 / 18.5 | 5.1 | 13 |
+| No FloodFill · center | 18.3 / 26.6 | 22.6 / 35.7 | 17.9 / 24.7 | 21.0 / 26.6 | 28.2 | 0 |
+| No FloodFill · edge | 11.2 / 18.1 | 13.1 / 22.3 | 10.7 / 16.8 | 12.7 / 19.6 | 10.9 | 0 |
+| No FloodFill · corner | 12.6 / 21.3 | 14.5 / 22.1 | 11.5 / 16.4 | 14.0 / 21.1 | 10.5 | 0 |
+| No FloodFill · orbit | 9.5 / 20.3 | 8.9 / 16.2 | 9.2 / 12.6 | 8.5 / 13.8 | 4.0 | 13 |
+| No Voxy draw · center | 17.8 / 30.9 | 16.1 / 27.0 | 16.5 / 21.3 | 15.2 / 21.8 | 72.7 | 191 |
+| No Voxy draw · edge | 13.6 / 24.4 | 13.8 / 26.3 | 13.2 / 18.6 | 13.1 / 21.2 | 45.8 | 0 |
+| No Voxy draw · corner | 13.1 / 24.8 | 13.0 / 20.7 | 12.2 / 16.8 | 12.2 / 16.7 | 40.7 | 0 |
+| No Voxy draw · orbit | 9.2 / 13.9 | 8.7 / 19.6 | 8.1 / 11.1 | 7.8 / 12.7 | 9.0 | 13 |
+
+### Warm launch
+
+| Scene | Frame still | Frame moving | CPU still | CPU moving | Server mean tick (ms) | Chunks received |
+|---|---:|---:|---:|---:|---:|---:|
+| ordinary | 20.2 / 37.8 | 20.8 / 30.4 | 20.0 / 28.9 | 20.2 / 27.6 | 8.1 | 0 |
+| Both · center | 38.1 / 51.3 | 47.4 / 67.9 | 33.8 / 46.9 | 44.5 / 61.3 | 82.9 | 26 |
+| Both · edge | 41.8 / 54.8 | 29.0 / 39.3 | 40.9 / 46.9 | 27.8 / 35.1 | 31.3 | 11 |
+| Both · corner | 24.0 / 101.9 | 24.8 / 37.2 | 22.4 / 95.3 | 23.1 / 31.5 | 38.6 | 38 |
+| Both · orbit | 18.8 / 31.0 | 19.0 / 31.1 | 15.5 / 21.4 | 16.2 / 23.8 | 37.2 | 60 |
+| No Vapor · center | 25.0 / 36.8 | 26.0 / 39.5 | 24.1 / 29.6 | 24.8 / 31.0 | 51.2 | 6 |
+| No Vapor · edge | 21.6 / 31.6 | 23.4 / 33.4 | 20.8 / 25.6 | 21.8 / 27.4 | 15.7 | 0 |
+| No Vapor · corner | 20.0 / 32.0 | 20.8 / 33.7 | 19.4 / 24.9 | 19.8 / 25.4 | 16.0 | 0 |
+| No Vapor · orbit | 13.8 / 24.4 | 15.4 / 25.7 | 13.0 / 16.5 | 13.9 / 18.3 | 6.1 | 13 |
+| No FloodFill · center | 20.8 / 33.1 | 22.5 / 37.4 | 19.6 / 24.1 | 20.6 / 27.1 | 85.7 | 342 |
+| No FloodFill · edge | 18.7 / 32.3 | 18.5 / 32.4 | 16.9 / 23.8 | 17.8 / 25.2 | 30.0 | 0 |
+| No FloodFill · corner | 12.6 / 21.2 | 14.1 / 23.8 | 11.4 / 16.7 | 13.2 / 22.5 | 35.4 | 0 |
+| No FloodFill · orbit | 12.4 / 23.4 | 12.6 / 23.7 | 10.9 / 15.4 | 11.2 / 16.0 | 11.4 | 13 |
+| No Voxy draw · center | 10.4 / 22.7 | 20.0 / 30.0 | 7.3 / 11.5 | 16.7 / 22.0 | 78.0 | 311 |
+| No Voxy draw · edge | 14.8 / 25.4 | 16.4 / 27.7 | 13.0 / 19.4 | 13.8 / 19.9 | 84.2 | 35 |
+| No Voxy draw · corner | 14.2 / 26.0 | 14.3 / 25.6 | 13.2 / 18.0 | 13.1 / 19.4 | 102.4 | 0 |
+| No Voxy draw · orbit | 9.3 / 21.4 | 10.3 / 21.0 | 8.3 / 11.9 | 8.4 / 12.6 | 22.0 | 43 |
+
+Server values are Forge’s overall mean tick time reported after each pair of windows. Chunk counts span both windows and the short gap between them. The render-thread metric is Java thread CPU time. GLA returned zero for LPV GPU timer queries. A separate Metal trace of the ocean survey is described in the [render verification](AURAM_RENDER_VERIFICATION.md).
+
+## Field allocation and queues
+
+The probe queried the light volume’s two light textures, occupancy and palette, the published Vapor texture and the allocated buffers used by Vapor compute. Values below are the observed ranges in bytes over both runs. Queue entries are endpoint samples and can miss bursts between samples.
+
+| Setting | LPV textures | Vapor texture | Vapor compute buffers | Voxy ingest tasks | Pending Vapor inputs |
+|---|---:|---:|---:|---:|---:|
+| Ordinary | 168,312,832 | 70,304,000 | 0 | 0 | 0 |
+| Both | 168,312,832 | 70,304,000 | 15,851,248–18,603,760 | 0 | 0–1 |
+| No Vapor | 168,312,832 | 70,304,000 | 0 | 0 | 0 |
+| No FloodFill | 0 | 70,304,000 | 13,246,192–15,851,248 | 0 | 0–2 |
+| No Voxy draw | 168,312,832 | 70,304,000 | 15,851,248 | 0–587 | 0–1 |
+
+All 68 frame windows and the endpoint reads reported GL error zero. The memory totals cover the named resources. Terrain meshes, Voxy cache storage, shader attachments and driver allocation overhead fall outside those totals. Raw logs and frame profiles are in `ocean-cost-cold` and `ocean-cost-warm` under the replay cache. Both used the saved-height orbital build and matched companion jars listed in the [orbital replay](AURAM_RENDER_VERIFICATION.md#orbital-surface-from-the-surveyed-save).

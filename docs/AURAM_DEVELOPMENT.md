@@ -11,6 +11,8 @@ The reference fixture is an opt-in seven-chunk flat planet. The table identifies
 
 Cubism sends immutable storage-to-cube transforms for the active client level through Forge IMC. A machine keeps its storage position in AuramCore's registry. Vapor converts the final selected source to cube cells, and both Vapor and Voxy read obstacles from the owning strip. The shader transforms each view ray once; it keeps the view-relative sample for the LPV lookup. A new draw pass or emitter must respect those frame boundaries.
 
+The [M4 Max performance report](AURAM_PLANET_PERFORMANCE.md) records frame times, server ticks, chunk traffic and field allocations along the surveyed ocean route.
+
 ## Builds used on the generated ocean route
 
 The hidden full-pack replay `combined-ocean-route` used seed `84756342`. These are the SHA-256 digests of the four installed development jars. Use the build commands below from the corresponding code revisions.
