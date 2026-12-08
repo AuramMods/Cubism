@@ -384,3 +384,9 @@ In `settled-multiplayer`, two hidden clients joined a focused Forge 47.4.10 dedi
 The traveler disconnected on the planet and rejoined before the server stopped. The initial authoritative Vapor packet included the furnace. The server inventory then contained ten iron ingots. After death, the traveler respawned at their ordinary Overworld spawnpoint with an empty source list and no planet layout or surface. The observer remained in their ordinary field session. The server saved and stopped, then a new process opened the same save. The traveler joined at home again with empty sources, ordinary geometry and GL error zero.
 
 These connections used a loopback relay with a one-second delay on the first server reply. Earlier direct and relayed attempts intermittently timed out during Forge login. This run exercises successful game-session transitions. It does not establish login reliability or measure frame/tick performance.
+
+## Full-pack particle engine startup
+
+The `assembled-station-route` instance failed before joining a world. Cubism's required redirect found zero calls to vanilla's frustum visibility method in Forge's particle draw loop. Auram's AsyncParticles 2.4.0-beta.3 replaces that loop and calls its own frustum utility. Both implementations obtain the particle's bounding box at the visibility test. Cubism now transforms that box at its point of use and lets each renderer run its own culling method.
+
+With the same mod set and the pack’s synchronous particle rendering and AABB culling settings, `station-bounds-route` opened the Overworld, entered the planet, switched to native rendering and back to Bliss, and returned home. The final Overworld snapshot recorded GL error zero. This replay verified startup and renderer switching. The first train fixture entered assembly mode but produced no carriage.

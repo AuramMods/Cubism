@@ -19,13 +19,14 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(ParticleEngine.class)
 public abstract class ParticleBoundsMixin {
     @Redirect(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;)V",
-        remap = false, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/culling/Frustum;isVisible(Lnet/minecraft/world/phys/AABB;)Z", remap = true))
-    private boolean cubism$visible(Frustum frustum, AABB box, PoseStack pose, MultiBufferSource.BufferSource buffer,
+        remap = false, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/Particle;getBoundingBox()Lnet/minecraft/world/phys/AABB;", remap = true))
+    private AABB cubism$bounds(Particle particle, PoseStack pose, MultiBufferSource.BufferSource buffer,
                                    LightTexture light, Camera camera, float partial, Frustum original) {
+        var box = particle.getBoundingBox();
         var eye = camera.getPosition();
         var view = StorageView.between(camera.getEntity().level(), Mth.floor((box.minX + box.maxX) * .5),
             Mth.floor((box.minZ + box.maxZ) * .5), eye.x, eye.z);
-        return frustum.isVisible(view == null ? box : view.bounds(box));
+        return view == null ? box : view.bounds(box);
     }
 
     @Redirect(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;)V",
