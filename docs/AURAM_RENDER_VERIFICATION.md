@@ -588,3 +588,17 @@ In `corner-furnace-lit`, a burning furnace on EAST and a verdant froglight on SO
 | Burning, chamber opened | 188,172,12 | 194,178,9 | 133,117,11 | 177,159,4 | 0,0,0 |
 
 The server recorded six smelted ingots on flat terrain and nine on the planet. With the lamp present, GPU readback found 88 occupied smoke cells on flat terrain and 67 on the planet. All 67 planet cells lay on EAST, rising away from its surface. The sealed cell had zero density, including after the chamber opened. The opening therefore establishes light transmission only. The final Overworld snapshot reported GL error zero.
+
+### Smoke at the three-face apex
+
+In `corner-apex-scatter`, a real furnace at cube cell (62,62,62) supplied smoke below a sealed air cell at (62,65,62). The verdant froglight occupied (62,62,65) on SOUTH. The flat control used the same arrangement translated up by 128 blocks. Both furnaces produced nine iron ingots. In both dimensions the diagnostic isolated the production Vapor march’s block-lit scattering, then passed it through the normal display pipeline.
+
+| Field readback | Flat control | Folded planet |
+|---|---:|---:|
+| Idle density sum | 0 | 0 |
+| Burning with lamp, current-density sum | 428 | 380 |
+| Burning with lamp, occupied cells | 61 | 45 |
+| Sealed chamber density byte | 0 | 0 |
+| Chamber density after opening the bottom wall | 249 | 249 |
+
+The planet field used a 260³ texture at origin (-76,-64,-78). With the lamp present, UP contained 43 occupied cells totaling 376 density bytes. EAST and SOUTH each contained one cell with density 2. This records a narrow overlap on both neighboring faces. The plume rose predominantly along the source face. Removing the lamp preserved the same cell counts and summed densities on all three faces. The isolated smoke’s mean display RGB in a fixed 500×400 crop changed from (3.95,4.85,2.88) with the lamp to (4.23,4.16,2.38) after removal. Flat control values were (4.09,5.17,3.04) and (4.41,4.29,2.41). The final Overworld frame used AuramBliss and reported GL error zero.
