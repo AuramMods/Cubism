@@ -2,11 +2,11 @@
 
 ## Current development build
 
-Cubism `1620e03` includes the Citadel sky-time fix and the vanilla container fallback for hoppers. A dedicated-server hopper transferred one diamond into a chest minecart across the UP/EAST fold. The existing-planet distribution rehearsal passed on a disposable full pack. The sections below document earlier builds by replay name so their measurements can be reproduced.
+Cubism `2c87720` adds atmosphere-dependent rain and thunder and folds precipitation onto neighboring terrain faces. The full-pack client exercised the new draw on native rendering and AuramBliss. The preceding build `1620e03` includes the Citadel sky-time fix and the vanilla container fallback for hoppers. A dedicated-server hopper transferred one diamond into a chest minecart across the UP/EAST fold. The existing-planet distribution rehearsal for `1620e03` passed on a disposable full pack. The sections below document earlier builds by replay name so their measurements can be reproduced.
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `1620e03` | `94e49ec3d3a2ef537e758282bb39b22839292ad9899abd30a858ac3cf3abde9b` |
+| Cubism, Forge 1.20.1 | `2c87720` | `c3812acc019504fa8bff68d7912744f77db326d3a82c48673bc11fdf5dac3ea7` |
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
 | Neo-Voxy, Forge client edition | `93551205` | `925d3958ce7f3fcf24e42735fb34909521eae25e1f133eaafc3f7f6988c33202` |
 | Lighting companion | Auram `0123ba85` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
@@ -21,7 +21,7 @@ git archive 569aced7 minecraft/shaderpacks/AuramBliss | tar -x -C "$development_
 
 Keep the candidate Core filename `AuramCore-1.0.314.jar` in the instance. Mods Optimizer selected the shipped jar during earlier runs when the candidate was given another name. Use the build commands below for the four jars. Copy the selected datapack directory into the disposable save's `datapacks` directory before opening it. The flat fixture uses `/cubism enter auram:planet` and the noise fixture uses `/cubism enter auram:noise_folded`. Use `/cubism return` for the saved departure point.
 
-The assembled overlay is [Auram-Planet-Forge-1.20.1-1620e03-569aced7.zip](../build/distributions/Auram-Planet-Forge-1.20.1-1620e03-569aced7.zip), SHA-256 `d699ccb4bda424b185cf9dea3dc0c2a8e5b819c3bd43ab06c13246cc95939059`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 964 listed files passed the archive's checksum verification.
+The assembled overlay is [Auram-Planet-Forge-1.20.1-2c87720-569aced7.zip](../build/distributions/Auram-Planet-Forge-1.20.1-2c87720-569aced7.zip), SHA-256 `f62ece3a62ca432b37f1ee58ae7d1e95da833f364f34b6de617f6c78ccdcabe5`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 964 listed files passed the archive's checksum verification.
 
 In the dedicated container replay the same-face hopper and the UP hopper both deposited one diamond in their target chest minecarts. At the fold the hopper was at (64, 72, 0), while the EAST cart was at (577.5, 72, 0.5). The previous jar transferred only the same-face diamond. With the new jar the composter accepted input from the top and rejected the rotated side. A furnace accepted fuel through its side and rejected ore through its output face. The replays renewed the force-load tickets on the copied world before ticking the hoppers.
 
@@ -252,6 +252,6 @@ A second full-pack process loaded the restored save, entered the planet and retu
 
 ## Rollback from the packaged development kits
 
-The `1620e03-569aced7` archive listed above was extracted into an existing planet instance. After the upgrade ran, its archived installation matched all 961 deployed files from the zip byte for byte, including all four jars, both datapacks and 953 shader files. The server placed a barrel at (0, 104, 0) and confirmed its 37 diamonds. The player used the saved return point before the save was flushed. Restoring the original copies matched every hash in the 7,577-file backup, including 107 Voxy paths. A fresh full-pack process entered the planet, confirmed air at the former barrel position and returned to the ordinary Overworld with AuramBliss active and GL error zero. See `kit-container-planet`.
+The earlier `1620e03-569aced7` archive was extracted into an existing planet instance. After the upgrade ran, its archived installation matched all 961 deployed files from the zip byte for byte, including all four jars, both datapacks and 953 shader files. The server placed a barrel at (0, 104, 0) and confirmed its 37 diamonds. The player used the saved return point before the save was flushed. Restoring the original copies matched every hash in the 7,577-file backup, including 107 Voxy paths. A fresh full-pack process entered the planet, confirmed air at the former barrel position and returned to the ordinary Overworld with AuramBliss active and GL error zero. See `kit-container-planet`.
 
 The earlier `f64e480-0bbba27a` archive completed the same upgrade on a copy of an ordinary save. Its restored manifest matched all 7,419 original files, including 90 Voxy paths. The reopened server confirmed the player was in the Overworld. All 961 deployed files also matched that archive after the upgrade ran. See `kit-citadel-ordinary`.

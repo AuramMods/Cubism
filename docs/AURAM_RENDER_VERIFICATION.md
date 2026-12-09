@@ -575,6 +575,8 @@ In the focused Forge client, the unmodified precipitation draw at the UP/EAST/SO
 
 The replay forced client rain. The measurements cover submitted geometry, not the frequency of storms under Auram’s weather rules. Ordinary levels and face interiors use the vanilla billboard path, including its original degenerate camera-center quad.
 
+In `rain-pack-finite`, the full pack with the selected instance settings used GL 4.6 Metal, bound Voxy’s Iris pipeline and returned home with AuramBliss and GL error zero. Native rendering submitted 17 UP and 168 EAST quads at the edge. Native and Bliss each submitted 9 UP, 88 EAST and 80 SOUTH quads at the corner. The server then changed 392 biome entries per face to snowy plains. The next Bliss draw retained that three-face coverage. All measured edge and corner directions were finite. The probe sampled geometry without identifying the bound precipitation texture.
+
 ### Three-face furnace, colored light and sealed cell
 
 In `corner-furnace-lit`, a burning furnace on EAST and a verdant froglight on SOUTH illuminated air on all three faces. Five screen strips sampled the production LPV after propagation and encoded each channel as RGB/(1+RGB), displayed on a 0–255 scale. The same block arrangement on flat terrain, translated up 128 blocks, produced exactly the same samples in all five stages.
