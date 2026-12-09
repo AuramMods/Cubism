@@ -50,7 +50,7 @@ public final class PlanetCrossing {
         if (from == Face.SPACE) {
             Vec3 stored = layout.toStorage(owner, center);
             if (stored.y > 312 || layout.region(Mth.floor(stored.x), Mth.floor(stored.z)) != owner) return null;
-        } else if (altitude > layout.radius() + 256 + 24) {
+        } else if (altitude > layout.atmosphereTop() + 24) {
             to = Face.SPACE;
         } else if (from == owner || altitude - from.unrotate(center).y <= 1) {
             return null;

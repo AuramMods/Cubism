@@ -26,8 +26,12 @@ public record PlanetLayout(int diameterChunks) {
         return SURFACE_Y - radius();
     }
 
+    public int atmosphereTop() {
+        return radius() + 256;
+    }
+
     public int spacing() {
-        return ((radius() + 256) / 16 + 1) * 32;
+        return (atmosphereTop() / 16 + 1) * 32;
     }
 
     public enum Face {

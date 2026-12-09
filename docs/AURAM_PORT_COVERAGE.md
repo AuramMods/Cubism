@@ -56,7 +56,7 @@ Client presentation, controls and world lifecycle. Forge currently supplies grav
 | [sky.CloudRendererMixin](../src/client/java/dev/cubism/client/mixin/sky/CloudRendererMixin.java) | CloudRenderer | `render(Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)V`, `renderOit` | Open |
 | [sky.FogRendererMixin](../src/client/java/dev/cubism/client/mixin/sky/FogRendererMixin.java) | FogRenderer | `computeFogColor`, `setupFog` | Partial · Forge samples local solar time and points the vanilla sunrise tint toward the physical sun. Orbital fog range remains open. |
 | [sky.GameRendererLightmapMixin](../src/client/java/dev/cubism/client/mixin/sky/GameRendererLightmapMixin.java) | GameRenderer | `lightmap`, `levelLightmap` | Open |
-| [sky.LevelRainMixin](../src/client/java/dev/cubism/client/mixin/sky/LevelRainMixin.java) | Level | `getRainLevel` | Open |
+| [sky.LevelRainMixin](../src/client/java/dev/cubism/client/mixin/sky/LevelRainMixin.java) | Level | `getRainLevel` | Ported · Client rain fades above the rounded atmosphere. Native and Bliss orbit observations returned zero rain and thunder. |
 | [sky.LightingMixin](../src/client/java/dev/cubism/client/mixin/sky/LightingMixin.java) | Lighting | `setupFor` | Open |
 | [sky.LightmapExtractorMixin](../src/client/java/dev/cubism/client/mixin/sky/LightmapExtractorMixin.java) | LightmapRenderStateExtractor | `extract` | Replaced for daylight by ClientLevel.getSkyDarken(float), called by the 1.20.1 light texture. The native replay measured the face-dependent input. |
 | [sky.LightmapMixin](../src/client/java/dev/cubism/client/mixin/sky/LightmapMixin.java) | Lightmap | `render` | Open |

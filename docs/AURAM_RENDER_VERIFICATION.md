@@ -562,3 +562,9 @@ The hidden full-pack replay `cached-smoke-rgb` used the selected settings from t
 RGB is the mean of the central 25×25 pixels at 1280×720. The first two measurements had equal total smoke density. Removing the cached lamp reduced all three color channels; replacing it raised all three. The field continued to evolve between observations. The images show the central 64×64 pixels, enlarged threefold, in the same order as the table.
 
 ![Voxy-only furnace smoke with the lamp present, removed and replaced](auram-cached-plume.png)
+
+### Rain and thunder above the atmosphere
+
+The native client retained a full storm in space before the change. In `orbital-rain-control` and `orbital-rain-faded` the fixture supplied rain 1 and thunder 0.8 directly to the client at each camera position. The corrected build returned 1 and 0.8 over both face centers and at EAST storage eye height 319.62. At 329.62 the readings fell to 0.5821 and 0.4657. At 340.62 and in space both were zero. The space result was the same with AuramBliss enabled. Re-entry and the ordinary Overworld restored 1 and 0.8. The final Overworld snapshot reported GL error zero.
+
+The fade uses the rounded surface distance in cube coordinates and spans the 20 blocks above the atmosphere. This measures the client weather inputs used by the vanilla renderer. AuramCore's local precipitation window is separately configured by dimension. The fixture did not change its precipitation allowlist.

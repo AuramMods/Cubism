@@ -6,6 +6,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public final class PlanetTime {
+    public static final int EDGE_BLEND = 32;
     private static final double INV_SQRT_2 = 1 / Math.sqrt(2);
     private static final double INV_SQRT_6 = 1 / Math.sqrt(6);
 
@@ -30,7 +31,7 @@ public final class PlanetTime {
 
     public static Vec3 surfaceNormal(PlanetLayout layout, PlanetLayout.Face face, Vec3 position) {
         var p = layout.toCube(face, position);
-        double inner = layout.radius() - 32;
+        double inner = layout.radius() - EDGE_BLEND;
         var normal = new Vec3(beyond(p.x, inner), beyond(p.y, inner), beyond(p.z, inner));
         return normal.lengthSqr() == 0 ? face.rotate(new Vec3(0, 1, 0)) : normal;
     }

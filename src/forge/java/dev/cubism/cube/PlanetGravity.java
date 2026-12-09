@@ -15,7 +15,7 @@ public final class PlanetGravity {
         if (face == null) return DOWN;
         Vec3 cube = layout.toCube(face, storage);
         double max = Math.max(Math.abs(cube.x), Math.max(Math.abs(cube.y), Math.abs(cube.z)));
-        double top = layout.radius() + 256;
+        double top = layout.atmosphereTop();
         double core = levelCore(Math.abs(cube.x), Math.abs(cube.y), Math.abs(cube.z), TURN_RADIUS);
         Vec3 normal = new Vec3(inward(cube.x, core), inward(cube.y, core), inward(cube.z, core)).normalize();
         if (max <= top) return face.unrotate(normal);
