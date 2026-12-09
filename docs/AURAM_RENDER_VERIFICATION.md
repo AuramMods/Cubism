@@ -617,6 +617,8 @@ A separate composite readout in the same replay compared the production block-li
 
 In the dedicated Forge replay `touch-control`, a fake player ran the normal player AI step and picked up three nearby emeralds. Five emeralds and an experience orb just across UP/EAST stayed in the world. In `touch-candidate` the same step picked up all eight emeralds and removed the orb. Seven emeralds farther away on EAST stayed in place. The ordinary Overworld gave the same result under both builds: three nearby emeralds collected, with both distant stacks and the orb left in the world. This fixture exercises the server contact query and vanilla pickup callbacks.
 
+The hidden clients in `pickup-draw-control` and `pickup-draw-candidate` rendered a controlled pickup at three ages with the player on UP. With the item one physical block away on EAST, the original draw offsets along camera X were 498.3611, 384.4500 and 156.6278 blocks. With the fix, the offsets were 0.9722, 0.7500 and 0.3056. All three XYZ positions matched the same-face item under Bliss and the cross-face item with shaders disabled. Ordinary draws matched before and after planet travel. Both clients returned to the Overworld with AuramBliss and GL error zero. These samples measure the center passed to the item renderer.
+
 ### Voxy occupancy between terrain uploads
 
 At the first raster transport draw in `transport-bind-sample`, the OpenGL program’s Voxy occupancy sampler on unit 5 had texture ID 0 and width 0. RF and fluid lighting each had a 64-wide texture. The first terrain upload later supplied a 256-wide occupancy texture. The driver emitted its unsigned 3D sampler warning inside the raster propagation draw.

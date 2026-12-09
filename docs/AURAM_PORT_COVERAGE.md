@@ -43,7 +43,7 @@ Client presentation, controls and world lifecycle. Forge currently supplies grav
 | [render.LevelExtractorAccessor](../src/client/java/dev/cubism/client/mixin/render/LevelExtractorAccessor.java) | LevelExtractor | `setSectionDirty` | Open |
 | [render.LevelExtractorMixin](../src/client/java/dev/cubism/client/mixin/render/LevelExtractorMixin.java) | LevelExtractor | `blockChanged`, `setBlocksDirty`, `setSectionDirty(IIIZ)V`, `extract`, `extractVisibleBlockEntities`, `isEntityVisible`, `extractVisibleEntities`, `extractBlockDestroyAnimation` | Open |
 | [render.LevelRendererMixin](../src/client/java/dev/cubism/client/mixin/render/LevelRendererMixin.java) | LevelRenderer | `render`, `executeSolid`, `executeClassicTransparency`, `executeOit`, `resetLevelRenderData`, `submitBlockOutline`, `submitBlockDestroyAnimation`, `submitBlockEntities`, `submitEntities`, `prepareTranslucents`, `endFrame`, `close` | Open |
-| [render.ItemPickupParticleMixin](../src/client/java/dev/cubism/client/mixin/render/ItemPickupParticleMixin.java) | ItemPickupParticle | `<init>` | Open |
+| [render.ItemPickupParticleMixin](../src/client/java/dev/cubism/client/mixin/render/ItemPickupParticleMixin.java) | ItemPickupParticle | `<init>` | Replaced · PickupParticleMixin folds the interpolated draw on 1.20.1. |
 | [render.ParticleEngineMixin](../src/client/java/dev/cubism/client/mixin/render/ParticleEngineMixin.java) | ParticleEngine | `tick`, `add` | Open |
 | [render.ParticleGroupAccessor](../src/client/java/dev/cubism/client/mixin/render/ParticleGroupAccessor.java) | ParticleGroup | `particles` | Open |
 | [render.ParticleMixin](../src/client/java/dev/cubism/client/mixin/render/ParticleMixin.java) | Particle | `move` | Open |
