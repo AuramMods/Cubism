@@ -117,3 +117,7 @@ The repeat used the same benchmark build and camera path as the table above. The
 |---|---|---|---|---|---|---|---:|
 | Cold | 23.84 / 55.85 | 43.09 / 101.59 | 20.58 / 44.53 | 39.29 / 101.01 | 49.67 / 203.22 (31) | 31.88 / 148.58 (85) | 27 |
 | Warm | 30.71 / 44.41 | 39.18 / 51.68 | 28.38 / 35.42 | 35.09 / 41.70 | 11.65 / 149.28 (74) | 33.98 / 157.02 (58) | 70 |
+
+### Repeat at the cold edge
+
+On the four-block edge path, frame median / p95 rose from 34.14 / 91.39 ms while stationary to 49.29 / 140.37 ms while moving. Render-thread CPU rose from 31.65 / 86.82 to 48.12 / 135.72 ms. The 47 stationary server ticks measured 63.07 / 169.08 ms and the 65 moving ticks measured 55.57 / 230.63 ms. The client received 62 chunk packets between reads. Both endpoints reported active LOD, LPV and Vapor, zero queued ingest and Vapor work, and GL error zero. The client allocated 18,079,472 bytes of Vapor buffers by the second read. These are measurements of the benchmark build on a shared development machine.
