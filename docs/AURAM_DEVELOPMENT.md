@@ -21,6 +21,10 @@ git archive 569aced7 minecraft/shaderpacks/AuramBliss | tar -x -C "$development_
 
 Keep the candidate Core filename `AuramCore-1.0.314.jar` in the instance. Mods Optimizer selected the shipped jar during earlier runs when the candidate was given another name. Use the build commands below for the four jars. Copy the selected datapack directory into the disposable save's `datapacks` directory before opening it. The flat fixture uses `/cubism enter auram:planet` and the noise fixture uses `/cubism enter auram:noise_folded`. Use `/cubism return` for the saved departure point.
 
+The assembled overlay is [Auram-Planet-Forge-1.20.1-1620e03-569aced7.zip](../build/distributions/Auram-Planet-Forge-1.20.1-1620e03-569aced7.zip), SHA-256 `d699ccb4bda424b185cf9dea3dc0c2a8e5b819c3bd43ab06c13246cc95939059`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 964 listed files passed the archive's checksum verification.
+
+In the dedicated container replay the same-face hopper and the UP hopper both deposited one diamond in their target chest minecarts. At the fold the hopper was at (64, 72, 0), while the EAST cart was at (577.5, 72, 0.5). The previous jar transferred only the same-face diamond. With the new jar the composter accepted input from the top and rejected the rotated side. A furnace accepted fuel through its side and rejected ore through its output face. The replays renewed the force-load tickets on the copied world before ticking the hoppers.
+
 ## Original flat fixture
 
 The reference fixture is an opt-in seven-chunk flat planet. The table identifies the source set for its original dedicated-server and GLA replays. The noise generator and Malum builds are listed below. Each companion repo uses a local development branch.
