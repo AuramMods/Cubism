@@ -99,9 +99,12 @@ These clients copied the pack’s selected settings. Each launch used three near
 | edge | warm | 28.23 / 43.86 | 31.81 / 60.38 | 26.32 / 35.37 | 30.68 / 55.21 | 55.92 / 154.76 (39) | 33.99 / 155.61 (43) | 11 |
 | corner | cold | 22.29 / 39.38 | 25.49 / 40.63 | 20.93 / 29.02 | 24.91 / 32.87 | 23.56 / 171.41 (40) | 11.62 / 124.79 (48) | 78 |
 | corner | warm | 32.67 / 52.03 | 33.19 / 50.84 | 31.07 / 45.13 | 31.25 / 39.41 | 31.37 / 126.46 (51) | 81.41 / 164.12 (32) | 71 |
+| orbit | cold | 21.76 / 93.04 | 18.61 / 104.77 | 19.82 / 91.17 | 18.16 / 104.49 | 10.13 / 41.55 (67) | 7.43 / 11.58 (75) | 9 |
 
 The two flat launches finished their measured windows before the comparator server started. Dedicated gameplay QA overlapped the cold and warm center and edge windows. Those numbers include that host load. The flat endpoints reported zero Voxy ingest and queued Vapor work. At cold center the start and end probes reported zero Voxy ingest and 1 then 0 queued Vapor updates. Both flat runs and both center runs reported GL error zero. Full frame and CPU samples, server tick arrays, and allocation counts are in the corresponding `selected-cost-<scene>-<cache>` replay directories.
 
 At the warm edge the client received eleven chunk packets between endpoint reads. Voxy reported zero ingest backlog and Vapor reported zero pending updates at both endpoints. Vapor buffer allocation grew from zero to 15,851,248 bytes. The LPV allocation stayed at 168,312,832 bytes and the Vapor texture at 70,304,000 bytes. Both endpoints reported GL error zero.
 
 At the corner, the cold run received 78 chunk packets and the warm run received 71. The cold windows overlapped the dedicated sculk replay. On the warm moving path, 32 measured ticks had a median of 81.41 ms, above the 50 ms available per tick at 20 TPS. The warm endpoints reported zero pending Vapor updates, zero Voxy ingest backlog and GL error zero.
+
+At cold orbit the camera moved four blocks along X. Both endpoints reported active LOD, LPV and Vapor, zero Voxy ingest backlog and zero queued Vapor updates. The LPV and Vapor textures occupied 168,312,832 and 70,304,000 bytes respectively, with no Vapor buffer allocation. Both reads reported GL error zero. A dedicated Create train rehearsal overlapped the stationary sample and was saving or shutting down around the start of the moving sample.
