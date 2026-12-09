@@ -740,3 +740,18 @@ On the dedicated server in `orb-pull-tick-control`, the nearest-player query fou
 In `train-junction-west-final`, the hidden AuramBliss client rendered Voxy `24bcc048` outside the carriage's entity tracking range. The same distant mesh traveled from SOUTH (2507.5, 83, 0.5) to WEST (1920.5, 83, 50). The server accepted 140 control ticks and confirmed arrival on WEST. During the moving interval Voxy drew the body 566 times and bogeys 1,132 times. The position probe recorded zero samples in the empty strip gap.
 
 The body draw probe expressed 2,727 successive orientations in the same cube frame. Fifteen samples interpolated between poses from different faces, with interpolation factors from 0.040 to 1.145. The shortest quaternion angle between the last SOUTH draw and the first WEST draw was 0.772°. The largest angle between any consecutive measured draws was 5.963°. The orientation probe sampled the body only. A final Overworld read reported AuramBliss on the hidden window and GL error zero.
+
+### Screen-space water reflections across UP/EAST
+
+The client looked over a pool toward a red concrete wall, crossed from UP to EAST and returned twice on GLA 4.6 Metal. Bliss traces each reflected ray against the current depth buffer and samples its color from the previous frame. The old water shader subtracted camera positions in different storage strips. In all four crossing frames it placed every measured reflected hit outside the previous image.
+
+The diagnostic in `water-history-mask` evaluated both projections for the same water fragments. An independent calculation transformed the absolute hit using the saved seven-chunk layout. From UP to EAST, an absolute point (x,y,z) maps to (649−y,8+x,z). The reverse is (y−8,649−x,z). A match required less than a quarter-pixel of UV error and less than 0.01 blocks of view-depth error.
+
+| Crossing frame | Water ray hits | Old projection matched reference | New projection matched reference | New projection accepted history |
+|---|---:|---:|---:|---:|
+| First UP to EAST | 14,288 | 0 | 14,288 | 14,288 |
+| First EAST to UP | 41,884 | 0 | 41,884 | 40,500 |
+| Second UP to EAST | 14,046 | 0 | 14,046 | 14,046 |
+| Second EAST to UP | 41,626 | 0 | 41,626 | 40,586 |
+
+The production pack revision is `e4e5d4e8`. With the optional LabPBR material and screen-space reflection settings enabled in `water-history-materials`, the linked material pass received camera deltas (4.12, −2.12, 0) and (−4.12, 2.12, 0). The client reloaded Bliss and returned to the Overworld with GL error zero. All 954 shader files loaded by that client match the distribution. The per-fragment results cover regular water. Voxy water in this shader uses sky and direct-light reflections. The LabPBR replay measured the linked pass inputs only. Both focused clients logged a Forge config cast exception while unloading server configs during runner shutdown, after the final Overworld read.
