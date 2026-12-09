@@ -664,3 +664,7 @@ In `powered-rail-types`, replacing the first EAST powered rail with an activator
 An upright torch on EAST at (576, 73, 0) stood on a stone block stored on UP at (64, 72, 0). Removing the stone broke the same-face control torch, but the EAST torch stayed in place in `torch-before-shape`. Both torches broke in `torch-after-shape`. The server queued the shape update at the torch’s position with the supporting side in the torch’s frame.
 
 In `observer-candidate`, an UP observer detected stone placement and removal on EAST. A dropper sent one emerald, then a second, to its barrel. The same-face observer produced the same counts. This scene also passed on the preceding build. The comparator and piston regression scenes retained their item-frame readings, sticky push/pull behavior and both protected stairs.
+
+### Rail shape at the UP/EAST joint
+
+Placing two ordinary rails and then adding a south branch produced the expected straight and curved shapes at the face center. At the edge, both checks failed in `rail-joins-control` and passed in `rail-joins-candidate`. The same jar powered nine rails from either end, reset after removing the supply and stopped the signal at an activator rail in both fixtures. An empty cart on the powered track reached EAST from UP. In reverse it stopped at EAST storage X=575.754 before reaching the UP checkpoint.
