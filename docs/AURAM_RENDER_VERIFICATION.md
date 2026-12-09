@@ -624,3 +624,9 @@ The hidden clients in `pickup-draw-control` and `pickup-draw-candidate` rendered
 At the first raster transport draw in `transport-bind-sample`, the OpenGL program’s Voxy occupancy sampler on unit 5 had texture ID 0 and width 0. RF and fluid lighting each had a 64-wide texture. The first terrain upload later supplied a 256-wide occupancy texture. The driver emitted its unsigned 3D sampler warning inside the raster propagation draw.
 
 Neo-Voxy `a253b334` supplies a complete one-cell integer texture with zero occupied bounds during that interval. The `transport-published` replay observed texture 96 at width 1, then a 256-wide terrain texture, and repeated the transition on entering the planet and returning home. The final Overworld snapshot reported GL error zero with AuramBliss active. The unsigned 3D warning was absent. The driver still emitted a float 2D sampler warning from an Oculus fullscreen composite draw, also observed with the preceding build. Neo-Voxy’s Forge tests and distributable jar build passed.
+
+### Comparator inventory and frame inputs
+
+On dedicated Forge 47.4.10, a comparator at UP (64, 72, 0) watched a barrel on EAST (576, 73, 0). In `comparator-inventory-control`, inserting 64 emeralds raised the face-center control from 0 to 1, while the edge comparator stayed at 0. In `comparator-inventory-candidate` both rose to 1 after insertion and fell to 0 after removal, without touching the comparator. The log records the barrel contents and the comparator block entity’s output after 80 server ticks.
+
+In `comparator-frame-tick`, both comparators also read 1 through one stone block. Replacing the barrel with a fixed item frame containing an emerald at rotation 4, then updating the comparator’s neighboring block, produced signal 5 on both faces. The center frame faced east and the EAST frame faced local up. The neighbor update exercises the frame lookup. This scene does not measure a player rotating the frame.

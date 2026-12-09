@@ -6,13 +6,17 @@ import dev.cubism.network.PlanetLayouts;
 import dev.cubism.seam.SeamStates;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Level.class)
@@ -24,6 +28,35 @@ public abstract class LevelSeamMixin {
         if (from == null || from == Face.SPACE) return null;
         BlockPos owner = layout.ownerStorage(from, pos);
         return owner.equals(pos) ? null : owner;
+    }
+
+    @Inject(method = "updateNeighbourForOutputSignal", at = @At("HEAD"), cancellable = true)
+    private void cubism$notifyAnalogNeighbors(BlockPos pos, Block block, CallbackInfo callback) {
+        Level level = (Level)(Object)this;
+        var layout = PlanetLayouts.of(level);
+        if (layout == null || pos.getY() > layout.firstOwnedY(pos.getX(), pos.getZ()) + 2L) return;
+        var from = layout.region(pos.getX(), pos.getZ());
+        if (from == null || from == Face.SPACE) return;
+
+        // Forge checks the neighbor's local height and schedules its tick at the supplied position.
+        var source = layout.toCube(from, Vec3.atCenterOf(pos));
+        for (Direction direction : Direction.values()) {
+            for (int distance = 1; distance <= 2; distance++) {
+                var target = layout.ownerStorage(from, pos.relative(direction, distance));
+                if (!level.hasChunkAt(target)) break;
+                var face = layout.region(target.getX(), target.getZ());
+                if (face == null || face == Face.SPACE) break;
+                var neighbor = face == from ? pos : BlockPos.containing(layout.toStorage(face, source));
+                var state = level.getBlockState(target);
+                if (distance == 1) {
+                    state.onNeighborChange(level, target, neighbor);
+                    if (!state.isRedstoneConductor(level, target)) break;
+                } else if (state.getWeakChanges(level, target)) {
+                    level.neighborChanged(state, target, block, neighbor, false);
+                }
+            }
+        }
+        callback.cancel();
     }
 
     @Inject(method = "getBlockState", at = @At("HEAD"), cancellable = true)
