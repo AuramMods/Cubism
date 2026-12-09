@@ -123,3 +123,11 @@ The repeat used the same benchmark build and camera path as the table above. The
 On the four-block edge path, frame median / p95 rose from 34.14 / 91.39 ms while stationary to 49.29 / 140.37 ms while moving. Render-thread CPU rose from 31.65 / 86.82 to 48.12 / 135.72 ms. The 47 stationary server ticks measured 63.07 / 169.08 ms and the 65 moving ticks measured 55.57 / 230.63 ms. The client received 62 chunk packets between reads. Both endpoints reported active LOD, LPV and Vapor, zero queued ingest and Vapor work, and GL error zero. The client allocated 18,079,472 bytes of Vapor buffers by the second read. These are measurements of the benchmark build on a shared development machine.
 
 The warm edge repeat received 16 chunk packets. Stationary frame median / p95 was 30.37 / 37.01 ms and moving frame median / p95 was 29.78 / 47.60 ms. Render-thread CPU measured 28.92 / 35.77 and 28.80 / 47.01 ms respectively. The 67 stationary server ticks measured 18.75 / 81.26 ms. The 55 moving ticks measured 34.42 / 132.18 ms. Voxy reported zero ingest backlog at both endpoints. Vapor had one update pending at the second read, with 15,851,248 bytes of buffers allocated. Both endpoints returned GL error zero. The regional-biome dedicated server had finished its reopen before these timed windows.
+
+### Repeat at the three-face corner
+
+The cold repeat used the same benchmark build and four-block path. The dedicated phantom server and probe build finished before the timed windows. The camera moved from (51.5, 71.62, 51.5) to (55.5, 71.62, 51.5). The client received zero additional chunk packets between the two reads. At both endpoints Voxy, LPV and Vapor were active, Voxy and Vapor reported empty queues, and the GL error was zero. The server recorded only 15 ticks in the stationary window.
+
+| Cache | Still frame median / p95 (ms) | Moving frame | Still render CPU | Moving render CPU | Still server tick (count) | Moving server tick (count) |
+|---|---|---|---|---|---|---|
+| Cold | 36.34 / 49.96 | 39.70 / 54.92 | 34.18 / 39.54 | 35.05 / 44.02 | 155.49 / 454.31 (15) | 79.11 / 300.20 (30) |
