@@ -2,6 +2,8 @@
 
 ## Current development build
 
+This build keeps a remote barrel open for its viewer and carries note-block vibrations across UP, EAST and SOUTH with wool occlusion.
+
 This build carries water and lava across a fold in either direction and resumes water after a neighboring chunk reloads.
 
 Cubism `9767aa2` completes a sticky-piston push and pull across UP/EAST and keeps stairs in place when the move would lose their shape.
@@ -10,7 +12,7 @@ Cubism `8637881` includes cross-face item and XP pickup, folded pickup animation
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `98910b0` | `f02a38eec91b1502a2a1b7538e1237e419bbd82ff8c92967be408474253a9982` |
+| Cubism, Forge 1.20.1 | `be1abcd` | `8bd23efe2b5eb93a86bb82c050fb0554d221ac2cfc6a421b7c6485de21398339` |
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
 | Neo-Voxy, Forge client edition | `a253b334` | `b5dd528532aad535c695371c313307451afb3ae2c73aafa43d5a2974f8abd5c1` |
 | Lighting companion | Auram `0123ba85` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
@@ -25,7 +27,7 @@ git archive 569aced7 minecraft/shaderpacks/AuramBliss | tar -x -C "$development_
 
 Keep the candidate Core filename `AuramCore-1.0.314.jar` in the instance. Mods Optimizer selected the shipped jar during earlier runs when the candidate was given another name. Use the build commands below for the four jars. Copy the selected datapack directory into the disposable save's `datapacks` directory before opening it. The flat fixture uses `/cubism enter auram:planet` and the noise fixture uses `/cubism enter auram:noise_folded`. Use `/cubism return` for the saved departure point.
 
-The assembled overlay is [Auram-Planet-Forge-1.20.1-98910b0-a253b334-569aced7.zip](../build/distributions/Auram-Planet-Forge-1.20.1-98910b0-a253b334-569aced7.zip), SHA-256 `c2ae6ce04a3111c55757397e8225fcecec4dfa2223ab1c11b3983254f83800dd`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 964 listed files passed the archive's checksum verification.
+The assembled overlay is [Auram-Planet-Forge-1.20.1-be1abcd-a253b334-569aced7.zip](../build/distributions/Auram-Planet-Forge-1.20.1-be1abcd-a253b334-569aced7.zip), SHA-256 `5fef0b96c980d662001848bceac1b6d9dfbade799559f9a2c3b7bc6a7ba6c056`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 964 listed files passed the archive's checksum verification.
 
 In the dedicated container replay the same-face hopper and the UP hopper both deposited one diamond in their target chest minecarts. At the fold the hopper was at (64, 72, 0), while the EAST cart was at (577.5, 72, 0.5). The previous jar transferred only the same-face diamond. With the new jar the composter accepted input from the top and rejected the rotated side. A furnace accepted fuel through its side and rejected ore through its output face. The replays renewed the force-load tickets on the copied world before ticking the hoppers.
 
