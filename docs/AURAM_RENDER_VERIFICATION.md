@@ -719,3 +719,14 @@ The hidden client observed an EAST-to-UP train from beyond entity tracking range
 | `train-junction-candidate`, Voxy jar `286f4f66` (SHA-256 prefix) | 0 | 618 / 1,236 |
 
 Within each replay the distant mesh kept its snapshot ID through the crossing. Each client returned to the Overworld with GL error zero. These samples cover position for the integrated server's distant snapshot path. They do not measure body rotation or dedicated-server snapshot delivery.
+
+### Phantoms use the night on each player's face
+
+Forge 47.4.10 supplies a phantom spawner to the Overworld. The custom planet had none in `face-phantom-ready-control`. In `face-phantom-ready-candidate` the planet and Overworld each had one, and the ordinary Nether had zero. Two Forge test players stood under open sky at the UP and DOWN centers. The fixture exercised the registered spawner twelve times per time of day and allowed the Forge spawn event to bypass the players' rest statistics. It counted both event deliveries and phantom entities entering the level.
+
+| Time | UP attempts / phantoms | DOWN attempts / phantoms | Ordinary Overworld attempts at each site |
+|---|---|---|---|
+| 6000 | 0 / 0 | 12 / 8 | 0 / 0 |
+| 18000 | 12 / 10 | 0 / 0 | 12 / 12 |
+
+The Overworld had sky darkness 0 at noon and 11 at midnight on both builds. Each nighttime Overworld site spawned phantoms. The test advanced the spawner's countdown between trials to exercise the face selection independently of the normal insomnia wait.
