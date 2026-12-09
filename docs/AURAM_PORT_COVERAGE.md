@@ -27,7 +27,7 @@ Client presentation, controls and world lifecycle. Forge currently supplies grav
 | [player.ClientAvatarStateMixin](../src/client/java/dev/cubism/client/mixin/player/ClientAvatarStateMixin.java) | ClientAvatarState |  | Open |
 | [player.ElytraAnimationStateMixin](../src/client/java/dev/cubism/client/mixin/player/ElytraAnimationStateMixin.java) | ElytraAnimationState | `tick` | Open |
 | [player.EntityPickMixin](../src/client/java/dev/cubism/client/mixin/player/EntityPickMixin.java) | Entity | `pick` | Open |
-| [player.LocalPlayerMixin](../src/client/java/dev/cubism/client/mixin/player/LocalPlayerMixin.java) | LocalPlayer | `move`, `aiStep`, `pick(Lnet/minecraft/world/entity/Entity;DDF)Lnet/minecraft/world/phys/HitResult;` | Open |
+| [player.LocalPlayerMixin](../src/client/java/dev/cubism/client/mixin/player/LocalPlayerMixin.java) | LocalPlayer | `move`, `aiStep`, `pick(Lnet/minecraft/world/entity/Entity;DDF)Lnet/minecraft/world/phys/HitResult;` | Partial · Normal client movement crossed UP/EAST in both directions with 90 ms delay each way. The server checked clearance before placing the player on the destination walkway. The client still waits for a position correction. Client prediction and the upstream eye offset remain open. |
 | [player.MinecraftMixin](../src/client/java/dev/cubism/client/mixin/player/MinecraftMixin.java) | Minecraft | `pick`, `doWorldLoad`, `renderFrame` | Open |
 | [player.MultiPlayerGameModeMixin](../src/client/java/dev/cubism/client/mixin/player/MultiPlayerGameModeMixin.java) | MultiPlayerGameMode | `interact`, `useItemOn`, `useItem` | Open |
 | [player.PlayerFlightMixin](../src/client/java/dev/cubism/client/mixin/player/PlayerFlightMixin.java) | Player | `travel` | Open |
