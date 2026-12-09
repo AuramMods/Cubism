@@ -6,14 +6,14 @@ import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.DensityFunctions;
-import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.synth.BlendedNoise;
 import net.minecraft.world.phys.Vec3;
 
 /** Runtime nodes belong to one generator. Its save codec stores the original registered settings. */
 record PlanetDensity(PlanetLayout layout, PlanetLayers layers, DensityFunction input) implements DensityFunction {
-    static NoiseGeneratorSettings fold(NoiseGeneratorSettings settings, PlanetLayout layout, PlanetLayers layers) {
-        var router = settings.noiseRouter().mapAll(node -> {
+    static NoiseRouter fold(NoiseRouter router, PlanetLayout layout, PlanetLayers layers) {
+        return router.mapAll(node -> {
             if (node instanceof DensityFunctions.MarkerOrMarked marker
                 && (marker.type() == DensityFunctions.Marker.Type.FlatCache || marker.type() == DensityFunctions.Marker.Type.Cache2D)) {
                 // Along the rounded edge a change in storage height also changes the climate sample.
@@ -24,9 +24,6 @@ record PlanetDensity(PlanetLayout layout, PlanetLayers layers, DensityFunction i
                 || node instanceof DensityFunctions.WeirdScaledSampler || node instanceof BlendedNoise) return new PlanetDensity(layout, layers, node);
             return node;
         });
-        return new NoiseGeneratorSettings(settings.noiseSettings(), settings.defaultBlock(), settings.defaultFluid(), router,
-            settings.surfaceRule(), settings.spawnTarget(), settings.seaLevel(), settings.disableMobGeneration(),
-            settings.isAquifersEnabled(), settings.oreVeinsEnabled(), settings.useLegacyRandomSource());
     }
 
     @Override

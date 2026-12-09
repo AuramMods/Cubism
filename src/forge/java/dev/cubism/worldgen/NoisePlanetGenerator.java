@@ -51,13 +51,15 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             BlockState.CODEC.optionalFieldOf("water_landing_block").forGetter(g -> g.waterLanding),
             Codec.intRange(2, 512).optionalFieldOf("core_depth").forGetter(g -> g.coreDepth),
             Codec.intRange(1, 511).optionalFieldOf("deepslate_depth").forGetter(g -> g.deepslateDepth),
-            SPAWN_FACE.forGetter(NoisePlanetGenerator::spawnFace)
-        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures, landing, core, deepslate, spawnFace)));
+            SPAWN_FACE.forGetter(NoisePlanetGenerator::spawnFace),
+            PlanetClimate.CODEC.forGetter(g -> g.climate)
+        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures, landing, core, deepslate, spawnFace, climate)));
     }
 
     private final PlanetLayout layout;
     private final Face spawnFace;
     private final boolean folded;
+    private final PlanetClimate climate;
     private final Optional<HolderSet<StructureSet>> structures;
     private final Optional<BlockState> waterLanding;
     private final Optional<Integer> coreDepth;
@@ -67,11 +69,12 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
 
     private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks, boolean folded,
                                  Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth,
-                                 Optional<Integer> deepslateDepth, Face spawnFace) {
+                                 Optional<Integer> deepslateDepth, Face spawnFace, PlanetClimate climate) {
         super(biomes, settings);
         layout = new PlanetLayout(diameterChunks);
         this.spawnFace = spawnFace;
         this.folded = folded;
+        this.climate = climate;
         this.structures = structures;
         this.waterLanding = waterLanding;
         this.coreDepth = coreDepth;
@@ -87,7 +90,12 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
 
     public Holder<NoiseGeneratorSettings> randomSettings() {
         var settings = generatorSettings();
-        return folded ? Holder.direct(PlanetDensity.fold(settings.value(), layout, layers)) : settings;
+        if (!folded && climate.equals(PlanetClimate.DEFAULT)) return settings;
+        var original = settings.value();
+        var router = folded ? PlanetDensity.fold(original.noiseRouter(), layout, layers) : original.noiseRouter();
+        return Holder.direct(new NoiseGeneratorSettings(original.noiseSettings(), original.defaultBlock(), original.defaultFluid(),
+            climate.apply(router, layout), original.surfaceRule(), original.spawnTarget(), original.seaLevel(),
+            original.disableMobGeneration(), original.isAquifersEnabled(), original.oreVeinsEnabled(), original.useLegacyRandomSource()));
     }
 
     @Override
