@@ -54,6 +54,17 @@ public final class PlanetLayouts {
         return client.get(level.dimension().location());
     }
 
+    /** Create stores only a dimension key on its railway graph nodes. */
+    @Nullable
+    public static PlanetLayout forDimension(net.minecraft.resources.ResourceKey<Level> dimension) {
+        if (net.minecraftforge.fml.util.thread.EffectiveSide.get().isServer()) {
+            var server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+            var level = server == null ? null : server.getLevel(dimension);
+            return level == null ? null : of(level);
+        }
+        return client.get(dimension.location());
+    }
+
     public static void clearClient() {
         client = Map.of();
         clientSurfaces.clear();

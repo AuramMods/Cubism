@@ -30,6 +30,7 @@ repositories {
 }
 
 dependencies {
+    compileOnly 'maven.modrinth:create:8amzvn9x'
     compileOnly 'maven.modrinth:embeddium:UTbfe5d1'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.10'
