@@ -279,3 +279,9 @@ The earlier `1620e03-569aced7` archive was extracted into an existing planet ins
 The earlier `f64e480-0bbba27a` archive completed the same upgrade on a copy of an ordinary save. Its restored manifest matched all 7,419 original files, including 90 Voxy paths. The reopened server confirmed the player was in the Overworld. All 961 deployed files also matched that archive after the upgrade ran. See `kit-citadel-ordinary`.
 
 The same `1620e03-569aced7` archive also passed the ordinary-save drill in `kit-container-ordinary`. After the server confirmed the 37-diamond barrel and the player returned, all 961 installed files in the archived upgrade still matched the zip. Restoration matched all 7,419 backup files, including 90 Voxy paths. With the original stack restored, a fresh client opened the ordinary save, received the server’s positive Overworld presence check and reported GL error zero with AuramBliss active.
+
+## Ordinary-save rehearsal for the sculk and container build
+
+The full-pack `kit-published-ordinary` client installed the `be1abcd-a253b334-569aced7` archive with SHA-256 `5fef0b96c980d662001848bceac1b6d9dfbade799559f9a2c3b7bc6a7ba6c056`. It opened its copied ordinary world, entered the opt-in planet, stored 37 diamonds in a barrel, returned home and flushed the save. The server confirmed the inventory. All 961 installed files still matched their archive hashes after gameplay.
+
+Rollback restored all 7,419 files from the backup, including 90 Voxy paths. A newly launched restored client loaded the Overworld with AuramBliss, GL error zero and the player at home (`QA_OLD_HOME`).
