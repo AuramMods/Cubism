@@ -568,3 +568,9 @@ RGB is the mean of the central 25×25 pixels at 1280×720. The first two measure
 The native client retained a full storm in space before the change. In `orbital-rain-control` and `orbital-rain-faded` the fixture supplied rain 1 and thunder 0.8 directly to the client at each camera position. The corrected build returned 1 and 0.8 over both face centers and at EAST storage eye height 319.62. At 329.62 the readings fell to 0.5821 and 0.4657. At 340.62 and in space both were zero. The space result was the same with AuramBliss enabled. Re-entry and the ordinary Overworld restored 1 and 0.8. The final Overworld snapshot reported GL error zero.
 
 The fade uses the rounded surface distance in cube coordinates and spans the 20 blocks above the atmosphere. This measures the client weather inputs used by the vanilla renderer. AuramCore's local precipitation window is separately configured by dimension. The fixture did not change its precipitation allowlist.
+
+### Rain draws across adjacent terrain faces
+
+In the focused Forge client, the unmodified precipitation draw at the UP/EAST/SOUTH corner only supplied vertical UP columns. The folded build queried each contributing face’s biome and heightmap, then submitted the columns in camera axes. In `rain-draw-finite`, the native edge draw supplied 273 UP and 168 EAST quads. Both the native and AuramBliss corner draws supplied 169 UP, 88 EAST and 80 SOUTH quads. Each folded quad had a finite, nonzero top-to-bottom vector in the buffer. Mean unit vectors on the three faces were (0.547, 0.631, 0.547), (0.621, 0.557, 0.549) and (0.545, 0.559, 0.624). The return snapshot showed the ordinary Overworld, AuramBliss and GL error zero.
+
+The replay forced client rain. The measurements cover submitted geometry, not the frequency of storms under Auram’s weather rules. Ordinary levels and face interiors use the vanilla billboard path, including its original degenerate camera-center quad.
