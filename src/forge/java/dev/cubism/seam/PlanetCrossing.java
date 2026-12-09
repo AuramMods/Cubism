@@ -7,6 +7,7 @@ import dev.cubism.network.PlanetLayouts;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
@@ -44,12 +46,12 @@ public final class PlanetCrossing {
         for (Crossing crossing : crossings) crossing.apply(level, layout);
     }
 
-    private static Crossing crossing(ServerLevel level, PlanetLayout layout, Entity entity) {
+    private static @Nullable Crossing crossing(Level level, PlanetLayout layout, Entity entity) {
         Face from = layout.region(entity.getBlockX(), entity.getBlockZ());
         if (from == null) return null;
         Vec3 center = layout.toCube(from, entity.position().add(0, entity.getBbHeight() * 0.5, 0));
-        if (entity instanceof AbstractMinecart cart && from != Face.SPACE) {
-            var rail = FoldedRail.landing(level, layout, from, cart);
+        if (entity instanceof AbstractMinecart cart && from != Face.SPACE && level instanceof ServerLevel server) {
+            var rail = FoldedRail.landing(server, layout, from, cart);
             if (rail != null) return new Crossing(entity, from, rail.face(), center, rail);
         }
         Face owner = PlanetLayout.owner(center.x, center.y, center.z);
@@ -84,7 +86,7 @@ public final class PlanetCrossing {
         }
 
         private void apply(ServerLevel level, PlanetLayout layout) {
-            Vec3 feet = rail != null ? rail.position() : layout.toStorage(to, center).subtract(0, entity.getBbHeight() * 0.5, 0);
+            Vec3 feet = feet(layout);
             ChunkPos target = new ChunkPos(BlockPos.containing(feet));
             var chunks = level.getChunkSource();
             chunks.addRegionTicket(TicketType.POST_TELEPORT, target, 0, entity.getId());
@@ -106,9 +108,76 @@ public final class PlanetCrossing {
                 for (Motion rider : riders) rider.turnInSeat(entity);
             }
         }
+
+        private Vec3 feet(PlanetLayout layout) {
+            return rail != null ? rail.position() : layout.toStorage(to, center).subtract(0, entity.getBbHeight() * 0.5, 0);
+        }
     }
 
-    private static Vec3 standingFeet(ServerLevel level, LivingEntity entity, Vec3 feet) {
+    public static @Nullable WalkTurn walkingTurn(PlanetLayout layout, Player player) {
+        if (!player.isAlive() || player.isSleeping() || player.isPassenger() || player.isVehicle() || player.isSpectator()
+            || player.noPhysics || player.getAbilities().flying || player.isFallFlying()) return null;
+        var level = player.level();
+        var crossing = crossing(level, layout, player);
+        if (crossing == null || crossing.from == Face.SPACE || crossing.to == Face.SPACE) return null;
+        Vec3 feet = crossing.feet(layout);
+        var block = BlockPos.containing(feet);
+        if (!level.getWorldBorder().isWithinBounds(block)) return null;
+        var chunk = new ChunkPos(block);
+        // Only the server's ordinary crossing path may issue a ticket for an unloaded destination.
+        if (level.getChunkSource().getChunkNow(chunk.x, chunk.z) == null) return null;
+        feet = standingFeet(level, player, feet);
+        return feet == null ? null : new WalkTurn(layout, crossing.from, crossing.to, feet, crossing.turn(player));
+    }
+
+    public static final class WalkTurn {
+        private final PlanetLayout layout;
+        private final Face from;
+        private final Face to;
+        private final Vec3 feet;
+        private final Motion motion;
+
+        private WalkTurn(PlanetLayout layout, Face from, Face to, Vec3 feet, Motion motion) {
+            this.layout = layout;
+            this.from = from;
+            this.to = to;
+            this.feet = feet;
+            this.motion = motion;
+        }
+
+        public void apply(boolean interpolate) {
+            var player = (Player)motion.entity;
+            if (interpolate) {
+                Vec3 previous = history(player, player.xo, player.yo, player.zo);
+                Vec3 previousTick = history(player, player.xOld, player.yOld, player.zOld);
+                player.setPos(feet);
+                player.setYRot(motion.yaw);
+                player.setXRot(motion.pitch);
+                player.yRotO = motion.yaw;
+                player.xRotO = motion.pitch;
+                player.xo = previous.x;
+                player.yo = previous.y;
+                player.zo = previous.z;
+                player.xOld = previousTick.x;
+                player.yOld = previousTick.y;
+                player.zOld = previousTick.z;
+            } else {
+                player.moveTo(feet.x, feet.y, feet.z, motion.yaw, motion.pitch);
+            }
+            player.setYHeadRot(motion.yaw);
+            player.setOnGround(false);
+            player.setDeltaMovement(motion.velocity);
+            player.hasImpulse = true;
+        }
+
+        private Vec3 history(Player player, double x, double y, double z) {
+            if (layout.region(Mth.floor(x), Mth.floor(z)) != from) return feet;
+            double halfHeight = player.getBbHeight() * 0.5;
+            return layout.toStorage(to, layout.toCube(from, new Vec3(x, y + halfHeight, z))).subtract(0, halfHeight, 0);
+        }
+    }
+
+    private static @Nullable Vec3 standingFeet(Level level, LivingEntity entity, Vec3 feet) {
         AABB box = entity.getBoundingBox().move(feet.subtract(entity.position()));
         // The body's center stays put during a turn, so its feet can enter a step in the new frame.
         double step = 0;

@@ -3,6 +3,8 @@ package dev.cubism.network;
 import com.mojang.logging.LogUtils;
 import dev.cubism.Cubism;
 import dev.cubism.cube.PlanetLayout;
+import dev.cubism.mixin.PlanetMovementAccess;
+import dev.cubism.seam.PlanetCrossing;
 import dev.cubism.worldgen.OrbitalSurface;
 import dev.cubism.worldgen.PlanetGenerator;
 import java.util.HashMap;
@@ -12,10 +14,12 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -28,7 +32,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 @Mod.EventBusSubscriber(modid = Cubism.ID)
 public final class PlanetLayouts {
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(Cubism.ID, "planet_layouts"), () -> VERSION, VERSION::equals, VERSION::equals);
     private static volatile Map<ResourceLocation, PlanetLayout> client = Map.of();
@@ -43,6 +47,49 @@ public final class PlanetLayouts {
             .encoder(Snapshot::write).decoder(Snapshot::read).consumerMainThread(Snapshot::install).add();
         CHANNEL.messageBuilder(SurfacePacket.class, 1, NetworkDirection.PLAY_TO_CLIENT)
             .encoder(SurfacePacket::write).decoder(SurfacePacket::read).consumerMainThread(SurfacePacket::install).add();
+        CHANNEL.messageBuilder(WalkingCrossing.class, 2, NetworkDirection.PLAY_TO_SERVER)
+            .encoder(WalkingCrossing::write).decoder(WalkingCrossing::read).consumerMainThread(WalkingCrossing::move).add();
+    }
+
+    public static void sendWalkingCrossing(Player player) {
+        var anchor = new ServerboundMovePlayerPacket.PosRot(player.getX(), player.getY(), player.getZ(),
+            player.getYRot(), player.getXRot(), player.onGround());
+        CHANNEL.sendToServer(new WalkingCrossing(player.level().dimension().location(), anchor));
+    }
+
+    private record WalkingCrossing(ResourceLocation dimension, ServerboundMovePlayerPacket.PosRot anchor) {
+        private static WalkingCrossing read(FriendlyByteBuf bytes) {
+            return new WalkingCrossing(bytes.readResourceLocation(), ServerboundMovePlayerPacket.PosRot.read(bytes));
+        }
+
+        private void write(FriendlyByteBuf bytes) {
+            bytes.writeResourceLocation(dimension);
+            anchor.write(bytes);
+        }
+
+        private void move(Supplier<NetworkEvent.Context> supplier) {
+            var context = supplier.get();
+            context.setPacketHandled(true);
+            var player = context.getSender();
+            if (player == null || player.isChangingDimension()) return;
+            var level = player.serverLevel();
+            var layout = of(level);
+            if (layout == null || !dimension.equals(level.dimension().location())) return;
+            var connection = player.connection;
+            var movement = (PlanetMovementAccess)connection;
+            if (movement.cubism$pendingTeleport() != null) return;
+            // Check the input in its original face before deriving any turn on the server.
+            connection.handleMovePlayer(anchor);
+            if (movement.cubism$pendingTeleport() != null || !connection.isAcceptingMessages()) return;
+            var turn = PlanetCrossing.walkingTurn(layout, player);
+            if (turn == null) {
+                connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
+                return;
+            }
+            turn.apply(false);
+            connection.resetPosition();
+            level.getChunkSource().move(player);
+        }
     }
 
     @Nullable
