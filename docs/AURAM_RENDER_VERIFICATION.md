@@ -668,3 +668,9 @@ In `observer-candidate`, an UP observer detected stone placement and removal on 
 ### Rail shape at the UP/EAST joint
 
 Placing two ordinary rails and then adding a south branch produced the expected straight and curved shapes at the face center. At the edge, both checks failed in `rail-joins-control` and passed in `rail-joins-candidate`. The same jar powered nine rails from either end, reset after removing the supply and stopped the signal at an activator rail in both fixtures. An empty cart on the powered track reached EAST from UP. In reverse it stopped at EAST storage X=575.754 before reaching the UP checkpoint.
+
+### Minecart travel across connected rails
+
+In the dedicated server trace before the handoff, the eastbound empty cart left the UP track and fell onto EAST. The westbound cart reached X=575.754 and stayed there with westward velocity. With the handoff in `rail-ride-guided`, both carts reached the checkpoint on the receiving face. At the eastbound crossing the last two sampled rail positions were X=64.246 on UP and X=576.125 on EAST, both at Y=73.0625. The next EAST sample was X=576.525. The reverse cart arrived on UP at X=64.875 and continued to X=64.475.
+
+The reobfuscated jar in `rail-rider-final` carried a pig passenger through the UP/EAST joint in each direction. In `rail-rider-rotated` the cart changed between north–south track on EAST and east–west track on SOUTH, again reaching both checkpoints with its passenger aboard. In `rail-rider-uphill` the server confirmed an ascending east rail at the joint, and the passenger reached the elevated EAST checkpoint and the return checkpoint on UP. The same jar passed both straight and curved shape checks in `rail-shapes-final`. These replays measured server travel. First-person motion, rail gravity and Create train routing have separate coverage.

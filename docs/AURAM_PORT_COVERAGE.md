@@ -201,7 +201,7 @@ Server gameplay, geometry and world generation. Native Forge owns the flat gener
 | [block.ServerExplosionMixin](../src/main/java/dev/cubism/mixin/block/ServerExplosionMixin.java) | ServerExplosion | `hurtEntities`, `getSeenPercent` | Open |
 | [debug.ChunkStatusTasksMixin](../src/main/java/dev/cubism/mixin/debug/ChunkStatusTasksMixin.java) | ChunkStatusTasks | `buildTerrain`, `generateFeatures`, `light`, `full` | Open |
 | [entity.AbstractBoatMixin](../src/main/java/dev/cubism/mixin/entity/AbstractBoatMixin.java) | AbstractBoat | `floatBoat`, `isUnderwater` | Open |
-| [entity.AbstractMinecartMixin](../src/main/java/dev/cubism/mixin/entity/AbstractMinecartMixin.java) | AbstractMinecart | `tick` | Open |
+| [entity.AbstractMinecartMixin](../src/main/java/dev/cubism/mixin/entity/AbstractMinecartMixin.java) | AbstractMinecart | `tick` | Replaced on the server by a connected-rail handoff during the level tick. Tested both directions with a passenger, rotated axes and an ascending rail. Client ride interpolation remains open. |
 | [entity.BlockCollisionsMixin](../src/main/java/dev/cubism/mixin/entity/BlockCollisionsMixin.java) | BlockCollisions | `computeNext` | Open |
 | [entity.EntityContactMixin](../src/main/java/dev/cubism/mixin/entity/EntityContactMixin.java) | Entity | `getOnPos(F)Lnet/minecraft/core/BlockPos;`, `move`, `doCheckFallDamage`, `applyMovementEmissionAndPlaySound`, `applyEffectsFromBlocks(Ljava/util/List;)V`, `getBlockStateOnLegacy`, `getBlockStateOn`, `spawnSprintParticle`, `getBlockJumpFactor`, `getBlockSpeedFactor`, `checkFallDamage` | Open |
 | [entity.EntityTickHoldMixin](../src/main/java/dev/cubism/mixin/entity/EntityTickHoldMixin.java) | ServerLevel | `tickNonPassenger` | Open |

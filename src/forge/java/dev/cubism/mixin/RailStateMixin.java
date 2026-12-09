@@ -1,11 +1,10 @@
 package dev.cubism.mixin;
 
 import dev.cubism.network.PlanetLayouts;
+import dev.cubism.seam.FoldedRail;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.RailState;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Final;
@@ -24,17 +23,7 @@ public abstract class RailStateMixin {
 
     @Unique
     private @Nullable BlockPos cubism$remoteRail(BlockPos next) {
-        if (!(level instanceof ServerLevel)) return null;
-        var layout = PlanetLayouts.of(level);
-        if (layout == null || next.getY() > layout.firstOwnedY(next.getX(), next.getZ())) return null;
-        for (int dy : new int[]{0, 1, -1}) {
-            var cell = next.offset(0, dy, 0);
-            long node = layout.ownerNode(cell.asLong());
-            if (node == cell.asLong()) continue;
-            var owner = BlockPos.of(node);
-            if (level.hasChunkAt(owner) && BaseRailBlock.isRail(level.getBlockState(owner))) return owner;
-        }
-        return null;
+        return FoldedRail.remoteRail(level, PlanetLayouts.of(level), next);
     }
 
     @Inject(method = "getRail", at = @At("RETURN"), cancellable = true)

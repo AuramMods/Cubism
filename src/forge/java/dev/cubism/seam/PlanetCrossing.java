@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
@@ -34,16 +35,20 @@ public final class PlanetCrossing {
         var crossings = new ArrayList<Crossing>();
         for (Entity entity : level.getAllEntities()) {
             if (entity.isRemoved() || entity.isPassenger()) continue;
-            Crossing crossing = crossing(layout, entity);
+            Crossing crossing = crossing(level, layout, entity);
             if (crossing != null) crossings.add(crossing);
         }
         for (Crossing crossing : crossings) crossing.apply(level, layout);
     }
 
-    private static Crossing crossing(PlanetLayout layout, Entity entity) {
+    private static Crossing crossing(ServerLevel level, PlanetLayout layout, Entity entity) {
         Face from = layout.region(entity.getBlockX(), entity.getBlockZ());
         if (from == null) return null;
         Vec3 center = layout.toCube(from, entity.position().add(0, entity.getBbHeight() * 0.5, 0));
+        if (entity instanceof AbstractMinecart cart && from != Face.SPACE) {
+            var rail = FoldedRail.landing(level, layout, from, cart);
+            if (rail != null) return new Crossing(entity, from, rail.face(), center, rail);
+        }
         Face owner = PlanetLayout.owner(center.x, center.y, center.z);
         double altitude = owner.unrotate(center).y;
         Face to = owner;
@@ -55,10 +60,10 @@ public final class PlanetCrossing {
         } else if (from == owner || altitude - from.unrotate(center).y <= 1) {
             return null;
         }
-        return new Crossing(entity, from, to, center);
+        return new Crossing(entity, from, to, center, null);
     }
 
-    private record Crossing(Entity entity, Face from, Face to, Vec3 center) {
+    private record Crossing(Entity entity, Face from, Face to, Vec3 center, FoldedRail.Landing rail) {
         private Vec3 rotate(Vec3 v) {
             return to.unrotate(from.rotate(v));
         }
@@ -76,13 +81,13 @@ public final class PlanetCrossing {
         }
 
         private void apply(ServerLevel level, PlanetLayout layout) {
-            Vec3 feet = layout.toStorage(to, center).subtract(0, entity.getBbHeight() * 0.5, 0);
+            Vec3 feet = rail != null ? rail.position() : layout.toStorage(to, center).subtract(0, entity.getBbHeight() * 0.5, 0);
             ChunkPos target = new ChunkPos(BlockPos.containing(feet));
             var chunks = level.getChunkSource();
             chunks.addRegionTicket(TicketType.POST_TELEPORT, target, 0, entity.getId());
             // Recompute the crossing from live motion on the next tick while the ticket brings the owner in.
             if (chunks.getChunkNow(target.x, target.z) == null) return;
-            Motion root = turn(entity);
+            Motion root = rail != null ? new Motion(entity, rail.velocity(), rail.yaw(), entity.getXRot()) : turn(entity);
             List<Motion> riders = List.of();
             if (entity.isVehicle()) {
                 riders = new ArrayList<>();
