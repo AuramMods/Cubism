@@ -14,9 +14,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -87,6 +90,11 @@ public final class PlanetCrossing {
             chunks.addRegionTicket(TicketType.POST_TELEPORT, target, 0, entity.getId());
             // Recompute the crossing from live motion on the next tick while the ticket brings the owner in.
             if (chunks.getChunkNow(target.x, target.z) == null) return;
+            if (rail == null && from != Face.SPACE && to != Face.SPACE && entity instanceof LivingEntity living
+                && !entity.noPhysics && !living.isFallFlying() && !(living instanceof Player player && player.getAbilities().flying)) {
+                feet = standingFeet(level, living, feet);
+                if (feet == null) return;
+            }
             Motion root = rail != null ? new Motion(entity, rail.velocity(), rail.yaw(), entity.getXRot()) : turn(entity);
             List<Motion> riders = List.of();
             if (entity.isVehicle()) {
@@ -98,6 +106,20 @@ public final class PlanetCrossing {
                 for (Motion rider : riders) rider.turnInSeat(entity);
             }
         }
+    }
+
+    private static Vec3 standingFeet(ServerLevel level, LivingEntity entity, Vec3 feet) {
+        AABB box = entity.getBoundingBox().move(feet.subtract(entity.position()));
+        // The body's center stays put during a turn, so its feet can enter a step in the new frame.
+        double step = 0;
+        for (var shape : level.getBlockCollisions(entity, box)) {
+            for (AABB part : shape.toAabbs()) {
+                if (part.intersects(box)) step = Math.max(step, part.maxY - box.minY);
+            }
+        }
+        if (step == 0) return feet;
+        if (step > entity.maxUpStep() || level.getBlockCollisions(entity, box.move(0, step, 0)).iterator().hasNext()) return null;
+        return feet.add(0, step, 0);
     }
 
     private record Motion(Entity entity, Vec3 velocity, float yaw, float pitch) {
