@@ -108,3 +108,12 @@ At the warm edge the client received eleven chunk packets between endpoint reads
 At the corner, the cold run received 78 chunk packets and the warm run received 71. The cold windows overlapped the dedicated sculk replay. On the warm moving path, 32 measured ticks had a median of 81.41 ms, above the 50 ms available per tick at 20 TPS. The warm endpoints reported zero pending Vapor updates, zero Voxy ingest backlog and GL error zero.
 
 At cold orbit the camera moved four blocks along X. Both endpoints reported active LOD, LPV and Vapor, zero Voxy ingest backlog and zero queued Vapor updates. The LPV and Vapor textures occupied 168,312,832 and 70,304,000 bytes respectively, with no Vapor buffer allocation. Both reads reported GL error zero. A dedicated Create train rehearsal overlapped the stationary sample and was saving or shutting down around the start of the moving sample.
+
+### Repeat at the face center
+
+The repeat used the same benchmark build and camera path as the table above. The client moved four blocks in planet storage X. Other dedicated gameplay runs finished before each timed window. The cold moving window recorded a 101.59 ms p95 frame and 101.01 ms p95 render-thread CPU time. With the cache carried over, those values were 51.68 and 41.70 ms. Server tick p95 exceeded 140 ms in all four windows. The two endpoint probes reported zero Voxy ingest backlog, zero queued Vapor updates and GL error zero in both launches.
+
+| Cache | Still frame median / p95 (ms) | Moving frame | Still render CPU | Moving render CPU | Still server tick (count) | Moving server tick (count) | Chunks received |
+|---|---|---|---|---|---|---|---:|
+| Cold | 23.84 / 55.85 | 43.09 / 101.59 | 20.58 / 44.53 | 39.29 / 101.01 | 49.67 / 203.22 (31) | 31.88 / 148.58 (85) | 27 |
+| Warm | 30.71 / 44.41 | 39.18 / 51.68 | 28.38 / 35.42 | 35.09 / 41.70 | 11.65 / 149.28 (74) | 33.98 / 157.02 (58) | 70 |
