@@ -301,3 +301,21 @@ The dedicated replay `published-dedicated-origin` used the jars and shader from 
 Set `"temperature": 35` and `"humidity": -22` in the dimension's noise generator to add 0.35 and subtract 0.22 from the respective multi-noise biome coordinates. Each setting accepts integers from −100 through 100. Both default to zero. Add `"climate": "poles"` to cool the two opposite corners on the (1,1,1) axis and warm the equator. The polar temperature adjustment ranges from −0.75 to +0.45 and uses the center of each four-block biome cell. Omitting `climate` selects `even`. These options apply independently to each noise planet.
 
 The dedicated Forge fixture used six dimensions, with default, shifted and polar settings on each generator version. With Tectonic, Terralith and Lithostitched loaded, 108 samples covered both poles, the equator and all six storage frames. The temperature and humidity deltas matched the configured values within 0.000001. Continentalness, erosion, depth, ridges and both density outputs matched their controls exactly. A two-biome source changed 48 selections across the 72 configured samples. The saved generators kept the EAST spawn setting and omitted climate defaults. The reopened save reproduced every sampled biome and channel value.
+
+#### Choose biomes for individual faces
+
+On a multi-noise planet, set `face_biomes` in the generator alongside `diameter_chunks`. This example gives the upper and east faces vanilla biomes and the west face a Biomes O’ Plenty biome.
+
+```json
+"face_biomes": {
+  "up": ["minecraft:snowy_plains", "minecraft:warm_ocean"],
+  "east": ["minecraft:desert"],
+  "west": ["biomesoplenty:overgrown_greens"]
+}
+```
+
+The biome cell's cube-space owner chooses the list. Land picks the nearest eligible land biome using the source's climate parameters. Rivers, ordinary oceans, deep oceans, beaches and shores each keep their own kind. An explicit water biome takes precedence for its kind. Otherwise the face uses the water candidates nearest its land temperatures. Cave biomes retain the underlying source's selection. A face omitted from the map uses the original multi-noise result. TerraBlender region entries are available when the pack loads them.
+
+In a dedicated Forge fixture without TerraBlender, 96 selections covered the six faces of two planets, one with rules and one without. Both storage representations of an UP/EAST tie resolved to snowy plains on the configured planet and desert on the control. Six actual chunk biome cells matched the generator lookups after reopen.
+
+The TerraBlender 3.0.1.10 and Biomes O’ Plenty 19.0.0.96 replay covered 225 climate targets on the west face. The configured planet selected `biomesoplenty:overgrown_greens` for 180 land targets and retained rivers for the other 45. The control selected eight distinct Biomes O’ Plenty land biomes. Both planets preserved `biomesoplenty:spider_nest` in the cave samples. With Tectonic, Terralith and Lithostitched also loaded, six freshly generated face-center chunks matched their positional biome lookup. A separate process reopened the save and reproduced all six stored cells, all 96 face samples and the west-face sweep. The dedicated replays are `face-region-pinned` and `face-region-pinned-reopened`. This fixture used the listed world-generation mods.

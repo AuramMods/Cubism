@@ -4,23 +4,28 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Blocks;
@@ -52,14 +57,17 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             Codec.intRange(2, 512).optionalFieldOf("core_depth").forGetter(g -> g.coreDepth),
             Codec.intRange(1, 511).optionalFieldOf("deepslate_depth").forGetter(g -> g.deepslateDepth),
             SPAWN_FACE.forGetter(NoisePlanetGenerator::spawnFace),
-            PlanetClimate.CODEC.forGetter(g -> g.climate)
-        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate) -> new NoisePlanetGenerator(biomes, settings, size, folded, structures, landing, core, deepslate, spawnFace, climate)));
+            PlanetClimate.CODEC.forGetter(g -> g.climate),
+            PlanetGenerator.setting("face_biomes", PlanetFaceBiomes.SETS, Map.of()).forGetter(g -> g.faceBiomes)
+        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate, sets) ->
+            new NoisePlanetGenerator(biomes, settings, new PlanetLayout(size), folded, structures, landing, core, deepslate, spawnFace, climate, sets)));
     }
 
     private final PlanetLayout layout;
     private final Face spawnFace;
     private final boolean folded;
     private final PlanetClimate climate;
+    private final Map<Direction, List<ResourceKey<Biome>>> faceBiomes;
     private final Optional<HolderSet<StructureSet>> structures;
     private final Optional<BlockState> waterLanding;
     private final Optional<Integer> coreDepth;
@@ -67,11 +75,13 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     private final PlanetLayers layers;
     private final int coreTop;
 
-    private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, int diameterChunks, boolean folded,
+    private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, PlanetLayout layout, boolean folded,
                                  Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth,
-                                 Optional<Integer> deepslateDepth, Face spawnFace, PlanetClimate climate) {
-        super(biomes, settings);
-        layout = new PlanetLayout(diameterChunks);
+                                 Optional<Integer> deepslateDepth, Face spawnFace, PlanetClimate climate,
+                                 Map<Direction, List<ResourceKey<Biome>>> sets) {
+        super(PlanetFaceBiomes.apply(biomes, layout, sets), settings);
+        faceBiomes = Map.copyOf(sets);
+        this.layout = layout;
         this.spawnFace = spawnFace;
         this.folded = folded;
         this.climate = climate;
