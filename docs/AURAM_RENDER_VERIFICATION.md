@@ -652,3 +652,9 @@ A Forge fake player opened a normal chest menu backed by a barrel. On the origin
 A powered note block produced frequency 10 at a sculk sensor four blocks away on the same face. In `sculk-control` the sensor across UP/EAST read 0. In `sculk-candidate` it read 10. A wool block between the note and the sensor brought both readings down to 0, and the far sensor stayed at 0 in each setup. The probes read the block entities’ saved last vibration frequency after 80 server ticks.
 
 At a three-face corner, `sculk-three-face` put the source on UP, EAST and SOUTH in turn. Both sensors on the other two faces recorded frequency 10 for each source. The six directed tests exercised the transformed event origins and the ordinary listener distance calculation. In the ordinary Overworld control at Y=180, the local sensor also recorded 10 in open air and 0 behind wool. A sensor placed hundreds of storage blocks away stayed at 0. The earlier ground-level ordinary run recorded frequency 1 from another vibration before the reading.
+
+### Powered rail range across a fold
+
+An eleven-rail east–west line crossed from UP to EAST. Power at its first rail reached only five rails on the previous build. Reversing the supply reached six. The same-face control powered the supply and the next eight rails in either direction. In `powered-rail-candidate`, both directions at the fold matched that nine-rail count and all eleven turned off after power removal. Forge continued the signal search in the receiving face’s frame. Neighbor changes notified the actual rail at its stored position.
+
+In `powered-rail-types`, replacing the first EAST powered rail with an activator rail stopped the signal. The last UP rail was powered while the activator rail and the powered rail beyond it were off. The same-face control gave the same result. These fixtures use aligned tracks and check power independently of minecart travel.
