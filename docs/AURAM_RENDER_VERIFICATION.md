@@ -646,3 +646,9 @@ The `fluid-unload-diagnostic` server saw a retry while the destination chunk was
 ### Barrels held open from another face
 
 A Forge fake player opened a normal chest menu backed by a barrel. On the original build, the planet barrel switched to closed when its block entity ran its normal opener recheck, even though the player still had the menu open across UP/EAST. The same-face ordinary barrel stayed open. In `barrel-openers-candidate` both barrels stayed open through the recheck and closed when the viewer dismissed the menu. In `touch-openers` the shared entity search also collected eight emeralds and an XP orb on the planet and three emeralds in the ordinary control. Both runs left the farther stack alone.
+
+### Sculk vibration range and wool occlusion
+
+A powered note block produced frequency 10 at a sculk sensor four blocks away on the same face. In `sculk-control` the sensor across UP/EAST read 0. In `sculk-candidate` it read 10. A wool block between the note and the sensor brought both readings down to 0, and the far sensor stayed at 0 in each setup. The probes read the block entities’ saved last vibration frequency after 80 server ticks.
+
+At a three-face corner, `sculk-three-face` put the source on UP, EAST and SOUTH in turn. Both sensors on the other two faces recorded frequency 10 for each source. The six directed tests exercised the transformed event origins and the ordinary listener distance calculation.
