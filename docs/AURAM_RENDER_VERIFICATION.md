@@ -574,3 +574,17 @@ The fade uses the rounded surface distance in cube coordinates and spans the 20 
 In the focused Forge client, the unmodified precipitation draw at the UP/EAST/SOUTH corner only supplied vertical UP columns. The folded build queried each contributing face’s biome and heightmap, then submitted the columns in camera axes. In `rain-draw-finite`, the native edge draw supplied 273 UP and 168 EAST quads. Both the native and AuramBliss corner draws supplied 169 UP, 88 EAST and 80 SOUTH quads. Each folded quad had a finite, nonzero top-to-bottom vector in the buffer. Mean unit vectors on the three faces were (0.547, 0.631, 0.547), (0.621, 0.557, 0.549) and (0.545, 0.559, 0.624). The return snapshot showed the ordinary Overworld, AuramBliss and GL error zero.
 
 The replay forced client rain. The measurements cover submitted geometry, not the frequency of storms under Auram’s weather rules. Ordinary levels and face interiors use the vanilla billboard path, including its original degenerate camera-center quad.
+
+### Three-face furnace, colored light and sealed cell
+
+In `corner-furnace-lit`, a burning furnace on EAST and a verdant froglight on SOUTH illuminated air on all three faces. Five screen strips sampled the production LPV after propagation and encoded each channel as RGB/(1+RGB), displayed on a 0–255 scale. The same block arrangement on flat terrain, translated up 128 blocks, produced exactly the same samples in all five stages.
+
+| Furnace and lamp state | UP | EAST | SOUTH | Sealed air | Distant air |
+|---|---|---|---|---|---|
+| Idle, lamp absent | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 |
+| Burning | 185,168,4 | 192,175,4 | 120,99,0 | 0,0,0 | 0,0,0 |
+| Burning, lamp added | 189,187,39 | 193,181,9 | 168,219,149 | 0,0,0 | 0,0,0 |
+| Burning, lamp removed | 187,171,12 | 193,178,9 | 132,116,13 | 0,0,0 | 0,0,0 |
+| Burning, chamber opened | 188,172,12 | 194,178,9 | 133,117,11 | 177,159,4 | 0,0,0 |
+
+The server recorded six smelted ingots on flat terrain and nine on the planet. With the lamp present, GPU readback found 88 occupied smoke cells on flat terrain and 67 on the planet. All 67 planet cells lay on EAST, rising away from its surface. The sealed cell had zero density, including after the chamber opened. The opening therefore establishes light transmission only. The final Overworld snapshot reported GL error zero.
