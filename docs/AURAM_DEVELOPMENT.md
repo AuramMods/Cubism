@@ -2,7 +2,7 @@
 
 ## Current development build
 
-Cubism `1620e03` includes the Citadel sky-time fix and the vanilla container fallback for hoppers. A dedicated-server hopper transferred one diamond into a chest minecart across the UP/EAST fold. The full-pack distribution rehearsal is in progress. The sections below document earlier builds by replay name so their measurements can be reproduced.
+Cubism `1620e03` includes the Citadel sky-time fix and the vanilla container fallback for hoppers. A dedicated-server hopper transferred one diamond into a chest minecart across the UP/EAST fold. The existing-planet distribution rehearsal passed on a disposable full pack. The sections below document earlier builds by replay name so their measurements can be reproduced.
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
@@ -248,3 +248,10 @@ With the game closed, the drill archived the upgraded directories and restored t
 The upgrade in `compass-pack-restore-planet` used Cubism `f23de23` and the production water-column shader at `6e210f79`. Its server confirmed that a newly placed barrel at planet storage (0, 104, 0) held 37 diamonds. After the player returned home and the server flushed the save, the drill archived the upgraded save, including 39 Voxy-related save files, and restored the complete matched backup. All 7,577 files matched the pre-upgrade manifest, including 107 Voxy-related paths. The SHA-256 of `backup-manifest.json` was `598a79c53502dea698572fb2a94faab98b4c960718830b0d80223ed6991c40d7`. The manifest contains each original jar digest. The original Cubism jar digest was `bdbe5b7577abb4041392fb8bafbb1b97ace3f8987499325a775bac4a0b2d8c43`.
 
 A second full-pack process loaded the restored save, entered the planet and returned to the Overworld with AuramBliss active and GL error zero. Its negative NBT command emitted no confirmation because the restored cell had no block entity to query. Direct decoding of chunk (0, 0), section Y 6, verified air and no block entity in both the pre-upgrade backup and the reopened save. The archived upgraded chunk contained the barrel and its 37-diamond stack. A subsequent full-pack process ran a positive block-state check at (0, 104, 0). The restored server broadcast `QA_OLD_PLANET_AIR`, and the client returned to the Overworld with GL error zero.
+
+
+## Rollback from the packaged development kits
+
+The `1620e03-569aced7` archive listed above was extracted into an existing planet instance. After the upgrade ran, its archived installation matched all 961 deployed files from the zip byte for byte, including all four jars, both datapacks and 953 shader files. The server placed a barrel at (0, 104, 0) and confirmed its 37 diamonds. The player used the saved return point before the save was flushed. Restoring the original copies matched every hash in the 7,577-file backup, including 107 Voxy paths. A fresh full-pack process entered the planet, confirmed air at the former barrel position and returned to the ordinary Overworld with AuramBliss active and GL error zero. See `kit-container-planet`.
+
+The earlier `f64e480-0bbba27a` archive completed the same upgrade on a copy of an ordinary save. Its restored manifest matched all 7,419 original files, including 90 Voxy paths. The reopened server confirmed the player was in the Overworld. All 961 deployed files also matched that archive after the upgrade ran. See `kit-citadel-ordinary`.
