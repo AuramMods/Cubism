@@ -2,11 +2,11 @@
 
 ## Current development build
 
-Cubism `f64e480` fixes the Citadel sky-time conflict in `0560fea`. The replacement ran with Citadel in the native sky fixture. The full-pack distribution rehearsal is in progress. The sections below document earlier builds by replay name so their measurements can be reproduced.
+Cubism `1620e03` includes the Citadel sky-time fix and the vanilla container fallback for hoppers. A dedicated-server hopper transferred one diamond into a chest minecart across the UP/EAST fold. The full-pack distribution rehearsal is in progress. The sections below document earlier builds by replay name so their measurements can be reproduced.
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `f64e480` | `469387f298adc04fb5a7628e01707469add6f325376f3f4871f888a625e7cc8e` |
+| Cubism, Forge 1.20.1 | `1620e03` | `94e49ec3d3a2ef537e758282bb39b22839292ad9899abd30a858ac3cf3abde9b` |
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
 | Neo-Voxy, Forge client edition | `93551205` | `925d3958ce7f3fcf24e42735fb34909521eae25e1f133eaafc3f7f6988c33202` |
 | Lighting companion | Auram `0123ba85` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |

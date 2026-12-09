@@ -548,3 +548,17 @@ The UP camera looked down at the side of an EAST wall stored at x=590–591. Bef
 | EAST glass top viewed directly from EAST | 213 | 213 |
 
 Values encode the diffuse skylight multiplier times 255/3. The diagnostic also recorded sky lightmap 255 and separate near, Voxy and glass markers at those pixels. The near and cached opaque observations came from `skylight-pixels-original` and `skylight-pixels-corrected`. The glass observations came from `glass-skylight-original` and `glass-skylight-corrected`. The uninstrumented `folded-skylight-production` run rendered both views and returned to the Overworld with Bliss active and GL error zero.
+
+### Cached lamp lighting a furnace plume beyond near range
+
+The hidden full-pack replay `cached-smoke-rgb` used the selected settings from the cached furnace scene, Cubism `f64e480` and AuramBliss `0bbba27a`. On the planet the diagnostic returned just the production Vapor march's block-lit scattering through the normal display pipeline. The field origin stayed at (-78, -38, -216); the source chunk was unloaded on the client at each readback. Near depth at the image center was 1. Voxy opaque and front depths agreed at 0.82436, 0.82427 and 0.82427.
+
+| Furnace running | Lamp material | Occupied smoke cells | Summed density | Mean displayed smoke RGB |
+|---|---:|---:|---:|---|
+| Glowstone present | 196 | 95 | 748 | 22.21, 19.95, 12.03 |
+| Glowstone removed | 0 | 95 | 748 | 13.36, 13.27, 8.36 |
+| Glowstone replaced | 196 | 95 | 741 | 17.72, 16.34, 10.46 |
+
+RGB is the mean of the central 25×25 pixels at 1280×720. The first two measurements had equal total smoke density. Removing the cached lamp reduced all three color channels; replacing it raised all three. The field continued to evolve between observations. The images show the central 64×64 pixels, enlarged threefold, in the same order as the table.
+
+![Voxy-only furnace smoke with the lamp present, removed and replaced](auram-cached-plume.png)
