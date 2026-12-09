@@ -2,11 +2,13 @@
 
 ## Current development build
 
+Cubism `9767aa2` completes a sticky-piston push and pull across UP/EAST and keeps stairs in place when the move would lose their shape.
+
 Cubism `8637881` includes cross-face item and XP pickup, folded pickup animation, and comparator inputs across a fold. Cubism `447e0ff` adds the Edge Camera Tilt accessibility setting to the weather build. Cubism `2c87720` adds atmosphere-dependent rain and thunder and folds precipitation onto neighboring terrain faces. The full-pack client exercised the new draw on native rendering and AuramBliss. The preceding build `1620e03` includes the Citadel sky-time fix and the vanilla container fallback for hoppers. A dedicated-server hopper transferred one diamond into a chest minecart across the UP/EAST fold. The existing-planet distribution rehearsal for `1620e03` passed on a disposable full pack. The sections below document earlier builds by replay name so their measurements can be reproduced.
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `8637881` | `19e3948aa6e6c066ec9bc236da19d86cf7a46e0c53029d40fd1c1c361f5ddb4c` |
+| Cubism, Forge 1.20.1 | `9767aa2` | `470b3990f3442d08483761a466555c4453f08017443afa22964bf71c97fc8a88` |
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
 | Neo-Voxy, Forge client edition | `a253b334` | `b5dd528532aad535c695371c313307451afb3ae2c73aafa43d5a2974f8abd5c1` |
 | Lighting companion | Auram `0123ba85` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
@@ -21,7 +23,7 @@ git archive 569aced7 minecraft/shaderpacks/AuramBliss | tar -x -C "$development_
 
 Keep the candidate Core filename `AuramCore-1.0.314.jar` in the instance. Mods Optimizer selected the shipped jar during earlier runs when the candidate was given another name. Use the build commands below for the four jars. Copy the selected datapack directory into the disposable save's `datapacks` directory before opening it. The flat fixture uses `/cubism enter auram:planet` and the noise fixture uses `/cubism enter auram:noise_folded`. Use `/cubism return` for the saved departure point.
 
-The assembled overlay is [Auram-Planet-Forge-1.20.1-8637881-a253b334-569aced7.zip](../build/distributions/Auram-Planet-Forge-1.20.1-8637881-a253b334-569aced7.zip), SHA-256 `6ba12a6f9c90443f386cc136dcbf2256908dc733c00ea07874dfed26de5bf8af`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 964 listed files passed the archive's checksum verification.
+The assembled overlay is [Auram-Planet-Forge-1.20.1-9767aa2-a253b334-569aced7.zip](../build/distributions/Auram-Planet-Forge-1.20.1-9767aa2-a253b334-569aced7.zip), SHA-256 `e18a218b0d3b54183bda7a300d26613002b03d9a5921d61816a0889c30797e44`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 964 listed files passed the archive's checksum verification.
 
 In the dedicated container replay the same-face hopper and the UP hopper both deposited one diamond in their target chest minecarts. At the fold the hopper was at (64, 72, 0), while the EAST cart was at (577.5, 72, 0.5). The previous jar transferred only the same-face diamond. With the new jar the composter accepted input from the top and rejected the rotated side. A furnace accepted fuel through its side and rejected ore through its output face. The replays renewed the force-load tickets on the copied world before ticking the hoppers.
 
