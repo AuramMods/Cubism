@@ -33,6 +33,8 @@ The assembled overlay is [Auram-Planet-Forge-1.20.1-61b74c2-a253b334-569aced7.zi
 
 In `kit-61b74c2-ordinary` the full-pack client upgraded a copied ordinary save, entered the planet and stored 37 diamonds in a barrel. The server confirmed the contents. All 961 installed files matched after play. Restoring the pre-upgrade backup reproduced 7,419 files, including 90 Voxy paths. A fresh hidden client confirmed the player was home with AuramBliss on GLA 4.6 and GL error zero.
 
+The existing-planet rehearsal `kit-61b74c2-planet` used the same archive. After confirming the upgraded barrel on the planet, the runner rehashed all 961 installed files. Rollback restored 7,577 files, including 107 Voxy paths. A fresh client reopened the restored planet, found air at the barrel position, and returned home. Both planet and Overworld captures reported AuramBliss and GL error zero.
+
 In the dedicated container replay the same-face hopper and the UP hopper both deposited one diamond in their target chest minecarts. At the fold the hopper was at (64, 72, 0), while the EAST cart was at (577.5, 72, 0.5). The previous jar transferred only the same-face diamond. With the new jar the composter accepted input from the top and rejected the rotated side. A furnace accepted fuel through its side and rejected ore through its output face. The replays renewed the force-load tickets on the copied world before ticking the hoppers.
 
 ### Assemble the matched kit
