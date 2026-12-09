@@ -658,3 +658,9 @@ At a three-face corner, `sculk-three-face` put the source on UP, EAST and SOUTH 
 An eleven-rail east–west line crossed from UP to EAST. Power at its first rail reached only five rails on the previous build. Reversing the supply reached six. The same-face control powered the supply and the next eight rails in either direction. In `powered-rail-candidate`, both directions at the fold matched that nine-rail count and all eleven turned off after power removal. Forge continued the signal search in the receiving face’s frame. Neighbor changes notified the actual rail at its stored position.
 
 In `powered-rail-types`, replacing the first EAST powered rail with an activator rail stopped the signal. The last UP rail was powered while the activator rail and the powered rail beyond it were off. The same-face control gave the same result. These fixtures use aligned tracks and check power independently of minecart travel.
+
+### Support removal and observer pulses
+
+An upright torch on EAST at (576, 73, 0) stood on a stone block stored on UP at (64, 72, 0). Removing the stone broke the same-face control torch, but the EAST torch stayed in place in `torch-before-shape`. Both torches broke in `torch-after-shape`. The server queued the shape update at the torch’s position with the supporting side in the torch’s frame.
+
+In `observer-candidate`, an UP observer detected stone placement and removal on EAST. A dropper sent one emerald, then a second, to its barrel. The same-face observer produced the same counts. This scene also passed on the preceding build. The comparator and piston regression scenes retained their item-frame readings, sticky push/pull behavior and both protected stairs.

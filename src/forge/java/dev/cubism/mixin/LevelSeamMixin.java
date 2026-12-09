@@ -30,6 +30,23 @@ public abstract class LevelSeamMixin {
         return owner.equals(pos) ? null : owner;
     }
 
+    @Inject(method = "neighborShapeChanged", at = @At("HEAD"), cancellable = true)
+    private void cubism$queueShapeOnOwner(Direction direction, BlockState neighbor, BlockPos pos, BlockPos neighborPos,
+                                          int flags, int limit, CallbackInfo callback) {
+        Level level = (Level)(Object)this;
+        if (level.isClientSide) return;
+        var layout = PlanetLayouts.of(level);
+        var owner = cubism$owner(layout, pos);
+        if (owner == null) return;
+        callback.cancel();
+        var from = layout.region(pos.getX(), pos.getZ());
+        var to = layout.region(owner.getX(), owner.getZ());
+        if (to == null || !level.hasChunkAt(owner)) return;
+        var side = SeamStates.rotate(from, to, direction);
+        var shown = BlockPos.containing(layout.toStorage(to, layout.toCube(from, Vec3.atCenterOf(neighborPos))));
+        level.neighborShapeChanged(side, SeamStates.turn(neighbor, from, to), owner, shown, flags, limit);
+    }
+
     @Inject(method = "updateNeighbourForOutputSignal", at = @At("HEAD"), cancellable = true)
     private void cubism$notifyAnalogNeighbors(BlockPos pos, Block block, CallbackInfo callback) {
         Level level = (Level)(Object)this;
