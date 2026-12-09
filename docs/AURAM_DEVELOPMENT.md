@@ -25,6 +25,12 @@ The assembled overlay is [Auram-Planet-Forge-1.20.1-2c87720-569aced7.zip](../bui
 
 In the dedicated container replay the same-face hopper and the UP hopper both deposited one diamond in their target chest minecarts. At the fold the hopper was at (64, 72, 0), while the EAST cart was at (577.5, 72, 0.5). The previous jar transferred only the same-face diamond. With the new jar the composter accepted input from the top and rejected the rotated side. A furnace accepted fuel through its side and rejected ore through its output face. The replays renewed the force-load tickets on the copied world before ticking the hoppers.
 
+## Adjust camera tilt at an edge
+
+Open **Options → Accessibility Settings → Edge Camera Tilt**. On uses the normal twelve-block gravity turn. Off narrows the camera turn to the final two blocks on foot. Creative flight, spectator flight and elytra flight keep the full turn. Forge stores the choice in `config/cubism-client.toml`. This setting affects the local camera.
+
+The hidden Forge client `edge-access-button` clicked the option in the actual accessibility screen and reopened it. At the same eye position (69.5,82.62,0.5), the camera roll contribution changed from −21.59° to 0° on foot. Spectator flight at that position restored −21.59° with the option still off. On returning to the Overworld the contribution was 0°, AuramBliss was active and the snapshot reported GL error zero. The copied instance’s config contained `edgeCameraTilt = false`.
+
 ## Original flat fixture
 
 The reference fixture is an opt-in seven-chunk flat planet. The table identifies the source set for its original dedicated-server and GLA replays. The noise generator and Malum builds are listed below. Each companion repo uses a local development branch.

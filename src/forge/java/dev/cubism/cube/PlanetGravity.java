@@ -11,12 +11,16 @@ public final class PlanetGravity {
 
     /** Gravitational acceleration per unit of vanilla gravity, in the current storage frame. */
     public static Vec3 pull(PlanetLayout layout, Vec3 storage) {
+        return pull(layout, storage, TURN_RADIUS);
+    }
+
+    public static Vec3 pull(PlanetLayout layout, Vec3 storage, double turnRadius) {
         Face face = layout.region(Mth.floor(storage.x), Mth.floor(storage.z));
         if (face == null) return DOWN;
         Vec3 cube = layout.toCube(face, storage);
         double max = Math.max(Math.abs(cube.x), Math.max(Math.abs(cube.y), Math.abs(cube.z)));
         double top = layout.atmosphereTop();
-        double core = levelCore(Math.abs(cube.x), Math.abs(cube.y), Math.abs(cube.z), TURN_RADIUS);
+        double core = levelCore(Math.abs(cube.x), Math.abs(cube.y), Math.abs(cube.z), turnRadius);
         Vec3 normal = new Vec3(inward(cube.x, core), inward(cube.y, core), inward(cube.z, core)).normalize();
         if (max <= top) return face.unrotate(normal);
 

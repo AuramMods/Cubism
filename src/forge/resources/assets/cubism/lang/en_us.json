@@ -1,4 +1,6 @@
 {
+  "options.cubism.edgeCameraTilt": "Edge Camera Tilt",
+  "options.cubism.edgeCameraTilt.tooltip": "Turn off to keep the camera level until the last two blocks before a planet edge. Flight still tilts.",
   "cubism.create.planets": "Planet settings",
   "cubism.create.dimension": "Dimension",
   "cubism.create.diameter": "Face width in chunks",

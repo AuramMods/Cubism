@@ -5,6 +5,7 @@ import dev.cubism.cube.PlanetGravity;
 import dev.cubism.cube.PlanetLayout;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
 import net.minecraftforge.client.event.ViewportEvent;
@@ -28,7 +29,9 @@ public final class PlanetSession {
         Vec3 pos = camera.getPosition();
         var region = layout.region(camera.getBlockPosition().getX(), camera.getBlockPosition().getZ());
         if (region == null || region == PlanetLayout.Face.SPACE) return;
-        Vec3 up = PlanetGravity.pull(layout, pos).scale(-1);
+        boolean narrow = entity instanceof LocalPlayer player && !player.getAbilities().flying
+            && !player.isFallFlying() && !Cubism.EDGE_CAMERA_TILT.get();
+        Vec3 up = (narrow ? PlanetGravity.pull(layout, pos, 2) : PlanetGravity.pull(layout, pos)).scale(-1);
         if (up.x == 0 && up.z == 0 && up.y >= 0) return;
         double left = up.dot(new Vec3(camera.getLeftVector()));
         double vertical = up.dot(new Vec3(camera.getUpVector()));

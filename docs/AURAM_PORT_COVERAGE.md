@@ -11,7 +11,7 @@ Client presentation, controls and world lifecycle. Forge currently supplies grav
 | Upstream hook | Upstream target | Upstream selectors | Forge status |
 |---|---|---|---|
 | [debug.LevelLoadTrackerMixin](../src/client/java/dev/cubism/client/mixin/debug/LevelLoadTrackerMixin.java) | LevelLoadTracker | `start`, `finish`, `startClientLoad`, `loadingPacketsReceived`, `getPlayerCompiledSectionCallback` | Open |
-| [gui.AccessibilityOptionsScreenMixin](../src/client/java/dev/cubism/client/mixin/gui/AccessibilityOptionsScreenMixin.java) | AccessibilityOptionsScreen | `options` | Open |
+| [gui.AccessibilityOptionsScreenMixin](../src/client/java/dev/cubism/client/mixin/gui/AccessibilityOptionsScreenMixin.java) | AccessibilityOptionsScreen | `options` | Ported · Accessibility Settings includes Edge Camera Tilt. Switching it off narrows the turn on foot to two blocks. Flight keeps the full turn. |
 | [gui.CreateWorldScreenMixin](../src/client/java/dev/cubism/client/mixin/gui/CreateWorldScreenMixin.java) | CreateWorldScreen | `onCreate` | Open |
 | [gui.EffectsInInventoryMixin](../src/client/java/dev/cubism/client/mixin/gui/EffectsInInventoryMixin.java) | EffectsInInventory | `getEffectName` | Open |
 | [gui.LevelLoadingScreenAccessor](../src/client/java/dev/cubism/client/mixin/gui/LevelLoadingScreenAccessor.java) | LevelLoadingScreen | `COLORS` | Open |

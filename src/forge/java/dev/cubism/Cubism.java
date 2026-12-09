@@ -17,7 +17,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.InterModComms;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -29,7 +32,17 @@ public final class Cubism {
     private static final DeferredRegister<Codec<? extends ChunkGenerator>> GENERATORS =
         DeferredRegister.create(Registries.CHUNK_GENERATOR, ID);
 
+    public static final ForgeConfigSpec.BooleanValue EDGE_CAMERA_TILT;
+    private static final ForgeConfigSpec CLIENT_CONFIG;
+
+    static {
+        var builder = new ForgeConfigSpec.Builder();
+        EDGE_CAMERA_TILT = builder.define("edgeCameraTilt", true);
+        CLIENT_CONFIG = builder.build();
+    }
+
     public Cubism() {
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, CLIENT_CONFIG);
         PlanetLayouts.register();
         GENERATORS.register("flat_planet_v1", () -> FlatPlanetGenerator.CODEC);
         GENERATORS.register("noise_planet_v1", () -> NoisePlanetGenerator.CODEC);
