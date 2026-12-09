@@ -8,7 +8,7 @@ Cubism `447e0ff` adds the Edge Camera Tilt accessibility setting to the weather 
 |---|---|---|
 | Cubism, Forge 1.20.1 | `447e0ff` | `d1600c8585b997e2d901706119afc8fbe449b90ce5b3fec5c3403a1ed5d4c71f` |
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
-| Neo-Voxy, Forge client edition | `93551205` | `925d3958ce7f3fcf24e42735fb34909521eae25e1f133eaafc3f7f6988c33202` |
+| Neo-Voxy, Forge client edition | `a253b334` | `b5dd528532aad535c695371c313307451afb3ae2c73aafa43d5a2974f8abd5c1` |
 | Lighting companion | Auram `0123ba85` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
 | AuramBliss | Auram `569aced7914735013254ac01ac1e3b9a881a7f34` | Shader subtree `97338cfd7446356a8eaa9691ce6e1fe3ef0969f4` |
 | Planet datapacks | Cubism `f23de23` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
@@ -21,9 +21,19 @@ git archive 569aced7 minecraft/shaderpacks/AuramBliss | tar -x -C "$development_
 
 Keep the candidate Core filename `AuramCore-1.0.314.jar` in the instance. Mods Optimizer selected the shipped jar during earlier runs when the candidate was given another name. Use the build commands below for the four jars. Copy the selected datapack directory into the disposable save's `datapacks` directory before opening it. The flat fixture uses `/cubism enter auram:planet` and the noise fixture uses `/cubism enter auram:noise_folded`. Use `/cubism return` for the saved departure point.
 
-The assembled overlay is [Auram-Planet-Forge-1.20.1-447e0ff-569aced7.zip](../build/distributions/Auram-Planet-Forge-1.20.1-447e0ff-569aced7.zip), SHA-256 `3de99f3a2798bc7308b7f5cde1ce534bbc125bab00b62cc2c6055107dc4d86ff`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 964 listed files passed the archive's checksum verification.
+The assembled overlay is [Auram-Planet-Forge-1.20.1-447e0ff-a253b334-569aced7.zip](../build/distributions/Auram-Planet-Forge-1.20.1-447e0ff-a253b334-569aced7.zip), SHA-256 `0acad30b659d910dc07854a82399e639ee66ad98242a60efc020cc043ad47c4d`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 964 listed files passed the archive's checksum verification.
 
 In the dedicated container replay the same-face hopper and the UP hopper both deposited one diamond in their target chest minecarts. At the fold the hopper was at (64, 72, 0), while the EAST cart was at (577.5, 72, 0.5). The previous jar transferred only the same-face diamond. With the new jar the composter accepted input from the top and rejected the rotated side. A furnace accepted fuel through its side and rejected ore through its output face. The replays renewed the force-load tickets on the copied world before ticking the hoppers.
+
+### Assemble the matched kit
+
+The release profile in [distribution/auram.json](../distribution/auram.json) pins the source commits and the SHA-256 of each installed jar. Put the four tested files under the filenames in its `mods` section in one directory. From the Cubism checkout run:
+
+```sh
+python3 distribution/package.py --pack "$PACK" --mods "$JAR_DIRECTORY" --output build/distributions/auram-planet.zip
+```
+
+The packer reads the committed shader and datapacks from Git, packages the four jars, then reads back every member before publishing the output. Two assemblies of the build above produced the same archive digest. To package a different tested combination, copy the profile, update the changed commits and jar digests, and supply the copy with `--profile`. The Cubism and Auram checkouts must contain the two revisions supplying the datapacks and shader.
 
 ## Adjust camera tilt at an edge
 
@@ -88,7 +98,7 @@ git -C "$PACK" show be0d314f:minecraft/mods/DistantHorizons-3.3.3-1.20.1-fabric-
 
 1. Clone the Prism instance into a disposable location. Keep a separate pre-upgrade copy of the save, including player data and dimension caches.
 2. Install one jar per mod ID. Replace the Core, Voxy and lighting-companion jars in the disposable client's `minecraft/mods`, then add Cubism. The dedicated replay server used the same Cubism, Core and Voxy jars.
-3. Apply the AuramBliss changes from the pack branch to the disposable instance's selected shader. The captured runs kept the installed local `dimensions/deferred.vsh`, SHA-256 `9f4378265e0ef80599126af37f02de33cc848dd16c771d2778eb4e65d4842bbc`. Keep the GLA/Connector launch arrangement and the instance's shader options.
+3. Replace the disposable instance’s AuramBliss directory with the complete shader directory in the matched archive. Keep its existing AuramBliss.txt option sidecar. Keep the GLA/Connector launch arrangement and the instance's shader options.
 4. Copy `datapacks/auram-cubism` into the destination save's `datapacks` directory before opening it. Select a pack origin and enter the ordinary Overworld. With operator permission, run `/cubism enter auram:planet`. Use `/cubism return` to reach the saved departure point.
 5. For a paired flat control, start from the pre-planet save and its original installed stack. A save containing the registered planet generator fails to load on the shipped stack because the registry cannot resolve `cubism:flat_planet_v1`.
 6. To restore the development copy, stop the server and clients and restore the corresponding pre-upgrade save and matched artifacts together. The final full-pack release rehearsal is still pending.

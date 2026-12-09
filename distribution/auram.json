@@ -1,0 +1,18 @@
+{
+  "minecraft": "1.20.1",
+  "forge": "47.4.10",
+  "java": 17,
+  "revisions": {
+    "Cubism": "447e0ff3c6d64bb7689252d13ce8eac1f4e3212e",
+    "AuramCore": "66e820c32b8616d3e3eee94c98cfeb4185bf2d52",
+    "Neo-Voxy": "a253b3346ec8c58d9b17a583024d5698df1fe82a",
+    "lighting companion": "0123ba856bd1f2896cc51e911a1c7aa9d08ae7f7",
+    "AuramBliss": "569aced7914735013254ac01ac1e3b9a881a7f34"
+  },
+  "mods": {
+    "AuramCore-1.0.314.jar": "35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44",
+    "auramphoton-compat-0.1.0-dh333.jar": "ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf",
+    "cubism-0.4.0-auram.1.jar": "d1600c8585b997e2d901706119afc8fbe449b90ce5b3fec5c3403a1ed5d4c71f",
+    "neo-voxy-0.4.56-beta.1.jar": "b5dd528532aad535c695371c313307451afb3ae2c73aafa43d5a2974f8abd5c1"
+  }
+}

@@ -112,7 +112,7 @@ Embeddium 0.3.31 owns regular terrain. The new section manager folds batches and
 
 ## cubism.compat.voxy.mixins.json
 
-The modified Neo-Voxy fork owns storage padding, mesh traversal, depth handoff and cached materials. The native multiplayer stream was exercised on Forge. Coarse-only orbital coverage still needs a comparison.
+The modified Neo-Voxy fork owns storage padding, mesh traversal, depth handoff and cached materials. The native multiplayer stream was exercised on Forge. Orbital mip-1 geometry and baked block light outside the LPV were read back in the full pack. The unlit edit camera selected mip 0, leaving coarse edit timing open.
 
 | Upstream hook | Upstream target | Upstream selectors | Forge status |
 |---|---|---|---|
