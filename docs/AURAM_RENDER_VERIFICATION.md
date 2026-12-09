@@ -534,3 +534,17 @@ The uninstrumented shader drew all five captures and returned to the ordinary Ov
 The full pack stopped at LevelRenderer transformation with Cubism `0560fea`. Citadel and Cubism both redirected the first getTimeOfDay call in renderSky. Cubism `f64e480` changes the phase passed to the dimension's sunrise-color function and preserves the incoming value in ordinary dimensions.
 
 In `native-citadel-twilight` the focused client loaded Citadel and recorded fourteen native light observations across the ordinary world, planet and return. Both 1280×720 WEST twilight images and the noon EAST image matched the earlier focused run without Citadel in every RGB channel. The ordinary daylight inputs before entry and after return matched. The client re-enabled AuramBliss and returned GL error zero at the final Overworld snapshot.
+
+### Diffuse skylight on an adjacent face
+
+The UP camera looked down at the side of an EAST wall stored at x=590–591. Before AuramBliss `569aced7`, the light calculation treated this wall as upward-facing because it pointed up in the observer's frame. The corrected shader derives up from the owning face at the reconstructed surface position. An upward-facing surface viewed from its own face keeps the previous lighting.
+
+| Center sample | Previous | Corrected |
+|---|---:|---:|
+| EAST wall, near opaque | 205 | 80 |
+| Same wall, cached Voxy opaque | 202 | 79 |
+| Same wall replaced with stained glass, near translucent | 213 | 79 |
+| EAST top viewed directly from EAST, near opaque | 203 | 203 |
+| EAST glass top viewed directly from EAST | 213 | 213 |
+
+Values encode the diffuse skylight multiplier times 255/3. The diagnostic also recorded sky lightmap 255 and separate near, Voxy and glass markers at those pixels. The near and cached opaque observations came from `skylight-pixels-original` and `skylight-pixels-corrected`. The glass observations came from `glass-skylight-original` and `glass-skylight-corrected`. The uninstrumented `folded-skylight-production` run rendered both views and returned to the Overworld with Bliss active and GL error zero.
