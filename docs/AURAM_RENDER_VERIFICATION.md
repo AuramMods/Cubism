@@ -730,3 +730,7 @@ Forge 47.4.10 supplies a phantom spawner to the Overworld. The custom planet had
 | 18000 | 12 / 10 | 0 / 0 | 12 / 12 |
 
 The Overworld had sky darkness 0 at noon and 11 at midnight on both builds. Each nighttime Overworld site spawned phantoms. The test advanced the spawner's countdown between trials to exercise the face selection independently of the normal insomnia wait.
+
+### Experience orbs pull toward players across an edge
+
+On the dedicated server in `orb-pull-tick-control`, the nearest-player query found a player across UP/EAST in either direction. Both orbs stayed still because their attraction vector used the distance between storage strips. In `orb-pull-fresh-candidate`, the EAST orb moved (−0.018500, −0.013973, 0) in its first tick toward UP, and the UP orb moved (+0.018500, −0.013973, 0) toward EAST. Each matched vanilla's attraction law applied to the rotated player target within 0.00000001 blocks. The same-face pull on both worlds matched the control exactly, and the out-of-range player attracted neither orb.

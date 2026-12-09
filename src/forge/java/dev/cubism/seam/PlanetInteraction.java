@@ -4,7 +4,6 @@ import dev.cubism.cube.PlanetLayout;
 import dev.cubism.network.PlanetLayouts;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -39,9 +38,6 @@ public final class PlanetInteraction {
     }
 
     public static Vec3 inPlayerFrame(PlanetLayout layout, Player player, Vec3 target) {
-        var from = layout.region(Mth.floor(target.x), Mth.floor(target.z));
-        var to = layout.region(player.getBlockX(), player.getBlockZ());
-        if (from == null || to == null || from == to) return target;
-        return layout.toStorage(to, layout.toCube(from, target));
+        return layout.inFrame(layout.region(player.getBlockX(), player.getBlockZ()), target);
     }
 }
