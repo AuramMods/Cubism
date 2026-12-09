@@ -734,3 +734,9 @@ The Overworld had sky darkness 0 at noon and 11 at midnight on both builds. Each
 ### Experience orbs pull toward players across an edge
 
 On the dedicated server in `orb-pull-tick-control`, the nearest-player query found a player across UP/EAST in either direction. Both orbs stayed still because their attraction vector used the distance between storage strips. In `orb-pull-fresh-candidate`, the EAST orb moved (−0.018500, −0.013973, 0) in its first tick toward UP, and the UP orb moved (+0.018500, −0.013973, 0) toward EAST. Each matched vanilla's attraction law applied to the rotated player target within 0.00000001 blocks. The same-face pull on both worlds matched the control exactly, and the out-of-range player attracted neither orb.
+
+### Distant Create carriage rotation through SOUTH and WEST
+
+In `train-junction-west-final`, the hidden AuramBliss client rendered Voxy `24bcc048` outside the carriage's entity tracking range. The same distant mesh traveled from SOUTH (2507.5, 83, 0.5) to WEST (1920.5, 83, 50). The server accepted 140 control ticks and confirmed arrival on WEST. During the moving interval Voxy drew the body 566 times and bogeys 1,132 times. The position probe recorded zero samples in the empty strip gap.
+
+The body draw probe expressed 2,727 successive orientations in the same cube frame. Fifteen samples interpolated between poses from different faces, with interpolation factors from 0.040 to 1.145. The shortest quaternion angle between the last SOUTH draw and the first WEST draw was 0.772°. The largest angle between any consecutive measured draws was 5.963°. The orientation probe sampled the body only. A final Overworld read reported AuramBliss on the hidden window and GL error zero.
