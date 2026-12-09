@@ -38,16 +38,22 @@ public final class SeamStates {
         BlockState turned = turnProperties(state, turn.from, turn.to);
         if (turned != null) {
             VoxelShape source = state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
-            VoxelShape expected = Shapes.empty();
-            for (var box : source.toAabbs()) {
-                Vec3 a = turn.to.unrotate(turn.from.rotate(new Vec3(box.minX - 0.5, box.minY - 0.5, box.minZ - 0.5)));
-                Vec3 b = turn.to.unrotate(turn.from.rotate(new Vec3(box.maxX - 0.5, box.maxY - 0.5, box.maxZ - 0.5)));
-                expected = Shapes.or(expected, Shapes.box(Math.min(a.x,b.x) + 0.5, Math.min(a.y,b.y) + 0.5,
-                    Math.min(a.z,b.z) + 0.5, Math.max(a.x,b.x) + 0.5, Math.max(a.y,b.y) + 0.5, Math.max(a.z,b.z) + 0.5));
-            }
+            VoxelShape expected = rotateShape(source, turn.from, turn.to);
             if (!Shapes.joinIsNotEmpty(expected, turned.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO), BooleanOp.NOT_SAME)) return turned;
         }
         return state.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) ? state : Blocks.AIR.defaultBlockState();
+    }
+
+    public static VoxelShape rotateShape(VoxelShape source, Face from, Face to) {
+        if (source.isEmpty() || source == Shapes.block() || from == to) return source;
+        VoxelShape expected = Shapes.empty();
+        for (var box : source.toAabbs()) {
+            Vec3 a = to.unrotate(from.rotate(new Vec3(box.minX - 0.5, box.minY - 0.5, box.minZ - 0.5)));
+            Vec3 b = to.unrotate(from.rotate(new Vec3(box.maxX - 0.5, box.maxY - 0.5, box.maxZ - 0.5)));
+            expected = Shapes.or(expected, Shapes.box(Math.min(a.x,b.x) + 0.5, Math.min(a.y,b.y) + 0.5,
+                Math.min(a.z,b.z) + 0.5, Math.max(a.x,b.x) + 0.5, Math.max(a.y,b.y) + 0.5, Math.max(a.z,b.z) + 0.5));
+        }
+        return expected;
     }
 
     private static @Nullable BlockState turnProperties(BlockState state, Face from, Face to) {
