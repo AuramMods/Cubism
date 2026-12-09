@@ -49,14 +49,17 @@ public interface PlanetGenerator {
         return face == null || face == PlanetLayout.Face.SPACE;
     }
 
-    default boolean intersectsWedge(ChunkAccess chunk) {
-        var bounds = chunk.getPos();
+    default int firstOwnedY(ChunkPos bounds) {
         var face = layout().region(bounds.getMinBlockX(), bounds.getMinBlockZ());
-        if (face == null || face == PlanetLayout.Face.SPACE) return false;
+        if (face == null || face == Face.SPACE) return Integer.MAX_VALUE;
         // The lowest owned cell is nearest the face axis on both horizontal axes.
         int x = Mth.clamp(layout().offsetX(face), bounds.getMinBlockX(), bounds.getMaxBlockX());
         int z = Mth.clamp(0, bounds.getMinBlockZ(), bounds.getMaxBlockZ());
-        return layout().firstOwnedY(x, z) < chunk.getMaxBuildHeight();
+        return layout().firstOwnedY(x, z);
+    }
+
+    default boolean intersectsWedge(ChunkAccess chunk) {
+        return firstOwnedY(chunk.getPos()) < chunk.getMaxBuildHeight();
     }
 
     default boolean canDecorate(BlockPos pos) {

@@ -696,3 +696,15 @@ The Forge hook now retains the shared endpoint in Create's graph-node predicate.
 ### Dedicated lifecycle with the 61b74c2 distribution
 
 The `dedicated-61b74c2` replay used the artifacts extracted during the existing-planet upgrade. The planet traveler received a surface, layout and one furnace at EAST (578,71,0). The simultaneous observer saw no planet state or sources in Auram Zero, the Overworld or the Nether. The traveler reconnected to a new field session and recovered the furnace. After death, the traveler returned to the Overworld with no planet state. A second dedicated process reopened the save, and a fresh client confirmed the ordinary Overworld session and AuramBliss with GL error zero.
+
+### Biome sampling below the clipped terrain
+
+A dedicated Forge biome source returned one of three biomes from quart X/Y/Z and counted its real lookups. In each control chunk the source ran 1,536 times. The noise planet now samples down to the section boundary at least 16 blocks below the lowest owned cell. Each of its 16 quart columns copies that bottom sample through the discarded part of the wedge.
+
+| Planet chunk X/Z | Lowest sampled block Y | Lookups after change |
+|---|---:|---:|
+| 0 / −1 | −16 | 1,344 |
+| −12 / −1 | 160 | 640 |
+| 18 / −1 | 272 | 192 |
+
+All biome cells at and above those floors matched the original source output. Every lower cell matched its column's bottom sample. The three ordinary-world chunks preserved all 4,608 biome values and calls. Replays `biome-floor-direct-base` and `biome-floor-direct-changed` measured lookups at the BIOMES generation stage.
