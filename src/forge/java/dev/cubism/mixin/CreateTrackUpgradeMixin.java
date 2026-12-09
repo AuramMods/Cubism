@@ -6,6 +6,7 @@ import com.simibubi.create.content.trains.graph.TrackNodeLocation;
 import com.simibubi.create.content.trains.track.ITrackBlock;
 import dev.cubism.compat.create.TrackFaces;
 import dev.cubism.network.PlanetLayouts;
+import java.util.Collection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelAccessor;
@@ -19,6 +20,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.simibubi.create.content.trains.track.TrackPropagator", remap = false)
 public abstract class CreateTrackUpgradeMixin {
+    @Inject(method = "isValidGraphNodeLocation", at = @At("HEAD"), cancellable = true)
+    private static void cubism$keepFold(TrackNodeLocation.DiscoveredLocation location,
+                                        Collection<TrackNodeLocation.DiscoveredLocation> next, boolean first,
+                                        CallbackInfoReturnable<Boolean> result) {
+        // Advertising a forced node also promotes its preceding rail, which changes with traversal direction.
+        if (TrackFaces.shared(location)) result.setReturnValue(true);
+    }
+
     @Inject(method = "onRailAdded", at = @At("RETURN"))
     private static void cubism$retireFormerEnd(LevelAccessor world, BlockPos pos, BlockState state,
                                                CallbackInfoReturnable<TrackGraph> result) {
