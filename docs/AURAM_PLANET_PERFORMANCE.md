@@ -131,3 +131,6 @@ The cold repeat used the same benchmark build and four-block path. The dedicated
 | Cache | Still frame median / p95 (ms) | Moving frame | Still render CPU | Moving render CPU | Still server tick (count) | Moving server tick (count) |
 |---|---|---|---|---|---|---|
 | Cold | 36.34 / 49.96 | 39.70 / 54.92 | 34.18 / 39.54 | 35.05 / 44.02 | 155.49 / 454.31 (15) | 79.11 / 300.20 (30) |
+| Warm | 30.92 / 40.25 | 31.58 / 46.24 | 28.81 / 34.77 | 29.63 / 40.18 | 127.58 / 427.14 (14) | 109.67 / 310.26 (19) |
+
+The warm repeat received zero additional chunk packets. The endpoints reported zero Voxy ingest backlog and zero queued Vapor updates. The LPV used 168,312,832 bytes, the Vapor texture used 70,304,000 bytes, and the probe reported zero Vapor buffer allocation at both reads. Both returned GL error zero. With the cache warm, moving frame p95 fell from 54.92 to 46.24 ms. Moving server tick p95 remained above 300 ms in both runs. The separate reflection probe finished compiling just before the warm measurement and its client launched after the return to the Overworld.
