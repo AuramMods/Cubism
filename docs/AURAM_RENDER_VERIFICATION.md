@@ -708,3 +708,14 @@ A dedicated Forge biome source returned one of three biomes from quart X/Y/Z and
 | 18 / −1 | 272 | 192 |
 
 All biome cells at and above those floors matched the original source output. Every lower cell matched its column's bottom sample. The three ordinary-world chunks preserved all 4,608 biome values and calls. Replays `biome-floor-direct-base` and `biome-floor-direct-changed` measured lookups at the BIOMES generation stage.
+
+### Distant Create carriage positions through the fold
+
+The hidden client observed an EAST-to-UP train from beyond entity tracking range on AuramBliss, GLA 1.0.1 and OpenGL 4.6 Metal. In both replays the server accepted 140 control ticks and confirmed arrival on UP. The carriage moved from storage X=587.5 to X=50. Its largest step in planet coordinates was 1.133 blocks.
+
+| Replay | Draw-position samples in the empty strip gap (75 < X < 565) | Moving interval, body / bogey draws |
+|---|---:|---:|
+| `train-junction-baseline`, Voxy `a253b334` | 91 | 715 / 1,430 |
+| `train-junction-candidate`, Voxy jar `286f4f66` (SHA-256 prefix) | 0 | 618 / 1,236 |
+
+Within each replay the distant mesh kept its snapshot ID through the crossing. Each client returned to the Overworld with GL error zero. These samples cover position for the integrated server's distant snapshot path. They do not measure body rotation or dedicated-server snapshot delivery.
