@@ -84,3 +84,16 @@ Each row used a separate full-pack client and integrated server, the saved-heigh
 | orbit | warm | 35.3 / 109.6 | 42.2 / 140.6 | 34.0 / 108.6 | 39.2 / 117.4 | 9.7 | 13 |
 
 Other graphics or QA workloads overlapped parts of this sweep, including the center, warm edge and corner runs. The warm center server reported 755.7 ms mean ticks and 1.32 TPS. These measurements describe those launches. They do not isolate the effect of cache warmth or establish a release budget. The orbit server reported 20 TPS on both launches. Each frame window returned GL error zero. Endpoint queue counts, allocation sizes and raw samples are in the corresponding `isolated-<scene>-<state>` replay directory.
+
+## Selected Auram settings, separate 90-frame windows
+
+These clients copied the pack’s selected settings. Each launch used three near chunks, a Voxy section distance of 64, AuramBliss, Cubism `447e0ff` and Neo-Voxy `93551205`. The moving camera advanced four blocks on X. Frame and render-thread CPU samples are milliseconds. Server tick figures cover ticks completed inside the corresponding frame window, with the number of ticks in parentheses. Tick p95 uses the nearest rank in the sorted samples. Chunk counts are packets received between the scene’s start and end probes.
+
+| Scene | Cache | Frame still median / p95 | Frame moving median / p95 | CPU still median / p95 | CPU moving median / p95 | Tick still median / p95 (n) | Tick moving median / p95 (n) | Chunks received |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| flat | cold | 13.59 / 27.12 | 16.92 / 31.27 | 13.10 / 20.95 | 15.91 / 24.60 | 6.26 / 7.65 (33) | 7.97 / 11.74 (38) | 0 |
+| flat | warm | 19.96 / 30.77 | 23.20 / 35.30 | 16.61 / 26.01 | 20.67 / 27.32 | 24.31 / 59.26 (34) | 41.91 / 144.65 (25) | 0 |
+| center | cold | 27.70 / 62.10 | 33.74 / 57.55 | 27.20 / 60.87 | 32.10 / 53.66 | 11.23 / 171.22 (73) | 15.31 / 102.77 (68) | 70 |
+| center | warm | 38.59 / 53.31 | 33.94 / 44.64 | 36.05 / 43.83 | 32.61 / 41.39 | 35.60 / 320.49 (37) | 30.63 / 264.31 (39) | 0 |
+
+The two flat launches finished their measured windows before the comparator server started. Dedicated gameplay QA overlapped the cold and warm center windows. The center numbers include that host load. The flat endpoints reported zero Voxy ingest and queued Vapor work. At cold center the start and end probes reported zero Voxy ingest and 1 then 0 queued Vapor updates. Both flat runs and both center runs reported GL error zero. Full frame and CPU samples, server tick arrays, and allocation counts are in the corresponding `selected-cost-<scene>-<cache>` replay directories.
