@@ -2,11 +2,11 @@
 
 ## Current development build
 
-The current kit preserves screen-space water reflections when the camera crosses a face. It also adds saved face biomes, temperature and humidity controls for noise planets, repairs Create track junctions, and folds distant train interpolation across storage strips. Phantoms follow the night on each planet face, and experience orbs pull toward players across a fold. The upgrade and rollback evidence below identifies the archive used for each run.
+Monster rooms now require a spawner origin owned by the generating face. The current kit preserves screen-space water reflections when the camera crosses a face. It also adds saved face biomes, temperature and humidity controls for noise planets, repairs Create track junctions, and folds distant train interpolation across storage strips. Phantoms follow the night on each planet face, and experience orbs pull toward players across a fold. The upgrade and rollback evidence below identifies the archive used for each run.
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `5e7740a` | `d2a9801c97f925cccbaed54dd1897c1fd420a3775dce505836e9d69ffc3576cd` |
+| Cubism, Forge 1.20.1 | `b9cae53` | `1420ec7f3985b0d642393ddd59838f6bec2256f4b5d15231b3b3eeb4dc4ea3e6` |
 | AuramCore | `66e820c3` | `35e910a8dd0cc9250265eb5e3eb2fe620c9ce4191f16cbcffdf559088a978d44` |
 | Neo-Voxy, Forge client edition | `24bcc048` | `82a9ede7be6fdf6ee70f728cd7c7e0a3a44fbe9b95f8ffb6c8f19b74e10049f3` |
 | Lighting companion | Auram `0123ba85` | `ee7bf8b424a6012e4deef99871ed3b04f79f880494f5b89a55b2733cd8efdedf` |
@@ -21,7 +21,7 @@ git archive e4e5d4e8 minecraft/shaderpacks/AuramBliss | tar -x -C "$development_
 
 Keep the candidate Core filename `AuramCore-1.0.314.jar` in the instance. Mods Optimizer selected the shipped jar during earlier runs when the candidate was given another name. Use the build commands below for the four jars. Copy the selected datapack directory into the disposable save's `datapacks` directory before opening it. The flat fixture uses `/cubism enter auram:planet` and the noise fixture uses `/cubism enter auram:noise_folded`. Use `/cubism return` for the saved departure point.
 
-The assembled overlay is [Auram-Planet-Forge-1.20.1-5e7740a-24bcc048-e4e5d4e8.zip](../build/distributions/Auram-Planet-Forge-1.20.1-5e7740a-24bcc048-e4e5d4e8.zip), SHA-256 `6502fd2811393314e21de399ba6108e6870ad3526e56e5e8f2338ffe4f0914bb`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 965 listed files passed the archive's checksum verification.
+The assembled overlay is [Auram-Planet-Forge-1.20.1-b9cae53-24bcc048-e4e5d4e8.zip](../build/distributions/Auram-Planet-Forge-1.20.1-b9cae53-24bcc048-e4e5d4e8.zip), SHA-256 `3ecc8e1f54db7955d722a5787e1755723d510123d6f9eb5b747da6d058249453`. It contains four jars, the shader directory, both optional per-save datapacks, installation instructions and the source manifest. All 965 listed files passed the archive's checksum verification.
 
 An earlier rehearsed archive, `Auram-Planet-Forge-1.20.1-61b74c2-a253b334-569aced7.zip`, has SHA-256 `715dfede2b6f16e1ba2c695c06f97939a82e3a21971a7d7693c1d755d6e10d62`. In `kit-61b74c2-ordinary` the full-pack client upgraded a copied ordinary save, entered the planet and stored 37 diamonds in a barrel. The server confirmed the contents. All 961 installed files matched after play. Restoring the pre-upgrade backup reproduced 7,419 files, including 90 Voxy paths. A fresh hidden client confirmed the player was home with AuramBliss on GLA 4.6 and GL error zero.
 
