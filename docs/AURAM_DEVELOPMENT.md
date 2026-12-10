@@ -27,7 +27,9 @@ Core 1.0.323 comes from official release `668bb056`, merged into the planet inte
 
 ### Candidate with the orbital handoff and projectile fixes
 
-[Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip](../build/distributions/Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip) uses Cubism `428986b` and AuramBliss `3d1061a8` with the same Core, Neo-Voxy and lighting companion as the pinned build. Two assemblies matched with SHA-256 `0f228167f886695f83640350ea76576eaa7b0e3cc94deb76f5a1089828781d4b`. All 965 members passed the archive checksum list. Use the archive's `sources.json` as the packaging profile to rebuild it. The full-pack upgrade and rollback rehearsals are pending. [Orbital handoff evidence](AURAM_RENDER_VERIFICATION.md#orbital-map-and-voxy-depth)
+[Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip](../build/distributions/Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip) uses Cubism `428986b` and AuramBliss `3d1061a8` with the same Core, Neo-Voxy and lighting companion as the pinned build. Two assemblies matched with SHA-256 `0f228167f886695f83640350ea76576eaa7b0e3cc94deb76f5a1089828781d4b`. All 965 members passed the archive checksum list. Use the archive's `sources.json` as the packaging profile to rebuild it. [Orbital handoff evidence](AURAM_RENDER_VERIFICATION.md#orbital-map-and-voxy-depth)
+
+In the full-pack ordinary-save rehearsal `kit-428986b-ordinary`, the player entered `auram:planet`, stored 37 diamonds in a barrel, returned to the Overworld and reopened the save from the title screen. All 962 installed files matched the archive after gameplay. A direct read of the stopped saves found neither the planet nor the barrel in the original backup and confirmed both in the upgraded save. Rollback restored 7,185 files byte for byte, including 90 Voxy-related paths, and a fresh client reopened the restored Overworld. Both clients reported AuramBliss on GLA 4.6 at 1280×720 with GL error zero. macOS recorded zero foreground activations for either client. The existing-planet and dedicated restart rehearsals for this archive are pending.
 
 ### Earlier archives
 
