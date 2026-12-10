@@ -861,6 +861,10 @@ The focused `release-322-voxy-history` replay read `vxProjInv` and `vxProjPrev` 
 
 During the walks and the change from 1280 × 720 to 1104 × 672, the maximum element difference between the linked previous projection and the inverse of the preceding frame's `vxProjInv` was 0.00000013. The post-walk camera was looking at the sky during resize and reload, so those samples verify the linked projection and texture dimensions. The client returned to the Overworld with AuramBliss and GL error zero.
 
+The `release-322-voxy-flight-fixture` replay started with the EAST furnace’s full chunk on the client. The camera faced the fixture as the player held backward in creative flight. The furnace chunk left the client on tick 101 at storage Z=−48.04. The player released the key on tick 170 at Z=−85.19 and drifted across the NORTH fold. At the far camera the furnace chunk remained unloaded, the folded lamp material was present and both Voxy depth targets contained 87,055 pixels. The Vapor texture held 264 occupied cells before and after the flight, with summed current density 2,816 and 2,815 respectively.
+
+The far view retained 75,721 Voxy depth pixels after resizing to 1104 × 672 and 75,585 after reloading Bliss. Its linked previous projection differed from the preceding projection by at most 0.0000016 during consecutive samples. The readbacks reported GL error zero.
+
 ### Dedicated reconnect and restart on Core 1.0.322
 
 In `dedicated-322-458-reconnect`, a fresh TCP client joined a server running the candidate kit with the pack's 600-second login settings. It resumed on the planet, then disconnected and rejoined. The client created a new Vapor session and received the same single EAST furnace source at (578, 71, 0). Death returned it to the ordinary Overworld without the layout, map, or source. A fresh client after a full server shutdown and restart reproduced the ordinary state. All inspected views used AuramBliss and reported GL error zero.
