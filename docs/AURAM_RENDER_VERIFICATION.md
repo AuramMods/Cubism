@@ -953,3 +953,20 @@ The cross-face edits queued new mesh builds. The worker used cloned sections cap
 The `folded-mesh-water-candidate` replay enabled the matched Neo-Voxy renderer with AuramBliss. With the EAST mesh withheld in the farther view, the packed center pixel at render scale 0.85 recorded Voxy opaque depth `0.735761` and water-front depth `0.680473`. After draining the tank, both depths measured `0.735761`. After reloading Bliss, regular terrain covered the center and the packed near depth moved to `0.999179`.
 
 The closer `folded-mesh-water-near` view held the camera on UP at (86.5, 98, 0.5) while the same EAST batches were withheld and restored. Packed near depth was `0.998456` before withdrawal, `1.000000` while withheld and `0.998456` again after restoration. The cached opaque depth was `0.503744` while withheld. This view sampled an opaque surface at the center. The farther view supplies the separate cached water-front measurement.
+
+### Fluid rim at a fold
+
+The `fluid-seam-baseline` and `fluid-seam-candidate` replays froze fluid ticks at the test cells and counted outward quads on Embeddium's mesh worker. They isolated the near mesh with shaders and Voxy drawing disabled. UP water at (64, 72, 0) sampled air at its EAST neighbor's owning position, (576, 73, 0). Adding water above the UP source covered the interior side. Clearing that upper cell exposed the rim again.
+
+| Mesh input | Archived `c6ee45c` | Candidate |
+|---|---|---|
+| Exposed planet water | 1 outward quad | 1 outward quad |
+| Covered planet water | 1 outward quad | 0 outward quads |
+| Reopened planet water | 1 outward quad | 1 outward quad |
+| Covered water with air beside it in the ordinary Overworld | 1 outward quad | 1 outward quad |
+
+UP's alias at (72, 70, 0) sampled EAST at (578, 80, 0). The worker read water there when the cell one section below contained water, then air after that water was cleared. Both edits triggered a new mesh on UP. The archived build read air in both cases. These reads use cloned sections. The fluid simulation and saved blocks are unchanged by the mesh inputs.
+
+The `fluid-rim-handoff-ready` replay kept AuramBliss and Neo-Voxy `5d2942e4` active on GLA 4.6. With the EAST near batches withheld, the cached basin's packed opaque depth was `0.735580` and the water front was `0.680254`. After draining, both read `0.735580`. The replay waited for each depth change before proceeding. The nearer view after restoring the batches and reloading Bliss read regular terrain at `0.998455`. The client returned to the ordinary Overworld with GL error zero. This scene checks water handoff. The same fluid-rim rule still needs to be ported to the cached LOD meshes.
+
+All clients exited without a macOS foreground activation. The candidate jar SHA-256 was `c3fc541137fbca646c30b3a4936f58b37d067a40199786f0bcbb49c0e1e22728`.

@@ -5,6 +5,7 @@ import me.jellysquid.mods.sodium.client.world.cloned.ChunkRenderContext;
 import me.jellysquid.mods.sodium.client.world.cloned.ClonedChunkSectionCache;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
@@ -53,7 +54,7 @@ public abstract class FoldedWorldSliceMixin implements FoldedMeshNeighbors.Slice
     private void cubism$block(int x, int y, int z, CallbackInfoReturnable<BlockState> cir) {
         if (cubism$neighbors == null) return;
         var owner = cubism$neighbors.owner(x, y, z);
-        if (owner != null) cir.setReturnValue(cubism$neighbors.block(owner));
+        if (owner != null) cir.setReturnValue(cubism$neighbors.block((BlockGetter)(Object)this, owner, x, y, z));
     }
 
     @Inject(method = "m_45517_(Lnet/minecraft/world/level/LightLayer;Lnet/minecraft/core/BlockPos;)I",
