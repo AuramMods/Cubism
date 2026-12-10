@@ -804,6 +804,8 @@ The player then moved past near draw distance. The client no longer held the EAS
 
 All texture reads and the return to the ordinary Overworld reported GL error zero. The renderer selected OpenGL compute for Vapor. The brightness measurement includes the terrain behind the plume.
 
+The full-pack `release-321-458-material-retry` run repeated the scene with the exact Core 1.0.321 release overlay. It measured 95 occupied Vapor cells at each distant stage and summed densities of 748, 741 and 745. The matched near and cached material edits completed, and the return to the Overworld reported GL error zero. A preceding launch threw an array bounds exception in a server-start listener before the player joined. The retry enabled JVM exception stack traces and did not reproduce that exception.
+
 ### Raster FloodFill with Core 1.0.321
 
 The hidden `release-321-458-raster-corner` client used the four pinned release jars and the matched shader at 1280×720. It forced raster FloodFill transport at 256³. Vapor selected OpenGL compute. The client received one source at the active furnace, at cube cell (62, 63, 62) with rate 0.14. The smoke occupied 43 UP cells and one each on EAST and SOUTH with the lamp on or off. The corresponding summed densities were 376, 2 and 2.
