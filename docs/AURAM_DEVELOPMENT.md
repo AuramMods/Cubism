@@ -57,6 +57,8 @@ The focused GLA client passed cached water, near mesh restoration, a cached lamp
 
 In `kit-core-325-current-ordinary`, the full pack at Auram `843e990c` used Create Aeronautics 1.3.4 and Optics Portals 0.1.0. The copied ordinary save opted into `auram:planet`, stored 37 diamonds in a barrel and returned home. After reopening from the title screen, the player found the same inventory on the planet and returned again. All 971 installed files still matched the archive. Rollback restored 7,202 files byte for byte, including 90 Voxy paths. A fresh client then reopened the original Overworld and AuramBliss shader. Both clients exited with zero AppKit activations.
 
+The `dedicated-core-325-frozen` replay passed simultaneous level isolation, reconnect, dedicated restart, return and death using the exact archive jars. [Dedicated replay](AURAM_RENDER_VERIFICATION.md#concurrent-levels-and-dedicated-restart-on-core-10325)
+
 The local Auram `release/planet-forge-1.20.1` branch at `536cc8ad` installs this archive's jars, shader tree and datapacks on the same pack revision. All 973 mirrored files matched the archive, and the release script completed its dry run from that commit.
 
 ### Aeronautics development archive
