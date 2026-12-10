@@ -787,3 +787,25 @@ The local client runs creative and elytra travel in the gravity frame near an ed
 The dedicated `fly-camera-airframe` replay crossed UP/EAST in both directions with creative flight. The client logged zero vanilla position corrections during either input window. The preceding build logged two in total. In `fly-lift-resumed`, 50 ticks of jump input from (104.5, 112, 0.5) moved the player to (116.51, 125.91, 0.5). The dedicated server confirmed the result and the player returned to the Overworld.
 
 In `fly-elytra-independent` the player began each approach after landing. The server confirmed one gliding crossing in each direction. The first frame on the new face moved 0.48 and 0.52 blocks in cube coordinates. The look vector turned less than 0.02° across each change, and all 156 sampled frames reported GL error zero. The earlier attempt teleported between approaches during a glide and never reached the second start pose. These flight runs used the direct dedicated connection with AuramBliss on GLA 4.6 and the candidate jar with SHA-256 `89d3154602be25663b730d97600c782cc29efc1fa3ae1fdbf71be605f0c1e08d`. They cover unmounted flight across the UP/EAST joint.
+
+### Immediate FloodFill edits with Neo-Voxy 0.4.58
+
+Neo-Voxy resolves each incoming block position to the same texture cell as its volume snapshot. On a planet it transforms the owning storage block into cube coordinates. The point upload uses the block state from the client chunk at its storage position.
+
+The full-pack `release-320-458-material` replay used Cubism `a1c3176`, AuramCore `5bd22aa`, Neo-Voxy `bedd99a7` and the shader and companion trees now pinned at Auram `3a8ebf8d`. The hidden 1280×720 client used the pack's selected options on the M4 Max with GLA 4.6. The EAST lamp at (578, 73, 2) mapped to cube cell (65, 62, 2). Its GPU material jumped to 196 while the CPU snapshot still held 0. On removal the GPU returned 0 while the snapshot still held 196. Replacing the lamp returned 196 on the GPU before the snapshot refreshed.
+
+The player then moved past near draw distance. The client no longer held the EAST lamp chunk. The same cell changed from 196 to 0 and back to 196 through cached LOD-0 occupancy. At the center pixel the packed near depth was 1 and Voxy's opaque and front depths agreed at about 0.824. This table describes the combined scene through the normal Bliss composite.
+
+| Cached lamp | Occupied Vapor cells | Summed Vapor density | Mean scene RGB in central 25×25 pixels |
+|---|---:|---:|---|
+| Installed | 94 | 746 | 91.62, 85.48, 73.22 |
+| Removed | 94 | 739 | 74.75, 74.28, 63.59 |
+| Replaced | 94 | 746 | 89.71, 83.97, 73.32 |
+
+All texture reads and the return to the ordinary Overworld reported GL error zero. The renderer selected OpenGL compute for Vapor. The brightness measurement includes the terrain behind the plume.
+
+### Raster FloodFill with Core 1.0.321
+
+The hidden `release-321-458-raster-corner` client used the four pinned release jars and the matched shader at 1280×720. It forced raster FloodFill transport at 256³. Vapor selected OpenGL compute. The client received one source at the active furnace, at cube cell (62, 63, 62) with rate 0.14. The smoke occupied 43 UP cells and one each on EAST and SOUTH with the lamp on or off. The corresponding summed densities were 376, 2 and 2.
+
+The sealed chamber's density byte stayed at 0 until the lower block was removed, then reached 249. All five field readbacks and the return to the Overworld reported GL error zero. The first fallback attempt reached raster initialization and then failed in the old test probe while the occupancy texture was empty. The completed replay removed that probe and read the actual Vapor texture and source inbox.
