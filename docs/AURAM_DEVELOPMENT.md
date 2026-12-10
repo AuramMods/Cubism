@@ -117,6 +117,8 @@ The code, shader and gameplay evidence are tracked separately in the [upstream h
 
 In `nonop-return-player`, an operator sent a player without command permissions to the planet. The player used `/cubism return` and reached the ordinary Overworld. A second invocation reported that the saved point had been consumed. Entry and pregeneration both remained operator commands. The earlier `nonop-return-control-checked` replay required the operator to send the player home.
 
+The `planet-return-both` replay verified direct player return and the server's `execute as <player> at @s run cubism return` on the same connection. Each path returned the player home and consumed their own saved point. Brigadier parses the command before applying `execute as`, so the return command checks for a player when it runs. Entry and pregeneration still check operator permission.
+
 ## Noise terrain in a separate dimension
 
 To use the full-pack survival fixture, copy `datapacks/auram-noise-planet` into a disposable save's `datapacks` directory before starting the game. From the ordinary Overworld, run `/cubism enter auram:noise_folded` and use `/cubism return` to go home. Its definition matches the full Auram `full-noise-dock` survival run. The seven-chunk diameter and igloo structure set are development choices. The ordinary dimensions keep their own generators.

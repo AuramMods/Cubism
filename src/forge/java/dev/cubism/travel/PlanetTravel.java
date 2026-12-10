@@ -46,8 +46,8 @@ public final class PlanetTravel {
             .then(Commands.literal("enter").requires(source -> source.hasPermission(2))
                 .then(Commands.argument("planet", DimensionArgument.dimension())
                     .executes(ctx -> enter(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet")))))
-            .then(Commands.literal("return").requires(source -> source.getEntity() instanceof ServerPlayer)
-                .executes(ctx -> leave(ctx.getSource()))));
+            // Brigadier checks requirements before an execute-as redirect supplies the player.
+            .then(Commands.literal("return").executes(ctx -> leave(ctx.getSource()))));
     }
 
     private static int enter(CommandSourceStack source, ServerLevel target) throws CommandSyntaxException {
