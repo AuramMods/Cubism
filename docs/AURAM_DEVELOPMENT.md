@@ -185,6 +185,12 @@ Use `/cubism enter auram:noise_lab` from an ordinary dimension with operator per
 
 To try rounded oceans with the development jar, copy the `noise_folded.json` example to a new dimension key such as `noise_rounded.json` and set `generator.type` to `cubism:noise_planet_v3`. Use `/cubism enter auram:noise_rounded` for that example. Keep the generator type recorded for each existing dimension. Version 3 follows the rounded contour near sea level and uses vanilla aquifer cells for deeper caves. Surface rules, core materials, and feature placement still need work at seams. [Dedicated sea generation replay](AURAM_RENDER_VERIFICATION.md#rounded-sea-generation)
 
+The `5bd72be` overlay uses the jar that passed full-pack entry and return with Better Caves. Its archive SHA-256 is `1d9c829a0d93e39e0767346954de4a625836e9bf94d73f5e3305ee21298077f6`. [Rounded ocean overlay](../build/distributions/Auram-Planet-Forge-1.20.1-5bd72be-1a64a939-1bfbc11.zip)
+
+The `85e148e` development overlay also anchors eroded-badlands pillars near folds. Its archive SHA-256 is `5d6d233759a417a74e886d619f2ca6027479dc77a66b6c04e3557ab9804d29ed`. The dedicated region comparison and the ordinary badlands control used the same jar as this archive. [Badlands development overlay](../build/distributions/Auram-Planet-Forge-1.20.1-85e148e-1a64a939-1bfbc11.zip) · [Saved-column comparison](AURAM_RENDER_VERIFICATION.md#badlands-pillars-at-the-fold)
+
+The subsequent fluid change reads from the owning chunk when it is available. The rounded-ocean replay verified entry, return and the saved player position. Terrain coverage in the captures was incomplete, and the final terrain flush exceeded the fixture's deadline. [Fluid and ocean replay](AURAM_RENDER_VERIFICATION.md#reading-fluid-across-a-fold-while-chunks-load)
+
 ### Choosing structures for a noise planet
 
 Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.

@@ -671,6 +671,20 @@ UP (64, 72, 0) and EAST (577, 72, 0) share a side at the same physical altitude.
 
 The `fluid-unload-diagnostic` server saw a retry while the destination chunk was absent, then a tick when the chunk was readable but its entities were still inactive. That build failed to restart the stream. The corrected `fluid-unload-resume` server kept the source on EAST while UP was unloaded. After its force-load ticket returned, both cells were loaded and the receiving cell reached water level 1 without another source edit. It drained after the source was removed. The retry follows the same chunk availability rules as the Forge server’s fluid tick queue.
 
+### Reading fluid across a fold while chunks load
+
+In `rounded-sea-better-caves-auram`, the synchronous chunk profiler recorded waits of 37.6, 8.6, 15.3 and 8.5 seconds in `FlowingFluidMixin.cubism$seamInflow`. The server's full-chunk ticket check could succeed while the chunk's future was still pending. Folded fluid reads and the destination read for a pour now obtain the chunk and use its state in the same operation. The existing tick retry still waits for the two strips to become tickable.
+
+The `fluid-chunk-read-long` dedicated replay measured lava level 2 at both the local and folded outlets. The initial water check found no water at either outlet. The uphill cell stayed dry for both fluids. The unload fixture kept an EAST water source while UP was absent. Restoring the UP ticket brought back water at level 1 without another source edit. Removing the EAST source drained the receiving cell. Both ordinary Overworld fluids flowed at their expected levels and drained after source removal. The dedicated server saved every dimension and exited cleanly.
+
+The `fluid-outlets-warm-candidate` and `fluid-outlets-warm-control` replays started from copies of the same save and cleared the outlets before placing the source. Both the candidate and the `85e148e` control measured water level 1 at both outlets at 20, 80 and 160 server ticks. After source removal, both cells were empty. Both servers saved and exited cleanly. The first cold water observation remains unresolved.
+
+In `rounded-sea-fluid-chunk-view`, a hidden Auram client joined the dedicated server, entered version 3, and verified a source at (0, 62, 0). It returned to its saved Overworld position (55.5, 122, 0.5) with an empty planet layout, map and Vapor source list. Neo-Voxy bound its Iris pipeline on the planet. AuramBliss reported GLA 4.6 Metal and zero GL errors. macOS recorded zero foreground activations. The stopped server's player file confirmed the return position. The replay expired during its final `save-all flush`, so it did not verify a completed terrain save.
+
+Both captures show water or terrain alongside gaps in chunk coverage. The copied region files started with 36 full chunks in the 7×7 window around the center camera and 38 around the fold camera. These are counts from disk. Client receipt and mesh readiness still need a separate trace. The fixture disabled Voxy's background terrain generation and did not read back near or LOD ownership.
+
+The tested Cubism jar SHA-256 is `16ffc37be27ab20f95b45bd6b91d363752344ea2d15731ca95558bbc25ab6ed4`. The shader, lighting companion, Core and Neo-Voxy files came from the `85e148e` development overlay. The logs and captures are in `rounded-sea-fluid-chunk-view` in the development cache.
+
 ### Barrels held open from another face
 
 A Forge fake player opened a normal chest menu backed by a barrel. On the original build, the planet barrel switched to closed when its block entity ran its normal opener recheck, even though the player still had the menu open across UP/EAST. The same-face ordinary barrel stayed open. In `barrel-openers-candidate` both barrels stayed open through the recheck and closed when the viewer dismissed the menu. In `touch-openers` the shared entity search also collected eight emeralds and an XP orb on the planet and three emeralds in the ordinary control. Both runs left the farther stack alone.

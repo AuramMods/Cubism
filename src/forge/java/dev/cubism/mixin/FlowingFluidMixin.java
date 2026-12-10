@@ -109,8 +109,11 @@ public abstract class FlowingFluidMixin {
             long ownerNode = layout.ownerNode(neighbor.asLong());
             if (ownerNode == neighbor.asLong()) continue;
             var owner = BlockPos.of(ownerNode);
-            if (owner.getY() < pos.getY() || !level.hasChunkAt(owner)) continue;
-            var other = level.getFluidState(owner);
+            if (owner.getY() < pos.getY()) continue;
+            // Fluid ticks can run while the adjacent strip still has a pending full chunk.
+            var chunk = level.getChunkSource().getChunkNow(owner.getX() >> 4, owner.getZ() >> 4);
+            if (chunk == null) continue;
+            var other = chunk.getFluidState(owner);
             if (!other.getType().isSame(self) || !canPassThroughWall(direction, level, pos, state, neighbor, level.getBlockState(neighbor))) continue;
             if (owner.getY() > pos.getY()) {
                 result.setReturnValue(self.getFlowing(8, true));
@@ -140,8 +143,10 @@ public abstract class FlowingFluidMixin {
     private void cubism$pourIntoOwner(PlanetLayout layout, Level level, BlockPos pos, BlockPos owner, Direction direction) {
         var from = layout.region(pos.getX(), pos.getZ());
         var to = layout.region(owner.getX(), owner.getZ());
-        if (to == null || !level.hasChunkAt(owner) || owner.getY() > pos.relative(direction.getOpposite()).getY()) return;
-        var ownerState = level.getBlockState(owner);
+        if (to == null || owner.getY() > pos.relative(direction.getOpposite()).getY()) return;
+        var chunk = level.getChunkSource().getChunkNow(owner.getX() >> 4, owner.getZ() >> 4);
+        if (chunk == null) return;
+        var ownerState = chunk.getBlockState(owner);
         var liquid = getNewLiquid(level, owner, ownerState);
         if (!liquid.isEmpty() && !liquid.equals(ownerState.getFluidState()))
             spreadTo(level, owner, ownerState, SeamStates.rotate(from, to, direction), liquid);
