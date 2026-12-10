@@ -5,6 +5,7 @@ import dev.cubism.network.PlanetLayouts;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -22,8 +23,8 @@ public final class PlanetInteraction {
         }
     }
 
-    public static Target foldedTarget(Player player, BlockPos pos) {
-        var layout = PlanetLayouts.of(player.level());
+    public static Target foldedTarget(Level level, BlockPos pos) {
+        var layout = PlanetLayouts.of(level);
         if (layout == null || pos.getY() >= layout.firstOwnedY(pos.getX(), pos.getZ())) return null;
         var from = layout.region(pos.getX(), pos.getZ());
         if (from == null || from == PlanetLayout.Face.SPACE) return null;

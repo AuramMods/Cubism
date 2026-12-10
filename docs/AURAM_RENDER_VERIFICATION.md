@@ -954,6 +954,12 @@ The first full-pack replay received the EAST packet and drew the outline. The na
 
 In `block-feedback-full-optimized`, the full Auram pack drew the ordinary crack at (58, 123, 0) through Flerovium. On the planet, the UP outline and both the local and server-sent EAST decals shared the center (3.7028, 0.0305, 0) and the same quarter-turn. The replay checked the clear packet and server range again, with AuramBliss and with shaders disabled. Neo-Voxy bound its Iris and native pipelines, and all sampled GL error codes were zero. The player returned to the Overworld and the client exited with zero AppKit activations. The final jar passed all 34 crossings on the dedicated server and reproduced byte for byte after a clean task rerun. Its SHA-256 is `d3df509bcd50586ab698f102089d50ed566dc5c3f1cd6c92b7091f018bd9fa9e`.
 
+### Water buckets across UP/EAST
+
+In `bucket-owner-control`, Forge's bucket event saw the UP image at (65, 72, 0) with a west-facing hit. The server's general block-write hook could place the water, while the event received the image. `BucketDestinationMixin` supplies the owning hit before Forge dispatches the event. It resolves the selected placement cell after the vanilla permission check, so the permission check can still recover the clicked block from the original side and adjacent cell.
+
+In `bucket-owner-current-pack`, both client and server reported the EAST hit at (576, 73, 0) with its DOWN side. Placement resolved to the UP cell (64, 72, 0). The server placed and picked up the source and returned the filled bucket. The client missed prediction for those two operations. At Z=16, client and server placed and picked up the source at EAST (577, 73, 16). The ordinary Overworld control also passed on both sides. The run used AuramBliss, Neo-Voxy 0.4.59-beta.1, Core 1.0.324 and Create Aeronautics 1.3.4 on GLA 4.6 Metal. The player returned to the Overworld with Neo-Voxy's Iris pipeline active and GL error zero. The client exited with zero AppKit activations. The tested jar SHA-256 is `bdb5266d4123cb517261aad1820817c78737ff3c003873c85d9659a89d0fcc7d`.
+
 ### Creative and elytra flight across UP/EAST
 
 The local client runs creative and elytra travel in the gravity frame near an edge, then rotates movement back for vanilla collision. Creative ascent uses the same up vector. The server checks an airborne player's turned collision box at the destination. Client and server must use the same movement channel version.

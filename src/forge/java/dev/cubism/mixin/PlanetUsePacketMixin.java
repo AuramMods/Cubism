@@ -42,7 +42,7 @@ public abstract class PlanetUsePacketMixin {
         target = "Lnet/minecraft/network/protocol/game/ServerboundUseItemOnPacket;getHitResult()Lnet/minecraft/world/phys/BlockHitResult;"))
     private BlockHitResult cubism$canonicalHit(ServerboundUseItemOnPacket packet) {
         var hit = packet.getHitResult();
-        var target = PlanetInteraction.foldedTarget(player, hit.getBlockPos());
+        var target = PlanetInteraction.foldedTarget(player.level(), hit.getBlockPos());
         return target == null ? hit : target.hit(hit);
     }
 
@@ -50,7 +50,7 @@ public abstract class PlanetUsePacketMixin {
         "Lnet/minecraft/server/level/ServerPlayerGameMode;handleBlockBreakAction(Lnet/minecraft/core/BlockPos;Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action;Lnet/minecraft/core/Direction;II)V"))
     private void cubism$canonicalBreak(ServerPlayerGameMode mode, BlockPos pos, ServerboundPlayerActionPacket.Action action,
                                        Direction side, int maxHeight, int sequence) {
-        var target = PlanetInteraction.foldedTarget(player, pos);
+        var target = PlanetInteraction.foldedTarget(player.level(), pos);
         mode.handleBlockBreakAction(target == null ? pos : target.pos(), action,
             target == null ? side : target.direction(side), maxHeight, sequence);
     }
