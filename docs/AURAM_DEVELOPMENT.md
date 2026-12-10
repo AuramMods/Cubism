@@ -41,6 +41,10 @@ The Aeronautics archive uses Cubism `2f378ae` with the same Core 1.0.323, Neo-Vo
 
 The first existing-planet rehearsal cloned a previously upgraded fixture that already held the second barrel. Minecraft rejected the same-state placement, and the fixture's subsequent inventory check failed. Repeat this route from the verified pre-upgrade backup, which contains only the original barrel.
 
+### Candidate for the Optics-era Auram pack
+
+The candidate archive targets Auram `d55ea9d4` with Optics Portals 0.1.0. It uses the same Cubism and lighting companion jars as the Aeronautics archive. Core `d7b40248` integrates 1.0.324. Neo-Voxy `25229a82` integrates 0.4.59-beta.1. AuramBliss `3ebf644a` keeps the planet field transforms and camera history when using the Optics shader tree. Core passed 310 tests. Neo-Voxy passed 130, with one skip. The matched archive has SHA-256 `37a8d7e7a1042c380fe5ff585a65b18371d39fbc240a6c8b7f8ecb3add16c376`. A second assembly reproduced all 975 files and the archive digest. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-2f378ae-25229a8-d7b4024.zip) · [In-game field and portal evidence](AURAM_RENDER_VERIFICATION.md#folded-smoke-and-terrain-on-core-10324-and-neo-voxy-0459)
+
 ### Earlier archives
 
 The preceding `428986b` overlay passed the same upgrade, rollback and restart routes. Its SHA-256 is `0f228167f886695f83640350ea76576eaa7b0e3cc94deb76f5a1089828781d4b`. The `kit-428986b-ordinary`, `kit-428986b-planet`, and `guarded-reconnect-428986b` logs record those runs. [Previous verified overlay](../build/distributions/Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip)
