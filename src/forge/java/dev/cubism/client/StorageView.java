@@ -5,6 +5,7 @@ import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
 import dev.cubism.network.PlanetLayouts;
 import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -52,6 +53,12 @@ public record StorageView(PlanetLayout layout, Face cameraFace, Face objectFace)
         result.last().normal().set(source.last().normal());
         rotate(result);
         return result;
+    }
+
+    public void placeBlock(PoseStack pose, BlockPos pos, Vec3 camera) {
+        var offset = inCameraFrame(Vec3.atLowerCornerOf(pos)).subtract(camera);
+        pose.translate(offset.x, offset.y, offset.z);
+        rotate(pose);
     }
 
     public void rotate(PoseStack pose) {
