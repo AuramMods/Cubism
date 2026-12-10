@@ -61,6 +61,10 @@ The `dedicated-core-325-frozen` replay passed simultaneous level isolation, reco
 
 The local Auram `release/planet-forge-1.20.1` branch at `536cc8ad` installs this archive's jars, shader tree and datapacks on the same pack revision. All 973 mirrored files matched the archive, and the release script completed its dry run from that commit.
 
+### Neo-Voxy 0.4.60 and Optics Portals 0.1.1
+
+Auram `f9826c43` ships Neo-Voxy 0.4.60-beta.1 and Optics Portals 0.1.1. The development overlay combines the folded Core 1.0.325 stack with Neo-Voxy `1836f55b` and the shader tree at Auram `4d88c046`. Keep the base pack's `OpticsPortals-0.1.1.jar`, SHA-256 `8e9140d30b0a1ef6aa9b3696269668b6dcd54274c0d36e0967ea21fb20fd5ce8`. Neo-Voxy passed 130 tests, with one skipped. Two builds reproduced the slim jar by sorting its generated Forge access rules. Two archive assemblies reproduced SHA-256 `bc895df707b7bb156263b2b25474ee2c26bdcc943d7565c02ac31452a3a5d4b5`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-1836f55-f1d56c1.zip) · [Graphics replay](AURAM_RENDER_VERIFICATION.md#cached-clear-glass-and-optics-on-neo-voxy-0460)
+
 ### Aeronautics development archive
 
 The Aeronautics archive uses Cubism `2f378ae` with Core 1.0.323, Neo-Voxy 0.4.58 and Bliss `3d1061a8`. Its SHA-256 is `99f7d625c4cee3d094acc9d97838937c63c8ad4302d9f645072474c62905c1e6`. The full-pack `kit-2f378ae-ordinary-hidden` rehearsal reopened the upgraded save, recovered a barrel with 37 diamonds on the planet and confirmed all 962 installed files. Rollback restored 7,199 files byte for byte, including 90 Voxy-related paths. A fresh client reopened the original Overworld and shader. The macOS audit recorded zero foreground activations for both clients. [Aeronautics archive](../build/distributions/Auram-Planet-Forge-1.20.1-2f378ae-1a64a939-1bfbc11.zip) · [Aeronautics replay](AURAM_RENDER_VERIFICATION.md#aeronautics-rigid-body-crossing-control)
