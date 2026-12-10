@@ -103,7 +103,17 @@ The player cancelled a pending entry, entered again in survival, and landed betw
 
 ## Build
 
-Use the Prism instance root as `PACK` and its library directory as `LIBS`. Run each command from the named source directory. The tested Minecraft runtime is Java 17.
+Check out the revisions in [distribution/auram.json](../distribution/auram.json) before rebuilding. `Cubism` is this repository. The `AuramCore` and `voxy` repositories are under `~/development/workspace/AuramMods`. The Auram repository is the parent of the pack's `minecraft` directory. The lighting companion and AuramBliss have separate revisions in that repository.
+
+| Change | Starting points at the pinned revision |
+|---|---|
+| Planet shape, generation and access | Cubism's `src/forge/java/dev/cubism/cube/PlanetLayout.java`, `worldgen/NoisePlanetGenerator.java` and `travel/PlanetTravel.java`. For one save, start with `datapacks/auram-cubism` or `datapacks/auram-noise-planet`. |
+| Embeddium terrain and near coverage | Cubism's `client/embeddium/FoldedSections.java` and `mixin/FoldedSectionManagerMixin.java`. Neo-Voxy reads the submitted sections through `NearTerrainCoverage`. |
+| Voxy ingest, draw demand and cached lighting | In `editions/forge-1.20.1-client`, edit `VoxelIngestService`, `LodDemandView` or `VoxyLpvVolume` at the corresponding boundary. |
+| Vapor emission, range and simulation | In AuramCore, start at `VaporSources`, `FieldCoordinates` or `VaporPlanet`. Machine sources keep their storage positions. The field uses cube coordinates. |
+| FloodFill replay and shader sampling | In Auram, use `tools/auramphoton-compat` for voxel replay. `minecraft/shaderpacks/AuramBliss/shaders/lib` contains the shared field, history and Vapor sampling. |
+
+Use the Prism instance root as `PACK` and its library directory as `LIBS`. Build and run with Java 17.
 
 ```sh
 PACK="$HOME/Library/Application Support/PrismLauncher/instances/Auram"
@@ -113,9 +123,11 @@ LIBS="$PACK/../../libraries"
 | Working directory | Command | Artifact under `build/libs` |
 |---|---|---|
 | Cubism | `./gradlew --offline build` | `cubism-0.4.0-auram.1.jar` |
-| Neo-Voxy Forge edition | `./gradlew --offline test slimJar` | `neo-voxy-0.4.58-beta.1-mc1.20.1-forge-client.jar` |
+| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.58-beta.1-mc1.20.1-forge-client.jar` |
 | AuramCore | `./gradlew --offline clean reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.323-all.jar` |
-| Pack lighting companion | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
+| Auram's `tools/auramphoton-compat` | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
+
+The Cubism build reproduced the packaged `428986b` jar byte for byte.
 
 The companion build used Gradle 8.8 and the historically shipped Distant Horizons 3.3.3 compile input. To recover it locally, use a new temporary directory.
 
@@ -123,6 +135,8 @@ The companion build used Gradle 8.8 and the historically shipped Distant Horizon
 DH333="$(mktemp -d)/dh333.jar"
 git -C "$PACK" show be0d314f:minecraft/mods/DistantHorizons-3.3.3-1.20.1-fabric-forge.jar > "$DH333"
 ```
+
+Rename the Core and Neo-Voxy build outputs to the install names in the profile before assembling the kit. For changes to the pinned sources, make a separate profile with the new source revisions and jar hashes. Reopen a disposable save and test the changed path with that matched set before updating the profile used by other players.
 
 ## Run and restore a development copy
 
@@ -132,6 +146,8 @@ git -C "$PACK" show be0d314f:minecraft/mods/DistantHorizons-3.3.3-1.20.1-fabric-
 4. Copy `datapacks/auram-cubism` into the destination save's `datapacks` directory before opening it. Select a pack origin and enter the ordinary Overworld. With operator permission, run `/cubism enter auram:planet`. Use `/cubism return` to reach the saved departure point.
 5. For a paired flat control, start from the pre-planet save and its original installed stack. A save containing the registered planet generator fails to load on the shipped stack because the registry cannot resolve `cubism:flat_planet_v1`.
 6. To restore the development copy, stop the server and clients and restore the corresponding pre-upgrade save and matched artifacts together. The packaged save rehearsals below cover this procedure.
+
+For a dedicated server, install the archive's Cubism, AuramCore and Neo-Voxy jars in the server's `mods` directory. Put the chosen datapack in the server level's `datapacks` directory before startup. Keep the lighting companion, AuramBliss, and Prism GLA settings on the client. Join the server with the same Cubism build and use the same entry and return commands. Back up the server's save and Voxy data with the corresponding jars before changing the stack.
 
 The code, shader and gameplay evidence are tracked separately in the [upstream hook inventory](AURAM_PORT_COVERAGE.md) and [in-game verification](AURAM_RENDER_VERIFICATION.md).
 
