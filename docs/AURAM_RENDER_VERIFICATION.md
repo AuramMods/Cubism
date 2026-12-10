@@ -853,6 +853,8 @@ Each sample held one continuous source and retained the same Vapor session and c
 
 The `release-322-motion-raster` replay repeated the route with raster FloodFill at 256³ and OpenGL compute Vapor. It read the propagated light texture at fixed cube cells as the camera changed storage faces. The RGB values stayed at (255, 156, 36) at the lamp (65, 62, 2), (174, 112, 17) across the fold at (62, 65, 2), and (216, 148, 11) beside the plume at (64, 62, 0). These values held before, on the first frame after, and two frames after all four crossings. One Vapor source remained in the same simulation session. The cross-frame densities were 746 and 745 on foot and 523 and 796 in flight. All samples reported zero GL errors.
 
+In `release-322-motion-compute-light`, the standard compute FloodFill transport produced the same RGB values at those three cells. All 16 samples taken at the starts, crossings, two frames after the crossings, and ends of the four routes matched the raster readbacks. The samples reported GL error zero.
+
 ### Voxy projection in the Bliss TAA pass
 
 The focused `release-322-voxy-history` replay read `vxProjInv` and `vxProjPrev` from the linked TAA program. The player walked UP→EAST and EAST→UP while the probe withheld regular terrain draws. Before the walk the Voxy framebuffer contained 177,304 depth pixels. On each crossing the program retained the previous face and reported a cube-space camera displacement shorter than 0.104 blocks.
@@ -862,3 +864,5 @@ During the walks and the change from 1280 × 720 to 1104 × 672, the maximum ele
 ### Dedicated reconnect and restart on Core 1.0.322
 
 In `dedicated-322-458-reconnect`, a fresh TCP client joined a server running the candidate kit with the pack's 600-second login settings. It resumed on the planet, then disconnected and rejoined. The client created a new Vapor session and received the same single EAST furnace source at (578, 71, 0). Death returned it to the ordinary Overworld without the layout, map, or source. A fresh client after a full server shutdown and restart reproduced the ordinary state. All inspected views used AuramBliss and reported GL error zero.
+
+The two-client `dedicated-322-458-direct` fixture kept the traveler's planet layout, map and furnace source active as the observer moved through Auram Zero, the ordinary Overworld, the Nether and back to the Overworld. The observer recorded no planet layout, map or source in any of those views. The traveler rejoined the planet with a new session and the same source, then died and respawned in the ordinary Overworld. An earlier attempt through the replay's forwarding socket stalled during Forge login. This fixture used a direct TCP connection to Forge.
