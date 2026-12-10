@@ -737,6 +737,16 @@ In `cold-entry-support-spectator`, both sections were compiled when the terrain 
 
 The tested Cubism jar has SHA-256 `a5183f1afc12707f62a0b8568e406c4037a79e56c509d3176644effe0ac09b73`. A second Gradle assembly reproduced it byte for byte.
 
+### Create Aeronautics and Sable compatibility
+
+Auram `6deaaab0` includes Create Aeronautics 1.3.3 and Sable `2.0.5-port.1`. The full-pack launches exposed overlapping redirects in creative flight and in particle range on both sides of the connection. Sable also replaces the compass angle calculation. Cubism now applies planet lift at the velocity assignment, projects the particle and camera positions before the distance checks, and folds the lodestone target before the compass calculation. Sable can use its own orientation and distance calculations for moving sublevels.
+
+The `full-sable-suite` client opened the current pack on GLA 4.6 with AuramBliss and Neo-Voxy. The server accepted the normal-range EAST particle for the UP observer and rejected the distant source. A held jump key took the creative player from (104.5, 112, 0.5) to approximately (116.11, 125.50, 0.5) on the planet. In the Overworld the same input took the player from (0.5, 154, 0.5) to (0.5, 171.81, 0.5). The server confirmed both end ranges. The client finished the route in the ordinary Overworld with GL error zero and no macOS foreground activation.
+
+The focused `sable-compass-with-create` replay kept Sable, Veil and Create 6.0.8 and exercised Minecraft's lodestone compass property. All 36 planet and 36 Overworld readings matched the independent bearing calculation within `7.75 × 10⁻⁸` turns. The same reobfuscated Cubism jar ran in both fixtures. A second build reproduced SHA-256 `6aaa454069f42e85dda69ed57b4ed903bac2e890b06a575cdd63d2416c49e15a`.
+
+On the fresh rounded planet, Forge reached its 30-second loading screen timeout with one of nine nearby columns in the client cache and neither local section built. The first playable frame had 38 regular opaque depth texels and a clear center pixel. This case still needs earlier delivery of the landing neighborhood. The full pack uses Quark’s replacement compass property with calibration enabled. The uncalibrated probe stacks returned zero in both dimensions. The calibrated Quark path and travel aboard a moving Aeronautics sublevel remain open.
+
 ### Barrels held open from another face
 
 A Forge fake player opened a normal chest menu backed by a barrel. On the original build, the planet barrel switched to closed when its block entity ran its normal opener recheck, even though the player still had the menu open across UP/EAST. The same-face ordinary barrel stayed open. In `barrel-openers-candidate` both barrels stayed open through the recheck and closed when the viewer dismissed the menu. In `touch-openers` the shared entity search also collected eight emeralds and an XP orb on the planet and three emeralds in the ordinary control. Both runs left the farther stack alone.

@@ -54,9 +54,12 @@ public final class PlanetFlight {
         }
     }
 
-    public static Vec3 lift(LocalPlayer player, Vec3 velocity, double x, double y, double z) {
+    public static Vec3 lift(LocalPlayer player, Vec3 velocity) {
+        var previous = player.getDeltaMovement();
+        // Sable can already turn this impulse into the orientation of a moving sublevel.
+        if (velocity.x != previous.x || velocity.z != previous.z) return velocity;
         Frame frame = frame(player);
-        return frame == null ? velocity.add(x, y, z) : velocity.add(frame.up.scale(y));
+        return frame == null ? velocity : previous.add(frame.up.scale(velocity.y - previous.y));
     }
 
     private static @Nullable Frame frame(LocalPlayer player) {
