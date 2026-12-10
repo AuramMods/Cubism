@@ -199,6 +199,8 @@ The dedicated `folded-dust-baseline` and `folded-dust-candidate` replays used fo
 
 After shutdown, the saved planet region contained power levels 0, 0, 14 and 15 in the archived build and 12, 13, 14 and 15 in the candidate, listed from UP to EAST with the EAST source powered. The dedicated candidate jar SHA-256 is `2155e8a4fdc353afddfbc755c9f5f6addf2357c33e903fe4755e2208ca2011cc`.
 
+Adding a branch on UP exposed a second issue. Breaking the EAST wire cleared power but left UP's east arm connected. The indirect shape update had rotated the notification toward the support below the wire. The fix identifies the receiving wire's horizontal connection from the source position. The `folded-dust-branch-shape` replay saw the east arm removed and restored while the west and south arms stayed connected. A circuit across UP/SOUTH also carried power in both directions and went dark when its source was removed. All 28 block-state checks passed with jar SHA-256 `5fcc6ac03cbcd6e05a18a6c9514e92caa16c66d45773174669abca7d8362eb56`.
+
 ## Tectonic and Terralith cold generation
 
 The dedicated replay used the shipped Tectonic 3.0.17, Lithostitched 1.4.11 and Terralith 2.5.4 with the Tectonic and Terratonic overlays enabled. Generating ten distant destinations through a batch of synchronous vanilla `forceload add` commands triggered the default watchdog. Reports capture the server waiting in ForceLoadCommand and terrain workers evaluating the folded graph. Adding a frame-independent cache for exact router coordinates and exact projected noise inputs reduced repeated sampling. The ten-command synchronous batch still reached the watchdog; it is unsuitable as a live-server pregenerator.
