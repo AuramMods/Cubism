@@ -14,10 +14,10 @@ Copy the chosen datapack into the save’s `datapacks` directory. An operator ca
 | Lighting companion | Auram `3a8ebf8d` | `bb9abaa5e6c97d7615d0b838cf33079adefb5383b2fd2745a3e83b3a2d6a1ed7` |
 | AuramBliss | Auram `4d88c046` | Shader subtree `95bd1c048646bfe2e3657b408c74fb159ea6b0a6` |
 | Optics Portals 0.1.1 from the base pack | Auram `f9826c43` | `8e9140d30b0a1ef6aa9b3696269668b6dcd54274c0d36e0967ea21fb20fd5ce8` |
-| Create Aeronautics 1.3.4 from the base pack | Auram `0f4b9033` | `34f2f7f64fcd6ab59d4ea36b4c21eaeab38d36ca29a665541f55b7b4c5bc4047` |
+| Create Aeronautics 1.3.5 from the base pack | Auram `0072d804` | `73382eff9f6f94ee2c4946541927e9567cb57662f38601f2c5ba0904ae1b90ac` |
 | Planet datapacks | Cubism `806f673` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
 
-Use Auram `f9826c43` with Optics Portals 0.1.1, Adapt 3.0.4, Create Aeronautics 1.3.4, and Sable `2.0.5-port.1`. Replace the Core and Neo-Voxy jars using the packaged filenames `AuramCore-1.0.325.jar` and `neo-voxy-0.4.60-beta.1.jar`. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. From the Auram repo, extract the entire matched shader into an empty development directory.
+Use Auram `0072d804` with Optics Portals 0.1.1, Adapt 3.0.4, Create Aeronautics 1.3.5, and Sable `2.0.5-port.1`. Replace the Core and Neo-Voxy jars using the packaged filenames `AuramCore-1.0.325.jar` and `neo-voxy-0.4.60-beta.1.jar`. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. From the Auram repo, extract the entire matched shader into an empty development directory.
 
 ```sh
 git archive 4d88c046 minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
