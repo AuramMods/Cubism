@@ -117,6 +117,8 @@ The dedicated Forge `projectile-impact-before` and `projectile-impact-candidate`
 
 In both jars, a closer UP target took the non-piercing hit and the farther EAST target stayed at full health. The arrows lodged in the UP and EAST stone walls, leaving the target behind each wall untouched. The ordinary-world arrow reduced its target to 6 in both runs.
 
+The full-pack `kit-guarded-orbital-ordinary` rehearsal exposed a conflict with Pehkui 3.7.12. Both mods redirected the projectile target's bounding box, and Forge stopped at the failed Cubism injection. Cubism now transforms the local bounding box after Pehkui and vanilla apply their margins. `projectile-box-vanilla` repeated all ten projectile outcomes above. In `projectile-box-pehkui-settled`, Pehkui reported interaction box width scale 4 for two cows. Off-center arrows reduced those cows to 6 health on EAST and in the ordinary Overworld. Cows at the same offset with default width stayed at 10.
+
 ## Forge inventory transfer across the upper/east seam
 
 In the dedicated-server control, a loaded hopper at upper (64,72,0) aimed down at a furnace on east (577,72,0). The coal remained in the hopper. With the Forge item-handler lookup folded into the receiver's frame, one coal moved into furnace fuel slot 1 and the hopper emptied. A second hopper at the same upper position aimed east at another furnace at (576,73,0). Its raw iron stayed in the hopper because the contact was the underside of the furnace. Both inventories were read after 80 server ticks. See the disposable runs `hopper-control` and `hopper-ticks` and `replay-folded-hopper.py`. These checks cover sided Forge capabilities. Opening a menu from another strip and transferring through container-only providers require separate checks.
