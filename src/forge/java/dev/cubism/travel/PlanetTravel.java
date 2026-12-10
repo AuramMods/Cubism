@@ -42,13 +42,22 @@ public final class PlanetTravel {
     private static final String RETURN = "cubism_return";
     private static final String END_RETURN = "cubism_end_return";
     private static final String PREPARING_PLANET = "Preparing the planet landing site…";
-    private record LandingSite(ServerLevel level, ChunkPos chunk) {
+    private record LandingSite(ServerLevel level, ChunkPos chunk, boolean prepareTerrain) {
+        LandingSite(ServerLevel level, ChunkPos chunk) {
+            this(level, chunk, false);
+        }
+
+        int ticketRadius() {
+            return prepareTerrain ? 2 : 1;
+        }
+
         boolean ready() {
-            // Vanilla collision checks can inspect the columns just outside the search chunk.
             var chunks = level.getChunkSource();
             for (int z = chunk.z - 1; z <= chunk.z + 1; z++) {
                 for (int x = chunk.x - 1; x <= chunk.x + 1; x++) {
-                    if (chunks.getChunkNow(x, z) == null) return false;
+                    // ChunkMap sends ticking chunks. Meshing the landing also needs its neighbors.
+                    if (prepareTerrain ? !chunks.isPositionTicking(ChunkPos.asLong(x, z))
+                            : chunks.getChunkNow(x, z) == null) return false;
                 }
             }
             return true;
@@ -60,7 +69,7 @@ public final class PlanetTravel {
     }
     private record Arrival(LandingSite site, Landing landing) {
         void release(ServerPlayer player) {
-            site.level.getChunkSource().removeRegionTicket(ARRIVAL, site.chunk, 1, player.getUUID());
+            site.level.getChunkSource().removeRegionTicket(ARRIVAL, site.chunk, site.ticketRadius(), player.getUUID());
         }
     }
     private static final TicketType<UUID> ARRIVAL = TicketType.create("cubism_arrival", UUID::compareTo);
@@ -82,7 +91,7 @@ public final class PlanetTravel {
         if (!(target.getChunkSource().getGenerator() instanceof PlanetGenerator planet)) throw error("This dimension has no planet generator.");
         if (PlanetLayouts.of(player.serverLevel()) != null) throw error("Return from this planet before entering another.");
         var chunk = planet.arrivalChunk();
-        return prepare(player, new LandingSite(target, chunk), () -> land(player, target, chunk), PREPARING_PLANET);
+        return prepare(player, new LandingSite(target, chunk, true), () -> land(player, target, chunk), PREPARING_PLANET);
     }
 
     private static int prepare(ServerPlayer player, LandingSite site, Landing landing, String message) throws CommandSyntaxException {
@@ -94,7 +103,7 @@ public final class PlanetTravel {
         Arrival previous = pending.get(player);
         if (previous == null || !previous.site.equals(site)) {
             cancelArrival(player);
-            site.level.getChunkSource().addRegionTicket(ARRIVAL, site.chunk, 1, player.getUUID());
+            site.level.getChunkSource().addRegionTicket(ARRIVAL, site.chunk, site.ticketRadius(), player.getUUID());
         }
         pending.put(player, new Arrival(site, landing));
         player.sendSystemMessage(Component.literal(message));

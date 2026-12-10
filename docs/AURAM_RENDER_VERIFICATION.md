@@ -743,9 +743,17 @@ Auram `6deaaab0` includes Create Aeronautics 1.3.3 and Sable `2.0.5-port.1`. The
 
 The `full-sable-suite` client opened the current pack on GLA 4.6 with AuramBliss and Neo-Voxy. The server accepted the normal-range EAST particle for the UP observer and rejected the distant source. A held jump key took the creative player from (104.5, 112, 0.5) to approximately (116.11, 125.50, 0.5) on the planet. In the Overworld the same input took the player from (0.5, 154, 0.5) to (0.5, 171.81, 0.5). The server confirmed both end ranges. The client finished the route in the ordinary Overworld with GL error zero and no macOS foreground activation.
 
-The focused `sable-compass-with-create` replay kept Sable, Veil and Create 6.0.8 and exercised Minecraft's lodestone compass property. All 36 planet and 36 Overworld readings matched the independent bearing calculation within `7.75 × 10⁻⁸` turns. The same reobfuscated Cubism jar ran in both fixtures. A second build reproduced SHA-256 `6aaa454069f42e85dda69ed57b4ed903bac2e890b06a575cdd63d2416c49e15a`.
+The focused `sable-compass-with-create` replay kept Sable, Veil and Create 6.0.8 and exercised Minecraft's lodestone compass property. All 36 planet and 36 Overworld readings matched the independent bearing calculation within `7.75 × 10⁻⁸` turns. The same reobfuscated Cubism jar ran in both fixtures. A second build reproduced SHA-256 `6aaa454069f42e85dda69ed57b4ed903bac2e890b06a575cdd63d2416c49e15a`. Travel aboard a moving Aeronautics sublevel remains open.
 
-On the fresh rounded planet, Forge reached its 30-second loading screen timeout with one of nine nearby columns in the client cache and neither local section built. The first playable frame had 38 regular opaque depth texels and a clear center pixel. This case still needs earlier delivery of the landing neighborhood. The full pack uses Quark’s replacement compass property with calibration enabled. The uncalibrated probe stacks returned zero in both dimensions. The calibrated Quark path and travel aboard a moving Aeronautics sublevel remain open.
+On the fresh rounded planet, the original replay reached Forge's 30-second loading screen timeout with one of nine nearby columns in the client cache and neither local section built. The first playable frame had 38 regular opaque depth texels and a clear center pixel.
+
+### Arrival neighborhood in the full pack
+
+The `full-sendable-arrival` replay used the same pack revision, GLA 4.6, AuramBliss and Neo-Voxy. The planet entry ticket now makes all nine landing columns available to Forge's chunk sender before transferring the player. Both the fresh visit and re-entry received nine columns before frame 1. The eye and supporting ground sections were compiled when the screen closed. The first frames read 338,505 and 338,515 regular opaque texels at an active viewport of 1088×612, with regular depth 0.9720355 at the center of each. The last Overworld snapshot had no planet layout, surface map or Vapor sources and reported GL error zero. The client exited with zero macOS foreground activations.
+
+The dedicated `sendable-landing-safety` replay used the same travel jar. It cancelled a pending entry, rejected an all-magma landing in survival, and used the sole safe stone block after it was placed. After removing the original planet portal platform, returning from the End also used that stone block. The Overworld bed and saved departure survived the round trip. The client reported GL error zero and never took foreground focus.
+
+The FTB Chunks map worker logged a missing palette entry during the first full-pack planet visit. The route completed. The tested travel jar SHA-256 was `a56909d6e6656238d3b16772b3820a9c239414e54ae57cf682c7040b40775d12`.
 
 ### Barrels held open from another face
 
