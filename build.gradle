@@ -39,6 +39,8 @@ dependencies {
 }
 
 jar {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
     from('LICENSE')
     manifest.attributes('Implementation-Version': project.version, 'MixinConfigs': 'cubism.forge.mixins.json')
     finalizedBy 'reobfJar'

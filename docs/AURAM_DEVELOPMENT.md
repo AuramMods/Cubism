@@ -131,6 +131,8 @@ LIBS="$PACK/../../libraries"
 
 The Cubism build reproduced the packaged `428986b` jar byte for byte.
 
+On current development builds, `./gradlew --offline build --rerun-tasks` recompiles and reobfuscates Cubism with fixed ZIP timestamps and entry order. Two builds produced SHA-256 `b3484320ab464487366db1143ab13a4f83218d8087c4c36a2e48186fc86bf155` for the rounded-sea jar. The `rounded-sea-reproducible-jar` dedicated replay generated both noise versions, saved, restarted and verified the seam blocks and barrel with that jar.
+
 The companion build used Gradle 8.8 and the historically shipped Distant Horizons 3.3.3 compile input. To recover it locally, use a new temporary directory.
 
 ```sh
