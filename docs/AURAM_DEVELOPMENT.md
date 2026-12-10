@@ -35,6 +35,12 @@ In `kit-871eac8-planet`, the integrated server found both barrels after reopenin
 
 In `dedicated-871eac8-match`, a dedicated Forge server saved and stopped while the player was on `auram:planet`. A fresh client rejoined the restarted server on the planet. Before and after the restart, the client received the planet layout, orbital map and one Vapor source from the furnace at EAST (578, 71, 0). Reconnect opened a new Vapor session. `/cubism return` reached the saved Overworld departure at (55.5, 122, 0.5). The ordinary snapshot had empty planet and Vapor state. Both clients ran AuramBliss on GLA 4.6 with zero GL errors and zero macOS foreground activations. The earlier two-client route covered concurrent dimension isolation. [Two-client evidence](AURAM_RENDER_VERIFICATION.md#dedicated-lifecycle-on-core-10323)
 
+### Aeronautics development archive
+
+The Aeronautics archive uses Cubism `2f378ae` with the same Core 1.0.323, Neo-Voxy 0.4.58 and Bliss revisions as the verified overlay. Its SHA-256 is `99f7d625c4cee3d094acc9d97838937c63c8ad4302d9f645072474c62905c1e6`. The full-pack `kit-2f378ae-ordinary-hidden` rehearsal reopened the upgraded save, recovered a barrel with 37 diamonds on the planet and confirmed all 962 installed files. Rollback restored 7,199 files byte for byte, including 90 Voxy-related paths. A fresh client reopened the original Overworld and shader. The macOS audit recorded zero foreground activations for both clients. [Aeronautics archive](../build/distributions/Auram-Planet-Forge-1.20.1-2f378ae-1a64a939-1bfbc11.zip) · [Aeronautics replay](AURAM_RENDER_VERIFICATION.md#aeronautics-rigid-body-crossing-control)
+
+The first existing-planet rehearsal cloned a previously upgraded fixture that already held the second barrel. Minecraft rejected the same-state placement, and the fixture's subsequent inventory check failed. Repeat this route from the verified pre-upgrade backup, which contains only the original barrel.
+
 ### Earlier archives
 
 The preceding `428986b` overlay passed the same upgrade, rollback and restart routes. Its SHA-256 is `0f228167f886695f83640350ea76576eaa7b0e3cc94deb76f5a1089828781d4b`. The `kit-428986b-ordinary`, `kit-428986b-planet`, and `guarded-reconnect-428986b` logs record those runs. [Previous verified overlay](../build/distributions/Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip)
