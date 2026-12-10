@@ -1204,3 +1204,11 @@ The `core-325-0460-portal-direct-by-id` replay loaded that final jar and reopene
 The focused `sable-docking-135-restart` server used the pinned Cubism, Core 1.0.325, and Neo-Voxy 0.4.60-beta.1 jars with Create Aeronautics 1.3.5, Sable `2.0.5-port.1`, and Optics Portals 0.1.1. Both craft crossed UP to EAST in the same four-tick sample window. The docking connectors stayed locked, and the craft held a separation of 4.66667 blocks through tick 40. The first restart found the same connected pair on UP. The final pre-save position was unsampled while the craft still had velocity.
 
 The `sable-docking-135-parked` replay repeated the crossing and stopped both craft above a stone landing pad at tick 40. They held their measured X positions at 513.720 and 513.704 through tick 60. After a dedicated-server restart, both original IDs were present at those EAST positions and each still had a two-craft connection. The replay used a reduced dedicated-server mod set.
+
+### Concurrent levels and seam walking on Neo-Voxy 0.4.60
+
+The `dedicated-0460-aero135` replay used the archive's Cubism, Core 1.0.325, Neo-Voxy 0.4.60-beta.1 and lighting companion. Both clients used AuramBliss on GLA 4.6 Metal, with Create Aeronautics 1.3.5, Sable, and Optics Portals 0.1.1 in the reduced mod set.
+
+The traveler held forward in survival across UP/EAST in each direction. The dedicated server confirmed both landings. The traveler kept one Vapor session and the same EAST furnace source throughout the walk. The observer visited Auram Zero and the Nether, then remained in the Overworld for both crossings. The observer kept the same Overworld furnace and Vapor session through the walks and the traveler's reconnect. At each observation, only the traveler had a planet layout and orbital map.
+
+Reconnecting after a dedicated-server restart restored the traveler to the planet. `/cubism return` reached the saved Overworld position (55.5, 122, 0.5). After another trip to the planet, death respawned the traveler in the Overworld with its furnace source. The return and death snapshots reported no planet layout or orbital map. All four client launches bound Neo-Voxy's Iris pipeline, reported GL error zero in the snapshots, and exited with zero AppKit activations.
