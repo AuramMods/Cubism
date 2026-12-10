@@ -167,3 +167,36 @@ The `release-321-458-perf-baseline` replay used the packaged Cubism build at `a1
 All 20 frame windows reported GL error zero. Voxy, FloodFill and Vapor were enabled throughout. The sampled Voxy ingest queue stayed at zero. FloodFill allocated 168,312,832 texture bytes and Vapor allocated 70,304,000 texture bytes. The sampled Vapor compute buffers used 15,851,248–18,079,472 bytes.
 
 The packaged run recorded a 455.61 ms frame in the moving center window. The updated run recorded a 380.82 ms frame in the stationary edge window. The ordinary control also varied between launches. These paired runs establish current costs on a shared Mac and leave the frame-pacing effect of the chunk-read fix inconclusive. The focused dedicated run above verifies that the fix removes the two unintended chunk loads. The replay directories retain the installed jar hashes, shader tree checks, probe output and timing windows.
+
+## Cold and warm launches on the Core 1.0.322 kit
+
+The sequential `release-322-perf-cold` and `release-322-perf-warm` replays used the same surveyed save and the pinned Core 1.0.322 kit. Both runs matched the four jar digests and the complete shader tree in the kit. Auram used Adapt 3.0.4, Forge 47.4.10, GLA 1.0.1 on the M4 Max and AuramBliss at 1280×720. Both runs used the selected three near chunks, five simulation chunks, Voxy section distance of 64, VSync on and the 120 FPS cap. The warm launch copied the cold run's Voxy data into a fresh copy of the same save. The route visits the ordinary Overworld before entering the planet. Each window measures 90 frames. The moving camera advances four blocks along X and turns 12 degrees. [Build and artifact hashes](AURAM_DEVELOPMENT.md#current-development-build)
+
+Frame, render-thread CPU and server tick values are median and p95 in milliseconds. Parentheses give the number of completed server ticks in that window.
+
+| Window | Cold frame | Warm frame | Cold render CPU | Warm render CPU | Cold server tick | Warm server tick |
+|---|---:|---:|---:|---:|---:|---:|
+| Ordinary still | 15.79 / 74.79 | 18.37 / 87.82 | 15.23 / 72.38 | 17.83 / 79.36 | 6.83 / 11.88 (56) | 8.50 / 28.88 (52) |
+| Ordinary moving | 14.61 / 30.32 | 14.60 / 39.76 | 14.24 / 30.14 | 14.19 / 39.52 | 6.89 / 9.15 (33) | 6.52 / 8.49 (46) |
+| Center still | 18.96 / 28.41 | 19.02 / 28.12 | 18.02 / 24.43 | 18.58 / 25.83 | 10.02 / 18.14 (37) | 9.37 / 17.48 (36) |
+| Center moving | 19.76 / 30.35 | 20.95 / 35.69 | 18.99 / 30.21 | 19.55 / 25.94 | 9.30 / 22.12 (38) | 10.95 / 46.73 (39) |
+| Edge still | 18.04 / 28.32 | 17.47 / 26.57 | 15.72 / 22.30 | 16.41 / 23.09 | 11.40 / 65.87 (35) | 10.13 / 17.69 (35) |
+| Edge moving | 24.04 / 36.47 | 22.26 / 33.74 | 20.00 / 25.48 | 19.61 / 27.91 | 14.65 / 57.94 (45) | 11.57 / 43.45 (43) |
+| Corner still | 18.22 / 30.78 | 16.13 / 25.58 | 15.52 / 22.04 | 15.22 / 22.50 | 14.61 / 104.29 (35) | 10.01 / 72.74 (32) |
+| Corner moving | 17.84 / 32.49 | 18.32 / 29.96 | 16.57 / 23.94 | 17.07 / 25.32 | 9.27 / 63.93 (36) | 10.41 / 35.13 (37) |
+| Orbit still | 13.48 / 21.12 | 10.64 / 16.42 | 12.67 / 17.30 | 10.49 / 16.12 | 5.63 / 10.12 (25) | 5.48 / 9.47 (21) |
+| Orbit moving | 14.17 / 20.67 | 11.48 / 21.01 | 13.65 / 20.44 | 11.35 / 16.78 | 6.33 / 9.67 (29) | 4.91 / 9.85 (24) |
+
+The endpoint reads confirmed Voxy draw, FloodFill and Vapor throughout and reported GL error zero. Both launches received nine chunk packets inside the orbit pair and zero inside each other pair. The cumulative counts at scene starts were 77 in the Overworld, 225 at center, 279 at the edge, 348 at the corner and 453 in orbit. The sampled Voxy ingest queue was empty and the Vapor queue ranged from zero to one. FloodFill textures used 168,312,832 bytes and the Vapor texture used 70,304,000 bytes. Vapor compute buffers used 15,851,248 bytes on the cold planet path and up to 18,079,472 bytes on the warm path. These allocations cover the measured field resources. The two launches characterize variance in the selected settings. They use the same build and provide no A/B regression result.
+
+### Metal trace at the warm edge
+
+After the timed route, the warm client returned to the edge and held the camera still for an Xcode Metal System Trace. A six-second recording request produced a 7.29-second trace. Of the 87,111 exported GPU intervals, 55,761 belonged to the game process. The table uses its 51,483 active depth-zero intervals on the M4 Max.
+
+| GPU channel | Intervals | Median duration (µs) | p95 duration (µs) | Sum (ms) |
+|---|---:|---:|---:|---:|
+| Compute | 4,715 | 9.63 | 1,347.58 | 874.75 |
+| Fragment | 22,646 | 11.63 | 133.71 | 1,292.34 |
+| Vertex | 24,122 | 5.19 | 30.29 | 292.71 |
+
+The recorded intervals cover 1,866.94 ms after merging overlaps across channels. A frame contains multiple intervals. GLA's Metal labels identify generic encoders, so the compute numbers include work beyond FloodFill and Vapor and cannot assign time to either. The trace and the exported `metal-gpu-intervals.xml` are in `release-322-perf-warm` under the replay cache. The client returned to the ordinary Overworld after the capture.
