@@ -10,20 +10,20 @@ Copy the chosen datapack into the save’s `datapacks` directory. An operator ca
 |---|---|---|
 | Cubism, Forge 1.20.1 | `806f673` | `bdb5266d4123cb517261aad1820817c78737ff3c003873c85d9659a89d0fcc7d` |
 | AuramCore 1.0.325 | `f1d56c14` | `63ce668a187e465b874f1ba6365aa0e9916c8ccac635942544d1f4dd11c2cb2b` |
-| Neo-Voxy 0.4.59-beta.1, Forge client edition | `25229a82` | `5446b7a2124e6c70f9183b5744bd956843c90aee5dd6a99a21d9899e1a0bf1a9` |
+| Neo-Voxy 0.4.60-beta.1, Forge client edition | `1836f55b` | `8d8a2d9cba6138b82c0748e10bcae23235aff2546eb48d41431f34569459b575` |
 | Lighting companion | Auram `3a8ebf8d` | `bb9abaa5e6c97d7615d0b838cf33079adefb5383b2fd2745a3e83b3a2d6a1ed7` |
-| AuramBliss | Auram `3ebf644a` | Shader subtree `763de0454fc30773db46f7ed0dffeaba8f68ea1b` |
-| Optics Portals 0.1.0 from the base pack | Auram `d55ea9d4` | `bdfdb9fe8df1ed82be1ac7124bed0b1d4e9daa5aa7aed71b0f34ff1c44e83711` |
+| AuramBliss | Auram `4d88c046` | Shader subtree `95bd1c048646bfe2e3657b408c74fb159ea6b0a6` |
+| Optics Portals 0.1.1 from the base pack | Auram `f9826c43` | `8e9140d30b0a1ef6aa9b3696269668b6dcd54274c0d36e0967ea21fb20fd5ce8` |
 | Create Aeronautics 1.3.4 from the base pack | Auram `0f4b9033` | `34f2f7f64fcd6ab59d4ea36b4c21eaeab38d36ca29a665541f55b7b4c5bc4047` |
 | Planet datapacks | Cubism `806f673` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
 
-Use Auram `843e990c` with Optics Portals 0.1.0, Adapt 3.0.4, Create Aeronautics 1.3.4, and Sable `2.0.5-port.1`. Replace the Core and Neo-Voxy jars using the packaged filenames `AuramCore-1.0.325.jar` and `neo-voxy-0.4.59-beta.1.jar`. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. From the Auram repo, extract the entire matched shader into an empty development directory.
+Use Auram `f9826c43` with Optics Portals 0.1.1, Adapt 3.0.4, Create Aeronautics 1.3.4, and Sable `2.0.5-port.1`. Replace the Core and Neo-Voxy jars using the packaged filenames `AuramCore-1.0.325.jar` and `neo-voxy-0.4.60-beta.1.jar`. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. From the Auram repo, extract the entire matched shader into an empty development directory.
 
 ```sh
-git archive 3ebf644a minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
+git archive 4d88c046 minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
 ```
 
-The archive SHA-256 is `2db273376a1323e5b25a0fa5cc78333c2a6f1eb0a88ca293918c8dc159c357e3`. A second assembly reproduced all 975 files and the archive digest. Core passed 309 tests. Neo-Voxy passed 130, with one skip. [Download the archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-25229a8-f1d56c1.zip) · [In-game field evidence](AURAM_RENDER_VERIFICATION.md#cached-water-and-furnace-smoke-on-core-10325)
+The archive SHA-256 is `bc895df707b7bb156263b2b25474ee2c26bdcc943d7565c02ac31452a3a5d4b5`. A second assembly reproduced all 975 files and the archive digest. Core passed 309 tests. Neo-Voxy passed 130, with one skip. [Download the archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-1836f55-f1d56c1.zip) · [In-game field evidence](AURAM_RENDER_VERIFICATION.md#cached-clear-glass-and-optics-on-neo-voxy-0460)
 
 ### Sable update and full-pack rehearsals
 
@@ -59,11 +59,11 @@ In `kit-core-325-current-ordinary`, the full pack at Auram `843e990c` used Creat
 
 The `dedicated-core-325-frozen` replay passed simultaneous level isolation, reconnect, dedicated restart, return and death using the exact archive jars. [Dedicated replay](AURAM_RENDER_VERIFICATION.md#concurrent-levels-and-dedicated-restart-on-core-10325)
 
-The local Auram `release/planet-forge-1.20.1` branch at `536cc8ad` installs this archive's jars, shader tree and datapacks on the same pack revision. All 973 mirrored files matched the archive, and the release script completed its dry run from that commit.
+The local Auram `release/planet-forge-1.20.1` branch at `536cc8ad` installs this archive's jars, shader tree and datapacks on the same pack revision. All 973 mirrored files matched the archive, and the release script completed its dry run from that commit. This archive's SHA-256 is `2db273376a1323e5b25a0fa5cc78333c2a6f1eb0a88ca293918c8dc159c357e3`. Its profile is `9408b35:distribution/auram.json`. [Neo-Voxy 0.4.59 archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-25229a8-f1d56c1.zip)
 
 ### Neo-Voxy 0.4.60 and Optics Portals 0.1.1
 
-Auram `f9826c43` ships Neo-Voxy 0.4.60-beta.1 and Optics Portals 0.1.1. The development overlay combines the folded Core 1.0.325 stack with Neo-Voxy `1836f55b` and the shader tree at Auram `4d88c046`. Keep the base pack's `OpticsPortals-0.1.1.jar`, SHA-256 `8e9140d30b0a1ef6aa9b3696269668b6dcd54274c0d36e0967ea21fb20fd5ce8`. Neo-Voxy passed 130 tests, with one skipped. Two builds reproduced the slim jar by sorting its generated Forge access rules. Two archive assemblies reproduced SHA-256 `bc895df707b7bb156263b2b25474ee2c26bdcc943d7565c02ac31452a3a5d4b5`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-1836f55-f1d56c1.zip) · [Graphics replay](AURAM_RENDER_VERIFICATION.md#cached-clear-glass-and-optics-on-neo-voxy-0460)
+Auram's `release/planet-forge-1.20.1` branch at `4fa1589c` mirrors 973 files from the new archive and carries the base pack's Optics Portals 0.1.1 jar. The pack release dry run passed. Two builds reproduced the Neo-Voxy slim jar after sorting its generated Forge access rules. The new combination passed the focused graphics replays. Its full-pack save and simultaneous-client rehearsals remain open. [Graphics replay](AURAM_RENDER_VERIFICATION.md#cached-clear-glass-and-optics-on-neo-voxy-0460)
 
 ### Aeronautics development archive
 
@@ -175,7 +175,7 @@ LIBS="$PACK/../../libraries"
 | Working directory | Command | Artifact under `build/libs` |
 |---|---|---|
 | Cubism | `./gradlew --offline build` | `cubism-0.4.0-auram.1.jar` |
-| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.59-beta.1-mc1.20.1-forge-client.jar` |
+| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.60-beta.1-mc1.20.1-forge-client.jar` |
 | AuramCore | `./gradlew --offline clean reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.325-all.jar` |
 | Auram's `tools/auramphoton-compat` | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
 
