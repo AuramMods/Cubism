@@ -146,3 +146,24 @@ The dedicated `near-alias-before` and `near-alias-after` replays used identical 
 | Fluid with absent EAST owner | 90.099 | 0.039 | Yes | No |
 
 An alias with a loaded EAST owner still read glowstone without loading the UP chunk. The ordinary Overworld control still loaded the requested ordinary chunk. Other pack clients ran during these measurements. The test establishes which chunks each read loaded.
+
+### Cold launches on Core 1.0.321 and Neo-Voxy 0.4.58
+
+The `release-321-458-perf-baseline` replay used the packaged Cubism build at `a1c3176`. The `release-321-458-perf-candidate` replay substituted only Cubism `068be40`, which stops cold reads from loading an empty storage chunk. Both used copies of the same surveyed ocean save, cleared the Voxy caches before launch and ran in sequence on the M4 Max with GLA 4.6. The full pack used AuramBliss at 1280×720 with the selected three-chunk near distance and Voxy section distance of 64. Each window measured 90 frames. The moving camera advanced four blocks along X and turned 12 degrees.
+
+| Window | Packaged frame median / p95 (ms) | Updated frame median / p95 (ms) | Packaged server tick median / p95 (n) | Updated server tick median / p95 (n) |
+|---|---:|---:|---:|---:|
+| Ordinary still | 15.69 / 24.50 | 15.94 / 25.73 | 6.76 / 11.78 (31) | 7.79 / 17.74 (31) |
+| Ordinary moving | 20.66 / 38.84 | 18.62 / 45.74 | 8.53 / 44.61 (40) | 7.53 / 12.78 (40) |
+| Face center still | 16.85 / 44.55 | 32.54 / 44.23 | 7.95 / 14.76 (37) | 9.29 / 25.82 (60) |
+| Face center moving | 19.11 / 38.36 | 26.26 / 41.38 | 7.98 / 15.79 (48) | 11.96 / 53.01 (49) |
+| Edge still | 16.97 / 27.41 | 16.23 / 29.49 | 7.93 / 17.30 (34) | 8.63 / 15.68 (41) |
+| Edge moving | 18.88 / 34.37 | 18.03 / 31.71 | 8.91 / 26.94 (38) | 8.20 / 24.72 (36) |
+| Corner still | 15.75 / 24.56 | 13.44 / 19.77 | 7.52 / 12.35 (32) | 5.76 / 8.53 (26) |
+| Corner moving | 17.05 / 30.24 | 16.10 / 25.36 | 7.01 / 11.42 (34) | 6.05 / 15.92 (31) |
+| Orbit still | 12.83 / 21.54 | 11.49 / 16.08 | 5.82 / 24.61 (26) | 4.66 / 5.83 (22) |
+| Orbit moving | 14.26 / 26.54 | 15.80 / 28.06 | 7.30 / 17.44 (30) | 9.79 / 41.57 (32) |
+
+All 20 frame windows reported GL error zero. Voxy, FloodFill and Vapor were enabled throughout. The sampled Voxy ingest queue stayed at zero. FloodFill allocated 168,312,832 texture bytes and Vapor allocated 70,304,000 texture bytes. The sampled Vapor compute buffers used 15,851,248–18,079,472 bytes.
+
+The packaged run recorded a 455.61 ms frame in the moving center window. The updated run recorded a 380.82 ms frame in the stationary edge window. The ordinary control also varied between launches. These paired runs establish current costs on a shared Mac and leave the frame-pacing effect of the chunk-read fix inconclusive. The focused dedicated run above verifies that the fix removes the two unintended chunk loads. The replay directories retain the installed jar hashes, shader tree checks, probe output and timing windows.
