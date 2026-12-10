@@ -852,3 +852,13 @@ The probe sampled the same cube-space box around the furnace plume on both stora
 Each sample held one continuous source and retained the same Vapor session and compute solver. The previous density channel also remained populated, and no read reported a GL error. The origin moved by at most four cells per axis between the first crossing frame and the sample two frames later. After flight, the client moved beyond the furnace's regular chunk range. Voxy opaque and front depth both read 0.824320 at the center. The Vapor texture still held 120 occupied cells, and the return snapshot reported AuramBliss in the Overworld with GL error zero.
 
 The `release-322-motion-raster` replay repeated the route with raster FloodFill at 256³ and OpenGL compute Vapor. It read the propagated light texture at fixed cube cells as the camera changed storage faces. The RGB values stayed at (255, 156, 36) at the lamp (65, 62, 2), (174, 112, 17) across the fold at (62, 65, 2), and (216, 148, 11) beside the plume at (64, 62, 0). These values held before, on the first frame after, and two frames after all four crossings. One Vapor source remained in the same simulation session. The cross-frame densities were 746 and 745 on foot and 523 and 796 in flight. All samples reported zero GL errors.
+
+### Voxy projection in the Bliss TAA pass
+
+The focused `release-322-voxy-history` replay read `vxProjInv` and `vxProjPrev` from the linked TAA program. The player walked UP→EAST and EAST→UP while the probe withheld regular terrain draws. Before the walk the Voxy framebuffer contained 177,304 depth pixels. On each crossing the program retained the previous face and reported a cube-space camera displacement shorter than 0.104 blocks.
+
+During the walks and the change from 1280 × 720 to 1104 × 672, the maximum element difference between the linked previous projection and the inverse of the preceding frame's `vxProjInv` was 0.00000013. The post-walk camera was looking at the sky during resize and reload, so those samples verify the linked projection and texture dimensions. The client returned to the Overworld with AuramBliss and GL error zero.
+
+### Dedicated reconnect and restart on Core 1.0.322
+
+In `dedicated-322-458-reconnect`, a fresh TCP client joined a server running the candidate kit with the pack's 600-second login settings. It resumed on the planet, then disconnected and rejoined. The client created a new Vapor session and received the same single EAST furnace source at (578, 71, 0). Death returned it to the ordinary Overworld without the layout, map, or source. A fresh client after a full server shutdown and restart reproduced the ordinary state. All inspected views used AuramBliss and reported GL error zero.
