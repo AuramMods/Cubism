@@ -44,6 +44,14 @@ Cubism `4ec76a2` carries redstone dust strength and shape updates across the fol
 
 Cubism `bf95988` keeps the mining decal and selection outline aligned across the fold. The full-pack replay covered local and server-sent cracks with AuramBliss and with shaders disabled, including a Flerovium control in the ordinary Overworld. The archive retains the redstone archive's Core, Neo-Voxy, companion, shader and datapack bytes. A second assembly reproduced its SHA-256 `ba6a46a56fedd643e39f41c1f3cef08ab7c2b757f36c9a0d31fddb21eb1d1607`. [Block feedback replay](AURAM_RENDER_VERIFICATION.md#selection-and-mining-cracks-across-upeast) · [Block feedback archive](../build/distributions/Auram-Planet-Forge-1.20.1-bf95988-25229a8-d7b4024.zip)
 
+### Bucket development archive
+
+Cubism `806f673` passes the owning block and side to Forge for water bucket interactions across a fold. The full Auram copy used Aeronautics 1.3.4 with the Core 1.0.324 build from the previous archive. On the server, all six placement and pickup checks passed. The two UP operations next to the EAST block still missed client prediction. The jar and archive built byte for byte twice. The archive SHA-256 is `1f6eb560bb76c9c67ff1796b26b84f0cb3f30a40710850d7f1eb19a2c742c895`. [Bucket replay](AURAM_RENDER_VERIFICATION.md#water-buckets-across-upeast) · [Bucket archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-25229a8-d7b4024.zip)
+
+### Core 1.0.325 candidate
+
+Auram `843e990c` ships Core 1.0.325 and Create Aeronautics 1.3.4. Core `f1d56c14` carries the folded Vapor integration onto 1.0.325. All 309 Core tests passed against the instance's Adapt 3.0.4 jar. The dedicated replay `core-325-planet-chunky-cold` used Cubism `806f673` and Neo-Voxy `25229a82`. It started a 512-block Chunky job in `auram:planet`, replaced it with a 384-block job and stopped both in the expected order. The global progress command still reported an Overworld job. The Core candidate jar SHA-256 is `63ce668a187e465b874f1ba6365aa0e9916c8ccac635942544d1f4dd11c2cb2b`. The integrated rendering and rollout checks still need a replay with this Core jar.
+
 ### Aeronautics development archive
 
 The Aeronautics archive uses Cubism `2f378ae` with Core 1.0.323, Neo-Voxy 0.4.58 and Bliss `3d1061a8`. Its SHA-256 is `99f7d625c4cee3d094acc9d97838937c63c8ad4302d9f645072474c62905c1e6`. The full-pack `kit-2f378ae-ordinary-hidden` rehearsal reopened the upgraded save, recovered a barrel with 37 diamonds on the planet and confirmed all 962 installed files. Rollback restored 7,199 files byte for byte, including 90 Voxy-related paths. A fresh client reopened the original Overworld and shader. The macOS audit recorded zero foreground activations for both clients. [Aeronautics archive](../build/distributions/Auram-Planet-Forge-1.20.1-2f378ae-1a64a939-1bfbc11.zip) · [Aeronautics replay](AURAM_RENDER_VERIFICATION.md#aeronautics-rigid-body-crossing-control)
@@ -157,6 +165,8 @@ LIBS="$PACK/../../libraries"
 | `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.59-beta.1-mc1.20.1-forge-client.jar` |
 | AuramCore | `./gradlew --offline clean reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.324-all.jar` |
 | Auram's `tools/auramphoton-compat` | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
+
+For Core validation, run `test` and `reobfJarJar` explicitly. Core's `build` task also runs `deployToModpack`, which copies `Auram.jar` into the mods directory named by `modpack_deploy`.
 
 Cubism compiles its Aeronautics compatibility against Sable `2.0.5-port.1` in the Auram instance. Use `-PsableJar=/path/to/sable-forge-1.20.1-2.0.5-port.1.jar` if the instance lives elsewhere. The Cubism build reproduced the packaged `67ad015` jar byte for byte.
 
