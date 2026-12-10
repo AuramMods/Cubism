@@ -163,6 +163,12 @@ The dedicated `stronghold-portals` replay used seven- and 24-chunk noise planets
 
 Both enabled planets generated all twelve End portal frames. The probe filled eleven frames and used a normal Eye of Ender on the last frame. Each ring created nine portal blocks, which persisted after restart. On each planet, vanilla survival use of an Eye of Ender in open air found the start, consumed one eye and spawned one projectile. The test activated the portals and did not travel to the End.
 
+### Returning from the End to a planet
+
+When a player enters the End through a planet's portal, Cubism saves the planet, portal position, and view direction. Vanilla handles the End exit and credits. After the vanilla respawn event, Cubism lands the player on safe ground near the originating portal. If the immediate area is blocked, it searches the planet's configured arrival chunk. The player's bed and the departure point for `/cubism return` are separate from the portal anchor.
+
+The dedicated `planet-end-anchor-before` control sent a traveler from the EAST portal back to their Overworld respawn point. The candidate returned the traveler to (583, 93, 4) after a server restart. Sealing the portal area moved the landing to (0, 65, 0). The `planet-end-command-stack-retained` replay used Auram's Structure Gel jar and a blue bed. After both planet returns, `/cubism return` reached the original Overworld departure point at (6, 122, 11), and the bed stayed registered. The ordinary End control returned to its Overworld bed. The server verified the credits transition with simulated players. The full-client transition still needs a replay.
+
 ## Dedicated flat-planet rollback rehearsal
 
 The `restore-flat-development` replay started with a stopped Forge 47.4.10 server, its Cubism jar and a save with one barrel on each face. It copied the save and mod directory and recorded a SHA-256 manifest before upgrading. On the upgraded server it resolved the new noise dimension, replaced the upper barrel's contents with 37 diamonds, verified the change and flushed the save.
