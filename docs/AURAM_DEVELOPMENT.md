@@ -141,6 +141,12 @@ Set `structure_overrides` inside the dimension's `generator` object to choose wh
 
 The dedicated `structure-selection-final/first.log` and `reopened.log` record the registry state on both sides of a save and restart for three planet dimensions in the same world. The tagged planet exposed exactly `minecraft:igloos`, the empty planet exposed zero sets and the default planet exposed the same sets as its ordinary Overworld. This measures structure eligibility. Actual placement also depends on the seed and terrain.
 
+To distribute strongholds over a noise planet, set `"surface_strongholds": true` in the generator JSON. Include `"minecraft:strongholds"` if you supply `structure_overrides`. The world seed and the saved diameter determine the start chunks. Vanilla biome eligibility still applies. The generator lifts a stronghold above the core when it fits. If the hull is too small for the whole stronghold, it keeps the portal room and other complete pieces that fit underground. Use the setting before generation reaches the start chunks.
+
+The dedicated `stronghold-portals` replay used seven- and 24-chunk noise planets. The smaller start kept one portal room on DOWN. The larger kept 126 pieces. The ordinary Overworld returned the same stronghold as the control. Two co-resident control planets found none, one with an empty structure selection and one with the surface setting off. The save stored the setting and both start locations.
+
+Both enabled planets generated all twelve End portal frames. The probe filled eleven frames and used a normal Eye of Ender on the last frame. Each ring created nine portal blocks, which persisted after restart. On each planet, vanilla survival use of an Eye of Ender in open air found the start, consumed one eye and spawned one projectile. The test activated the portals and did not travel to the End.
+
 ## Dedicated flat-planet rollback rehearsal
 
 The `restore-flat-development` replay started with a stopped Forge 47.4.10 server, its Cubism jar and a save with one barrel on each face. It copied the save and mod directory and recorded a SHA-256 manifest before upgrading. On the upgraded server it resolved the new noise dimension, replaced the upper barrel's contents with 37 diamonds, verified the change and flushed the save.

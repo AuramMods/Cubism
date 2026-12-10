@@ -41,6 +41,8 @@ import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator implements PlanetGenerator {
@@ -58,9 +60,11 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             Codec.intRange(1, 511).optionalFieldOf("deepslate_depth").forGetter(g -> g.deepslateDepth),
             SPAWN_FACE.forGetter(NoisePlanetGenerator::spawnFace),
             PlanetClimate.CODEC.forGetter(g -> g.climate),
-            PlanetGenerator.setting("face_biomes", PlanetFaceBiomes.SETS, Map.of()).forGetter(g -> g.faceBiomes)
-        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate, sets) ->
-            new NoisePlanetGenerator(biomes, settings, new PlanetLayout(size), folded, structures, landing, core, deepslate, spawnFace, climate, sets)));
+            PlanetGenerator.setting("face_biomes", PlanetFaceBiomes.SETS, Map.of()).forGetter(g -> g.faceBiomes),
+            PlanetGenerator.setting("surface_strongholds", Codec.BOOL, false).forGetter(g -> g.surfaceStrongholds)
+        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate, sets, strongholds) ->
+            new NoisePlanetGenerator(biomes, settings, new PlanetLayout(size), folded, structures, landing, core, deepslate,
+                spawnFace, climate, sets, strongholds)));
     }
 
     private final PlanetLayout layout;
@@ -72,13 +76,14 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     private final Optional<BlockState> waterLanding;
     private final Optional<Integer> coreDepth;
     private final Optional<Integer> deepslateDepth;
+    private final boolean surfaceStrongholds;
     private final PlanetLayers layers;
     private final int coreTop;
 
     private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, PlanetLayout layout, boolean folded,
                                  Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth,
                                  Optional<Integer> deepslateDepth, Face spawnFace, PlanetClimate climate,
-                                 Map<Direction, List<ResourceKey<Biome>>> sets) {
+                                 Map<Direction, List<ResourceKey<Biome>>> sets, boolean surfaceStrongholds) {
         super(PlanetFaceBiomes.apply(biomes, layout, sets), settings);
         faceBiomes = Map.copyOf(sets);
         this.layout = layout;
@@ -89,6 +94,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         this.waterLanding = waterLanding;
         this.coreDepth = coreDepth;
         this.deepslateDepth = deepslateDepth;
+        this.surfaceStrongholds = surfaceStrongholds;
         int effectiveCore = Math.min(layout.radius() - 1, coreDepth.orElse(128));
         layers = deepslateDepth.map(depth -> new PlanetLayers(Math.min(depth, effectiveCore - 1), effectiveCore)).orElse(null);
         coreTop = coreDepth.isPresent() || layers != null ? PlanetLayout.SURFACE_Y - effectiveCore : Integer.MIN_VALUE;
@@ -128,7 +134,9 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             var allowed = structures.get().stream().map(Holder::value).collect(Collectors.toSet());
             sets = sets.filterElements(allowed::contains);
         }
-        return super.createState(sets, random, seed);
+        var state = super.createState(sets, random, seed);
+        if (surfaceStrongholds) ((PlanetStrongholds.Rings)state).cubism$useStrongholdLayout(layout);
+        return state;
     }
 
     @Override
@@ -228,6 +236,15 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         if (!intersectsWedge(chunk)) return;
         super.createStructures(registries, state, structures, chunk, templates);
         discardClippedStarts(chunk, state.randomState());
+    }
+
+    @Override
+    public StructureStart fitStart(StructureStart start, ChunkAccess chunk, RandomState random) {
+        if (surfaceStrongholds && start.getStructure().type() == StructureType.STRONGHOLD) {
+            return PlanetStrongholds.fit(this, start, Math.max(chunk.getMinBuildHeight(), coreTop + 1),
+                Math.min(chunk.getMaxBuildHeight() - 1, getSeaLevel() - 10));
+        }
+        return PlanetGenerator.super.fitStart(start, chunk, random);
     }
 
     @Override

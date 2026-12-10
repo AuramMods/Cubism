@@ -68,8 +68,15 @@ public interface PlanetGenerator {
 
     default void discardClippedStarts(ChunkAccess chunk, RandomState random) {
         chunk.getAllStarts().forEach((type, start) -> {
-            if (start.isValid() && !containsStart(start, chunk, random)) chunk.setStartForStructure(type, StructureStart.INVALID_START);
+            if (start.isValid()) {
+                StructureStart fitted = fitStart(start, chunk, random);
+                if (fitted != start) chunk.setStartForStructure(type, fitted);
+            }
         });
+    }
+
+    default StructureStart fitStart(StructureStart start, ChunkAccess chunk, RandomState random) {
+        return containsStart(start, chunk, random) ? start : StructureStart.INVALID_START;
     }
 
     default boolean containsStart(StructureStart start, ChunkAccess chunk, RandomState random) {
