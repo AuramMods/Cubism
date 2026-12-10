@@ -6,34 +6,36 @@ The Forge mod is opt-in per save. Enable the flat or noise planet datapack and k
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `63978b9` | `c8db81d3d4e9156a19edc5b69fc3f0cc11995b207cb4f11eaedd99527dc474ed` |
+| Cubism, Forge 1.20.1 | `428986b` | `eb6c62cd5b55085af250dfd8b93fde7a01d53388adad28f2d2f34e4f58719f57` |
 | AuramCore 1.0.323 | `1bfbc11` | `a0434abf19e3a5d92a5ffbe71371a860e764cd206298030eea0fc51ae4a2238e` |
 | Neo-Voxy 0.4.58-beta.1, Forge client edition | `5d2942e` | `78040830d44600c2f201f57c986eb0f1f1013e4554d181283a015e91237ab79a` |
 | Lighting companion | Auram `3a8ebf8d` | `bb9abaa5e6c97d7615d0b838cf33079adefb5383b2fd2745a3e83b3a2d6a1ed7` |
-| AuramBliss | Auram `3a8ebf8d` | Shader subtree `3e6fa3ed76ecbd27520dba620e36e62a9a6622b5` |
-| Planet datapacks | Cubism `63978b9` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
+| AuramBliss | Auram `3d1061a8` | Shader subtree `f714128dcc74ade5c901c046bec707625ef804fc` |
+| Planet datapacks | Cubism `428986b` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
 
 From the Auram repo, extract the matched shader into an empty development directory.
 
 ```sh
-git archive 3a8ebf8d minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
+git archive 3d1061a8 minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
 ```
 
 The full-pack rehearsals used Auram `4c367f8c` with Adapt 3.0.4. Use `AuramCore-1.0.323.jar` and `neo-voxy-0.4.58-beta.1.jar` as the installed filenames. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. Copy the chosen datapack into the disposable save's `datapacks` directory before opening it. Use `/cubism enter auram:planet` for the flat fixture, `/cubism enter auram:noise_folded` for the noise fixture, and `/cubism return` for the saved departure point.
 
-The assembled overlay is [Auram-Planet-Forge-1.20.1-63978b9-5d2942e4-1bfbc11.zip](../build/distributions/Auram-Planet-Forge-1.20.1-63978b9-5d2942e4-1bfbc11.zip). It contains four jars, the complete shader directory, two optional datapacks, installation instructions and a source manifest. Its SHA-256 is `2c8b6909f95c41ecb25145624249fdf0ca6b566dec486241e3f39b267315159d`. Two assemblies matched byte for byte. All 965 listed files passed the archive's checksum verification.
+The [verified overlay](../build/distributions/Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip) contains four jars, the complete shader directory, two optional datapacks, installation instructions and a source manifest. Its SHA-256 is `0f228167f886695f83640350ea76576eaa7b0e3cc94deb76f5a1089828781d4b`. Reassembling from the pinned profile reproduced the archive byte for byte. All 965 listed files passed checksum verification. [Orbital handoff evidence](AURAM_RENDER_VERIFICATION.md#orbital-map-and-voxy-depth)
 
 Core 1.0.323 comes from official release `668bb056`, merged into the planet integration at `1bfbc11`. That build passed 308 Core tests and one bootstrap test with Adapt 3.0.4. Both direct player return and console-directed return passed in game.
 
-### Candidate with the orbital handoff and projectile fixes
-
-[Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip](../build/distributions/Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip) uses Cubism `428986b` and AuramBliss `3d1061a8` with the same Core, Neo-Voxy and lighting companion as the pinned build. Two assemblies matched with SHA-256 `0f228167f886695f83640350ea76576eaa7b0e3cc94deb76f5a1089828781d4b`. All 965 members passed the archive checksum list. Use the archive's `sources.json` as the packaging profile to rebuild it. [Orbital handoff evidence](AURAM_RENDER_VERIFICATION.md#orbital-map-and-voxy-depth)
+### Upgrade, rollback and dedicated reconnect
 
 In the full-pack ordinary-save rehearsal `kit-428986b-ordinary`, the player entered `auram:planet`, stored 37 diamonds in a barrel, returned to the Overworld and reopened the save from the title screen. All 962 installed files matched the archive after gameplay. A direct read of the stopped saves found neither the planet nor the barrel in the original backup and confirmed both in the upgraded save. Rollback restored 7,185 files byte for byte, including 90 Voxy-related paths, and a fresh client reopened the restored Overworld.
 
-In `kit-428986b-planet`, the integrated server found the original and test barrels, each with 37 diamonds, after reopening from the title screen. Direct reads of the stopped saves confirmed both barrels in the upgrade and only the original barrel in the backup. Rollback restored 7,633 files byte for byte, including 124 Voxy-related paths. A fresh client entered the restored planet, the server verified the original barrel and air at the test position, and the player returned to the ordinary Overworld. Both save rehearsals retained AuramBliss on GLA 4.6 and Neo-Voxy's Iris pipeline. All four client processes stayed hidden and unfocused with GL error zero and zero macOS foreground activations. The dedicated restart rehearsal for this archive is pending.
+In `kit-428986b-planet`, the integrated server found the original and test barrels, each with 37 diamonds, after reopening from the title screen. Direct reads of the stopped saves confirmed both barrels in the upgrade and only the original barrel in the backup. Rollback restored 7,633 files byte for byte, including 124 Voxy-related paths. A fresh client entered the restored planet, the server verified the original barrel and air at the test position, and the player returned to the ordinary Overworld. Both save rehearsals retained AuramBliss on GLA 4.6 and Neo-Voxy's Iris pipeline. All four client processes stayed hidden and unfocused with GL error zero and zero macOS foreground activations.
+
+In `guarded-reconnect-428986b`, a dedicated Forge server saved and stopped while the player was still on `auram:planet`. A fresh client rejoined the restarted server on the planet. Before and after the restart, the client received the planet layout, the orbital map and one Vapor source from the burning furnace at EAST (578, 71, 0). The reconnect opened a new Vapor session. `/cubism return` reached the saved Overworld departure at (55.5, 122, 0.5). The ordinary level had no planet layout, map or Vapor source. Both clients ran AuramBliss on GLA 4.6 with zero GL errors and zero macOS foreground activations. This replay used one client at a time. The earlier two-client route covered concurrent dimension isolation. [Two-client evidence](AURAM_RENDER_VERIFICATION.md#dedicated-lifecycle-on-core-10323)
 
 ### Earlier archives
+
+The preceding verified overlay, [Auram-Planet-Forge-1.20.1-63978b9-5d2942e4-1bfbc11.zip](../build/distributions/Auram-Planet-Forge-1.20.1-63978b9-5d2942e4-1bfbc11.zip), has SHA-256 `2c8b6909f95c41ecb25145624249fdf0ca6b566dec486241e3f39b267315159d`. Its profile is `40cf63b:distribution/auram.json`.
 
 The earlier Core 1.0.323 archive, `Auram-Planet-Forge-1.20.1-877d040-f5a3f5cf-1bfbc11.zip`, has SHA-256 `f188ec113540ae6d9fa47a15357c3557481cdf558b83d36544c1e7db80a38e31`. Its release profile is `f0934fa:distribution/auram.json`. It includes orbital streaming of saved Voxy tiles. The current archive also schedules new terrain on the planet faces. [Cold generation replays](AURAM_RENDER_VERIFICATION.md#cold-voxy-generation-across-planet-faces)
 
