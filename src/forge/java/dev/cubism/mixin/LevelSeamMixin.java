@@ -8,8 +8,11 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.SignalGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DiodeBlock;
+import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
@@ -22,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Level.class)
-public abstract class LevelSeamMixin {
+public abstract class LevelSeamMixin implements SignalGetter {
     @Unique
     private static @Nullable BlockPos cubism$owner(PlanetLayout layout, BlockPos pos) {
         if (layout == null || pos.getY() >= layout.firstOwnedY(pos.getX(), pos.getZ())) return null;
@@ -30,6 +33,60 @@ public abstract class LevelSeamMixin {
         if (from == null || from == Face.SPACE) return null;
         BlockPos owner = layout.ownerStorage(from, pos);
         return owner.equals(pos) ? null : owner;
+    }
+
+    @Unique
+    private @Nullable BlockPos cubism$loadedSignalOwner(PlanetLayout layout, BlockPos pos) {
+        var owner = cubism$owner(layout, pos);
+        var level = (Level)(Object)this;
+        return owner != null && !level.isOutsideBuildHeight(owner)
+            && level.getChunkSource().getChunkNow(owner.getX() >> 4, owner.getZ() >> 4) != null ? owner : null;
+    }
+
+    @Unique
+    private static Direction cubism$signalSide(PlanetLayout layout, BlockPos pos, BlockPos owner, Direction side) {
+        return SeamStates.rotate(layout.region(pos.getX(), pos.getZ()), layout.region(owner.getX(), owner.getZ()), side);
+    }
+
+    // A diode can emit across a fold even when its horizontal facing has no turned block state.
+    @Override
+    public int getSignal(BlockPos pos, Direction side) {
+        var layout = PlanetLayouts.of((Level)(Object)this);
+        var owner = cubism$loadedSignalOwner(layout, pos);
+        if (owner != null) {
+            side = cubism$signalSide(layout, pos, owner, side);
+            pos = owner;
+        }
+        // Preserve Forge's state-dependent weak-power hook in the receiving frame.
+        var state = getBlockState(pos);
+        int signal = state.getSignal(this, pos, side);
+        return state.shouldCheckWeakPower(this, pos, side) ? Math.max(signal, getDirectSignalTo(pos)) : signal;
+    }
+
+    @Override
+    public int getDirectSignal(BlockPos pos, Direction side) {
+        var layout = PlanetLayouts.of((Level)(Object)this);
+        var owner = cubism$loadedSignalOwner(layout, pos);
+        if (owner != null) {
+            side = cubism$signalSide(layout, pos, owner, side);
+            pos = owner;
+        }
+        return getBlockState(pos).getDirectSignal(this, pos, side);
+    }
+
+    @Override
+    public int getControlInputSignal(BlockPos pos, Direction side, boolean onlyDiodes) {
+        var layout = PlanetLayouts.of((Level)(Object)this);
+        var owner = cubism$loadedSignalOwner(layout, pos);
+        if (owner != null) {
+            side = cubism$signalSide(layout, pos, owner, side);
+            pos = owner;
+        }
+        var state = getBlockState(pos);
+        if (onlyDiodes) return DiodeBlock.isDiode(state) ? getDirectSignal(pos, side) : 0;
+        if (state.is(Blocks.REDSTONE_BLOCK)) return 15;
+        if (state.is(Blocks.REDSTONE_WIRE)) return state.getValue(RedStoneWireBlock.POWER);
+        return state.isSignalSource() ? getDirectSignal(pos, side) : 0;
     }
 
     @Inject(method = "neighborShapeChanged", at = @At("HEAD"), cancellable = true)

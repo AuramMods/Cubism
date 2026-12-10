@@ -193,6 +193,8 @@ The subsequent fluid change reads from the owning chunk when it is available. Th
 
 The later ocean replays recorded mesh readiness and packed depth at the face center and fold. Both completed the return and terrain save with the matched AuramBliss and Neo-Voxy builds. [Chunk residency and neighbor delivery](AURAM_RENDER_VERIFICATION.md#rounded-ocean-chunk-residency-and-neighbor-delivery)
 
+The next development jar restores directional redstone across folds. It also completed the rounded-ocean route from an empty Voxy cache, including a Voxy-only orbital view and the Overworld return. [Redstone fixture](AURAM_RENDER_VERIFICATION.md#directional-redstone-fixture) · [Cold-cache ocean route](AURAM_RENDER_VERIFICATION.md#rounded-ocean-from-a-cold-voxy-cache)
+
 ### Choosing structures for a noise planet
 
 Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.
