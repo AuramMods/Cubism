@@ -201,6 +201,8 @@ After shutdown, the saved planet region contained power levels 0, 0, 14 and 15 i
 
 Adding a branch on UP exposed a second issue. Breaking the EAST wire cleared power but left UP's east arm connected. The indirect shape update had rotated the notification toward the support below the wire. The fix identifies the receiving wire's horizontal connection from the source position. The `folded-dust-branch-shape` replay saw the east arm removed and restored while the west and south arms stayed connected. A circuit across UP/SOUTH also carried power in both directions and went dark when its source was removed. All 28 block-state checks passed with jar SHA-256 `5fcc6ac03cbcd6e05a18a6c9514e92caa16c66d45773174669abca7d8362eb56`.
 
+The `folded-dust-full-pack` replay installed the `4ec76a2` archive on Auram `d55ea9d4`. The integrated server read the UP branch at power 13 with its east arm connected, at zero with the arm absent, and at 13 with the arm restored. Neo-Voxy bound the Iris pipeline, and the 1280×720 planet and Overworld snapshots used AuramBliss on GLA 4.6 Metal with GL error zero. The client returned home and exited with zero AppKit activations. All 971 installed files still matched the archive.
+
 ## Tectonic and Terralith cold generation
 
 The dedicated replay used the shipped Tectonic 3.0.17, Lithostitched 1.4.11 and Terralith 2.5.4 with the Tectonic and Terratonic overlays enabled. Generating ten distant destinations through a batch of synchronous vanilla `forceload add` commands triggered the default watchdog. Reports capture the server waiting in ForceLoadCommand and terrain workers evaluating the folded graph. Adding a frame-independent cache for exact router coordinates and exact projected noise inputs reduced repeated sampling. The ten-command synchronous batch still reached the watchdog; it is unsuitable as a live-server pregenerator.
@@ -778,6 +780,14 @@ In `sable-standing-contacts`, a pig with AI disabled stood on the deck and exerc
 The pinned Optics-era stack drew a lone lectern through Sable’s single-block path and rendered its book through the block-entity path. On the original Cubism jar, one partial frame blended the two storage positions directly. The lectern appeared 115.23 blocks above the UP camera before settling about 2.67 blocks below it. Once settled on EAST, Sable’s single-block wrapper read light at the projected UP cell (136, 143, 0) while the lectern occupied EAST (505, 144, 0).
 
 The fix applies the folded pose interpolation both to network snapshots and to Sable’s per-frame blend. The `sable-lectern-partial` replay sampled the midpoint of the actual crossing tick. The tick’s poses were at storage X=136.660671 and X=505.108276. The midpoint was X=136.796965 in UP, with zero measured position and orientation error at the printed precision. Both the baked lectern and its book used the expected transform in the ordinary Overworld and on both planet faces. The largest position error in the recorded draws was 0.000005 blocks. The EAST light lookup used (505, 144, 0). The client returned home with AuramBliss on GLA 4.6 and GL error zero. The macOS audit recorded zero foreground activations.
+
+### Concurrent dimensions and restart on the Sable archive
+
+The `dedicated-sable-lectern` replay loaded all four jars, AuramBliss and both datapacks from the archive pinned to Cubism `67ad015`. While the traveler was on UP, the client received one Vapor source from the EAST furnace at (578, 71, 0). A second client joined in Auram Zero with no planet layout, orbital map or sources. After origin selection it received only the Overworld furnace at (56, 122, 0). In the Nether it received no sources. The traveler's planet layout, map, Vapor session and source held through those transitions.
+
+The traveler disconnected and rejoined while the observer stayed in the Overworld. The traveler received the same furnace in a new Vapor session and the observer's session held. After the dedicated server saved and restarted, a fresh client reopened the planet with a map and the same furnace. The return command reached the departure at (55.5, 122, 0.5). Death on a subsequent planet visit respawned the player in the ordinary Overworld with only its local furnace.
+
+Sampled views used AuramBliss on GLA 4.6 Metal and reported GL error zero. Neo-Voxy bound its Iris pipeline in the enabled dimensions. Launch logs also show a texture-size probe error and a sampler fallback during first rendering, both present in the preceding `2f378ae` dedicated replay. All four test clients stayed hidden and unfocused. The AppKit audit recorded zero activations.
 
 ### Arrival neighborhood in the full pack
 
