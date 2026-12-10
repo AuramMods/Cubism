@@ -9,9 +9,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -83,8 +85,10 @@ public abstract class LevelSeamMixin {
         BlockPos real = cubism$owner(layout, pos);
         if (real == null || level.isOutsideBuildHeight(real)) return;
         var chunk = level.getChunkSource().getChunkNow(real.getX() >> 4, real.getZ() >> 4);
-        if (chunk != null) callback.setReturnValue(SeamStates.turn(chunk.getBlockState(real),
-            layout.region(real.getX(), real.getZ()), layout.region(pos.getX(), pos.getZ())));
+        // The storage strip outside its wedge holds no block to load while the owner is absent.
+        callback.setReturnValue(chunk == null ? Blocks.AIR.defaultBlockState()
+            : SeamStates.turn(chunk.getBlockState(real), layout.region(real.getX(), real.getZ()),
+                layout.region(pos.getX(), pos.getZ())));
     }
 
     @Inject(method = "getFluidState", at = @At("HEAD"), cancellable = true)
@@ -93,7 +97,7 @@ public abstract class LevelSeamMixin {
         BlockPos real = cubism$owner(PlanetLayouts.of(level), pos);
         if (real == null || level.isOutsideBuildHeight(real)) return;
         var chunk = level.getChunkSource().getChunkNow(real.getX() >> 4, real.getZ() >> 4);
-        if (chunk != null) callback.setReturnValue(chunk.getFluidState(real));
+        callback.setReturnValue(chunk == null ? Fluids.EMPTY.defaultFluidState() : chunk.getFluidState(real));
     }
 
     @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",

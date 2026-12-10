@@ -135,3 +135,14 @@ The cold repeat used the same benchmark build and four-block path. The dedicated
 | Warm | 30.92 / 40.25 | 31.58 / 46.24 | 28.81 / 34.77 | 29.63 / 40.18 | 127.58 / 427.14 (14) | 109.67 / 310.26 (19) |
 
 The warm repeat received zero additional chunk packets. The endpoints reported zero Voxy ingest backlog and zero queued Vapor updates. The LPV used 168,312,832 bytes, the Vapor texture used 70,304,000 bytes, and the probe reported zero Vapor buffer allocation at both reads. Both returned GL error zero. With the cache warm, moving frame p95 fell from 54.92 to 46.24 ms. Moving server tick p95 remained above 300 ms in both runs. The separate reflection probe finished compiling just before the warm measurement and its client launched after the return to the Overworld.
+
+### Cold block and fluid reads at a fold
+
+The dedicated `near-alias-before` and `near-alias-after` replays used identical copies of the seven-chunk planet. They read two positions outside the UP storage wedge while their EAST owner chunks were absent. The same block and fluid reads returned air and empty fluid in both builds.
+
+| Read | Previous elapsed (ms) | Updated elapsed (ms) | Previous loaded the UP chunk | Updated loaded the UP chunk |
+|---|---:|---:|---|---|
+| Block with absent EAST owner | 783.145 | 1.071 | Yes | No |
+| Fluid with absent EAST owner | 90.099 | 0.039 | Yes | No |
+
+An alias with a loaded EAST owner still read glowstone without loading the UP chunk. The ordinary Overworld control still loaded the requested ordinary chunk. Other pack clients ran during these measurements. The test establishes which chunks each read loaded.
