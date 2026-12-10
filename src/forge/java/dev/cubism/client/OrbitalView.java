@@ -12,12 +12,14 @@ import dev.cubism.network.PlanetLayouts;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 
@@ -121,10 +123,23 @@ public final class OrbitalView {
         RenderSystem.depthMask(false);
         mesh.bind();
         try {
-            mesh.drawWithShader(matrix, event.getProjectionMatrix(), GameRenderer.getPositionColorShader());
+            ShaderInstance shader = ModList.get().isLoaded("oculus") ? OculusSky.shader() : null;
+            if (shader == null) shader = GameRenderer.getPositionColorShader();
+            mesh.drawWithShader(matrix, event.getProjectionMatrix(), shader);
         } finally {
             VertexBuffer.unbind();
             RenderSystem.depthMask(true);
+        }
+    }
+
+    private static final class OculusSky {
+        private static ShaderInstance shader() {
+            var pipeline = net.irisshaders.iris.Iris.getPipelineManager().getPipelineNullable();
+            if (pipeline instanceof net.irisshaders.iris.pipeline.ShaderRenderingPipeline shaders) {
+                // AFTER_SKY has phase NONE, which would otherwise route position-color through the lines program.
+                return shaders.getShaderMap().getShader(net.irisshaders.iris.pipeline.programs.ShaderKey.SKY_BASIC_COLOR);
+            }
+            return null;
         }
     }
 }

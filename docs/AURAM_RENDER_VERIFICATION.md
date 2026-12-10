@@ -895,6 +895,14 @@ In `cold-bound-orbit-initialized`, the player joined in the Overworld and visite
 
 The `cold-orbit-depth` replay installed the exact pinned archive and used Auram's four generation jobs with the same 40-chunk server radius. The player returned to Y=448 with fresh planet region and cache directories. Neo-Voxy issued tickets for 1,037 distinct columns while the player stayed in orbit, all inside the six terrain strips. The client received 532 distinct server tiles and drew two of them before descent. Both Voxy depth attachments contained 2,440 pixels at 680 × 382. The center depth was 0.959140 and GL error was zero. The player visited the near surface and returned to the ordinary Overworld with AuramBliss still active. This replay establishes cold orbital draw and depth coverage after generation supplies the required inputs.
 
+### Orbital map and Voxy depth
+
+The `guarded-orbit-handoff` control and `guarded-orbit-sky-fixed` candidate used a copied seven-chunk flat planet, Neo-Voxy `5d2942e4`, and GLA 4.6 Metal. They compared the same camera at Y=328 on UP and in the space strip. Both storage positions are stable at that altitude. Volumetric clouds were disabled in the copies to expose the terrain outline.
+
+In the control, the map still covered the face in SPACE after Voxy wrote 10,018 opaque pixels, including the center at depth 0.940530. Oculus used its line program for the map at Forge's after-sky event. Bliss composited that output over opaque terrain. Cubism now selects Oculus's sky program for the map. AuramBliss `3d1061a8` reads it only in the sky branch, where regular and cached opaque depth both leave the pixel uncovered.
+
+In the candidate's first SPACE view, both packed opaque depths read 1.0 and the coarse silhouette was visible. After Voxy arrived, packed near depth remained 1.0 and packed Voxy depth was 0.940530 at the center. The green terrain masks in UP and SPACE overlapped by 99.39%. The native renderer's masks matched exactly and Bliss reloaded before the Overworld return. The guard verified prohibited AppKit activation for each client PID. The macOS activation monitor recorded neither PID, and the in-game snapshots reported hidden, unfocused windows and GL error zero.
+
 ### Dedicated lifecycle on Core 1.0.323
 
 The direct two-client replay `dedicated-323-folded-direct` used the Core `1bfbc11` build, Neo-Voxy `f5a3f5cf` and the matched shader and companion. The traveler received one EAST furnace source. The observer kept ordinary state through Auram Zero, the Overworld and the Nether. A reconnect on the planet supplied a new Vapor session with the same one source. Death and a subsequent server restart both returned ordinary layout, map and source state. The checks used AuramBliss on GLA and reported GL error zero.
