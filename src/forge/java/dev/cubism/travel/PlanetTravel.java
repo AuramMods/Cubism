@@ -6,6 +6,7 @@ import dev.cubism.Cubism;
 import dev.cubism.network.PlanetLayouts;
 import dev.cubism.worldgen.PlanetGenerator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
@@ -40,7 +41,28 @@ import net.minecraftforge.fml.common.Mod;
 public final class PlanetTravel {
     private static final String RETURN = "cubism_return";
     private static final String END_RETURN = "cubism_end_return";
-    private record Arrival(ServerLevel level, ChunkPos chunk) {}
+    private static final String PREPARING_PLANET = "Preparing the planet landing site…";
+    private record LandingSite(ServerLevel level, ChunkPos chunk) {
+        boolean ready() {
+            // Vanilla collision checks can inspect the columns just outside the search chunk.
+            var chunks = level.getChunkSource();
+            for (int z = chunk.z - 1; z <= chunk.z + 1; z++) {
+                for (int x = chunk.x - 1; x <= chunk.x + 1; x++) {
+                    if (chunks.getChunkNow(x, z) == null) return false;
+                }
+            }
+            return true;
+        }
+    }
+    @FunctionalInterface
+    private interface Landing {
+        void arrive() throws CommandSyntaxException;
+    }
+    private record Arrival(LandingSite site, Landing landing) {
+        void release(ServerPlayer player) {
+            site.level.getChunkSource().removeRegionTicket(ARRIVAL, site.chunk, 1, player.getUUID());
+        }
+    }
     private static final TicketType<UUID> ARRIVAL = TicketType.create("cubism_arrival", UUID::compareTo);
     private static final Map<ServerPlayer, Arrival> pending = new HashMap<>();
     private PlanetTravel() {}
@@ -59,37 +81,49 @@ public final class PlanetTravel {
         ServerPlayer player = source.getPlayerOrException();
         if (!(target.getChunkSource().getGenerator() instanceof PlanetGenerator planet)) throw error("This dimension has no planet generator.");
         if (PlanetLayouts.of(player.serverLevel()) != null) throw error("Return from this planet before entering another.");
-        Arrival arrival = new Arrival(target, planet.arrivalChunk());
-        if (target.getChunkSource().getChunkNow(arrival.chunk.x, arrival.chunk.z) == null) {
-            if (!arrival.equals(pending.get(player))) {
-                cancelArrival(player);
-                target.getChunkSource().addRegionTicket(ARRIVAL, arrival.chunk, 1, player.getUUID());
-                pending.put(player, arrival);
-            }
-            player.sendSystemMessage(Component.literal("Preparing the planet landing site…"));
+        var chunk = planet.arrivalChunk();
+        return prepare(player, new LandingSite(target, chunk), () -> land(player, target, chunk), PREPARING_PLANET);
+    }
+
+    private static int prepare(ServerPlayer player, LandingSite site, Landing landing, String message) throws CommandSyntaxException {
+        if (site.ready()) {
+            cancelArrival(player);
+            landing.arrive();
             return 1;
         }
-        cancelArrival(player);
-        return land(player, arrival);
+        Arrival previous = pending.get(player);
+        if (previous == null || !previous.site.equals(site)) {
+            cancelArrival(player);
+            site.level.getChunkSource().addRegionTicket(ARRIVAL, site.chunk, 1, player.getUUID());
+        }
+        pending.put(player, new Arrival(site, landing));
+        player.sendSystemMessage(Component.literal(message));
+        return 1;
     }
 
     @SubscribeEvent
-    public static void ready(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+    public static void ready(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || pending.isEmpty()) return;
+        // The connection restores its movement baseline after the nested player tick.
+        for (ServerPlayer player : List.copyOf(pending.keySet())) arriveIfReady(player);
+    }
+
+    private static void arriveIfReady(ServerPlayer player) {
         Arrival arrival = pending.get(player);
-        if (arrival == null || arrival.level.getChunkSource().getChunkNow(arrival.chunk.x, arrival.chunk.z) == null) return;
+        if (arrival == null || !arrival.site.ready()) return;
+        pending.remove(player);
         try {
-            land(player, arrival);
+            arrival.landing.arrive();
         } catch (CommandSyntaxException error) {
             player.sendSystemMessage(Component.literal(error.getRawMessage().getString()));
         } finally {
-            cancelArrival(player);
+            arrival.release(player);
         }
     }
 
     private static void cancelArrival(ServerPlayer player) {
         Arrival arrival = pending.remove(player);
-        if (arrival != null) arrival.level.getChunkSource().removeRegionTicket(ARRIVAL, arrival.chunk, 1, player.getUUID());
+        if (arrival != null) arrival.release(player);
     }
 
     @SubscribeEvent
@@ -116,16 +150,14 @@ public final class PlanetTravel {
         for (ServerPlayer player : event.getServer().getPlayerList().getPlayers()) cancelArrival(player);
     }
 
-    private static int land(ServerPlayer player, Arrival arrival) throws CommandSyntaxException {
-        ServerLevel target = arrival.level;
-        Vec3 pos = findPlanetLanding(player, target, arrival.chunk);
+    private static void land(ServerPlayer player, ServerLevel target, ChunkPos chunk) throws CommandSyntaxException {
+        Vec3 pos = findPlanetLanding(player, target, chunk);
         if (pos == null) throw error("No safe landing surface was found in the configured arrival chunk.");
         CompoundTag origin = departure(player, player.position());
         ServerLevel previous = player.serverLevel();
         move(player, target, pos, player.getYRot(), player.getXRot());
         if (player.serverLevel() == previous) throw error("Planet travel was cancelled.");
         persistent(player).put(RETURN, origin);
-        return 1;
     }
 
     public static Entity crossEndPortal(Entity entity, ServerLevel target, BlockPos portal) {
@@ -147,15 +179,26 @@ public final class PlanetTravel {
         var level = savedLevel(player, origin);
         if (level == null || !(level.getChunkSource().getGenerator() instanceof PlanetGenerator planet)) return;
         var pos = position(origin);
-        level.getChunkAt(BlockPos.containing(pos));
-        var landing = nearbyLanding(player, level, pos, true);
-        if (landing == null) {
-            var chunk = planet.arrivalChunk();
-            level.getChunk(chunk.x, chunk.z);
-            landing = findPlanetLanding(player, level, chunk);
+        try {
+            prepare(player, new LandingSite(level, new ChunkPos(BlockPos.containing(pos))),
+                () -> returnFromEnd(player, level, planet.arrivalChunk(), origin), "Preparing the planet portal return…");
+        } catch (CommandSyntaxException error) {
+            player.sendSystemMessage(Component.literal(error.getRawMessage().getString()));
         }
-        // Vanilla has already restored the player at their usual spawn if the planet has no safe landing.
-        if (landing != null) move(player, level, landing, origin.getFloat("yaw"), origin.getFloat("pitch"));
+    }
+
+    private static void returnFromEnd(ServerPlayer player, ServerLevel level, ChunkPos fallback, CompoundTag origin)
+            throws CommandSyntaxException {
+        var landing = nearbyLanding(player, level, position(origin), true);
+        if (landing != null) {
+            move(player, level, landing, origin.getFloat("yaw"), origin.getFloat("pitch"));
+            return;
+        }
+        prepare(player, new LandingSite(level, fallback), () -> {
+            var spawn = findPlanetLanding(player, level, fallback);
+            // Vanilla has already restored the player at their usual spawn.
+            if (spawn != null) move(player, level, spawn, origin.getFloat("yaw"), origin.getFloat("pitch"));
+        }, PREPARING_PLANET);
     }
 
     private static void clearEndReturn(Player player) {
@@ -183,7 +226,7 @@ public final class PlanetTravel {
     }
 
     private static Vec3 findPlanetLanding(ServerPlayer player, ServerLevel level, ChunkPos chunk) {
-        // The arrival ticket guarantees this chunk. Search from the face center without generating neighbors.
+        // Consider the nearest columns first, starting at the face center.
         for (int distance = 0; distance <= 30; distance++) {
             for (int x = Math.max(0, distance - 15); x <= Math.min(15, distance); x++) {
                 var column = new BlockPos(chunk.getMinBlockX() + x, 0, chunk.getMinBlockZ() + distance - x);
@@ -209,13 +252,13 @@ public final class PlanetTravel {
         ServerLevel level = savedLevel(player, origin);
         if (level == null) throw error("The saved return dimension is unavailable.");
         Vec3 pos = position(origin);
-        level.getChunkAt(BlockPos.containing(pos));
-        Vec3 landing = returnLanding(player, level, pos);
-        if (landing == null) throw error("No safe landing was found near the saved return point.");
-        move(player, level, landing, origin.getFloat("yaw"), origin.getFloat("pitch"));
-        if (player.serverLevel() != level) throw error("Return travel was cancelled.");
-        data.remove(RETURN);
-        return 1;
+        return prepare(player, new LandingSite(level, new ChunkPos(BlockPos.containing(pos))), () -> {
+            Vec3 landing = returnLanding(player, level, pos);
+            if (landing == null) throw error("No safe landing was found near the saved return point.");
+            move(player, level, landing, origin.getFloat("yaw"), origin.getFloat("pitch"));
+            if (player.serverLevel() != level) throw error("Return travel was cancelled.");
+            data.remove(RETURN);
+        }, "Preparing the saved return point…");
     }
 
     private static Vec3 returnLanding(ServerPlayer player, ServerLevel level, Vec3 original) {
