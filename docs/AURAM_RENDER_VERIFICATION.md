@@ -111,6 +111,12 @@ The `crossing-matrix` server replay moved marker entities through all 12 edges i
 
 At each of the six face centers a separate north-facing barrel held one through six diamonds in slot zero. The dedicated server flushed the disposable save and stopped. A second server process reopened it and verified all six block states, slots and counts at their original storage coordinates. The replay is `replay-face-saves.py`, with both startup logs in `saved-faces`.
 
+### Projectile hits across the fold
+
+The dedicated Forge `projectile-impact-before` and `projectile-impact-candidate` replays used the same flat planet and ordinary Overworld. Both fired real arrows and a snowball through normal projectile ticks. Before the change, targets across UP/EAST stayed at 10 health. With the folded hitboxes, the outbound and inbound arrows each reduced their target to 6. A piercing arrow reduced both its UP and EAST targets to 6, and a snowball reduced an EAST blaze to 7.
+
+In both jars, a closer UP target took the non-piercing hit and the farther EAST target stayed at full health. The arrows lodged in the UP and EAST stone walls, leaving the target behind each wall untouched. The ordinary-world arrow reduced its target to 6 in both runs.
+
 ## Forge inventory transfer across the upper/east seam
 
 In the dedicated-server control, a loaded hopper at upper (64,72,0) aimed down at a furnace on east (577,72,0). The coal remained in the hopper. With the Forge item-handler lookup folded into the receiver's frame, one coal moved into furnace fuel slot 1 and the hopper emptied. A second hopper at the same upper position aimed east at another furnace at (576,73,0). Its raw iron stayed in the hopper because the contact was the underside of the furnace. Both inventories were read after 80 server ticks. See the disposable runs `hopper-control` and `hopper-ticks` and `replay-folded-hopper.py`. These checks cover sided Forge capabilities. Opening a menu from another strip and transferring through container-only providers require separate checks.
