@@ -8,13 +8,13 @@ Copy the chosen datapack into the save’s `datapacks` directory. An operator ca
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `2f378ae` | `41c5612152b0d015486a4e2527a0ed4bd7613151e17123ccb852da6ca0745b44` |
+| Cubism, Forge 1.20.1 | `67ad015` | `98a1f019f0e77616366a96cebdeccad5193791792d1ca3ac4b74bc71e02ad5e7` |
 | AuramCore 1.0.324 | `d7b40248` | `3c725449c7fc9f9244334c28d6aa7aabc8672362edd22f1a63f7241dad31b466` |
 | Neo-Voxy 0.4.59-beta.1, Forge client edition | `25229a82` | `5446b7a2124e6c70f9183b5744bd956843c90aee5dd6a99a21d9899e1a0bf1a9` |
 | Lighting companion | Auram `3a8ebf8d` | `bb9abaa5e6c97d7615d0b838cf33079adefb5383b2fd2745a3e83b3a2d6a1ed7` |
 | AuramBliss | Auram `3ebf644a` | Shader subtree `763de0454fc30773db46f7ed0dffeaba8f68ea1b` |
 | Optics Portals 0.1.0 from the base pack | Auram `d55ea9d4` | `bdfdb9fe8df1ed82be1ac7124bed0b1d4e9daa5aa7aed71b0f34ff1c44e83711` |
-| Planet datapacks | Cubism `2f378ae` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
+| Planet datapacks | Cubism `67ad015` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
 
 Use Auram `d55ea9d4` with Optics Portals 0.1.0, Adapt 3.0.4, Create Aeronautics 1.3.3, and Sable `2.0.5-port.1`. Replace the Core and Neo-Voxy jars using the packaged filenames `AuramCore-1.0.324.jar` and `neo-voxy-0.4.59-beta.1.jar`. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. From the Auram repo, extract the entire matched shader into an empty development directory.
 
@@ -22,9 +22,11 @@ Use Auram `d55ea9d4` with Optics Portals 0.1.0, Adapt 3.0.4, Create Aeronautics 
 git archive 3ebf644a minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
 ```
 
-The archive SHA-256 is `37a8d7e7a1042c380fe5ff585a65b18371d39fbc240a6c8b7f8ecb3add16c376`. A second assembly reproduced all 975 files and the archive digest. Core passed 310 tests. Neo-Voxy passed 130, with one skip. Auram's local `release/planet-forge-1.20.1` branch at `3b7844ae` contains the same jars, shader tree and two optional datapacks. Auram's release script completed its dry run on that branch. [Download the archive](../build/distributions/Auram-Planet-Forge-1.20.1-2f378ae-25229a8-d7b4024.zip) · [In-game field and portal evidence](AURAM_RENDER_VERIFICATION.md#folded-smoke-and-terrain-on-core-10324-and-neo-voxy-0459)
+The archive SHA-256 is `3c7f69413641575f64cbee6cbe37633bb044a2ab10a887878903869962db43da`. A second assembly reproduced all 975 files and the archive digest. Core passed 310 tests. Neo-Voxy passed 130, with one skip. Auram's local `release/planet-forge-1.20.1` branch at `361170b2` contains the same jars, shader tree and two optional datapacks. Auram's release script completed its dry run on that branch. [Download the archive](../build/distributions/Auram-Planet-Forge-1.20.1-67ad015-25229a8-d7b4024.zip) · [In-game field and portal evidence](AURAM_RENDER_VERIFICATION.md#folded-smoke-and-terrain-on-core-10324-and-neo-voxy-0459)
 
-### Upgrade, rollback and dedicated reconnect
+### Sable update and full-pack rehearsals
+
+Cubism `67ad015` fixes Sable’s render-frame interpolation and the single-block lighting lookup. Its archive passed the lectern and book replay and the 34-case headless crossing matrix. The datapacks, Core, Neo-Voxy, lighting companion and shader files match the preceding `2f378ae` archive. The full-pack save and reconnect rehearsals below used that preceding Cubism jar. [Sable replay](AURAM_RENDER_VERIFICATION.md#sable-single-block-lighting-and-render-interpolation)
 
 In `kit-optics-era-ordinary`, a copied ordinary save opted into the planet, stored 37 diamonds in a barrel and returned home. The player reopened the world from the title screen and found the diamonds on the planet again. All 971 installed files matched the archive. Rollback restored 7,199 files byte for byte, including 90 Voxy paths. A fresh client reopened the ordinary Overworld with the original AuramBliss shader. Both clients exited with zero macOS activations.
 
@@ -148,7 +150,7 @@ LIBS="$PACK/../../libraries"
 | AuramCore | `./gradlew --offline clean reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.324-all.jar` |
 | Auram's `tools/auramphoton-compat` | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
 
-Cubism compiles its Aeronautics compatibility against Sable `2.0.5-port.1` in the Auram instance. Use `-PsableJar=/path/to/sable-forge-1.20.1-2.0.5-port.1.jar` if the instance lives elsewhere. The Cubism build reproduced the packaged `2f378ae` jar byte for byte.
+Cubism compiles its Aeronautics compatibility against Sable `2.0.5-port.1` in the Auram instance. Use `-PsableJar=/path/to/sable-forge-1.20.1-2.0.5-port.1.jar` if the instance lives elsewhere. The Cubism build reproduced the packaged `67ad015` jar byte for byte.
 
 On current development builds, `./gradlew --offline build --rerun-tasks` recompiles and reobfuscates Cubism with fixed ZIP timestamps and entry order. Two builds produced SHA-256 `b3484320ab464487366db1143ab13a4f83218d8087c4c36a2e48186fc86bf155` for the rounded-sea jar. The `rounded-sea-reproducible-jar` dedicated replay generated both noise versions, saved, restarted and verified the seam blocks and barrel with that jar.
 
