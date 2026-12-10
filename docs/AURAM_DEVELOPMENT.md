@@ -25,6 +25,10 @@ The assembled overlay is [Auram-Planet-Forge-1.20.1-63978b9-5d2942e4-1bfbc11.zip
 
 Core 1.0.323 comes from official release `668bb056`, merged into the planet integration at `1bfbc11`. That build passed 308 Core tests and one bootstrap test with Adapt 3.0.4. Both direct player return and console-directed return passed in game.
 
+### Candidate with the orbital handoff and projectile fixes
+
+[Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip](../build/distributions/Auram-Planet-Forge-1.20.1-428986b-5d2942e4-1bfbc11.zip) uses Cubism `428986b` and AuramBliss `3d1061a8` with the same Core, Neo-Voxy and lighting companion as the pinned build. Two assemblies matched with SHA-256 `0f228167f886695f83640350ea76576eaa7b0e3cc94deb76f5a1089828781d4b`. All 965 members passed the archive checksum list. Use the archive's `sources.json` as the packaging profile to rebuild it. The full-pack upgrade and rollback rehearsals are pending. [Orbital handoff evidence](AURAM_RENDER_VERIFICATION.md#orbital-map-and-voxy-depth)
+
 ### Earlier archives
 
 The earlier Core 1.0.323 archive, `Auram-Planet-Forge-1.20.1-877d040-f5a3f5cf-1bfbc11.zip`, has SHA-256 `f188ec113540ae6d9fa47a15357c3557481cdf558b83d36544c1e7db80a38e31`. Its release profile is `f0934fa:distribution/auram.json`. It includes orbital streaming of saved Voxy tiles. The current archive also schedules new terrain on the planet faces. [Cold generation replays](AURAM_RENDER_VERIFICATION.md#cold-voxy-generation-across-planet-faces)
@@ -167,7 +171,9 @@ Both enabled planets generated all twelve End portal frames. The probe filled el
 
 When a player enters the End through a planet's portal, Cubism saves the planet, portal position, and view direction. Vanilla handles the End exit and credits. After the vanilla respawn event, Cubism lands the player on safe ground near the originating portal. If the immediate area is blocked, it searches the planet's configured arrival chunk. The player's bed and the departure point for `/cubism return` are separate from the portal anchor.
 
-The dedicated `planet-end-anchor-before` control sent a traveler from the EAST portal back to their Overworld respawn point. The candidate returned the traveler to (583, 93, 4) after a server restart. Sealing the portal area moved the landing to (0, 65, 0). The `planet-end-command-stack-retained` replay used Auram's Structure Gel jar and a blue bed. After both planet returns, `/cubism return` reached the original Overworld departure point at (6, 122, 11), and the bed stayed registered. The ordinary End control returned to its Overworld bed. The server verified the credits transition with simulated players. The full-client transition still needs a replay.
+The dedicated `planet-end-anchor-before` control sent a traveler from the EAST portal back to their Overworld respawn point. The candidate returned the traveler to (583, 93, 4) after a server restart. Sealing the portal area moved the landing to (0, 65, 0). The `planet-end-command-stack-retained` replay used Auram's Structure Gel jar and a blue bed. After both planet returns, `/cubism return` reached the original Overworld departure point at (6, 122, 11), and the bed stayed registered. The ordinary End control returned to its Overworld bed.
+
+In `guarded-end-credits-428986b`, a real Forge client entered the End through the EAST portal and dismissed the vanilla credits screen with Escape. After respawn it reached the planet at (583.5, 93, 4.5). The Overworld bed remained registered, and a separate `/cubism return` reached the original departure at (6.5, 122, 11.5). The client used the matched candidate, Auram's Pehkui and Structure Gel jars, the selected AuramBliss settings and GLA 4.6. The window stayed hidden and unfocused, GL reported zero, and macOS recorded no activation for the client.
 
 ## Dedicated flat-planet rollback rehearsal
 
