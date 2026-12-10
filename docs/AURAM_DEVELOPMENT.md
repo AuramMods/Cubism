@@ -183,6 +183,14 @@ Set `generator.settings.structure_overrides` in a `cubism:flat_planet_v1` dimens
 
 The dedicated `flat-basement-final` fixture created two desert planets, saved them, stopped the server, reopened them and loaded all six faces and space again. The saved dimensions retained their seven-chunk diameter, original layer list and independent structure overrides. The ordinary Overworld retained its noise generator. A region scan of the selected planet found four pyramids on each face. All 24 contained four chest block entities and nine TNT blocks. The blank dimension contained no pyramid starts, chests or TNT. Neither dimension had any non-air blocks outside its owning wedge in the 751 full chunks scanned per dimension, including the 25 space chunks. On the earlier candidate that used only the advertised bounds, 54 starts produced 210 chest entities and 414 TNT blocks. Other structures with placement outside their declared bounds need their own verification.
 
+### Locate structures across a fold
+
+`/locate structure` ranks the dimension's structure starts by distance over the unfolded cube. The command still prints storage coordinates so its teleport suggestion reaches the correct face. Explorer maps use the same search and reserve only the selected start. An Eye of Ender uses the existing flight and drop decision, with its waypoint recomputed after a face change.
+
+The dedicated `locate-replay-before` and `locate-replay-ticking` servers reopened copies of the seven-chunk pyramid save. At UP (63, 74, −32), the previous jar reported UP (0, −32) at 63 blocks. The updated jar reported EAST (608, −32) at 17 blocks. The ordinary Overworld returned the same stronghold at (688, −1632), 1,771 blocks away, in both runs. The blank planet reported no pyramid.
+
+The first unreferenced lookup selected EAST (608, −32) and the second selected EAST (608, 0). The region scan found one saved reference on each of those starts and zero on the other 22. A test Eye of Ender aimed at the first pyramid crossed from UP to EAST, switched its waypoint from X=77.49 to X=588.37 and completed its flight at tick 81. This exercised the projectile with a known structure target. The test did not generate a planet stronghold or throw an eye through the survival item action.
+
 
 The `flat-vegetation-final-world` replay used the same forest biome and seed on three planets. The decorated grass planet generated 9,127 oak logs, 2,444 birch logs and four bee nests across its six sampled faces. With features disabled, the saved palettes contained only grass blocks, dirt, stone, bedrock and air. With features enabled and an empty layer list the sampled forest dimension remained empty. Each scan covered 751 full chunks after a dedicated restart, with zero occupied cells outside their owner. This replay kept the lake option off. The previous flat structure control, on the jar before structure placement, recorded 54 pyramid starts with zero chest or TNT blocks.
 

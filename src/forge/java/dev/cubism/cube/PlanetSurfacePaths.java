@@ -1,6 +1,8 @@
 package dev.cubism.cube;
 
 import dev.cubism.cube.PlanetLayout.Face;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
@@ -18,6 +20,36 @@ public final class PlanetSurfacePaths {
         Vec3 viewer = onPlane(layout.toCube(source, from), up, radius);
         Vec3 point = onPlane(layout.toCube(destination, target), other, radius);
         return project(from, target, source, viewer, route(source, destination, viewer, point, radius), point);
+    }
+
+    public static Vec3 fromSurface(PlanetLayout layout, Vec3 position) {
+        if (layout.region(Mth.floor(position.x), Mth.floor(position.z)) != Face.SPACE) return position;
+        Vec3 cube = layout.toCube(Face.SPACE, position);
+        Face face = PlanetLayout.owner(cube.x, cube.y, cube.z);
+        double height = face.unrotate(cube).y;
+        return layout.toStorage(face, height > 0 ? cube.scale(layout.radius() / height) : new Vec3(0, layout.radius(), 0));
+    }
+
+    public static double distanceSqr(PlanetLayout layout, Vec3 from, Vec3 target) {
+        Vec3 source = fromSurface(layout, from);
+        return aim(layout, source, target).subtract(source).horizontalDistanceSqr();
+    }
+
+    public static List<Vec3> unfoldedOrigins(PlanetLayout layout, Face source, Face destination, Vec3 position) {
+        int radius = layout.radius();
+        Vec3 up = source.rotate(new Vec3(0, 1, 0));
+        Vec3 other = destination.rotate(new Vec3(0, 1, 0));
+        Vec3 point = onPlane(layout.toCube(source, position), up, radius);
+        if (source == destination) return List.of(position);
+        if (up.dot(other) == 0) return List.of(layout.toStorage(destination, unfold(other, up, point, radius)));
+        // Each route unfolds isometrically, so the origin can be unfolded into the destination once.
+        var origins = new ArrayList<Vec3>(4);
+        for (Face side : Face.values()) {
+            if (side == source || side == destination || side == Face.SPACE) continue;
+            Vec3 middle = side.rotate(new Vec3(0, 1, 0));
+            origins.add(layout.toStorage(destination, unfold(other, middle, unfold(middle, up, point, radius), radius)));
+        }
+        return origins;
     }
 
     private record Route(Vec3 source, Vec3 middle, Vec3 destination, int radius) {
