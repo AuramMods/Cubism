@@ -1,6 +1,7 @@
 package dev.cubism;
 
 import com.mojang.serialization.Codec;
+import dev.cubism.compat.sable.PlanetSubLevels;
 import dev.cubism.network.PlanetLayouts;
 import dev.cubism.worldgen.FlatPlanetGenerator;
 import dev.cubism.worldgen.NoisePlanetGenerator;
@@ -24,6 +25,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.InterModComms;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.common.Mod;
@@ -49,6 +51,7 @@ public final class Cubism {
     public Cubism() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, CLIENT_CONFIG);
         PlanetLayouts.register();
+        if (ModList.get().isLoaded("sable")) PlanetSubLevels.register();
         GENERATORS.register("flat_planet_v1", () -> FlatPlanetGenerator.CODEC);
         GENERATORS.register("noise_planet_v1", () -> NoisePlanetGenerator.CODEC);
         GENERATORS.register("noise_planet_v2", () -> NoisePlanetGenerator.FOLDED_CODEC);
