@@ -67,9 +67,11 @@ The local Auram `release/planet-forge-1.20.1` branch at `536cc8ad` installs this
 
 Auram's `release/planet-forge-1.20.1` branch at `4fa1589c` mirrors 973 files from the new archive and carries the base pack's Optics Portals 0.1.1 jar. The pack release dry run passed. Two builds reproduced the Neo-Voxy slim jar after sorting its generated Forge access rules. The new combination passed the focused graphics replays. [Graphics replay](AURAM_RENDER_VERIFICATION.md#cached-clear-glass-and-optics-on-neo-voxy-0460)
 
-The local release branch at `f7325561` picks up Create Aeronautics 1.3.5 from Auram `0072d804`. The release dry run passed and all 973 mirrored files still match the archive. The Aeronautics jar SHA-256 is `73382eff9f6f94ee2c4946541927e9567cb57662f38601f2c5ba0904ae1b90ac`. Copies of both saves are prepared on that base. The dedicated test exercised docking, a seam crossing, and a restart with both craft parked on EAST. [Dedicated replay](AURAM_RENDER_VERIFICATION.md#docked-craft-on-create-aeronautics-135)
+The local release branch at `f7325561` picks up Create Aeronautics 1.3.5 from Auram `0072d804`. The release dry run passed and all 973 mirrored files still match the archive. The Aeronautics jar SHA-256 is `73382eff9f6f94ee2c4946541927e9567cb57662f38601f2c5ba0904ae1b90ac`. The dedicated test exercised docking, a seam crossing, and a restart with both craft parked on EAST. [Dedicated replay](AURAM_RENDER_VERIFICATION.md#docked-craft-on-create-aeronautics-135)
 
 Two clients on the current archive joined the same dedicated server. One walked across UP/EAST and back while the other stayed in the Overworld. The replay also passed travel to the Nether and Auram Zero, reconnect, dedicated-server restart, return, and death. The dedicated replay used a reduced mod set. [Two-client replay](AURAM_RENDER_VERIFICATION.md#concurrent-levels-and-seam-walking-on-neo-voxy-0460)
+
+In the full-pack `kit-0460-aero135-ordinary` rehearsal, a copied ordinary save opted into the planet, stored 37 diamonds in a barrel, and returned to the Overworld. After reopening the save from the title screen, the server found all 37 diamonds and the player returned home again. All 971 installed files matched the archive after play. Rollback restored 7,202 files byte for byte, including 90 Voxy paths. A fresh client reopened the original Overworld with its stock AuramBliss tree. Both clients exited with zero AppKit activations.
 
 ### Aeronautics development archive
 
