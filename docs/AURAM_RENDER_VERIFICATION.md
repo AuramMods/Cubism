@@ -1085,7 +1085,17 @@ In the control, the map still covered the face in SPACE after Voxy wrote 10,018 
 
 In the candidate's first SPACE view, both packed opaque depths read 1.0 and the coarse silhouette was visible. After Voxy arrived, packed near depth remained 1.0 and packed Voxy depth was 0.940530 at the center. The green terrain masks in UP and SPACE overlapped by 99.39%. The native renderer's masks matched exactly and Bliss reloaded before the Overworld return. The guard verified prohibited AppKit activation for each client PID. The macOS activation monitor recorded neither PID, and the in-game snapshots reported hidden, unfocused windows and GL error zero.
 
-At Y=448 in `cold-0460-roof`, the current archive's clouds substantially obscured the surface. Turning off volumetric clouds revealed the terrain in the same view. The center opaque Voxy depth stayed between 0.959139 and 0.959146 across both option changes. The grass crop averaged RGB (176.4, 180.4, 179.3) with clouds and (126.4, 163.7, 116.1) without them. Restoring clouds reproduced the first frame's color within one display level on every channel. The cloud layers span both sides of this viewing altitude with the selected defaults. A small planet still needs a cloud profile that preserves orbital visibility.
+At Y=448 in `cold-0460-roof`, the earlier archive's clouds substantially obscured the surface. Turning off volumetric clouds revealed the terrain in the same view. The center opaque Voxy depth stayed between 0.959139 and 0.959146 across both option changes. The grass crop averaged RGB (176.4, 180.4, 179.3) with clouds and (126.4, 163.7, 116.1) without them. Restoring clouds reproduced the first frame's color within one display level on every channel. The earlier cloud layers spanned both sides of this viewing altitude.
+
+### Planet clouds from low orbit
+
+AuramBliss `8f126a0a` fits the configured cloud decks into a planet-specific band between Y=112 and Y=272. The marcher converts heights for density sampling and keeps ray distances in world blocks. Projected terrain and fog shadows and both water renderers intersect those same cloud shells.
+
+The hidden `orbital-cloud-profile-first` client exercised regular and cached water. The regular water sample had center depth 0.999176. With the near mesh delayed, Voxy's opaque depth was 0.735211 and its water-front depth was 0.679816. The return to the Overworld reported GL error zero, and the client exited with zero AppKit activations.
+
+The `orbit-profile-same-name` replay loaded both shader trees under the `AuramBliss` name so both used the same companion integration. At Y=448, the surface crop had zero green-dominant pixels with the earlier profile and 91% with the new profile. Voxy wrote 12,647 opaque depth pixels and a center depth of 0.959147 in both views. Cloud patches stayed visible around the planet and the outward view was clear. The Overworld's mean absolute display RGB difference was (0.268, 0.256, 0.404) on a 0–255 scale. Repeating the Overworld baseline produced (0.354, 0.345, 0.512). The client returned home with GL error zero and exited with zero AppKit activations.
+
+The `cloud-profile-archive-fields` replay installed all 972 runtime files from the rebuilt archive. The three-face furnace used OpenGL compute Vapor with both compute and raster FloodFill. The current-density sums on UP, EAST, and SOUTH were (376, 2, 2) under both lighting backends. Removing the lamp kept those density sums. The sealed cell read zero with both backends and 249 after the wall opened. The client returned to the Overworld with AuramBliss active, GL error zero, and zero AppKit activations.
 
 ### Dedicated lifecycle on Core 1.0.323
 
