@@ -6,12 +6,12 @@ The Forge mod is opt-in per save. Enable the flat or noise planet datapack and k
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
-| Cubism, Forge 1.20.1 | `a1c3176` | `89d3154602be25663b730d97600c782cc29efc1fa3ae1fdbf71be605f0c1e08d` |
-| AuramCore 1.0.321 | `d5e5315` | `10a21276107dc4d38b3270803388cd528653765ace827b2625e6d0278c8eaf51` |
+| Cubism, Forge 1.20.1 | `068be40` | `b7d7272cde9bebce1de89004a9b3ce7b8091c0ecc834a30261f5b591bff800b7` |
+| AuramCore 1.0.322 | `115a45a` | `6b6f1ed2dac5418e1e81214f6dc09427d80f04e0957474e1ef935b93640830dd` |
 | Neo-Voxy 0.4.58-beta.1, Forge client edition | `bedd99a7` | `9edefcb4a2c7b6a3d33b6b98dac5bbb7188f9cd4508d5f85bf303b66dd70cfc1` |
 | Lighting companion | Auram `3a8ebf8d` | `bb9abaa5e6c97d7615d0b838cf33079adefb5383b2fd2745a3e83b3a2d6a1ed7` |
 | AuramBliss | Auram `3a8ebf8d` | Shader subtree `3e6fa3ed76ecbd27520dba620e36e62a9a6622b5` |
-| Planet datapacks | Cubism `a1c3176` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
+| Planet datapacks | Cubism `068be40` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
 
 From the Auram repo, extract the matched shader into an empty development directory.
 
@@ -19,9 +19,11 @@ From the Auram repo, extract the matched shader into an empty development direct
 git archive 3a8ebf8d minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
 ```
 
-Use `AuramCore-1.0.321.jar` and `neo-voxy-0.4.58-beta.1.jar` as the installed filenames. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. Copy the chosen datapack into the disposable save's `datapacks` directory before opening it. Use `/cubism enter auram:planet` for the flat fixture, `/cubism enter auram:noise_folded` for the noise fixture, and `/cubism return` for the saved departure point.
+The full-pack rehearsals used Auram `4c367f8c` with Adapt 3.0.4. Use `AuramCore-1.0.322.jar` and `neo-voxy-0.4.58-beta.1.jar` as the installed filenames. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. Copy the chosen datapack into the disposable save's `datapacks` directory before opening it. Use `/cubism enter auram:planet` for the flat fixture, `/cubism enter auram:noise_folded` for the noise fixture, and `/cubism return` for the saved departure point.
 
-The assembled overlay is [Auram-Planet-Forge-1.20.1-a1c3176-bedd99a7-3a8ebf8d.zip](../build/distributions/Auram-Planet-Forge-1.20.1-a1c3176-bedd99a7-3a8ebf8d.zip). It contains four jars, the complete shader directory, two optional datapacks, installation instructions and a source manifest. Its SHA-256 is `8a4ef515c159da74a2cba4a9d7e2d99aa51ac365e930791d7c8261ec736a02a7`. Two assemblies matched byte for byte. All 965 listed files passed the archive's checksum verification.
+The assembled overlay is [Auram-Planet-Forge-1.20.1-068be40-bedd99a7-115a45a.zip](../build/distributions/Auram-Planet-Forge-1.20.1-068be40-bedd99a7-115a45a.zip). It contains four jars, the complete shader directory, two optional datapacks, installation instructions and a source manifest. Its SHA-256 is `9a201840e373bbb0d4714bfe80b1e48ca4a2be31dec0f61463e941628bdada55`. Two assemblies matched byte for byte. All 965 listed files passed the archive's checksum verification.
+
+The previous Core 1.0.321 overlay remains available as `Auram-Planet-Forge-1.20.1-a1c3176-bedd99a7-3a8ebf8d.zip`, SHA-256 `8a4ef515c159da74a2cba4a9d7e2d99aa51ac365e930791d7c8261ec736a02a7`. Its profile is in Cubism commit `09f800a`.
 
 The earlier `d97e149-24bcc048-e4e5d4e8` walking kit has SHA-256 `0d1099489d7e594cbbaa0e277a0ce61200a32023426036f9d1da201aae535826`.
 
@@ -90,7 +92,7 @@ LIBS="$PACK/../../libraries"
 |---|---|---|
 | Cubism | `./gradlew --offline build` | `cubism-0.4.0-auram.1.jar` |
 | Neo-Voxy Forge edition | `./gradlew --offline test slimJar` | `neo-voxy-0.4.58-beta.1-mc1.20.1-forge-client.jar` |
-| AuramCore | `./gradlew --offline clean reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.321-all.jar` |
+| AuramCore | `./gradlew --offline clean reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.322-all.jar` |
 | Pack lighting companion | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
 
 The companion build used Gradle 8.8 and the historically shipped Distant Horizons 3.3.3 compile input. To recover it locally, use a new temporary directory.
@@ -273,6 +275,10 @@ A second full-pack process loaded the restored save, entered the planet and retu
 
 
 ## Rollback from the packaged development kits
+
+The `068be40-bedd99a7-115a45a` archive passed `kit-322-458-ordinary` and `kit-322-458-planet`. In both full-pack copies the server verified a new barrel with 37 diamonds, and the client returned home, went to the title screen and reopened the upgraded save. All 962 installed files matched their archive checksums after play.
+
+The ordinary rollback reproduced all 7,185 backup files, including 90 Voxy paths. The existing-planet rollback reproduced all 7,619 files, including 114 Voxy paths. A fresh client reopened the ordinary save at home. A fresh client on the restored planet found the original 37-diamond barrel at (0, 104, 0) and air at the upgrade's test location (1, 104, 0). Both restored runs kept AuramBliss active and reported GL error zero. The drills used disposable copies of the saves and artifacts.
 
 The `a1c3176-bedd99a7-3a8ebf8d` archive passed the full-pack `kit-321-458-ordinary` and `kit-321-458-planet` drills. Both copied saves entered the planet, saved a barrel holding 37 diamonds and returned to the Overworld. Each client saved, went to the title screen and reopened the upgraded world. The archive supplied 962 installed files, which still matched its checksums after both runs.
 
