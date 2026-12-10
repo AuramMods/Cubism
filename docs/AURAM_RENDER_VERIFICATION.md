@@ -819,3 +819,19 @@ The hidden `release-321-458-warm-depth` replay used Core `d5e5315`, Neo-Voxy `be
 The first roof capture in this replay included a stone tank left by the preceding water fixture. It showed cached terrain but did not isolate the intended roof.
 
 In `release-321-458-clear-roof`, the replay cleared the tank and placed a blue EAST roof in front of a yellow floor. With the EAST near mesh withheld, the center showed the cached blue roof at packed opaque and front depth 0.515508. Opening the slot exposed the yellow floor at near depth 0.998974 or cached depth 0.670084, depending on which column the probe withheld. Replacing the floor stripe with blue changed the center color in both paths. The blue floor remained after shader reload, and the return to the Overworld reported GL error zero.
+
+### Cached lighting and Vapor during resize and reload on Core 1.0.322
+
+The full-pack `release-322-458-material-adapt304` replay used Cubism `068be40`, Core `115a45a`, Neo-Voxy `bedd99a7`, and the companion and AuramBliss from Auram `3a8ebf8d`. It used the pack's three-chunk near distance, Voxy section distance of 64, and Adapt 3.0.4. The M4 Max render thread reported GLA 1.0.1 with OpenGL 4.6.0 Metal and selected OpenGL compute for Vapor.
+
+| View | FloodFill lamp material | Occupied Vapor cells | Summed current density |
+|---|---:|---:|---:|
+| Cached lamp present | 196 | 94 | 748 |
+| Cached lamp removed | 0 | 94 | 741 |
+| Cached lamp restored | 196 | 94 | 746 |
+| Resized to 1024 × 576 | 196 | 94 | 748 |
+| Bliss reloaded while the furnace burned | 196 | 94 | 748 |
+
+The furnace's full chunk was absent from the client at every sample. At 1280 × 720, both Voxy depth targets measured 0.824242 at the center through the lamp edits. The Vapor origin stayed at (−78, −38, −216). The client resized back to 1280 × 720 and returned to the Overworld. All readbacks and dimension snapshots reported GL error zero. This route used a stationary camera for the material reads.
+
+The dedicated `core-322-phantom-pack-replay-ready` control observed twelve vanilla insomnia attempts on the dark face and zero on the lit face at both sampled times. AuramCore denied all attempts and the server spawned no phantoms in the test planet or the Overworld. This covers the vanilla insomnia policy on the two sampled planet faces.
