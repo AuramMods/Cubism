@@ -167,13 +167,13 @@ Auram installs Lithostitched 1.4.11. Resolve its jigsaw placement hook when port
 
 ## cubism.compat.voxyworldgenv3.mixins.json
 
-Auram uses the managed Neo-Voxy server LOD service. The dedicated stream now compares section bounds in the cube frame. The before-and-after trace verified cached terrain delivery from orbit. The native generation scheduler still places its anchors in storage space. [Dedicated streaming evidence](AURAM_RENDER_VERIFICATION.md#dedicated-voxy-streaming-in-orbit)
+Auram uses the managed Neo-Voxy server LOD service. The dedicated stream compares section bounds in the cube frame. The native scheduler projects each generation anchor into the six terrain strips and clips each scan to its face. A cold dedicated comparison wrote cached terrain on UP and EAST. It issued zero tickets in the space strip. [Dedicated streaming and generation evidence](AURAM_RENDER_VERIFICATION.md#dedicated-voxy-streaming-in-orbit)
 
 | Upstream hook | Upstream target | Upstream selectors | Forge status |
 |---|---|---|---|
-| [EngineManagerMixin](../src/main/java/dev/cubism/compat/voxyworldgenv3/mixin/EngineManagerMixin.java) | com.ethan.voxyworldgenv3.engine.EngineManager | `collectTargets`, `needsRebuild`, `buildEngine` | Open · Compare Neo-Voxy server generation behavior. |
-| [TargetMixin](../src/main/java/dev/cubism/compat/voxyworldgenv3/mixin/TargetMixin.java) | com.ethan.voxyworldgenv3.engine.Target | `chunkDistSq` | Open · Compare Neo-Voxy server generation behavior. |
-| [TicketEngineMixin](../src/main/java/dev/cubism/compat/voxyworldgenv3/mixin/TicketEngineMixin.java) | TicketEngine | `dispatch`, `nextCandidate`, `countRemaining` | Open · Compare Neo-Voxy server generation behavior. |
+| [EngineManagerMixin](../src/main/java/dev/cubism/compat/voxyworldgenv3/mixin/EngineManagerMixin.java) | com.ethan.voxyworldgenv3.engine.EngineManager | `collectTargets`, `needsRebuild`, `buildEngine` | Replaced by projected face anchors in Neo-Voxy's managed generation service. |
+| [TargetMixin](../src/main/java/dev/cubism/compat/voxyworldgenv3/mixin/TargetMixin.java) | com.ethan.voxyworldgenv3.engine.Target | `chunkDistSq` | Replaced by per-face column bounds and projected distance. The distance includes the vertical gap to each face in chunk units. |
+| [TicketEngineMixin](../src/main/java/dev/cubism/compat/voxyworldgenv3/mixin/TicketEngineMixin.java) | TicketEngine | `dispatch`, `nextCandidate`, `countRemaining` | Replaced by Neo-Voxy's existing ticket scheduler and coverage reports with clipped scans. Planet anchors use the native scheduler for idle jobs. |
 
 ## cubism.mixins.json
 

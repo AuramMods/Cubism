@@ -877,7 +877,15 @@ The `dedicated-7607-selected-before` and `dedicated-7607-selected-after` replays
 
 The control client requested 191 distinct Voxy tiles present in the server's original planet cache while in orbit. It received zero of them. The new pair of jars compares the requested section's clipped bounds and the player in the same physical cube frame. All offer, payload and edit-subscription checks use that range. The updated client received 198 distinct tiles from the original cache in the orbital window. Seven of those tiles reached actual draw commands. The surface windows received 710 and 743 previously stored tiles respectively. Both clients opened an Overworld Voxy stream on return and reported GL error zero.
 
-The replays used Neo-Voxy `bedd99a7` for the control and `f5a3f5cf` for the update. The updated Voxy jar SHA-256 was `5e4dfcbb572bed0732ac95eadd6c539522793419afbd0686d5402133f36c6163`. The paired Cubism jar SHA-256 was `3a6fc2a2eaadbc49c9a25644b590b160910e926cb2715c12ca77dd1f7248b073`. These runs test delivery of saved terrain. Generation of new orbital LOD terrain remains a separate operation.
+The replays used Neo-Voxy `bedd99a7` for the control and `f5a3f5cf` for the update. The updated Voxy jar SHA-256 was `5e4dfcbb572bed0732ac95eadd6c539522793419afbd0686d5402133f36c6163`. The paired Cubism jar SHA-256 was `3a6fc2a2eaadbc49c9a25644b590b160910e926cb2715c12ca77dd1f7248b073`.
+
+### Cold Voxy generation across planet faces
+
+The dedicated `folded-generation-before` and `folded-generation-after` replays cleared planet region files and Voxy data from copies of the same flat planet. Both used a six-chunk radius and the same configured idle anchor in the space strip, near the projected UP/EAST edge. The control completed ten columns, all in the space strip. With Cubism `63978b9` and Neo-Voxy `5d2942e4`, all 144 completed columns belonged to terrain strips. The resulting Voxy database contained LOD-0 tiles at surface height on both UP and EAST. The two runs stopped after observing their respective ticket targets.
+
+The hidden `cold-folded-orbit` client joined a dedicated server with no planet region files or Voxy cache at launch. The orbital view at Y=352 received 366 distinct server tiles. Four of those tiles reached draw commands. The route then visited the surface and returned to the ordinary Overworld with AuramBliss active and GL error zero on GLA 4.6. The server had a 40-chunk generation radius and the client kept Auram's 64-section Voxy setting. This replay includes regular chunk generation on the planet before the orbital sample.
+
+In `cold-bound-orbit-initialized`, the player joined in the Overworld and flew the cold route at Y=448, beyond the reach of regular terrain tickets. Neo-Voxy issued 236 distinct generation tickets during the orbital visit, all in terrain strips. The client received 230 distinct server tiles and drew zero during the orbital sample. The mesh service rejected 156 distinct tiles with incomplete input coverage. One requested UP LOD-2 tile needed 64 columns and 46 had completed by descent. The surface visit then recorded 168 first-draw commands, and the Overworld return reported GL error zero. The fixture used one generation job at a time while other clients were running. Cold high-orbit mesh completion remains open.
 
 ### Dedicated lifecycle on Core 1.0.323
 
