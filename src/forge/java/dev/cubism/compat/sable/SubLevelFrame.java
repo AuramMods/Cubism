@@ -62,16 +62,21 @@ public record SubLevelFrame(PlanetLayout layout, Face from, Face to) {
     }
 
     public static Pose3d interpolate(Level level, Pose3dc previous, Pose3dc next, double amount, Pose3d output) {
+        if (!interpolateAcrossFold(level, previous, next, amount, output)) previous.lerp(next, amount, output);
+        return output;
+    }
+
+    public static boolean interpolateAcrossFold(Level level, Pose3dc previous, Pose3dc next, double amount, Pose3d output) {
         var layout = level == null ? null : PlanetLayouts.of(level);
-        if (layout != null) {
-            var from = face(layout, previous);
-            var to = face(layout, next);
-            if (from != null && to != null && from != to) {
-                // A pose packet at a fold changes the storage basis. Interpolate in one basis.
-                if (amount < 1) next = new SubLevelFrame(layout, to, from).pose(next);
-                else previous = new SubLevelFrame(layout, from, to).pose(previous);
-            }
-        }
-        return previous.lerp(next, amount, output);
+        if (layout == null) return false;
+        var from = face(layout, previous);
+        var to = face(layout, next);
+        if (from == null || to == null || from == to) return false;
+
+        // Keep both poses in the same storage basis throughout the blend.
+        if (amount < 1) next = new SubLevelFrame(layout, to, from).pose(next);
+        else previous = new SubLevelFrame(layout, from, to).pose(previous);
+        previous.lerp(next, amount, output);
+        return true;
     }
 }
