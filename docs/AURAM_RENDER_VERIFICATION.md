@@ -1198,3 +1198,9 @@ The EAST furnace column was absent from the full client chunk cache at all three
 Neo-Voxy `1836f55b` packages the same 895 jar entries in the same order. The only content difference from the replay jar is the sort order of the generated Forge access rules. The final slim jar SHA-256 is `8d8a2d9cba6138b82c0748e10bcae23235aff2546eb48d41431f34569459b575`.
 
 The `core-325-0460-portal-direct-by-id` replay loaded that final jar and reopened the same scene. Optics confirmed removal of the linked opening before the direct capture. The marker crop read mean RGB (121.4, 110.5, 143.0) through the aperture and (175.1, 82.7, 164.9) in the direct view. The marker remained visible in both. The aperture's display color still differed from the direct capture. The client closed with zero AppKit activations.
+
+### Docked craft on Create Aeronautics 1.3.5
+
+The focused `sable-docking-135-restart` server used the pinned Cubism, Core 1.0.325, and Neo-Voxy 0.4.60-beta.1 jars with Create Aeronautics 1.3.5, Sable `2.0.5-port.1`, and Optics Portals 0.1.1. Both craft crossed UP to EAST in the same four-tick sample window. The docking connectors stayed locked, and the craft held a separation of 4.66667 blocks through tick 40. The first restart found the same connected pair on UP. The final pre-save position was unsampled while the craft still had velocity.
+
+The `sable-docking-135-parked` replay repeated the crossing and stopped both craft above a stone landing pad at tick 40. They held their measured X positions at 513.720 and 513.704 through tick 60. After a dedicated-server restart, both original IDs were present at those EAST positions and each still had a two-craft connection. The replay used a reduced dedicated-server mod set.
