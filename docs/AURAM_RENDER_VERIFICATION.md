@@ -179,6 +179,12 @@ With the corrected jar, the `rounded-sea-bc-minimal-candidate` dedicated replay 
 
 The `rounded-sea-better-caves-auram` client used the same Cubism jar with the full pack and Better Caves. It entered `auram:noise_rounded` from a cold landing ticket and returned to its saved Overworld departure. Neo-Voxy bound its Iris pipeline on the planet. The AuramBliss snapshots reported GLA 4.6 Metal, GL error zero, and an unfocused hidden window. macOS recorded zero foreground activations. The camera capture mainly contains sky, so the dedicated region comparison supplies the sea-level evidence.
 
+### Badlands pillars at the fold
+
+The `planet-surface-baseline` and `planet-hoodoo-candidate-replay` dedicated runs both used seven-chunk version 3 planets and seed 472001. Each run generated paired columns with fixed badlands and eroded-badlands biomes. The baseline built a lone stone block at UP (−74, 82, −10) in an otherwise empty column. The candidate left that column empty and kept grounded pillars. Out of 41,984 paired columns, the number of edge columns occupied in eroded badlands and empty in badlands dropped from 3,842 to 15.
+
+All 41,984 columns in the badlands control matched. Of 7,154 eroded-badlands columns on the face interior, eight differed only in exposed ore and one gained a dead bush. The comparison reads finished chunks, including carver and decoration output. The watchdog interrupted the first candidate run during synchronous force-loading. The replay generated the same positions with the test server's watchdog disabled. The completed run used Cubism SHA-256 `6f0d0fef3fd96e8a61e6a2696de8bc331df0e7421e0fbb68d3e2c926e5773d9e`. The route and saved-column reader are in `worldgen-sea-repro.0HTvXrLC` in the development cache.
+
 ## Directional redstone fixture
 
 In `redstone-base`, an east-facing repeater on the east storage strip at (577,72,0) powered a lamp on the upper strip at (64,72,0). The dedicated server observed the powered repeater and lit lamp after 80 ticks. Removing the redstone block at east (578,72,0) turned both off. This replay used `f9b1043` and did not require a redstone change. It covers one orientation and one circuit. Comparator output from inventories, piston motion and direct mod capability calls still need their own tests.

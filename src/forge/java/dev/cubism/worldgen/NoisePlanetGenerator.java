@@ -113,6 +113,10 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         return sea;
     }
 
+    public PlanetLayout surfaceLayout() {
+        return terrain == Terrain.ROUNDED_SEA ? layout : null;
+    }
+
     public Holder<NoiseGeneratorSettings> randomSettings() {
         var settings = generatorSettings();
         boolean folded = terrain != Terrain.STORAGE;
