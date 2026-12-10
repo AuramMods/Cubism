@@ -112,22 +112,22 @@ Embeddium 0.3.31 owns regular terrain. The new section manager folds batches and
 
 ## cubism.compat.voxy.mixins.json
 
-The modified Neo-Voxy fork owns storage padding, mesh traversal, depth handoff and cached materials. The native multiplayer stream was exercised on Forge. Orbital mip-1 geometry and baked block light outside the LPV were read back in the full pack. The unlit edit camera selected mip 0, leaving coarse edit timing open.
+Neo-Voxy `5d2942e4` owns storage padding, mesh traversal, depth handoff and cached materials. Its folded demand planner finds the requested storage sections and draws them in one viewport. The dedicated Forge stream served saved and newly generated orbital tiles. The full pack read back orbital mip-1 geometry and baked block light outside the LPV. The unlit edit camera selected mip 0, leaving coarse edit timing open. [Renderer evidence](AURAM_RENDER_VERIFICATION.md#dedicated-voxy-streaming-in-orbit)
 
 | Upstream hook | Upstream target | Upstream selectors | Forge status |
 |---|---|---|---|
-| [VoxyBoundStoreMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyBoundStoreMixin.java) | StreamedBoundStore | `reset`, `put` | Open |
+| [VoxyBoundStoreMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyBoundStoreMixin.java) | StreamedBoundStore | `reset`, `put` | Replaced · `NearTerrainCoverage` collects sections submitted by all face batches in the solid pass. |
 | [VoxyIngestMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyIngestMixin.java) | VoxelIngestService | `processJob` | Replaced for LOD-0 · Neo-Voxy pads data from canonical neighbors and repairs dirty sections. |
 | [VoxyLightMapHelperMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyLightMapHelperMixin.java) | LightMapHelper | `bind` | Open · Verify the regular lightmap blend on Voxy geometry; the FloodFill material tests exercise another sampler. |
-| [VoxyPipelineMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyPipelineMixin.java) | AbstractRenderPipeline | `runPipeline`, `initDepthStencil`, `innerPrimaryWork` | Open |
+| [VoxyPipelineMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyPipelineMixin.java) | AbstractRenderPipeline | `runPipeline`, `initDepthStencil`, `innerPrimaryWork` | Replaced · Neo-Voxy runs the opaque and translucent pipeline once after the folded near depth writers. AuramBliss reads Voxy's separate depths for compositing. |
 | [VoxyPreviousMatrixMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyPreviousMatrixMixin.java) | me.cortex.voxy.client.iris.VoxyUniforms$PreviousMat | `get()Lorg/joml/Matrix4fc;` | Replaced for Bliss TAA · Bliss converts the reconstructed surface to the previous camera's face and applies Neo-Voxy's previous projection. The linked projection matched the previous frame through both UP/EAST crossings and a resize. |
 | [VoxyReadyColumnsMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyReadyColumnsMixin.java) | RenderSectionManager | `onChunkAdded`, `onChunkRemoved`, `renderOutOfGraph`, `readRenderListFromTree` | Replaced for tested passes · Regular batch readiness controls near and LOD handoff. |
-| [VoxyRenderDistanceTrackerAccessor](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyRenderDistanceTrackerAccessor.java) | RenderDistanceTracker | `addTopLevelNode`, `removeTopLevelNode`, `processRate`, `minSec`, `maxSec`, `renderDistance` | Open |
-| [VoxyRenderSystemMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyRenderSystemMixin.java) | VoxyRenderSystem | `renderOpaque`, `shutdown` | Open |
-| [VoxySectionManagerMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxySectionManagerMixin.java) | RenderSectionManager | `onChunkAdded` | Open |
-| [VoxySectionRendererMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxySectionRendererMixin.java) | MDICSectionRenderer | `renderTranslucent`, `uploadUniformBuffer` | Open |
-| [VoxyShaderLoaderMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyShaderLoaderMixin.java) | me.cortex.voxy.client.core.gl.shader.ShaderLoader$ShaderLoadingParser | `loadShaderAsset` | Open |
-| [VoxyViewportSelectorMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyViewportSelectorMixin.java) | ViewportSelector | `getViewport` | Open |
+| [VoxyRenderDistanceTrackerAccessor](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyRenderDistanceTrackerAccessor.java) | RenderDistanceTracker | `addTopLevelNode`, `removeTopLevelNode`, `processRate`, `minSec`, `maxSec`, `renderDistance` | Replaced for folded LOD · `LodDemandView.captureFolded` projects one demand view into the storage strips. `LodTargetPlan` picks the requested sections from those bounds. |
+| [VoxyRenderSystemMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyRenderSystemMixin.java) | VoxyRenderSystem | `renderOpaque`, `shutdown` | Replaced · `PlanetTerrainBatches` defers the Voxy draw until all folded near batches finish. The normal Voxy shutdown frees its viewport and coverage state. |
+| [VoxySectionManagerMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxySectionManagerMixin.java) | RenderSectionManager | `onChunkAdded` | Replaced on the dedicated path · `ServerColumnWriter` repairs adjacent folded padding in the same storage transaction as the arriving source column. |
+| [VoxySectionRendererMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxySectionRendererMixin.java) | MDICSectionRenderer | `renderTranslucent`, `uploadUniformBuffer` | Replaced · `PlanetFrameUniforms` supplies the storage-to-camera transforms to traversal and indirect mesh draws, including water. |
+| [VoxyShaderLoaderMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyShaderLoaderMixin.java) | me.cortex.voxy.client.core.gl.shader.ShaderLoader$ShaderLoadingParser | `loadShaderAsset` | Replaced · The maintained Neo-Voxy resources contain the planet position and clipping code. |
+| [VoxyViewportSelectorMixin](../src/client/java/dev/cubism/client/compat/voxy/mixin/VoxyViewportSelectorMixin.java) | ViewportSelector | `getViewport` | Replaced · Each viewport traverses all folded faces in its camera frame. Neo-Voxy keeps its separate Oculus shadow viewport. |
 
 ## cubism.compat.xaerominimap.mixins.json
 
