@@ -159,7 +159,14 @@ The player cancelled a pending entry, entered again in survival, and landed betw
 
 ## Build
 
-Check out the revisions in [distribution/auram.json](../distribution/auram.json) before rebuilding. `Cubism` is this repository. The `AuramCore` and `voxy` repositories are under `~/development/workspace/AuramMods`. The Auram repository is the parent of the pack's `minecraft` directory. The lighting companion and AuramBliss have separate revisions in that repository.
+The Forge fork uses ForgeGradle, Mojang's 1.20.1 mappings, and the Mixin annotation processor. Check out the exact revisions in the release profile for a rebuild. To modify a component, start a branch at its pinned revision in the owning repository. [Release profile](../distribution/auram.json)
+
+| Repository | Local branches containing the pinned sources |
+|---|---|
+| Cubism, this checkout | `forge-1.20.1` |
+| AuramCore, under `~/development/workspace/AuramMods` | `auram/planet-fields` |
+| voxy, under `~/development/workspace/AuramMods` | `work/auram-offscreen-lod` |
+| Auram, the parent of the pack's `minecraft` directory | `auram/planet-lighting` for the lighting companion and `release/planet-forge-1.20.1` for AuramBliss |
 
 | Change | Starting points at the pinned revision |
 |---|---|
