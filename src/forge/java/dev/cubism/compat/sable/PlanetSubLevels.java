@@ -4,6 +4,9 @@ import dev.cubism.cube.PlanetGravity;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
 import dev.cubism.network.PlanetLayouts;
+import static dev.cubism.compat.sable.SubLevelFrame.face;
+import static dev.cubism.compat.sable.SubLevelFrame.point;
+import static dev.cubism.compat.sable.SubLevelFrame.vector;
 import dev.ryanhcode.sable.api.SubLevelHelper;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.companion.math.BoundingBox3d;
@@ -24,10 +27,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
-import org.joml.Matrix3d;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
-import org.joml.Vector3dc;
 
 public final class PlanetSubLevels {
     private static final TicketType<UUID> HANDOFF = TicketType.create("cubism_sublevel_handoff", UUID::compareTo, 40);
@@ -49,11 +50,10 @@ public final class PlanetSubLevels {
         for (var body : SubLevelContainer.getContainer(level).getAllSubLevels()) {
             if (body.isRemoved()) continue;
             var position = point(body.logicalPose().position());
-            var from = face(layout, position);
+            var from = face(layout, position.x, position.z);
             if (from == null) continue;
             var pull = PlanetGravity.pull(layout, position);
-            var correction = point(gravity).y == 0 ? Vec3.ZERO
-                : pull.scale(-gravity.y()).add(0, -gravity.y(), 0).scale(event.getTimeStep());
+            var correction = pull.add(0, 1, 0).scale(-gravity.y() * event.getTimeStep());
             if (correction.lengthSqr() > 1.0E-12) {
                 pipeline.addLinearAndAngularVelocity(body, vector(correction), new Vector3d());
             }
@@ -64,7 +64,7 @@ public final class PlanetSubLevels {
                 ? PhysicsChunkTicketManager.MAX_PREDICTION_DISTANCE / velocity.length() : 0.5);
             var to = destination(layout, from, position.add(prediction));
             if (to != from) {
-                var frame = new Frame(layout, from, to);
+                var frame = new SubLevelFrame(layout, from, to);
                 terrain(system, body, frame, prediction, false);
             }
         }
@@ -79,7 +79,7 @@ public final class PlanetSubLevels {
         for (var body : SubLevelContainer.getContainer(level).getAllSubLevels()) {
             if (body.isRemoved() || visited.contains(body)) continue;
             var position = point(body.logicalPose().position());
-            var from = face(layout, position);
+            var from = face(layout, position.x, position.z);
             if (from == null || destination(layout, from, position) == from) continue;
 
             // Move linked bodies in one frame so their native constraints keep the same anchors.
@@ -93,7 +93,7 @@ public final class PlanetSubLevels {
             visited.addAll(linked);
             var to = destination(layout, from, center.scale(1.0 / linked.size()));
             if (from == to) continue;
-            var frame = new Frame(layout, from, to);
+            var frame = new SubLevelFrame(layout, from, to);
             boolean ready = true;
             for (var ship : linked) ready &= terrain(system, ship, frame, Vec3.ZERO, true);
             if (!ready) continue;
@@ -102,7 +102,7 @@ public final class PlanetSubLevels {
         }
     }
 
-    private static boolean terrain(SubLevelPhysicsSystem system, ServerSubLevel body, Frame frame,
+    private static boolean terrain(SubLevelPhysicsSystem system, ServerSubLevel body, SubLevelFrame frame,
             Vec3 prediction, boolean loadSections) {
         var level = system.getLevel();
         var bounds = body.getPlot().getBoundingBox();
@@ -134,7 +134,7 @@ public final class PlanetSubLevels {
         return ready;
     }
 
-    private static void turn(SubLevelPhysicsSystem system, ServerSubLevel body, Frame frame, Quaterniond rotation) {
+    private static void turn(SubLevelPhysicsSystem system, ServerSubLevel body, SubLevelFrame frame, Quaterniond rotation) {
         var pipeline = system.getPipeline();
         var pose = body.logicalPose();
         var velocity = rotation.transform(pipeline.getLinearVelocity(body, new Vector3d()));
@@ -152,44 +152,16 @@ public final class PlanetSubLevels {
         body.forceUpdateGlobalBounds();
     }
 
-    private static Face face(PlanetLayout layout, Vec3 position) {
-        return layout.region(Mth.floor(position.x), Mth.floor(position.z));
-    }
-
     private static Face destination(PlanetLayout layout, Face from, Vec3 position) {
         var cube = layout.toCube(from, position);
         var owner = PlanetLayout.owner(cube.x, cube.y, cube.z);
         double altitude = owner.unrotate(cube).y;
         if (from == Face.SPACE) {
             var stored = layout.toStorage(owner, cube);
-            return stored.y <= 312 && face(layout, stored) == owner ? owner : from;
+            return stored.y <= 312 && face(layout, stored.x, stored.z) == owner ? owner : from;
         }
         if (altitude > layout.atmosphereTop() + 24) return Face.SPACE;
         return altitude - from.unrotate(cube).y > 1 ? owner : from;
     }
 
-    private static Vec3 point(Vector3dc point) {
-        return new Vec3(point.x(), point.y(), point.z());
-    }
-
-    private static Vector3d vector(Vec3 point) {
-        return new Vector3d(point.x, point.y, point.z);
-    }
-
-    private record Frame(PlanetLayout layout, Face from, Face to) {
-        Vec3 position(Vec3 point) {
-            return layout.toStorage(to, layout.toCube(from, point));
-        }
-
-        Vec3 direction(Vec3 direction) {
-            return to.unrotate(from.rotate(direction));
-        }
-
-        Quaterniond rotation() {
-            return new Quaterniond().setFromNormalized(new Matrix3d()
-                .setColumn(0, vector(direction(new Vec3(1, 0, 0))))
-                .setColumn(1, vector(direction(new Vec3(0, 1, 0))))
-                .setColumn(2, vector(direction(new Vec3(0, 0, 1)))));
-        }
-    }
 }
