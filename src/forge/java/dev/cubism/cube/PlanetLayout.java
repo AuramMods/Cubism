@@ -14,6 +14,7 @@ import net.minecraft.world.phys.Vec3;
 
 public record PlanetLayout(int diameterChunks) {
     public static final int SURFACE_Y = 64;
+    public static final int TERRAIN_ROUNDING = 16;
     public static final int SPACE_X = -10_000_000;
     public static final int SPACE_HALF = 8_000_000;
 

@@ -2,7 +2,6 @@ package dev.cubism.client.embeddium;
 
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
-import dev.cubism.network.PlanetLayouts;
 import dev.cubism.seam.SeamStates;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.function.LongConsumer;
@@ -28,12 +27,14 @@ public final class FoldedMeshNeighbors {
     private static final Direction[] FLUID_NEIGHBORS = {Direction.EAST, Direction.WEST, Direction.SOUTH, Direction.NORTH};
 
     public interface Context {
+        @Nullable PlanetLayout cubism$layout();
         FoldedMeshNeighbors cubism$neighbors();
-        void cubism$setNeighbors(FoldedMeshNeighbors neighbors);
+        void cubism$setPlanet(@Nullable PlanetLayout layout, @Nullable FoldedMeshNeighbors neighbors);
     }
 
     public interface Slice {
         BlockState cubism$geometryState(int x, int y, int z);
+        void cubism$clearShadeBlock();
     }
 
     private final PlanetLayout layout;
@@ -47,9 +48,8 @@ public final class FoldedMeshNeighbors {
         this.volume = volume;
     }
 
-    public static @Nullable FoldedMeshNeighbors capture(Level level, ChunkRenderContext context,
+    public static @Nullable FoldedMeshNeighbors capture(Level level, @Nullable PlanetLayout layout, ChunkRenderContext context,
                                                         ClonedChunkSectionCache cache) {
-        var layout = PlanetLayouts.of(level);
         if (layout == null) return null;
         var center = context.getOrigin().center();
         var face = layout.region(center.getX(), center.getZ());
