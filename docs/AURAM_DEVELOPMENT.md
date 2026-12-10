@@ -48,9 +48,11 @@ Cubism `bf95988` keeps the mining decal and selection outline aligned across the
 
 Cubism `806f673` passes the owning block and side to Forge for water bucket interactions across a fold. The full Auram copy used Aeronautics 1.3.4 with the Core 1.0.324 build from the previous archive. On the server, all six placement and pickup checks passed. The two UP operations next to the EAST block still missed client prediction. The jar and archive built byte for byte twice. The archive SHA-256 is `1f6eb560bb76c9c67ff1796b26b84f0cb3f30a40710850d7f1eb19a2c742c895`. [Bucket replay](AURAM_RENDER_VERIFICATION.md#water-buckets-across-upeast) · [Bucket archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-25229a8-d7b4024.zip)
 
-### Core 1.0.325 candidate
+### Core 1.0.325 development archive
 
-Auram `843e990c` ships Core 1.0.325 and Create Aeronautics 1.3.4. Core `f1d56c14` carries the folded Vapor integration onto 1.0.325. All 309 Core tests passed against the instance's Adapt 3.0.4 jar. The dedicated replay `core-325-planet-chunky-cold` used Cubism `806f673` and Neo-Voxy `25229a82`. It started a 512-block Chunky job in `auram:planet`, replaced it with a 384-block job and stopped both in the expected order. The global progress command still reported an Overworld job. The Core candidate jar SHA-256 is `63ce668a187e465b874f1ba6365aa0e9916c8ccac635942544d1f4dd11c2cb2b`. The integrated rendering and rollout checks still need a replay with this Core jar.
+Auram `843e990c` ships Core 1.0.325 and Create Aeronautics 1.3.4. Core `f1d56c14` carries the folded Vapor integration onto 1.0.325. All 309 Core tests passed against the instance's Adapt 3.0.4 jar. The dedicated replay `core-325-planet-chunky-cold` used Cubism `806f673` and Neo-Voxy `25229a82`. It started a 512-block Chunky job in `auram:planet`, replaced it with a 384-block job and stopped both in the expected order. The global progress command still reported an Overworld job. The Core jar SHA-256 is `63ce668a187e465b874f1ba6365aa0e9916c8ccac635942544d1f4dd11c2cb2b`.
+
+The focused GLA client passed cached water, near mesh restoration, a cached lamp edit and Vapor readback with this archive. The latest full-pack save and multiplayer rehearsals still need the Core 1.0.325 archive. A second assembly produced the same SHA-256 `2db273376a1323e5b25a0fa5cc78333c2a6f1eb0a88ca293918c8dc159c357e3`. [Core 1.0.325 replay](AURAM_RENDER_VERIFICATION.md#cached-water-and-furnace-smoke-on-core-10325) · [Core 1.0.325 archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-25229a8-f1d56c1.zip)
 
 ### Aeronautics development archive
 
