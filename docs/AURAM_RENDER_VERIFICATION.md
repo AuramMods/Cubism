@@ -727,6 +727,16 @@ In `cold-travel-anchor-fixed` and `cold-travel-fallback-fixed`, a player cancell
 
 The three replays used the same reobfuscated Cubism jar, SHA-256 `1c4f04999452d44199c9a216fd1ade2d0909170957a45ac1adec9693dfb71a5f`. A second Gradle assembly reproduced the jar byte for byte. The focused Forge instances ran Neo-Voxy and AuramBliss on GLA 4.6. The clients reported zero GL errors and exited without a macOS foreground activation.
 
+### First playable frame on a cold planet
+
+The first-frame probe runs after Oculus finishes rendering and samples frames with the terrain loading screen closed. On `0c18e97`, the cold spectator arrived at (0.5, 63, 8.5) with one of nine local columns in the client cache. Regular and Voxy opaque depth were both empty on frames 1, 4, and 20. The survival control showed the landing on frame 1 with regular depth at the center pixel.
+
+Keeping the loading screen open for surface spectators brought some terrain into the first playable frame, but the center could still be empty. Embeddium 0.3.31 checks its mesh at eye height. In this scene the eye was in section Y=4 and the ground was in section Y=3. Cubism now waits for both relevant sections on a planet landing and uses the ordinary spectator behavior in SPACE and outside the owned terrain.
+
+In `cold-entry-support-spectator`, both sections were compiled when the terrain screen closed. Frame 1 read 259,760 regular opaque texels and regular depth 0.9720570 at the center of the 680×383 active viewport. The survival replay had 196,771 regular and 4,646 Voxy opaque texels on frame 1, with regular depth 0.9720542 at the center. Both players returned to (55.5, 122, 0.5) with the planet layout, map and Vapor sources cleared. The spectator also entered SPACE at storage Y=315 while both local sections were still uncompiled, and returned to the Overworld again. Both Forge clients reported GL error zero and exited without macOS foreground activation.
+
+The tested Cubism jar has SHA-256 `a5183f1afc12707f62a0b8568e406c4037a79e56c509d3176644effe0ac09b73`. A second Gradle assembly reproduced it byte for byte.
+
 ### Barrels held open from another face
 
 A Forge fake player opened a normal chest menu backed by a barrel. On the original build, the planet barrel switched to closed when its block entity ran its normal opener recheck, even though the player still had the menu open across UP/EAST. The same-face ordinary barrel stayed open. In `barrel-openers-candidate` both barrels stayed open through the recheck and closed when the viewer dismissed the menu. In `touch-openers` the shared entity search also collected eight emeralds and an XP orb on the planet and three emeralds in the ordinary control. Both runs left the farther stack alone.
