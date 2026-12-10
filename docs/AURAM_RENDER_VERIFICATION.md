@@ -165,6 +165,14 @@ The first dedicated replay found identical climate but a final-density differenc
 
 The version 2 dedicated server generated six face centers, two seam approaches and an orbital column, saved, stopped and reopened the barrel holding three emeralds. Its 225 full chunks contained 1,164,430 occupied cells, all inside their owning wedges. Version 1 and the original flat fixture coexisted with it. The tested jar SHA-256 is `1145ff91ca4b2c46ec7e37112bc1397817eeff9c373c648ac84001103dcd30a7`. Evidence is in `noise-folded-seeded`, including the router values from both server processes and an independent region scan. This replay used vanilla Overworld noise settings on Forge.
 
+### Rounded sea generation
+
+The `rounded-sea-default-fluid` and `rounded-sea-source-conversion-off` dedicated replays generated two seven-chunk planets with seed 472001 and the vanilla Overworld noise settings. UP (51, 59, −32) and EAST (589, 60, −32) generated source water in version 2. Both columns have a rounded sea level of 59. With version 3 the UP cell had flowing water and the EAST cell was air. The central control at (0, 62, 0) held a source in both planets. The server repeated the checks after restart and verified the new planet's barrel contained three emeralds.
+
+The region scanner decoded 14,189 edge columns in each version. It counted 4,953 sources above the rounded contour in version 2 in both runs. Version 3 had 85 with normal source conversion and zero with `waterSourceConversion` disabled in the fixture. The latter save held 588,834 occupied cells in 140 full chunks, all in their owning wedges. The saved generator IDs showed versions 1, 2, and 3 alongside the flat planet and `minecraft:noise` Overworld. The production change applies to version 3 generation. The standard water conversion rule still governs subsequent fluid ticks.
+
+Both replays used the same reobfuscated Cubism jar, SHA-256 `02ea58014622979462ded7f028420b5142acb3bfbb6855b66108ea27bd23411a`. The replay and region reader are in `worldgen-sea-repro.0HTvXrLC` in the development cache. Surface materials and deeper cave aquifers need their own seam comparisons.
+
 ## Directional redstone fixture
 
 In `redstone-base`, an east-facing repeater on the east storage strip at (577,72,0) powered a lamp on the upper strip at (64,72,0). The dedicated server observed the powered repeater and lit lamp after 80 ticks. Removing the redstone block at east (578,72,0) turned both off. This replay used `f9b1043` and did not require a redstone change. It covers one orientation and one circuit. Comparator output from inventories, piston motion and direct mod capability calls still need their own tests.

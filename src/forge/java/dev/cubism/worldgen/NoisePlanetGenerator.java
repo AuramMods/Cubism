@@ -46,10 +46,13 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator implements PlanetGenerator {
-    public static final Codec<NoisePlanetGenerator> CODEC = codec(false);
-    public static final Codec<NoisePlanetGenerator> FOLDED_CODEC = codec(true);
+    public static final Codec<NoisePlanetGenerator> CODEC = codec(Terrain.STORAGE);
+    public static final Codec<NoisePlanetGenerator> FOLDED_CODEC = codec(Terrain.FOLDED);
+    public static final Codec<NoisePlanetGenerator> ROUNDED_SEA_CODEC = codec(Terrain.ROUNDED_SEA);
 
-    private static Codec<NoisePlanetGenerator> codec(boolean folded) {
+    private enum Terrain { STORAGE, FOLDED, ROUNDED_SEA }
+
+    private static Codec<NoisePlanetGenerator> codec(Terrain terrain) {
         return RecordCodecBuilder.create(instance -> instance.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(NoisePlanetGenerator::getBiomeSource),
             NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoisePlanetGenerator::generatorSettings),
@@ -63,13 +66,14 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             PlanetGenerator.setting("face_biomes", PlanetFaceBiomes.SETS, Map.of()).forGetter(g -> g.faceBiomes),
             PlanetGenerator.setting("surface_strongholds", Codec.BOOL, false).forGetter(g -> g.surfaceStrongholds)
         ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate, sets, strongholds) ->
-            new NoisePlanetGenerator(biomes, settings, new PlanetLayout(size), folded, structures, landing, core, deepslate,
+            new NoisePlanetGenerator(biomes, settings, new PlanetLayout(size), terrain, structures, landing, core, deepslate,
                 spawnFace, climate, sets, strongholds)));
     }
 
     private final PlanetLayout layout;
     private final Face spawnFace;
-    private final boolean folded;
+    private final Terrain terrain;
+    private final PlanetSea sea;
     private final PlanetClimate climate;
     private final Map<Direction, List<ResourceKey<Biome>>> faceBiomes;
     private final Optional<HolderSet<StructureSet>> structures;
@@ -80,7 +84,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     private final PlanetLayers layers;
     private final int coreTop;
 
-    private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, PlanetLayout layout, boolean folded,
+    private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, PlanetLayout layout, Terrain terrain,
                                  Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth,
                                  Optional<Integer> deepslateDepth, Face spawnFace, PlanetClimate climate,
                                  Map<Direction, List<ResourceKey<Biome>>> sets, boolean surfaceStrongholds) {
@@ -88,7 +92,8 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         faceBiomes = Map.copyOf(sets);
         this.layout = layout;
         this.spawnFace = spawnFace;
-        this.folded = folded;
+        this.terrain = terrain;
+        sea = terrain == Terrain.ROUNDED_SEA ? new PlanetSea(layout, settings.value()) : null;
         this.climate = climate;
         this.structures = structures;
         this.waterLanding = waterLanding;
@@ -104,8 +109,13 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         return layers;
     }
 
+    public PlanetSea sea() {
+        return sea;
+    }
+
     public Holder<NoiseGeneratorSettings> randomSettings() {
         var settings = generatorSettings();
+        boolean folded = terrain != Terrain.STORAGE;
         if (!folded && climate.equals(PlanetClimate.DEFAULT)) return settings;
         var original = settings.value();
         var router = folded ? PlanetDensity.fold(original.noiseRouter(), layout, layers) : original.noiseRouter();
@@ -125,7 +135,11 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
 
     @Override
     protected Codec<? extends ChunkGenerator> codec() {
-        return folded ? FOLDED_CODEC : CODEC;
+        return switch (terrain) {
+            case STORAGE -> CODEC;
+            case FOLDED -> FOLDED_CODEC;
+            case ROUNDED_SEA -> ROUNDED_SEA_CODEC;
+        };
     }
 
     @Override

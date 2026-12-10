@@ -52,6 +52,7 @@ public final class Cubism {
         GENERATORS.register("flat_planet_v1", () -> FlatPlanetGenerator.CODEC);
         GENERATORS.register("noise_planet_v1", () -> NoisePlanetGenerator.CODEC);
         GENERATORS.register("noise_planet_v2", () -> NoisePlanetGenerator.FOLDED_CODEC);
+        GENERATORS.register("noise_planet_v3", () -> NoisePlanetGenerator.ROUNDED_SEA_CODEC);
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         GENERATORS.register(bus);
         bus.addListener(this::connectVoxy);
