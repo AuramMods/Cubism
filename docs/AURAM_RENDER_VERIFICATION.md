@@ -193,6 +193,12 @@ The `8ec5092` control and the first neighbor-update candidate reproduced a dark 
 
 In `folded-signal-defaults`, the EAST repeater lit the UP lamp. The lamp went out when the source was removed. With the repeater powered and facing north, the lamp stayed dark. A separate placement put a stone block between the repeater and lamp and verified that direct power turned the lamp on and off through the block. Both observer drop counts and the ordinary Overworld lamp matched the control. The dedicated server saved every dimension and exited zero. The reobfuscated jar SHA-256 is `8093fa3df806cac148832855f49f965e4f15c0bf5f805925ce242d139d6f0248`.
 
+### Redstone dust across UP/EAST
+
+The dedicated `folded-dust-baseline` and `folded-dust-candidate` replays used four wire cells. UP (63, 72, 0) and EAST (577, 72, 0) shared one support block at the diagonal. The archived `67ad015` build powered the two wires on the source face and left the wires on the other face at zero. The candidate propagated 15, 14, 13 and 12 in both directions. Removing the power source cleared all four wires. Breaking and replacing the EAST wire cleared and restored power on UP. The ordinary four-wire circuit passed the same checks in both runs.
+
+After shutdown, the saved planet region contained power levels 0, 0, 14 and 15 in the archived build and 12, 13, 14 and 15 in the candidate, listed from UP to EAST with the EAST source powered. The dedicated candidate jar SHA-256 is `2155e8a4fdc353afddfbc755c9f5f6addf2357c33e903fe4755e2208ca2011cc`.
+
 ## Tectonic and Terralith cold generation
 
 The dedicated replay used the shipped Tectonic 3.0.17, Lithostitched 1.4.11 and Terralith 2.5.4 with the Tectonic and Terratonic overlays enabled. Generating ten distant destinations through a batch of synchronous vanilla `forceload add` commands triggered the default watchdog. Reports capture the server waiting in ForceLoadCommand and terrain workers evaluating the folded graph. Adding a frame-independent cache for exact router coordinates and exact projected noise inputs reduced repeated sampling. The ten-command synchronous batch still reached the watchdog; it is unsuitable as a live-server pregenerator.
