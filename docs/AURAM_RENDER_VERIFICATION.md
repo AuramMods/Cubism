@@ -937,3 +937,19 @@ The separate no-GUI `headless-matrix-428986b` server used the same Cubism jar an
 The `boundary-column-control` and `boundary-column-candidate` replays placed a magenta wall in the UP strip at (0, 319, 307), then observed it from SOUTH. Both clients received block and light data for the wall's column. Embeddium 0.3.31 saw the same neighboring status grid in both runs. The six columns inside the strip had both data flags. The three outside the strip had no data. The archived `428986b` build never created a render section for the wall. The candidate used empty padding and built the section under both native rendering and AuramBliss. The cyan wall one row inward built in both runs.
 
 The replays disabled Voxy draws to isolate the regular terrain mesh. The native candidate capture contained 249,088 magenta pixels under a mask requiring red above 65, red more than 25 above green, and blue more than 20 above green. The control had zero. Bliss showed the same wall in darker purple against the sky. Both clients opened and returned to the ordinary Overworld, where the sampled column had complete data and a compiled section. The final snapshots reported GL error zero, and neither guarded client activated on macOS. The candidate jar SHA-256 was `2bc4ec4d1b6271470722ec95cae733f9b317b5087c43d9c752e3e8a6f22aa4be`.
+
+### Block and light samples across a storage fold
+
+The `mesh-neighbor-control` and `mesh-neighbor-candidate` clients recorded values on the Embeddium mesh worker after it copied the section data. The sample at UP (64, 71, 0) reads the EAST block at (577, 72, 0). The planet fixture entered with AuramBliss, isolated the regular mesh with shaders and Voxy drawing disabled, then restored Bliss before the final edit. Both builds sampled glowstone with block light 15 on the ordinary Overworld control.
+
+| Edit at the EAST owner | Archived `b8be2ad` | Candidate |
+|---|---|---|
+| Place glowstone | Air, block and sky light 0 | Glowstone, block light 15 and sky light 0 |
+| Replace with an X-axis oak log | Air, block and sky light 0 | Y-axis oak log, block and sky light 0 |
+| Clear the opening | Stone, block and sky light 0 | Air, block light 11 and sky light 10 |
+
+The cross-face edits queued new mesh builds. The worker used cloned sections captured with that build's ordinary Embeddium snapshots. The neighbor state supplies occlusion and light inputs. The mesher emits each cell only in its owning strip. The final Overworld snapshots reported GL error zero. Both clients exited without macOS foreground activation. The candidate jar SHA-256 was `c91c6f62dcd01af1102fa0cc3328bdbdc10fdb7d6515150619fe3cdd4b482c0f`.
+
+The `folded-mesh-water-candidate` replay enabled the matched Neo-Voxy renderer with AuramBliss. With the EAST mesh withheld in the farther view, the packed center pixel at render scale 0.85 recorded Voxy opaque depth `0.735761` and water-front depth `0.680473`. After draining the tank, both depths measured `0.735761`. After reloading Bliss, regular terrain covered the center and the packed near depth moved to `0.999179`.
+
+The closer `folded-mesh-water-near` view held the camera on UP at (86.5, 98, 0.5) while the same EAST batches were withheld and restored. Packed near depth was `0.998456` before withdrawal, `1.000000` while withheld and `0.998456` again after restoration. The cached opaque depth was `0.503744` while withheld. This view sampled an opaque surface at the center. The farther view supplies the separate cached water-front measurement.
