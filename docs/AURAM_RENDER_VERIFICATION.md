@@ -543,6 +543,10 @@ In `cold-server-handoff`, the UP camera looked through the EAST roof toward a se
 
 At the water camera, cached opaque and front depths were 0.735942 and 0.680693. After draining the basin the first near read still had a far front value of 0.728294. The subsequent cached-only read gave matching opaque and front depths of 0.735580. The final reload capture had no accompanying depth request. The run used Cubism `48bf07f`, AuramBliss `5ac9fbbe`, a five-chunk near distance and 0.85 render scale. It returned to the Overworld with GL error zero. The held work reproduces empty cache ownership on demand; its duration is a fixture setting.
 
+The `cold-0460-roof` replay used the current archive with the same roof and floor fixture, GLA 4.6 Metal, and 0.85 render scale. With server LOD work and client ingest held, the regular roof read 0.998491. Withholding its near draw cleared all three center depths to 1.0. Restoring the draw brought back the same magenta roof.
+
+After resuming LOD work and repainting the roof blue, the cached center read 0.515291 in both LOD channels. Opening the slot showed the yellow floor at regular depth 0.998975 or cached depth 0.669787. After repainting the floor blue, both rear samples showed the new color. The regular floor still showed blue after shader reload. The client returned home with AuramBliss active, zero GL errors, and zero AppKit activations.
+
 ### Native daylight, twilight and monster spawning
 
 The shader-off client now derives the vanilla daylight curve from solar elevation above the rounded cube surface. The sky, cloud color, light texture and star brightness use that curve. At twilight the sky fan and fog tint follow the sun's local horizontal direction. In the unchanged `native-light-control`, the noon sky patch over UP and EAST had the same RGB (120, 167, 255). In `rounded-light-local` it stayed blue over UP and measured (0.1, 0.1, 0.1) over EAST. The noon light-texture input was 1.0 over UP, WEST and NORTH and 0.2 over the other faces. Star brightness was zero and 0.5 respectively. At midnight the readings reversed on UP and DOWN. The ordinary Overworld daylight values before entry and after return matched.
@@ -1080,6 +1084,8 @@ The `guarded-orbit-handoff` control and `guarded-orbit-sky-fixed` candidate used
 In the control, the map still covered the face in SPACE after Voxy wrote 10,018 opaque pixels, including the center at depth 0.940530. Oculus used its line program for the map at Forge's after-sky event. Bliss composited that output over opaque terrain. Cubism now selects Oculus's sky program for the map. AuramBliss `3d1061a8` reads it only in the sky branch, where regular and cached opaque depth both leave the pixel uncovered.
 
 In the candidate's first SPACE view, both packed opaque depths read 1.0 and the coarse silhouette was visible. After Voxy arrived, packed near depth remained 1.0 and packed Voxy depth was 0.940530 at the center. The green terrain masks in UP and SPACE overlapped by 99.39%. The native renderer's masks matched exactly and Bliss reloaded before the Overworld return. The guard verified prohibited AppKit activation for each client PID. The macOS activation monitor recorded neither PID, and the in-game snapshots reported hidden, unfocused windows and GL error zero.
+
+At Y=448 in `cold-0460-roof`, the current archive's clouds substantially obscured the surface. Turning off volumetric clouds revealed the terrain in the same view. The center opaque Voxy depth stayed between 0.959139 and 0.959146 across both option changes. The grass crop averaged RGB (176.4, 180.4, 179.3) with clouds and (126.4, 163.7, 116.1) without them. Restoring clouds reproduced the first frame's color within one display level on every channel. The cloud layers span both sides of this viewing altitude with the selected defaults. A small planet still needs a cloud profile that preserves orbital visibility.
 
 ### Dedicated lifecycle on Core 1.0.323
 
