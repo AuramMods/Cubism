@@ -6,6 +6,7 @@ import java.util.function.LongConsumer;
 import java.util.function.LongUnaryOperator;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.phys.AABB;
@@ -189,17 +190,29 @@ public record PlanetLayout(int diameterChunks) {
         return this::ownerNode;
     }
 
-    /** Sections in other strips whose mip padding can contain canonical cells from this section. */
+    /** Sections whose mip padding can depend on canonical cells from this section. */
     public void paddedSections(long source, LongConsumer accept) {
-        int x = SectionPos.x(source) << 4, y = SectionPos.y(source) << 4, z = SectionPos.z(source) << 4;
+        int sourceX = SectionPos.x(source), sourceY = SectionPos.y(source), sourceZ = SectionPos.z(source);
+        int x = sourceX << 4, y = sourceY << 4, z = sourceZ << 4;
         Face face = region(x + 8, z + 8);
         if (face == null || face == Face.SPACE) return;
         int dx = x - offsetX(face);
         int far = Math.max(Math.max(Math.abs(dx), Math.abs(dx + 15)), Math.max(Math.abs(z), Math.abs(z + 15)));
         int near = Math.max(Math.max(0, Math.max(dx, -dx - 15)), Math.max(0, Math.max(z, -z - 15)));
         if (y + 15 < centerY() + near || y > centerY() + far + 48) return;
+
+        // A stack of fluid can hide a side in the adjacent section at the level of either fluid cell.
+        for (var direction : Direction.Plane.HORIZONTAL) {
+            int sx = sourceX + direction.getStepX(), sz = sourceZ + direction.getStepZ();
+            if (region((sx << 4) + 8, (sz << 4) + 8) != face) continue;
+            for (int sy = sourceY - 1; sy <= sourceY; sy++) {
+                long key = SectionPos.asLong(sx, sy, sz);
+                if (seamSection(key) != null) accept.accept(key);
+            }
+        }
         var a = toCube(face, new Vec3(x + 0.5, y + 0.5, z + 0.5));
-        var b = toCube(face, new Vec3(x + 15.5, y + 15.5, z + 15.5));
+        // The other face can also sample air directly above a canonical fluid cell.
+        var b = toCube(face, new Vec3(x + 15.5, y + 16.5, z + 15.5));
         for (Face target : Face.values()) {
             if (target == face || target == Face.SPACE) continue;
             // Face rotations only permute and negate coordinates. Opposite corners bound the whole section.
@@ -224,13 +237,21 @@ public record PlanetLayout(int diameterChunks) {
         if (pos.getY() - firstOwnedY(pos.getX(), pos.getZ()) > 48) return;
         Vec3 cube = toCube(face, Vec3.atCenterOf(pos));
         if (owner(cube.x, cube.y, cube.z) != face) return;
+        Vec3 above = toCube(face, Vec3.atCenterOf(pos.above()));
         for (Face neighbor : Face.values()) {
             if (neighbor == face || neighbor == Face.SPACE) continue;
             var target = BlockPos.containing(toStorage(neighbor, cube));
-            if (region(target.getX(), target.getZ()) == neighbor && seamSection(SectionPos.asLong(target)) != null) {
-                dirty.accept(ChunkPos.asLong(target.getX() >> 4, target.getZ() >> 4));
-            }
+            var upper = BlockPos.containing(toStorage(neighbor, above));
+            long column = paddedColumn(neighbor, target);
+            if (column != Long.MIN_VALUE) dirty.accept(column);
+            long upperColumn = paddedColumn(neighbor, upper);
+            if (upperColumn != Long.MIN_VALUE && upperColumn != column) dirty.accept(upperColumn);
         }
+    }
+
+    private long paddedColumn(Face face, BlockPos pos) {
+        return region(pos.getX(), pos.getZ()) == face && seamSection(SectionPos.asLong(pos)) != null
+            ? ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4) : Long.MIN_VALUE;
     }
 
     public long ownerNode(long node) {
