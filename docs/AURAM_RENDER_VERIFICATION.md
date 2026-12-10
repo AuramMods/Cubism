@@ -761,7 +761,9 @@ The `sable-visible-folded-model` replay used GLA 4.6, AuramBliss and Neo-Voxy. A
 
 The `sable-seated-eye` replay installed the packaged Cubism `2f378ae` build. A player in a Create seat crossed UP to EAST with the same platform. The server checked Sable's vehicle association and the player's eye position in plot coordinates during motion, on the transition tick, and after the platform stopped. The association held and the eye anchor matched to 0.001 blocks. The client dismounted, returned to the Overworld, and closed with GL error zero and no foreground activation.
 
-The dedicated `sable-docking-linked-aligned` replay used two aeronautics sublevels joined with Simulated docking connectors. The connectors locked through their normal redstone and physics path. Both bodies crossed from UP to EAST in the same four-tick sample window. They stayed locked for all 40 sampled ticks and held a separation of 4.66667 blocks throughout. Standing riders still need coverage.
+The dedicated `sable-docking-linked-aligned` replay used two Aeronautics sublevels joined with Simulated docking connectors. The connectors locked through their normal redstone and physics path. Both bodies crossed from UP to EAST in the same four-tick sample window. They stayed locked for all 40 ticks of the flight and held a separation of 4.66667 blocks at every sample.
+
+In `sable-standing-contacts`, a pig with AI disabled stood on the deck and exercised Sable's contact path with controlled downward movement. Sable tracked it against the same body before and on the UP-to-EAST transfer. Its eye moved 0.11 blocks relative to the deck between the last pre-transfer sample and the transfer sample, then held that position on the stopped craft. This covered a standing entity on the dedicated server.
 
 ### Arrival neighborhood in the full pack
 
