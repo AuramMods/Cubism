@@ -4,6 +4,8 @@
 
 The Forge mod is opt-in per save. Enable the flat or noise planet datapack and keep the selected AuramBliss options and Prism GLA launch settings. The matching builds cover folded terrain in Embeddium and Neo-Voxy, FloodFill and Vapor, and predicted walking, creative flight and elytra turns. Use this Cubism build on both the client and server because the flight change updates the movement channel.
 
+The kit uses operator commands for entry and a saved departure point for return. Auram can choose a progression trigger separately from the generator settings. The Nether and End keep the pack's ordinary generators. The End portal remembers the point of entry on the planet.
+
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
 | Cubism, Forge 1.20.1 | `428986b` | `eb6c62cd5b55085af250dfd8b93fde7a01d53388adad28f2d2f34e4f58719f57` |

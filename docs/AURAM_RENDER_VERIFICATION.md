@@ -916,3 +916,18 @@ The `release-323-fields-verified` compute replay used Cubism `877d040`, Core `1b
 In `release-323-cache-raster`, continuous flight began with the furnace's full chunk resident. The probe confirmed the full chunk was absent at the end of the flight and at the far field readback. The Vapor texture retained 284 occupied cells and a summed density of 2,020. Voxy had 86,970 depth pixels at the far view, 75,617 after resizing, and 75,721 after reloading AuramBliss. The server-directed return reached the ordinary Overworld with GL error zero.
 
 The standalone `release-323-raster-walk` replay used the same four jars. It cleared and rebuilt the walkway in a fresh copy. Both directions crossed with raster FloodFill and OpenGL compute Vapor. The three RGB samples matched the compute replay before, on and after both turns. Each sample held one furnace source and both density channels. The server confirmed both landings, then the client returned to the ordinary Overworld with GL error zero.
+
+### Archived build on the seam and at Voxy range
+
+The focused `guarded-fields-428986b-cleared` fixture installed the four jars, shader tree and datapacks from the pinned archive. It used three near chunks, five simulation chunks, Voxy distance 64 and GLA 4.6 Metal on the M4 Max. The server confirmed both walking and both creative flight landings with compute FloodFill. It confirmed both walking landings again with raster FloodFill. The first replay left the elevated walkway before reaching its landing checkpoint. The rerun cleared the walkway, set the starting position in spectator mode and restored the fixture's 120 FPS cap.
+
+Each of the six crossings kept one furnace source, the same Vapor session and nonzero current and previous Vapor density. Each set of FloodFill samples stayed constant before, on and after the turn. The values are RGB bytes at fixed cube cells. The raster pass followed a resize and shader reload.
+
+| FloodFill | Lamp | Across the fold | Beside the plume |
+|---|---|---|---|
+| Compute | 255, 156, 36 | 168, 104, 19 | 191, 118, 25 |
+| Raster | 255, 156, 36 | 161, 96, 20 | 188, 115, 26 |
+
+At the far UP capture, the furnace's full chunk was absent. The opaque and translucent Voxy targets each had 154,424 filled pixels and center depth `0.824314`. The plume still occupied 114 cells with a summed density of 776. A separate uninterrupted flight moved the furnace out of the client chunk cache. The far sample still contained 115 occupied smoke cells. The Voxy opaque target had 136,596 filled pixels there, 96,765 after resizing to 1104 × 672 and 96,795 after reloading Bliss. All listed readbacks and the final Overworld snapshot reported GL error zero. The client stayed hidden and unfocused and recorded zero macOS foreground activations.
+
+The separate no-GUI `headless-matrix-428986b` server used the same Cubism jar and flat datapack. Marker entities reached every receiving face within 0.01 blocks for all 24 directed edge crossings, all eight corners, orbital exit and re-entry. This measured server positions. The moving client replay above covered UP/EAST.
