@@ -27,6 +27,14 @@ The previous Core 1.0.321 overlay remains available as `Auram-Planet-Forge-1.20.
 
 The later structure-lookup candidate, `Auram-Planet-Forge-1.20.1-357f556-bedd99a7-115a45a.zip`, rebuilt byte for byte with SHA-256 `e82e855abbb3ed5028eebe405df568826a402c99590f1f324b04ffd392d905a9`. It uses the same Core, Neo-Voxy, shader and companion builds as the pinned kit. Both copied worlds entered the planet, verified a new barrel and reopened from the Minecraft title screen. All 962 installed files matched the archive after play. Rollback reproduced 7,185 ordinary-save files and 7,619 existing-planet files. The restored existing planet retained its original barrel and read air at the new barrel position. Fresh hidden clients reopened both restores on GLA with AuramBliss. The stronghold generation option was added after this archive.
 
+The next Core 1.0.322 candidate, `Auram-Planet-Forge-1.20.1-704e7ae-f5a3f5cf-115a45a.zip`, included the stronghold option and orbital Voxy streaming fix. Both full-pack rehearsals completed title-screen reopen and rollback. The verified archive SHA-256 is `5d58f6c66cfb04f9d4b2e2d48351bdb5b9aacf773e4d603ab006301b7110a0fa`.
+
+### Core 1.0.323 candidate
+
+The live pack moved to stock AuramCore 1.0.323 while the Core 1.0.322 kit was in rehearsal. The official source release is `668bb056`. The planet integration merges it at `1bfbc11` and builds with Adapt 3.0.4. Its Gradle run passed 308 Core tests and one bootstrap test. The integrated jar SHA-256 is `a0434abf19e3a5d92a5ffbe71371a860e764cd206298030eea0fc51ae4a2238e`.
+
+The [Core 1.0.323 candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-877d040-f5a3f5cf-1bfbc11.zip) contains Cubism `877d040`, Neo-Voxy `f5a3f5cf` and the same companion, shader and optional dimensions. It rebuilt byte for byte with SHA-256 `f188ec113540ae6d9fa47a15357c3557481cdf558b83d36544c1e7db80a38e31`. The archive contains the command registration verified for both direct player return and console-directed return.
+
 The earlier `d97e149-24bcc048-e4e5d4e8` walking kit has SHA-256 `0d1099489d7e594cbbaa0e277a0ce61200a32023426036f9d1da201aae535826`.
 
 An earlier rehearsed archive, `Auram-Planet-Forge-1.20.1-61b74c2-a253b334-569aced7.zip`, has SHA-256 `715dfede2b6f16e1ba2c695c06f97939a82e3a21971a7d7693c1d755d6e10d62`. In `kit-61b74c2-ordinary` the full-pack client upgraded a copied ordinary save, entered the planet and stored 37 diamonds in a barrel. The server confirmed the contents. All 961 installed files matched after play. Restoring the pre-upgrade backup reproduced 7,419 files, including 90 Voxy paths. A fresh hidden client confirmed the player was home with AuramBliss on GLA 4.6 and GL error zero.

@@ -878,3 +878,13 @@ The `dedicated-7607-selected-before` and `dedicated-7607-selected-after` replays
 The control client requested 191 distinct Voxy tiles present in the server's original planet cache while in orbit. It received zero of them. The new pair of jars compares the requested section's clipped bounds and the player in the same physical cube frame. All offer, payload and edit-subscription checks use that range. The updated client received 198 distinct tiles from the original cache in the orbital window. Seven of those tiles reached actual draw commands. The surface windows received 710 and 743 previously stored tiles respectively. Both clients opened an Overworld Voxy stream on return and reported GL error zero.
 
 The replays used Neo-Voxy `bedd99a7` for the control and `f5a3f5cf` for the update. The updated Voxy jar SHA-256 was `5e4dfcbb572bed0732ac95eadd6c539522793419afbd0686d5402133f36c6163`. The paired Cubism jar SHA-256 was `3a6fc2a2eaadbc49c9a25644b590b160910e926cb2715c12ca77dd1f7248b073`. These runs test delivery of saved terrain. Generation of new orbital LOD terrain remains a separate operation.
+
+### Dedicated lifecycle on Core 1.0.323
+
+The direct two-client replay `dedicated-323-folded-direct` used the Core `1bfbc11` build, Neo-Voxy `f5a3f5cf` and the matched shader and companion. The traveler received one EAST furnace source. The observer kept ordinary state through Auram Zero, the Overworld and the Nether. A reconnect on the planet supplied a new Vapor session with the same one source. Death and a subsequent server restart both returned ordinary layout, map and source state. The checks used AuramBliss on GLA and reported GL error zero.
+
+### FloodFill and Vapor motion on Core 1.0.323
+
+The `release-323-fields-verified` compute replay used Cubism `877d040`, Core `1bfbc11` and Neo-Voxy `f5a3f5cf`. The player walked and flew across UP/EAST in both directions. Each crossing retained one furnace source, the same Vapor session and the same OpenGL compute solver. Both density channels stayed populated. Readbacks just before, on and two frames after the turn agreed at all three FloodFill cells. The RGB samples were (255, 156, 36), (168, 104, 19) and (191, 118, 25). Each server landing passed its position check.
+
+In `release-323-cache-raster`, continuous flight began with the furnace's full chunk resident. The probe confirmed the full chunk was absent at the end of the flight and at the far field readback. The Vapor texture retained 284 occupied cells and a summed density of 2,020. Voxy had 86,970 depth pixels at the far view, 75,617 after resizing, and 75,721 after reloading AuramBliss. The server-directed return reached the ordinary Overworld with GL error zero.
