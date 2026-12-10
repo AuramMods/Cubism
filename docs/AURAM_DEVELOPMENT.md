@@ -107,7 +107,7 @@ git -C "$PACK" show be0d314f:minecraft/mods/DistantHorizons-3.3.3-1.20.1-fabric-
 3. Replace the disposable instance’s AuramBliss directory with the complete shader directory in the matched archive. Keep its existing AuramBliss.txt option sidecar. Keep the GLA/Connector launch arrangement and the instance's shader options.
 4. Copy `datapacks/auram-cubism` into the destination save's `datapacks` directory before opening it. Select a pack origin and enter the ordinary Overworld. With operator permission, run `/cubism enter auram:planet`. Use `/cubism return` to reach the saved departure point.
 5. For a paired flat control, start from the pre-planet save and its original installed stack. A save containing the registered planet generator fails to load on the shipped stack because the registry cannot resolve `cubism:flat_planet_v1`.
-6. To restore the development copy, stop the server and clients and restore the corresponding pre-upgrade save and matched artifacts together. The final full-pack release rehearsal is still pending.
+6. To restore the development copy, stop the server and clients and restore the corresponding pre-upgrade save and matched artifacts together. The packaged save rehearsals below cover this procedure.
 
 The code, shader and gameplay evidence are tracked separately in the [upstream hook inventory](AURAM_PORT_COVERAGE.md) and [in-game verification](AURAM_RENDER_VERIFICATION.md).
 
@@ -273,6 +273,10 @@ A second full-pack process loaded the restored save, entered the planet and retu
 
 
 ## Rollback from the packaged development kits
+
+The `a1c3176-bedd99a7-3a8ebf8d` archive passed the full-pack `kit-321-458-ordinary` and `kit-321-458-planet` drills. Both copied saves entered the planet, saved a barrel holding 37 diamonds and returned to the Overworld. Each client saved, went to the title screen and reopened the upgraded world. The archive supplied 962 installed files, which still matched its checksums after both runs.
+
+The ordinary rollback restored 7,185 files, including 90 Voxy paths. The existing-planet rollback restored 7,577 files, including 107 Voxy paths. Both matched every pre-upgrade checksum. A fresh ordinary client reopened at home. A fresh existing-planet client found air at the former test barrel and returned home. All final snapshots kept AuramBliss active with GL error zero. The live Prism instance and its saves were outside both drills.
 
 The `1f1a3ca-24bcc048-e4e5d4e8` archive passed the ordinary-save drill in `kit-1f1a3ca-ordinary`. The full pack entered the planet and its server confirmed the 37-diamond barrel. The player returned home, saved, left for the title screen and reopened the same world with AuramBliss and GL error zero. Both integrated sessions shut down without the Forge config cast exception. All 962 installed files matched the archive after gameplay. Rollback matched 7,419 files, including 90 Voxy paths. A fresh process opened the restored Overworld and the server confirmed the player was home.
 
