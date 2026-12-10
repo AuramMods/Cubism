@@ -200,3 +200,19 @@ After the timed route, the warm client returned to the edge and held the camera 
 | Vertex | 24,122 | 5.19 | 30.29 | 292.71 |
 
 The recorded intervals cover 1,866.94 ms after merging overlaps across channels. A frame contains multiple intervals. GLA's Metal labels identify generic encoders, so the compute numbers include work beyond FloodFill and Vapor and cannot assign time to either. The trace and the exported `metal-gpu-intervals.xml` are in `release-322-perf-warm` under the replay cache. The client returned to the ordinary Overworld after the capture.
+
+### JVM and generation diagnostics on the warm route
+
+The `release-322-perf-profile` replay used the same kit and restored the cold run's Voxy cache. It enabled Java Flight Recorder and Neo-Voxy's generation-ticket logging. Each measurement covered 180 frames. The camera repeated each planet position three times. The ranges below show the minimum and maximum p95 across those repeats. Profiling adds overhead, so use these windows to identify work and variability.
+
+| Scene | Still frame p95 (ms) | Moving frame p95 (ms) | Still server tick p95 (ms) | Moving server tick p95 (ms) |
+|---|---:|---:|---:|---:|
+| Ordinary Overworld | 38.82 | 41.22 | 47.21 | 41.37 |
+| Center | 39.89 to 112.16 | 40.79 to 56.34 | 32.64 to 102.57 | 25.89 to 126.34 |
+| Edge | 30.31 to 52.67 | 30.64 to 48.55 | 28.82 to 53.05 | 24.86 to 49.07 |
+| Corner | 23.44 to 26.54 | 26.43 to 31.83 | 14.22 to 34.56 | 15.72 to 41.66 |
+| Orbit | 19.73 to 24.33 | 19.24 to 27.29 | 11.11 to 39.81 | 8.79 to 65.23 |
+
+The center began with 3,462 queued Voxy ingest tasks and ended with zero. It received 19 chunk packets between those reads. The orbit pair received 61 packets over its three repetitions. All 26 measured windows reported GL error zero. The sampled allocations were 168,312,832 bytes for FloodFill textures, 70,304,000 for the Vapor texture and 24,108,784 for the Vapor compute buffers on the planet.
+
+From launch through return, Neo-Voxy issued 128 generation tickets in the Overworld and 809 in the planet dimension. Of the planet tickets, 331 pointed into the empty space strip around the orbital camera. The generator places no terrain there. The raw trace identifies a generation workload separate from the dedicated server's LOD streaming requests. Java Flight Recorder also sampled server time in Voxy's seam-copy code and captured 51 ms and 64 ms GC pauses around the slowest stationary center window. Those samples identify work during the profile and cannot assign a particular frame to a particular cause. The original recording, frame JSON, ticket log and CPU summaries are in the replay directory.
