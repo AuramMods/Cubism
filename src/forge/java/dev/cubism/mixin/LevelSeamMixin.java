@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.DiodeBlock;
 import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,9 +39,13 @@ public abstract class LevelSeamMixin implements SignalGetter {
     @Unique
     private @Nullable BlockPos cubism$loadedSignalOwner(PlanetLayout layout, BlockPos pos) {
         var owner = cubism$owner(layout, pos);
-        var level = (Level)(Object)this;
-        return owner != null && !level.isOutsideBuildHeight(owner)
-            && level.getChunkSource().getChunkNow(owner.getX() >> 4, owner.getZ() >> 4) != null ? owner : null;
+        return owner != null && cubism$availableChunk((Level)(Object)this, owner) != null ? owner : null;
+    }
+
+    @Unique
+    private static @Nullable LevelChunk cubism$availableChunk(Level level, BlockPos pos) {
+        return level.isOutsideBuildHeight(pos) ? null
+            : level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
     }
 
     @Unique
@@ -100,7 +105,8 @@ public abstract class LevelSeamMixin implements SignalGetter {
         callback.cancel();
         var from = layout.region(pos.getX(), pos.getZ());
         var to = layout.region(owner.getX(), owner.getZ());
-        if (to == null || !level.hasChunkAt(owner)) return;
+        // The queued shape update reads the owning state. A ticket alone does not make that state available.
+        if (to == null || cubism$availableChunk(level, owner) == null) return;
         var side = SeamStates.rotate(from, to, direction);
         var shown = BlockPos.containing(layout.toStorage(to, layout.toCube(from, Vec3.atCenterOf(neighborPos))));
         level.neighborShapeChanged(side, SeamStates.turn(neighbor, from, to), owner, shown, flags, limit);
@@ -119,11 +125,12 @@ public abstract class LevelSeamMixin implements SignalGetter {
         for (Direction direction : Direction.values()) {
             for (int distance = 1; distance <= 2; distance++) {
                 var target = layout.ownerStorage(from, pos.relative(direction, distance));
-                if (!level.hasChunkAt(target)) break;
+                var chunk = cubism$availableChunk(level, target);
+                if (chunk == null) break;
                 var face = layout.region(target.getX(), target.getZ());
                 if (face == null || face == Face.SPACE) break;
                 var neighbor = face == from ? pos : BlockPos.containing(layout.toStorage(face, source));
-                var state = level.getBlockState(target);
+                var state = chunk.getBlockState(target);
                 if (distance == 1) {
                     state.onNeighborChange(level, target, neighbor);
                     if (!state.isRedstoneConductor(level, target)) break;
