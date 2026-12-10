@@ -809,3 +809,11 @@ All texture reads and the return to the ordinary Overworld reported GL error zer
 The hidden `release-321-458-raster-corner` client used the four pinned release jars and the matched shader at 1280×720. It forced raster FloodFill transport at 256³. Vapor selected OpenGL compute. The client received one source at the active furnace, at cube cell (62, 63, 62) with rate 0.14. The smoke occupied 43 UP cells and one each on EAST and SOUTH with the lamp on or off. The corresponding summed densities were 376, 2 and 2.
 
 The sealed chamber's density byte stayed at 0 until the lower block was removed, then reached 249. All five field readbacks and the return to the Overworld reported GL error zero. The first fallback attempt reached raster initialization and then failed in the old test probe while the occupancy texture was empty. The completed replay removed that probe and read the actual Vapor texture and source inbox.
+
+### Water depth with Neo-Voxy 0.4.58
+
+The hidden `release-321-458-warm-depth` replay used Core `d5e5315`, Neo-Voxy `bedd99a7`, the shader and companion at Auram `3a8ebf8d`, and the Cubism change that avoids loading empty storage strips. With the regular EAST water mesh available, the packed center pixel had near depth 0.999178. With that mesh withheld, Voxy reported opaque depth 0.735393 and water front depth 0.680035. After draining the pool, the cached opaque and front depths agreed at 0.735211. Reloading Bliss retained those depths. The client returned to the Overworld with GL error zero.
+
+The first roof capture in this replay included a stone tank left by the preceding water fixture. It showed cached terrain but did not isolate the intended roof.
+
+In `release-321-458-clear-roof`, the replay cleared the tank and placed a blue EAST roof in front of a yellow floor. With the EAST near mesh withheld, the center showed the cached blue roof at packed opaque and front depth 0.515508. Opening the slot exposed the yellow floor at near depth 0.998974 or cached depth 0.670084, depending on which column the probe withheld. Replacing the floor stripe with blue changed the center color in both paths. The blue floor remained after shader reload, and the return to the Overworld reported GL error zero.
