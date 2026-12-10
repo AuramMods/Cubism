@@ -1,10 +1,13 @@
 package dev.cubism.cube;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.function.LongConsumer;
 import java.util.function.LongUnaryOperator;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -130,6 +133,34 @@ public record PlanetLayout(int diameterChunks) {
             nearest = Math.min(nearest, dx * dx + dy * dy + dz * dz);
         }
         return nearest;
+    }
+
+    public Map<AABB, Vec3> terrainViews(LevelHeightAccessor height, Vec3 observer) {
+        Face source = region((int)Math.floor(observer.x), (int)Math.floor(observer.z));
+        int top = height.getMaxBuildHeight() - 1;
+        int reach = top - centerY();
+        if (source == null || reach < 0) return Map.of();
+        Vec3 cube = toCube(source, observer);
+        var views = new LinkedHashMap<AABB, Vec3>();
+        for (Face face : Face.values()) {
+            if (face == Face.SPACE) continue;
+            int offset = offsetX(face);
+            int half = spacing() / 2;
+            // At the outermost layer, ties can give the boundary cells to another face.
+            int minX = Math.max(offset - half, offset - reach);
+            int maxX = Math.min(offset + half - 1, offset + reach);
+            int minZ = Math.max(1 - half, -reach);
+            int maxZ = Math.min(half - 1, reach);
+            if (firstOwnedY(minX, 0) > top) minX++;
+            if (firstOwnedY(maxX, 0) > top) maxX--;
+            if (firstOwnedY(offset, minZ) > top) minZ++;
+            if (firstOwnedY(offset, maxZ) > top) maxZ--;
+            if (minX > maxX || minZ > maxZ) continue;
+            var bounds = new AABB(minX, Math.max(height.getMinBuildHeight(), centerY()), minZ,
+                maxX + 1, top + 1, maxZ + 1);
+            views.put(bounds, toStorage(face, cube));
+        }
+        return views;
     }
 
     public static Face owner(double x, double y, double z) {

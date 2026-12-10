@@ -5,7 +5,9 @@ import dev.cubism.network.PlanetLayouts;
 import dev.cubism.worldgen.FlatPlanetGenerator;
 import dev.cubism.worldgen.NoisePlanetGenerator;
 import dev.cubism.worldgen.PlanetGenerator;
+import java.util.Map;
 import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.IntBinaryOperator;
 import java.util.function.LongConsumer;
@@ -15,6 +17,7 @@ import java.util.function.ToDoubleBiFunction;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -77,10 +80,15 @@ public final class Cubism {
             generator instanceof PlanetGenerator planet ? planet.layout()::paddedSections : null;
         Function<ChunkGenerator, ToDoubleBiFunction<Vec3, AABB>> distance = generator ->
             generator instanceof PlanetGenerator planet ? planet.layout()::sectionDistanceSqr : null;
+        BiFunction<ServerLevel, Vec3, Map<AABB, Vec3>> terrainViews = (level, observer) -> {
+            var layout = PlanetLayouts.of(level);
+            return layout == null ? null : layout.terrainViews(level, observer);
+        };
         InterModComms.sendTo("voxy", "cubism_padded_sections_v1", () -> sections);
         InterModComms.sendTo("voxy", "cubism_padded_columns_v1", () -> images);
         InterModComms.sendTo("voxy", "cubism_cache_encoding_v1", () -> encoding);
         InterModComms.sendTo("voxy", "cubism_section_owners_v1", () -> owners);
         InterModComms.sendTo("voxy", "cubism_section_distance_v1", () -> distance);
+        InterModComms.sendTo("voxy", "cubism_terrain_views_v1", () -> terrainViews);
     }
 }
