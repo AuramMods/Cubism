@@ -5,6 +5,7 @@ import java.util.function.LongUnaryOperator;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public record PlanetLayout(int diameterChunks) {
@@ -106,6 +107,29 @@ public record PlanetLayout(int diameterChunks) {
 
     public Vec3 toStorage(Face face, Vec3 cube) {
         return face.unrotate(cube).add(offsetX(face) + 0.5, centerY() + 0.5, 0.5);
+    }
+
+    public double sectionDistanceSqr(Vec3 observer, AABB section) {
+        Face source = region((int)Math.floor(observer.x), (int)Math.floor(observer.z));
+        if (source == null) return Double.POSITIVE_INFINITY;
+        Vec3 cube = toCube(source, observer);
+        double nearest = Double.POSITIVE_INFINITY;
+        // A coarse section can contain multiple storage strips. Measure only its part in each face.
+        for (Face face : Face.values()) {
+            int half = face == Face.SPACE ? SPACE_HALF : spacing() / 2;
+            int offset = offsetX(face);
+            double minX = Math.max(section.minX, offset - half + (face == Face.SPACE ? 1 : 0));
+            double maxX = Math.min(section.maxX, offset + half);
+            double minZ = Math.max(section.minZ, 1 - half);
+            double maxZ = Math.min(section.maxZ, half);
+            if (minX >= maxX || minZ >= maxZ) continue;
+            Vec3 view = toStorage(face, cube);
+            double dx = Math.max(0, Math.max(minX - view.x, view.x - maxX));
+            double dy = Math.max(0, Math.max(section.minY - view.y, view.y - section.maxY));
+            double dz = Math.max(0, Math.max(minZ - view.z, view.z - maxZ));
+            nearest = Math.min(nearest, dx * dx + dy * dy + dz * dz);
+        }
+        return nearest;
     }
 
     public static Face owner(double x, double y, double z) {

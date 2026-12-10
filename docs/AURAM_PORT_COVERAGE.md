@@ -167,7 +167,7 @@ Auram installs Lithostitched 1.4.11. Resolve its jigsaw placement hook when port
 
 ## cubism.compat.voxyworldgenv3.mixins.json
 
-Auram uses the managed Neo-Voxy server LOD service. Validate per-face pregeneration, ticket limits and cache identity there.
+Auram uses the managed Neo-Voxy server LOD service. The dedicated stream now compares section bounds in the cube frame. The before-and-after trace verified cached terrain delivery from orbit. The native generation scheduler still places its anchors in storage space. [Dedicated streaming evidence](AURAM_RENDER_VERIFICATION.md#dedicated-voxy-streaming-in-orbit)
 
 | Upstream hook | Upstream target | Upstream selectors | Forge status |
 |---|---|---|---|

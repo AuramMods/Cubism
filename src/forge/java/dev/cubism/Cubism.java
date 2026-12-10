@@ -11,11 +11,13 @@ import java.util.function.IntBinaryOperator;
 import java.util.function.LongConsumer;
 import java.util.function.LongFunction;
 import java.util.function.LongUnaryOperator;
+import java.util.function.ToDoubleBiFunction;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.InterModComms;
@@ -73,9 +75,12 @@ public final class Cubism {
             generator instanceof PlanetGenerator planet ? planet.layout()::paddedColumns : null;
         Function<ChunkGenerator, BiConsumer<Long, LongConsumer>> sections = generator ->
             generator instanceof PlanetGenerator planet ? planet.layout()::paddedSections : null;
+        Function<ChunkGenerator, ToDoubleBiFunction<Vec3, AABB>> distance = generator ->
+            generator instanceof PlanetGenerator planet ? planet.layout()::sectionDistanceSqr : null;
         InterModComms.sendTo("voxy", "cubism_padded_sections_v1", () -> sections);
         InterModComms.sendTo("voxy", "cubism_padded_columns_v1", () -> images);
         InterModComms.sendTo("voxy", "cubism_cache_encoding_v1", () -> encoding);
         InterModComms.sendTo("voxy", "cubism_section_owners_v1", () -> owners);
+        InterModComms.sendTo("voxy", "cubism_section_distance_v1", () -> distance);
     }
 }
