@@ -755,6 +755,14 @@ The dedicated `sendable-landing-safety` replay used the same travel jar. It canc
 
 The FTB Chunks map worker logged a missing palette entry during the first full-pack planet visit. The route completed. The tested travel jar SHA-256 was `a56909d6e6656238d3b16772b3820a9c239414e54ae57cf682c7040b40775d12`.
 
+### Refreshing a planet chunk during an asynchronous map read
+
+A replacement chunk packet can reuse the visible block palette when the old and new packets use the same bit width. Minecraft reads the palette entries before the packed block indices. A map worker reading a chunk in that interval can look up an old index in the new palette.
+
+The `planet-palette-control` replay sent two same-width palettes into the live client chunk cache. It paused the second packet between reading its entries and its indices. At that point, reading a block whose old index was outside the new palette produced the same exception as FTB Chunks. With the candidate, the read returned the old block during the packet and air after it finished. The chunk kept its identity in the cache. The client returned to the Overworld with AuramBliss active, GL error zero and no foreground activation.
+
+The same jar ran `full-palette-arrival` with FTB Chunks enabled in Auram `6deaaab0`. Both rounded planet visits reached frame 1 with nine columns, the two landing meshes, and nonempty regular depth at the center pixel. The client returned home without a missing palette exception or macOS foreground activation. The tested jar SHA-256 was `6cda10100815bd79617b8a52451444bcf14d419ad81a5f7c9e8184aac223e2c0`.
+
 ### Barrels held open from another face
 
 A Forge fake player opened a normal chest menu backed by a barrel. On the original build, the planet barrel switched to closed when its block entity ran its normal opener recheck, even though the player still had the menu open across UP/EAST. The same-face ordinary barrel stayed open. In `barrel-openers-candidate` both barrels stayed open through the recheck and closed when the viewer dismissed the menu. In `touch-openers` the shared entity search also collected eight emeralds and an XP orb on the planet and three emeralds in the ordinary control. Both runs left the farther stack alone.

@@ -1,5 +1,6 @@
 package dev.cubism.mixin;
 
+import dev.cubism.client.PlanetChunkRefresh;
 import dev.cubism.network.PlanetLayouts;
 import it.unimi.dsi.fastutil.HashCommon;
 import java.util.Map;
@@ -40,9 +41,15 @@ public abstract class PlanetChunkCacheMixin {
         }
         var pos = new ChunkPos(x, z);
         long key = HashCommon.mix(pos.toLong());
-        var chunk = cubism$chunks.get(key);
-        if (chunk == null) chunk = new LevelChunk(level, pos);
-        chunk.replaceWithPacketData(data, heights, entities);
+        var previous = cubism$chunks.get(key);
+        LevelChunk chunk;
+        if (previous == null) {
+            chunk = new LevelChunk(level, pos);
+            chunk.replaceWithPacketData(data, heights, entities);
+        } else {
+            chunk = previous;
+            PlanetChunkRefresh.read(() -> chunk.replaceWithPacketData(data, heights, entities));
+        }
         cubism$chunks.put(key, chunk);
         level.onChunkLoaded(pos);
         MinecraftForge.EVENT_BUS.post(new ChunkEvent.Load(chunk, false));
