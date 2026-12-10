@@ -173,6 +173,12 @@ The region scanner decoded 14,189 edge columns in each version. It counted 4,953
 
 Both replays used the same reobfuscated Cubism jar, SHA-256 `02ea58014622979462ded7f028420b5142acb3bfbb6855b66108ea27bd23411a`. The replay and region reader are in `worldgen-sea-repro.0HTvXrLC` in the development cache. Surface materials and deeper cave aquifers need their own seam comparisons.
 
+The first full-pack version 3 entry failed during chunk carving. Better Caves 2.0.7 retrieves its liquid regions from an interface on the original aquifer. The sea correction now adjusts the result on that same aquifer and schedules fluid updates for newly filled cells.
+
+With the corrected jar, the `rounded-sea-bc-minimal-candidate` dedicated replay generated both noise versions with Better Caves and reopened the version 3 barrel. The separate `rounded-sea-aquifer-candidate` replay repeated the plain Forge sea comparison with source conversion disabled and again found zero sources above the rounded contour in version 3. Both used Cubism SHA-256 `64362d8e9f65a65b2c1c22c08b6ae8caca9c55ba112772ad03a38e6248f2bf22`.
+
+The `rounded-sea-better-caves-auram` client used the same Cubism jar with the full pack and Better Caves. It entered `auram:noise_rounded` from a cold landing ticket and returned to its saved Overworld departure. Neo-Voxy bound its Iris pipeline on the planet. The AuramBliss snapshots reported GLA 4.6 Metal, GL error zero, and an unfocused hidden window. macOS recorded zero foreground activations. The camera capture mainly contains sky, so the dedicated region comparison supplies the sea-level evidence.
+
 ## Directional redstone fixture
 
 In `redstone-base`, an east-facing repeater on the east storage strip at (577,72,0) powered a lamp on the upper strip at (64,72,0). The dedicated server observed the powered repeater and lit lamp after 80 ticks. Removing the redstone block at east (578,72,0) turned both off. This replay used `f9b1043` and did not require a redstone change. It covers one orientation and one circuit. Comparator output from inventories, piston motion and direct mod capability calls still need their own tests.

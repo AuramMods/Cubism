@@ -50,39 +50,24 @@ public final class PlanetSea {
             return level == sea.seaLevel ? original : new Aquifer.FluidStatus(level, sea.fluid);
         }
 
-        public Aquifer wrap(Aquifer cells) {
-            return new Aquifer() {
-                private boolean schedule;
+        public BlockState correct(DensityFunction.FunctionContext pos, double density, BlockState original) {
+            int y = pos.blockY();
+            if (density > 0 || y < sea.seaLevel - BARRIER_RANGE || y >= sea.seaLevel
+                || original != null && original.is(Blocks.LAVA) && !sea.fluid.is(Blocks.LAVA)) return original;
+            int x = pos.blockX(), v = Math.abs(pos.blockZ());
+            Face face = sea.layout.region(x, pos.blockZ());
+            if (face == null || face == Face.SPACE) return original;
+            int u = Math.abs(x - sea.layout.offsetX(face));
+            if (Math.max(u, v) <= sea.coreRadius - CELL_WIDTH) return original;
 
-                @Override
-                public BlockState computeSubstance(DensityFunction.FunctionContext pos, double density) {
-                    BlockState original = cells.computeSubstance(pos, density);
-                    schedule = cells.shouldScheduleFluidUpdate();
-                    int y = pos.blockY();
-                    if (density > 0 || y < sea.seaLevel - BARRIER_RANGE || y >= sea.seaLevel
-                        || original != null && original.is(Blocks.LAVA) && !sea.fluid.is(Blocks.LAVA)) return original;
-                    int x = pos.blockX(), v = Math.abs(pos.blockZ());
-                    Face face = sea.layout.region(x, pos.blockZ());
-                    if (face == null || face == Face.SPACE) return original;
-                    int u = Math.abs(x - sea.layout.offsetX(face));
-                    if (Math.max(u, v) <= sea.coreRadius - CELL_WIDTH) return original;
-
-                    // The closest aquifer cell can be on a different part of the rounded contour.
-                    int level = sea.levelAt(u, v);
-                    if (y >= level) {
-                        if (original == null || original.is(sea.fluid.getBlock())) return AIR;
-                    } else if (y >= level - SURFACE_DEPTH || original == null && y >= level - BARRIER_RANGE) {
-                        schedule |= original != sea.fluid && !sea.fluid.getFluidState().isEmpty();
-                        return sea.fluid;
-                    }
-                    return original;
-                }
-
-                @Override
-                public boolean shouldScheduleFluidUpdate() {
-                    return schedule;
-                }
-            };
+            // The closest aquifer cell can be on a different part of the rounded contour.
+            int level = sea.levelAt(u, v);
+            if (y >= level) {
+                if (original == null || original.is(sea.fluid.getBlock())) return AIR;
+            } else if (y >= level - SURFACE_DEPTH || original == null && y >= level - BARRIER_RANGE) {
+                return sea.fluid;
+            }
+            return original;
         }
     }
 }
