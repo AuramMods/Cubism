@@ -835,3 +835,18 @@ The full-pack `release-322-458-material-adapt304` replay used Cubism `068be40`, 
 The furnace's full chunk was absent from the client at every sample. At 1280 × 720, both Voxy depth targets measured 0.824242 at the center through the lamp edits. The Vapor origin stayed at (−78, −38, −216). The client resized back to 1280 × 720 and returned to the Overworld. All readbacks and dimension snapshots reported GL error zero. This route used a stationary camera for the material reads.
 
 The dedicated `core-322-phantom-pack-replay-ready` control observed twelve vanilla insomnia attempts on the dark face and zero on the lit face at both sampled times. AuramCore denied all attempts and the server spawned no phantoms in the test planet or the Overworld. This covers the vanilla insomnia policy on the two sampled planet faces.
+
+### Furnace smoke during walking and creative flight
+
+The hidden `release-322-motion-compute` replay used the 1.0.322 candidate archive's jars and shader on the restored Adapt 3.0.4 pack. The client held the forward key through the UP/EAST fold in both directions. The integrated server confirmed both survival landings at Y=81 and both creative flight landings above Y=113. A first outbound flight attempt stepped off the walkway after the player landed during setup. The retry teleported the spectator to the starting height and switched to creative while airborne.
+
+The probe sampled the same cube-space box around the furnace plume on both storage faces. It read each of the two density channels from the 260³ Vapor texture. The table gives summed current-channel density at the route start, first frame on the new face, two frames later, and end.
+
+| Route | Start | Cross | Two frames after | End |
+|---|---:|---:|---:|---:|
+| Walk UP to EAST | 744 | 746 | 747 | 744 |
+| Walk EAST to UP | 744 | 744 | 744 | 743 |
+| Fly UP to EAST | 747 | 597 | 632 | 829 |
+| Fly EAST to UP | 817 | 818 | 819 | 817 |
+
+Each sample held one continuous source and retained the same Vapor session and compute solver. The previous density channel also remained populated, and no read reported a GL error. The origin moved by at most four cells per axis between the first crossing frame and the sample two frames later. After flight, the client moved beyond the furnace's regular chunk range. Voxy opaque and front depth both read 0.824320 at the center. The Vapor texture still held 120 occupied cells, and the return snapshot reported AuramBliss in the Overworld with GL error zero.
