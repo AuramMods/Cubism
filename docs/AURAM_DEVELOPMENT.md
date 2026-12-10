@@ -115,6 +115,8 @@ git -C "$PACK" show be0d314f:minecraft/mods/DistantHorizons-3.3.3-1.20.1-fabric-
 
 The code, shader and gameplay evidence are tracked separately in the [upstream hook inventory](AURAM_PORT_COVERAGE.md) and [in-game verification](AURAM_RENDER_VERIFICATION.md).
 
+In `nonop-return-player`, an operator sent a player without command permissions to the planet. The player used `/cubism return` and reached the ordinary Overworld. A second invocation reported that the saved point had been consumed. Entry and pregeneration both remained operator commands. The earlier `nonop-return-control-checked` replay required the operator to send the player home.
+
 ## Noise terrain in a separate dimension
 
 To use the full-pack survival fixture, copy `datapacks/auram-noise-planet` into a disposable save's `datapacks` directory before starting the game. From the ordinary Overworld, run `/cubism enter auram:noise_folded` and use `/cubism return` to go home. Its definition matches the full Auram `full-noise-dock` survival run. The seven-chunk diameter and igloo structure set are development choices. The ordinary dimensions keep their own generators.

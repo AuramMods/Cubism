@@ -32,12 +32,13 @@ public final class PlanetPregen {
 
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("cubism").requires(s -> s.hasPermission(2))
-            .then(Commands.literal("pregen").then(Commands.argument("planet", DimensionArgument.dimension())
-                .then(Commands.literal("surface").executes(ctx -> start(ctx, false)))
-                .then(Commands.literal("full").executes(ctx -> start(ctx, true)))
-                .then(Commands.literal("status").executes(ctx -> report(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet"))))
-                .then(Commands.literal("cancel").executes(ctx -> cancel(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet")))))));
+        event.getDispatcher().register(Commands.literal("cubism")
+            .then(Commands.literal("pregen").requires(source -> source.hasPermission(2))
+                .then(Commands.argument("planet", DimensionArgument.dimension())
+                    .then(Commands.literal("surface").executes(ctx -> start(ctx, false)))
+                    .then(Commands.literal("full").executes(ctx -> start(ctx, true)))
+                    .then(Commands.literal("status").executes(ctx -> report(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet"))))
+                    .then(Commands.literal("cancel").executes(ctx -> cancel(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet")))))));
     }
 
     private static int start(CommandContext<CommandSourceStack> ctx, boolean full) throws CommandSyntaxException {

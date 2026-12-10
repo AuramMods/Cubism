@@ -42,10 +42,12 @@ public final class PlanetTravel {
 
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("cubism").requires(source -> source.hasPermission(2))
-            .then(Commands.literal("enter").then(Commands.argument("planet", DimensionArgument.dimension())
-                .executes(ctx -> enter(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet")))))
-            .then(Commands.literal("return").executes(ctx -> leave(ctx.getSource()))));
+        event.getDispatcher().register(Commands.literal("cubism")
+            .then(Commands.literal("enter").requires(source -> source.hasPermission(2))
+                .then(Commands.argument("planet", DimensionArgument.dimension())
+                    .executes(ctx -> enter(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet")))))
+            .then(Commands.literal("return").requires(source -> source.getEntity() instanceof ServerPlayer)
+                .executes(ctx -> leave(ctx.getSource()))));
     }
 
     private static int enter(CommandSourceStack source, ServerLevel target) throws CommandSyntaxException {
