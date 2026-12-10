@@ -92,11 +92,8 @@ public final class PlanetCrossing {
             chunks.addRegionTicket(TicketType.POST_TELEPORT, target, 0, entity.getId());
             // Recompute the crossing from live motion on the next tick while the ticket brings the owner in.
             if (chunks.getChunkNow(target.x, target.z) == null) return;
-            if (rail == null && from != Face.SPACE && to != Face.SPACE && entity instanceof LivingEntity living
-                && !entity.noPhysics && !living.isFallFlying() && !(living instanceof Player player && player.getAbilities().flying)) {
-                feet = standingFeet(level, living, feet);
-                if (feet == null) return;
-            }
+            feet = landing(level, feet);
+            if (feet == null) return;
             Motion root = rail != null ? new Motion(entity, rail.velocity(), rail.yaw(), entity.getXRot()) : turn(entity);
             List<Motion> riders = List.of();
             if (entity.isVehicle()) {
@@ -112,11 +109,20 @@ public final class PlanetCrossing {
         private Vec3 feet(PlanetLayout layout) {
             return rail != null ? rail.position() : layout.toStorage(to, center).subtract(0, entity.getBbHeight() * 0.5, 0);
         }
+
+        private @Nullable Vec3 landing(Level level, Vec3 feet) {
+            if (rail != null || from == Face.SPACE || to == Face.SPACE || !(entity instanceof LivingEntity living) || entity.noPhysics) return feet;
+            if (living.isFallFlying() || living instanceof Player player && player.getAbilities().flying) {
+                AABB box = entity.getBoundingBox().move(feet.subtract(entity.position()));
+                return level.getBlockCollisions(entity, box).iterator().hasNext() ? null : feet;
+            }
+            return standingFeet(level, living, feet);
+        }
     }
 
-    public static @Nullable WalkTurn walkingTurn(PlanetLayout layout, Player player) {
+    public static @Nullable PlayerTurn playerTurn(PlanetLayout layout, Player player) {
         if (!player.isAlive() || player.isSleeping() || player.isPassenger() || player.isVehicle() || player.isSpectator()
-            || player.noPhysics || player.getAbilities().flying || player.isFallFlying()) return null;
+            || player.noPhysics) return null;
         var level = player.level();
         var crossing = crossing(level, layout, player);
         if (crossing == null || crossing.from == Face.SPACE || crossing.to == Face.SPACE) return null;
@@ -126,18 +132,18 @@ public final class PlanetCrossing {
         var chunk = new ChunkPos(block);
         // Only the server's ordinary crossing path may issue a ticket for an unloaded destination.
         if (level.getChunkSource().getChunkNow(chunk.x, chunk.z) == null) return null;
-        feet = standingFeet(level, player, feet);
-        return feet == null ? null : new WalkTurn(layout, crossing.from, crossing.to, feet, crossing.turn(player));
+        feet = crossing.landing(level, feet);
+        return feet == null ? null : new PlayerTurn(layout, crossing.from, crossing.to, feet, crossing.turn(player));
     }
 
-    public static final class WalkTurn {
+    public static final class PlayerTurn {
         private final PlanetLayout layout;
         private final Face from;
         private final Face to;
         private final Vec3 feet;
         private final Motion motion;
 
-        private WalkTurn(PlanetLayout layout, Face from, Face to, Vec3 feet, Motion motion) {
+        private PlayerTurn(PlanetLayout layout, Face from, Face to, Vec3 feet, Motion motion) {
             this.layout = layout;
             this.from = from;
             this.to = to;

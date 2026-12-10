@@ -32,7 +32,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 @Mod.EventBusSubscriber(modid = Cubism.ID)
 public final class PlanetLayouts {
-    private static final String VERSION = "3";
+    private static final String VERSION = "4";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(Cubism.ID, "planet_layouts"), () -> VERSION, VERSION::equals, VERSION::equals);
     private static volatile Map<ResourceLocation, PlanetLayout> client = Map.of();
@@ -47,19 +47,19 @@ public final class PlanetLayouts {
             .encoder(Snapshot::write).decoder(Snapshot::read).consumerMainThread(Snapshot::install).add();
         CHANNEL.messageBuilder(SurfacePacket.class, 1, NetworkDirection.PLAY_TO_CLIENT)
             .encoder(SurfacePacket::write).decoder(SurfacePacket::read).consumerMainThread(SurfacePacket::install).add();
-        CHANNEL.messageBuilder(WalkingCrossing.class, 2, NetworkDirection.PLAY_TO_SERVER)
-            .encoder(WalkingCrossing::write).decoder(WalkingCrossing::read).consumerMainThread(WalkingCrossing::move).add();
+        CHANNEL.messageBuilder(PlayerCrossing.class, 2, NetworkDirection.PLAY_TO_SERVER)
+            .encoder(PlayerCrossing::write).decoder(PlayerCrossing::read).consumerMainThread(PlayerCrossing::move).add();
     }
 
-    public static void sendWalkingCrossing(Player player) {
+    public static void sendPlayerCrossing(Player player) {
         var anchor = new ServerboundMovePlayerPacket.PosRot(player.getX(), player.getY(), player.getZ(),
             player.getYRot(), player.getXRot(), player.onGround());
-        CHANNEL.sendToServer(new WalkingCrossing(player.level().dimension().location(), anchor));
+        CHANNEL.sendToServer(new PlayerCrossing(player.level().dimension().location(), anchor));
     }
 
-    private record WalkingCrossing(ResourceLocation dimension, ServerboundMovePlayerPacket.PosRot anchor) {
-        private static WalkingCrossing read(FriendlyByteBuf bytes) {
-            return new WalkingCrossing(bytes.readResourceLocation(), ServerboundMovePlayerPacket.PosRot.read(bytes));
+    private record PlayerCrossing(ResourceLocation dimension, ServerboundMovePlayerPacket.PosRot anchor) {
+        private static PlayerCrossing read(FriendlyByteBuf bytes) {
+            return new PlayerCrossing(bytes.readResourceLocation(), ServerboundMovePlayerPacket.PosRot.read(bytes));
         }
 
         private void write(FriendlyByteBuf bytes) {
@@ -81,7 +81,7 @@ public final class PlanetLayouts {
             // Check the input in its original face before deriving any turn on the server.
             connection.handleMovePlayer(anchor);
             if (movement.cubism$pendingTeleport() != null || !connection.isAcceptingMessages()) return;
-            var turn = PlanetCrossing.walkingTurn(layout, player);
+            var turn = PlanetCrossing.playerTurn(layout, player);
             if (turn == null) {
                 connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
                 return;

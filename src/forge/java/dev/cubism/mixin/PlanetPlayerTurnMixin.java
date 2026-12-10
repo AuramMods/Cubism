@@ -10,18 +10,18 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LocalPlayer.class)
-public abstract class PlanetWalkingMixin {
+public abstract class PlanetPlayerTurnMixin {
     @Shadow protected abstract boolean isControlledCamera();
 
     @Inject(method = "sendPosition", at = @At("HEAD"))
-    private void cubism$predictWalkingCrossing(CallbackInfo callback) {
+    private void cubism$predictPlayerCrossing(CallbackInfo callback) {
         var player = (LocalPlayer)(Object)this;
         var layout = PlanetLayouts.of(player.level());
         if (layout == null || !isControlledCamera()) return;
-        var turn = PlanetCrossing.walkingTurn(layout, player);
+        var turn = PlanetCrossing.playerTurn(layout, player);
         if (turn == null) return;
         // Play packets after this one use the new face, including the regular movement packet below.
-        PlanetLayouts.sendWalkingCrossing(player);
+        PlanetLayouts.sendPlayerCrossing(player);
         turn.apply(true);
     }
 }

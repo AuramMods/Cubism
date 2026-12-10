@@ -779,3 +779,11 @@ In `walk-camera-eye-return-predicted`, the camera moved 0.312 blocks on UP→EAS
 ### Cross-face interaction with the gravity-aligned eye
 
 The `folded-eye-interaction-retry` replay used Cubism `d97e149` with 90 ms of TCP delay each way after login. The survival client opened the EAST barrel from UP and read 17 diamonds. The menu closed after the server moved the player out of reach. The client then mined the EAST slime block and placed cobblestone against the newly exposed side. The server confirmed the removed block, the dropped slime block and the placed cobblestone, with five blocks left in the player's hand. The client returned to the Overworld with AuramBliss and GL error zero. The preceding run timed out during Forge login before reaching the scene.
+
+### Creative and elytra flight across UP/EAST
+
+The local client runs creative and elytra travel in the gravity frame near an edge, then rotates movement back for vanilla collision. Creative ascent uses the same up vector. The server checks an airborne player's turned collision box at the destination. Client and server must use the same movement channel version.
+
+The dedicated `fly-camera-airframe` replay crossed UP/EAST in both directions with creative flight. The client logged zero vanilla position corrections during either input window. The preceding build logged two in total. In `fly-lift-resumed`, 50 ticks of jump input from (104.5, 112, 0.5) moved the player to (116.51, 125.91, 0.5). The dedicated server confirmed the result and the player returned to the Overworld.
+
+In `fly-elytra-independent` the player began each approach after landing. The server confirmed one gliding crossing in each direction. The first frame on the new face moved 0.48 and 0.52 blocks in cube coordinates. The look vector turned less than 0.02° across each change, and all 156 sampled frames reported GL error zero. The earlier attempt teleported between approaches during a glide and never reached the second start pose. These flight runs used the direct dedicated connection with AuramBliss on GLA 4.6 and the candidate jar with SHA-256 `89d3154602be25663b730d97600c782cc29efc1fa3ae1fdbf71be605f0c1e08d`. They cover unmounted flight across the UP/EAST joint.
