@@ -747,6 +747,14 @@ The focused `sable-compass-with-create` replay kept Sable, Veil and Create 6.0.8
 
 On the fresh rounded planet, the original replay reached Forge's 30-second loading screen timeout with one of nine nearby columns in the client cache and neither local section built. The first playable frame had 38 regular opaque depth texels and a clear center pixel.
 
+### Aeronautics rigid-body crossing control
+
+The dedicated `aeronautics-body-control` server loaded Create Aeronautics 1.3.3 and Sable `2.0.5-port.1` with Rapier. It assembled a 3×3 platform with an Aeronautics envelope and applied the same horizontal velocity in the Overworld and at UP (128.5, 144.5, 0.5). At tick 32 the planet platform was still in UP storage at (158.17, 131.11, 0.5), with its original orientation. Its physical center had already crossed into EAST.
+
+The disposable `aeronautics-body-ready` and `aeronautics-gravity-ready` probes turned the same body after a Sable physics substep. They preserved its identity and moved it to approximately (505.5, 144.8, 0.5) in EAST storage. Its quaternion recorded the quarter-turn about Z and it continued along the rotated velocity. The gravity probe also used Cubism's gravity direction before each substep. Both successful probes kept the destination loaded. In the earlier cold-destination attempt, Sable unloaded the transferred body and the diagnostic read its retired physics handle. The Overworld trajectory matched the control at the sampled precision.
+
+Sable publishes poses and tracks passengers in its own update loop. A production handoff needs the destination physics columns before the turn and a consistent frame for the body, its attached entities and the client's interpolation. Terrain contacts across the fold and linked bodies still need in-game coverage. These dedicated probes validate an airborne body with no riders. The development overlay contains the control behavior.
+
 ### Arrival neighborhood in the full pack
 
 The `full-sendable-arrival` replay used the same pack revision, GLA 4.6, AuramBliss and Neo-Voxy. The planet entry ticket now makes all nine landing columns available to Forge's chunk sender before transferring the player. Both the fresh visit and re-entry received nine columns before frame 1. The eye and supporting ground sections were compiled when the screen closed. The first frames read 338,505 and 338,515 regular opaque texels at an active viewport of 1088×612, with regular depth 0.9720355 at the center of each. The last Overworld snapshot had no planet layout, surface map or Vapor sources and reported GL error zero. The client exited with zero macOS foreground activations.
