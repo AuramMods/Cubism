@@ -26,8 +26,11 @@ public abstract class NeighborStateMixin {
         var owner = BlockPos.of(node);
         var from = layout.region(pos.getX(), pos.getZ());
         var to = layout.region(owner.getX(), owner.getZ());
-        if (to == null || !level.hasChunkAt(owner)) return;
+        if (to == null) return;
+        // A full-chunk ticket can precede the owning strip's actual chunk.
+        var chunk = level.getChunkSource().getChunkNow(owner.getX() >> 4, owner.getZ() >> 4);
+        if (chunk == null) return;
         var shown = source == null ? null : BlockPos.containing(layout.toStorage(to, layout.toCube(from, Vec3.atCenterOf(source))));
-        level.getBlockState(owner).neighborChanged(level, owner, block, shown, moved);
+        chunk.getBlockState(owner).neighborChanged(level, owner, block, shown, moved);
     }
 }

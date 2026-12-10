@@ -685,6 +685,14 @@ Both captures show water or terrain alongside gaps in chunk coverage. The copied
 
 The tested Cubism jar SHA-256 is `16ffc37be27ab20f95b45bd6b91d363752344ea2d15731ca95558bbc25ab6ed4`. The shader, lighting companion, Core and Neo-Voxy files came from the `85e148e` development overlay. The logs and captures are in `rounded-sea-fluid-chunk-view` in the development cache.
 
+### Rounded-ocean chunk residency and neighbor delivery
+
+In the first `rounded-sea-residency-8ec5092` attempt, the server logged a 7.2-second full-chunk wait in `NeighborStateMixin.cubism$notifyOwner`. The client diagnostic also crashed because its helper was in the probe's mixin package. The corrected diagnostic ran in `rounded-sea-residency-probe-fixed` and `rounded-sea-residency-neighbor-candidate` against copies of the same server save.
+
+Both runs received all 49 sampled UP chunks at the center and fold, with meshes ready in 45. At the fold both received all 25 sampled EAST chunks, with meshes ready in 15. The first center capture showed an unbroken shoreline in both runs. At the later fold sample, the 680×383 active viewport had 101,831 regular opaque depth texels and 5,968 Voxy opaque depth texels on the control. The candidate read 101,942 and 5,953. Neither completed replay recorded the earlier neighbor lookup wait. Both verified the water source, cleared the planet and Vapor state on return, flushed terrain and shut down. The clients used AuramBliss and Neo-Voxy on GLA 4.6 with GL error zero and zero macOS foreground activations. This comparison used saved and incoming terrain with Voxy background generation disabled.
+
+The candidate dispatches folded neighbor notifications through the state in the available owning chunk. Its jar SHA-256 is `7dd9f24fefc2e7e1788e6acdd12f63b6c31217939c68a460735194a8704b2a9d`. In the separate dedicated `folded-neighbor-chunk-control` and `folded-neighbor-chunk-read` replays, observers on the same face and across UP/EAST each transferred one emerald on placement and another on removal. The ordinary Overworld lamp switched on and off in both. The folded repeater became powered in both runs, and the lamp across the fold stayed dark.
+
 ### Barrels held open from another face
 
 A Forge fake player opened a normal chest menu backed by a barrel. On the original build, the planet barrel switched to closed when its block entity ran its normal opener recheck, even though the player still had the menu open across UP/EAST. The same-face ordinary barrel stayed open. In `barrel-openers-candidate` both barrels stayed open through the recheck and closed when the viewer dismissed the menu. In `touch-openers` the shared entity search also collected eight emeralds and an XP orb on the planet and three emeralds in the ordinary control. Both runs left the farther stack alone.
