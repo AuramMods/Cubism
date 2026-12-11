@@ -71,4 +71,11 @@ public abstract class EntityContactMixin {
     private BlockPos cubism$runningEffectsPosition(BlockPos shown) {
         return SeamContact.realPosition(((Entity)(Object)this).level(), shown);
     }
+
+    // Forge looks up the particle sprite's model data at the source block.
+    @ModifyArg(method = "spawnSprintParticle", index = 0, at = @At(value = "INVOKE", remap = false,
+        target = "Lnet/minecraft/core/particles/BlockParticleOption;setPos(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/particles/BlockParticleOption;"))
+    private BlockPos cubism$runningParticleSource(BlockPos shown) {
+        return SeamContact.realPosition(((Entity)(Object)this).level(), shown);
+    }
 }
