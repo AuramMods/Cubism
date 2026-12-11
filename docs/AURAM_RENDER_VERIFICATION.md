@@ -1392,6 +1392,8 @@ The `water-item-folded-candidate` replay returned the owning EAST block at (577,
 
 Shoulder Surfing 5.3.1 replaces the vanilla ray constructor. Cubism now enables folded shapes on the constructed ray so that Shoulder Surfing can supply its camera ray and Sable can perform the traversal. In `water-item-sable-compatible`, the dedicated server with Sable 2.0.5-port.1 and Create Aeronautics 1.3.5 repeated the ray and lily pad cases. Both boats spawned in the expected region. Forge's bucket event received the real source position and DOWN side in both directions, and using an empty bucket removed each source and returned a water bucket. The ordinary control also passed all three item uses. The jar had SHA-256 `575dae5dd2dcba871816792cb98ff0afe8d8e79bb0146f34e3c48131278ae00b`.
 
+The `selective-0468-water-item-shoulder-reopen` client loaded that jar with Shoulder Surfing 5.3.1 in first-person mode, Iceberg 1.1.25, Malum 1.6.7 and Optics Portals 0.1.5. On GLA 4.6 Metal with AuramBliss and Neo-Voxy, both client and server hit the DOWN side of the EAST stone at (576, 73, 0) and placed water at (64, 72, 0) on UP. Pickup returned a water bucket and the server confirmed that the destination was air. The client returned to the Overworld with GL error zero. The active shoulder camera and multiplayer placement remain outside this replay.
+
 ### Fire starters across UP/EAST
 
 The `folded-fire-old` replay used the normal Forge item-use path with a fake player and a netherrack fixture. The earlier jar returned `FAIL` with both fire starters in both directions on the planet. The Overworld control placed fire with each item.
@@ -1483,6 +1485,14 @@ Cubism now sends layouts in Forge's login datapack sync, before the first terrai
 The exact `1eda52e` archive also completed both crossings in `dedicated-0468-early-layout-reconnect` with an Overworld observer connected. Each client kept its own furnace and Vapor session during the walks. The traveler disconnected and rejoined in the same JVM. It recovered the planet layout and furnace in a fresh session while the observer's Overworld session stayed intact. The observer then visited the Nether and returned home without changing the traveler's session.
 
 The server saved the traveler on the planet and restarted. The first reconnect arrived while Forge still reported that the server was starting. A retry after startup completed rejoined from the same client process. Both clients recovered their respective furnace sources. `/cubism return` brought the traveler to (55.5, 122, 0.5). On another planet visit, death respawned the traveler in the Overworld with its ordinary furnace source. The observer's Overworld field stayed active. The server saved and stopped again, and both clients exited with zero foreground activations.
+
+### Cached fields on Neo-Voxy 0.4.68 and Optics Portals 0.1.5
+
+The `selective-0468-optics015-water` replay used Cubism `f46a841`, AuramCore 1.0.335, Neo-Voxy 0.4.68-beta.1, and the revised AuramBliss files committed at `b718bbd`. The client loaded Malum 1.6.7 and Optics Portals 0.1.5 and ran Neo-Voxy's Iris pipeline on GLA 4.6 Metal. Plain glass still used the native cutout model. The replay exercised cached water, draining, regular chunks returning after the hold, and shader reload.
+
+The EAST furnace column was outside the regular client chunk cache at all three field samples. Removing and replacing the lamp changed the cached material on the CPU and GPU from 196 to 0 and back to 196. The 260³ Vapor texture held 93 occupied cells throughout. Density sums were 819, 813 and 819. The lamp crop averaged RGB (163.7, 139.0, 92.4), (114.7, 101.6, 69.9) and (162.8, 138.1, 93.2). The field readbacks all reported GL error zero.
+
+After returning to the ordinary Overworld, the Optics aperture showed the lime-to-magenta wool edit at 846 pixels inside the 16×53 marker. The final Overworld snapshot reported GL error zero. The hidden client exited with zero foreground activations. This replay used the plain portal edge.
 
 ### Cached fields on Neo-Voxy 0.4.67 and Core 1.0.333
 

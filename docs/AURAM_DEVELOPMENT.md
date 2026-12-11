@@ -1,5 +1,9 @@
 # Building the Auram planet fixture
 
+## Optics Portals 0.1.5 candidate
+
+The candidate for Auram `f53f2a3e` combines Cubism `2ae2810`, Core 1.0.335 at `ed27cac`, Neo-Voxy 0.4.68-beta.1 at `60ee5ae`, and the planet shader branch at `b718bbd`. It keeps the lighting companion at `e093942` and uses Optics Portals 0.1.5 from the base. Two assemblies produced SHA-256 `485548a17fae29c44c8645b0ad4ab491b37de725936ea4ea1202ede42526a36a`. The archive's shader bytes match the selected Optics replay. The earlier `1eda52e` archive remains the development profile with both save rehearsals. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-2ae2810-60ee5ae-ed27cac-b718bbd.zip) · [Optics and field replay](AURAM_RENDER_VERIFICATION.md#cached-fields-on-neo-voxy-0468-and-optics-portals-015) · [Item interactions](AURAM_RENDER_VERIFICATION.md#boat-and-lily-pad-placement-across-upeast)
+
 ## Neo-Voxy 0.4.68 development candidate
 
 The archive for Auram `2a8d049d` uses Cubism `0fd0ebe`, AuramCore `561268a`, Neo-Voxy `60ee5ae`, and AuramBliss `e0b793e`. The lighting companion comes from `e093942`. Cubism preserves Malum's pickup aura across planet faces. The archive rebuilt byte for byte with SHA-256 `c4e238dbef0ef43ff941d104565806c9ff993875168f950a9c1c37f7e54e3d02`. [Development candidate](../build/distributions/Auram-Planet-Forge-1.20.1-0fd0ebe-60ee5ae-561268a-e0b793e.zip) · [Renderer replay](AURAM_RENDER_VERIFICATION.md#near-terrain-handoff-on-neo-voxy-0468)
