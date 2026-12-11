@@ -1278,6 +1278,8 @@ The `fractional-0463-transition` route also tested a furnace outside the full cl
 
 In the fixed-camera captures, the 14×12 pixel region around the lamp averaged RGB (163, 135, 85), (107, 93, 60) and (163, 135, 84) through the same edits. The client returned to the Overworld with AuramBliss active and exited without taking focus.
 
+The `fractional-0463-raster-lamp` follow-up used the same archive and initialized raster FloodFill at 256³ on GLA 4.6. Vapor stayed on the OpenGL compute backend. The cached lamp material again read 196, 0 and 196 on both the CPU and GPU. The same pixel region averaged RGB (167, 139, 86), (103, 90, 61) and (160, 133, 86). The world Vapor volume retained 93 occupied cells with a density sum of 819 through all three edits. The client returned to the Overworld with GL error zero and exited with zero foreground activations.
+
 ### Dedicated lifecycle on Neo-Voxy 0.4.62
 
 The `dedicated-0462-current` replay installed the pinned archive on a reduced Forge server and two GLA clients. The traveler walked across UP/EAST in survival in both directions and kept the same Vapor session and EAST furnace at (578, 71, 0). The simultaneous observer stayed in the Overworld. Its field session held only the ordinary furnace at (56, 122, 0).
