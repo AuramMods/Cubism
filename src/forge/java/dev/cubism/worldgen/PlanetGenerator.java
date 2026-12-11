@@ -25,6 +25,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 public interface PlanetGenerator {
     MapCodec<Face> SPAWN_FACE = setting("spawn_face", Direction.CODEC, Direction.UP)
         .xmap(direction -> Face.valueOf(direction.name()), face -> Direction.valueOf(face.name()));
+    MapCodec<Boolean> FOLD_JIGSAWS = setting("fold_jigsaws", Codec.BOOL, false);
 
     static <A> MapCodec<A> setting(String name, Codec<A> codec, A fallback) {
         return new OptionalFieldCodec<A>(name, codec) {
@@ -39,6 +40,7 @@ public interface PlanetGenerator {
 
     PlanetLayout layout();
     Face spawnFace();
+    boolean foldJigsaws();
 
     default int terrainRounding() {
         return 0;

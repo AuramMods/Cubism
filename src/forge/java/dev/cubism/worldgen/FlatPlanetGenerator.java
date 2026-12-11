@@ -32,24 +32,27 @@ public final class FlatPlanetGenerator extends FlatLevelSource implements Planet
     public static final Codec<FlatPlanetGenerator> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         FlatLevelGeneratorSettings.CODEC.fieldOf("settings").forGetter(FlatPlanetGenerator::settings),
         Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks()),
-        SPAWN_FACE.forGetter(FlatPlanetGenerator::spawnFace)
+        SPAWN_FACE.forGetter(FlatPlanetGenerator::spawnFace),
+        FOLD_JIGSAWS.forGetter(FlatPlanetGenerator::foldJigsaws)
     ).apply(instance, FlatPlanetGenerator::new));
 
     private final FlatLevelGeneratorSettings settings;
     private final PlanetLayout layout;
     private final Face spawnFace;
+    private final boolean foldJigsaws;
     private final List<BlockState> layers;
 
     public FlatPlanetGenerator(FlatLevelGeneratorSettings settings, int diameterChunks) {
-        this(settings, diameterChunks, Face.UP);
+        this(settings, diameterChunks, Face.UP, false);
     }
 
-    private FlatPlanetGenerator(FlatLevelGeneratorSettings settings, int diameterChunks, Face spawnFace) {
+    private FlatPlanetGenerator(FlatLevelGeneratorSettings settings, int diameterChunks, Face spawnFace, boolean foldJigsaws) {
         super(decorationSettings(settings));
         this.settings = settings;
         layers = List.copyOf(settings.getLayers());
         layout = new PlanetLayout(diameterChunks);
         this.spawnFace = spawnFace;
+        this.foldJigsaws = foldJigsaws;
     }
 
     private static FlatLevelGeneratorSettings decorationSettings(FlatLevelGeneratorSettings original) {
@@ -70,6 +73,11 @@ public final class FlatPlanetGenerator extends FlatLevelSource implements Planet
 
     public PlanetLayout layout() {
         return layout;
+    }
+
+    @Override
+    public boolean foldJigsaws() {
+        return foldJigsaws;
     }
 
     @Override
@@ -140,9 +148,7 @@ public final class FlatPlanetGenerator extends FlatLevelSource implements Planet
     @Override
     public void createStructures(RegistryAccess registries, ChunkGeneratorStructureState state, StructureManager structures,
                                  ChunkAccess chunk, StructureTemplateManager templates) {
-        if (!intersectsWedge(chunk)) return;
-        super.createStructures(registries, state, structures, chunk, templates);
-        discardClippedStarts(chunk, state.randomState());
+        PlanetJigsawFolds.createStarts(this, registries, state, structures, chunk, templates, super::createStructures);
     }
 
     @Override

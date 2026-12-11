@@ -1,0 +1,79 @@
+package dev.cubism.worldgen;
+
+import dev.cubism.cube.PlanetLayout;
+import dev.cubism.cube.PlanetLayout.Face;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.phys.Vec3;
+
+/** Unfolds the horizontal plane of a structure while leaving its local up direction upright. */
+record SurfaceFold(PlanetLayout layout, Face from, Direction edge, Face to) {
+    SurfaceFold(PlanetLayout layout, Face from, Direction edge) {
+        this(layout, from, edge, adjacent(from, edge));
+    }
+
+    private static Face adjacent(Face from, Direction edge) {
+        Vec3 normal = from.rotate(Vec3.atLowerCornerOf(edge.getNormal()));
+        return PlanetLayout.owner(normal.x, normal.y, normal.z);
+    }
+
+    boolean crosses(BoundingBox box) {
+        int cut = cut();
+        return switch (edge) {
+            case EAST -> box.maxX() > cut;
+            case WEST -> box.minX() < cut;
+            case SOUTH -> box.maxZ() > cut;
+            case NORTH -> box.minZ() < cut;
+            default -> throw new IllegalArgumentException("Expected a horizontal edge");
+        };
+    }
+
+    private int cut() {
+        BlockPos hinge = new BlockPos(layout.offsetX(from), PlanetLayout.SURFACE_Y, 0).relative(edge, layout.radius());
+        int coordinate = edge.getAxis().choose(hinge.getX(), hinge.getY(), hinge.getZ());
+        // Exactly one wedge owns the level row at the hinge.
+        return layout.firstOwnedY(hinge.getX(), hinge.getZ()) <= hinge.getY() ? coordinate : coordinate - edge.getAxisDirection().getStep();
+    }
+
+    BoundingBox slice(BoundingBox box, boolean stays) {
+        int cut = cut();
+        boolean positive = edge.getAxisDirection() == Direction.AxisDirection.POSITIVE;
+        boolean xAxis = edge.getAxis() == Direction.Axis.X;
+        int min = xAxis ? box.minX() : box.minZ();
+        int max = xAxis ? box.maxX() : box.maxZ();
+        if (stays == positive) max = Math.min(max, cut - (stays ? 0 : 1));
+        else min = Math.max(min, cut + (stays ? 0 : 1));
+        if (min > max) return null;
+        return xAxis ? new BoundingBox(min, box.minY(), box.minZ(), max, box.maxY(), box.maxZ())
+            : new BoundingBox(box.minX(), box.minY(), min, box.maxX(), box.maxY(), max);
+    }
+
+    BlockPos apply(BlockPos pos) {
+        return BlockPos.containing(turn(pos.getX() - layout.offsetX(from), pos.getZ(), 2 * layout.radius()))
+            .offset(layout.offsetX(to), pos.getY(), 0);
+    }
+
+    private Vec3 turn(int x, int z, int distance) {
+        int along = x * edge.getStepX() + z * edge.getStepZ();
+        var lateral = new Vec3(x - along * edge.getStepX(), distance - along, z - along * edge.getStepZ());
+        return to.unrotate(from.rotate(lateral));
+    }
+
+    Rotation rotation() {
+        Vec3 east = turn(1, 0, 0);
+        return switch (Direction.getNearest(east.x, east.y, east.z)) {
+            case EAST -> Rotation.NONE;
+            case SOUTH -> Rotation.CLOCKWISE_90;
+            case WEST -> Rotation.CLOCKWISE_180;
+            case NORTH -> Rotation.COUNTERCLOCKWISE_90;
+            default -> throw new IllegalStateException("Fold turned a horizontal direction vertically");
+        };
+    }
+
+    BoundingBox apply(BoundingBox box) {
+        return BoundingBox.fromCorners(apply(new BlockPos(box.minX(), box.minY(), box.minZ())),
+            apply(new BlockPos(box.maxX(), box.maxY(), box.maxZ())));
+    }
+}

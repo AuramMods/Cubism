@@ -403,6 +403,20 @@ All 24 predicate results matched after reopening the save. The saved ice spike, 
 
 The `decoration-reads-selective-client` replay reopened the same save with Neo-Voxy 0.4.65, AuramBliss and GLA 4.6 Metal. The server confirmed the flat, rounded and ordinary markers. With regular column 2 withheld, Voxy returned 34,332 occupied depth pixels with GL error zero. The client restored the column, returned to the Overworld and exited without a foreground activation. This replay used 15 selected jars.
 
+### Jigsaw structures at a surface fold
+
+Set `"fold_jigsaws": true` inside the flat or noise planet's `generator` object before creating the world. The default is false, including for planet saves created before the option existed. Set `structure_overrides` to choose which structure sets the planet can generate. A valid start can cross one nominal surface edge when each surviving piece fits its owning wedge. Starts that span two edges, split a tall template, or exceed the vanilla chunk reference range use the existing whole-placement rule.
+
+The destination chunk recreates the source start from the dimension's seed, biome source, and structure sets. It rotates incoming jigsaw pieces and their junctions into local storage. Each piece keeps its template origin and saves its own placement clip. Vanilla's structure references can then find both halves through their local chunk stores. This lets either face generate first without loading chunks from the other strip during world generation.
+
+The `folded-jigsaw-before` control stored no edge start on the flat planet. The ordinary flat dimension generated all 625 floor blocks and the matching loot chest. `folded-jigsaw-final` placed 525 source blocks and 100 destination blocks at each of three edges on both generators. The rotated EAST-to-SOUTH chest faced west at (2614, 65, −16) and kept its village loot table. The ordinary floor still had 625 blocks. The folding-disabled planet kept its whole-placement rule, and both enabled planets discarded the test start that crossed two edges.
+
+The destination-first replay reproduced the saved clips, references, chest facings, and loot seeds. The original save retained those results after restart. `folded-jigsaw-reload-runtime` queried the reloaded starts through `StructureManager.getStructureWithPieceAt` and recovered the expected clipped pieces and the whole ordinary piece. The separate Structure Layout Optimizer 1.0.11 replay matched the saved footprint and loot results. The replays used Cubism jar SHA-256 `a6cf6de733423041b552dfc4ab0e33c9994da678f96db80817021fbedc320709`.
+
+The `folded-jigsaw-selective-client` replay reopened the fixtures with Neo-Voxy 0.4.65 and AuramBliss on GLA 4.6 Metal. With regular column 3 withheld, Voxy returned 23,194 occupied depth pixels with GL error zero. The server confirmed the saved chests on the flat planet, the rounded planet, and the ordinary control. The client returned to the Overworld and exited without taking focus.
+
+These templates follow the fixed nominal hinge at Y=64. On the rounded fixture, the ground falls below parts of the template. Terrain-following village placement and underground folds still need their own ports and replays.
+
 ### Choosing structures for a noise planet
 
 Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.

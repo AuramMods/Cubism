@@ -64,10 +64,11 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             SPAWN_FACE.forGetter(NoisePlanetGenerator::spawnFace),
             PlanetClimate.CODEC.forGetter(g -> g.climate),
             PlanetGenerator.setting("face_biomes", PlanetFaceBiomes.SETS, Map.of()).forGetter(g -> g.faceBiomes),
-            PlanetGenerator.setting("surface_strongholds", Codec.BOOL, false).forGetter(g -> g.surfaceStrongholds)
-        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate, sets, strongholds) ->
+            PlanetGenerator.setting("surface_strongholds", Codec.BOOL, false).forGetter(g -> g.surfaceStrongholds),
+            FOLD_JIGSAWS.forGetter(NoisePlanetGenerator::foldJigsaws)
+        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate, sets, strongholds, jigsaws) ->
             new NoisePlanetGenerator(biomes, settings, new PlanetLayout(size), terrain, structures, landing, core, deepslate,
-                spawnFace, climate, sets, strongholds)));
+                spawnFace, climate, sets, strongholds, jigsaws)));
     }
 
     private final PlanetLayout layout;
@@ -81,13 +82,14 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     private final Optional<Integer> coreDepth;
     private final Optional<Integer> deepslateDepth;
     private final boolean surfaceStrongholds;
+    private final boolean foldJigsaws;
     private final PlanetLayers layers;
     private final int coreTop;
 
     private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, PlanetLayout layout, Terrain terrain,
                                  Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth,
                                  Optional<Integer> deepslateDepth, Face spawnFace, PlanetClimate climate,
-                                 Map<Direction, List<ResourceKey<Biome>>> sets, boolean surfaceStrongholds) {
+                                 Map<Direction, List<ResourceKey<Biome>>> sets, boolean surfaceStrongholds, boolean foldJigsaws) {
         super(PlanetFaceBiomes.apply(biomes, layout, sets), settings);
         faceBiomes = Map.copyOf(sets);
         this.layout = layout;
@@ -100,6 +102,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         this.coreDepth = coreDepth;
         this.deepslateDepth = deepslateDepth;
         this.surfaceStrongholds = surfaceStrongholds;
+        this.foldJigsaws = foldJigsaws;
         int effectiveCore = Math.min(layout.radius() - 1, coreDepth.orElse(128));
         layers = deepslateDepth.map(depth -> new PlanetLayers(Math.min(depth, effectiveCore - 1), effectiveCore)).orElse(null);
         coreTop = coreDepth.isPresent() || layers != null ? PlanetLayout.SURFACE_Y - effectiveCore : Integer.MIN_VALUE;
@@ -120,6 +123,11 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     @Override
     public int terrainRounding() {
         return terrain == Terrain.STORAGE ? 0 : PlanetLayout.TERRAIN_ROUNDING;
+    }
+
+    @Override
+    public boolean foldJigsaws() {
+        return foldJigsaws;
     }
 
     public Holder<NoiseGeneratorSettings> randomSettings() {
@@ -256,9 +264,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     @Override
     public void createStructures(RegistryAccess registries, ChunkGeneratorStructureState state, StructureManager structures,
                                  ChunkAccess chunk, StructureTemplateManager templates) {
-        if (!intersectsWedge(chunk)) return;
-        super.createStructures(registries, state, structures, chunk, templates);
-        discardClippedStarts(chunk, state.randomState());
+        PlanetJigsawFolds.createStarts(this, registries, state, structures, chunk, templates, super::createStructures);
     }
 
     @Override
