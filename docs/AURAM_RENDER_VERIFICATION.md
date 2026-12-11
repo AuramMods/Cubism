@@ -1432,6 +1432,14 @@ The cached EAST lamp edit changed the same 14×12 pixel region from mean RGB (16
 
 In the Overworld an Optics aperture showed the server's lime-to-magenta wool edit. The edit changed 850 pixels inside the marker's 16×54 footprint with the same channel thresholds as the preceding run. This fixture used one default aperture. Optics Portals 0.1.2 supplies `AURAM_OPTICS_PORTALS`. Held views require the separate frame cache macro and runtime data from an Optics build that supplies them. The client returned to the ordinary Overworld with AuramBliss active and exited with zero foreground activations.
 
+### Cached fields on Neo-Voxy 0.4.64
+
+The `depth-history-0464-fields` replay used Cubism `f33c66c`, Core 1.0.328, Neo-Voxy `c5bce10` and AuramBliss `476159d8`. Neo-Voxy bound its Iris pipeline on GLA 4.6 Metal. The glass probe found 989 pixels with distinct front and opaque depths in a 96×96 region. The largest depth separation was 0.058128. Removing the glass cleared that separation from every pixel. Releasing the held EAST mesh and reloading AuramBliss restored near depth.
+
+With the source chunk absent from the full client cache, the EAST lamp's CPU and GPU material read 196, 0 and 196 through removal and replacement. The 14×12 lamp crop averaged RGB (164.7, 139.9, 93.5), (113.1, 100.3, 70.4) and (158.1, 133.8, 94.4). OpenGL compute Vapor held 93 occupied cells and a density sum of 819 through all three reads. Every read reported GL error zero.
+
+The Overworld portal showed the wool edit in 847 pixels inside the 16×53 marker. This replay used Optics Portals 0.1.2, whose Voxy integration calls the standard portal draws. Cropped draws and held views need a compatible Optics runtime and their own fixture. The final Overworld snapshot reported GL error zero. macOS recorded zero foreground activations.
+
 ### Sound across UP/EAST
 
 The `folded-audio-0463-matched-control` server emitted a block sound and an entity sound at EAST storage (578.5, 73.5, 2.5) while the listener stood on UP. Neither sound reached an OpenAL channel. The ordinary Overworld point sound reached its channel at (2.5, 174.5, 2.5). Both positional loops kept their EAST storage coordinates while the fixture teleported the listener from UP to EAST and back.
