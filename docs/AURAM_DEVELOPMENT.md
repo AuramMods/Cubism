@@ -58,7 +58,9 @@ The `dedicated-0461-current` replay exercised concurrent dimensions, both direct
 
 The subsequent `dedicated-0461-nio-login` replay used the same integration stack with a Cubism client fix for the stalled NIO login. Reconnect completed unaided while a second player stayed online. Dedicated restart, return and death passed in the same run. The full-pack save rehearsals above apply to that earlier archive. [Clean reconnect replay](AURAM_RENDER_VERIFICATION.md#dedicated-reconnect-with-the-nio-login-fix)
 
-### Base knockback candidate
+### Mob gameplay development candidates
+
+Cubism `9902f83` projects flying navigation targets into the mob's frame. Bees crossed UP/EAST and UP/WEST in both directions, and the zombie gate replay still passed. The development archive retains the pinned integration stack and has SHA-256 `cd02ad52488e02c48d645d069704af401565b3c6285064e2ec83df45c18bbf0a`. It rebuilt byte for byte and passed all 34 dedicated crossing markers. [Flight pursuit archive](../build/distributions/Auram-Planet-Forge-1.20.1-9902f83-ae3a002-666fe86-bac663d.zip) · [Dedicated bee replay](AURAM_RENDER_VERIFICATION.md#bee-pursuit-across-upeast-and-upwest)
 
 Cubism `d14ddcb` lets ground mobs pursue a target across a fold and clears the old path when they turn. The candidate combines that jar with the pinned Core 1.0.326, Neo-Voxy 0.4.62, lighting companion and AuramBliss. Its SHA-256 is `3ea75ba2d0284ad3ec74f0e785ee44731d193c950cc4227752931d852cb1a13e` and a second assembly reproduced the archive byte for byte. A dedicated Forge replay ran its exact Cubism jar and flat datapack and passed all 34 edge, corner, space and re-entry markers. The full-pack save and renderer evidence above applies to the pinned `1102c08` archive. [Ground pursuit archive](../build/distributions/Auram-Planet-Forge-1.20.1-d14ddcb-ae3a002-666fe86-bac663d.zip) · [Dedicated pursuit replay](AURAM_RENDER_VERIFICATION.md#ground-pursuit-across-upeast)
 
