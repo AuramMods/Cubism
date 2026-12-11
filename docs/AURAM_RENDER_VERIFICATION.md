@@ -717,6 +717,14 @@ The player sweep replays used the same candidate jar, SHA-256 `1bbc47b97e73f361c
 
 The `mob-melee-targeting-regression` run let vanilla zombie AI choose and attack its targets with the same candidate. The wall kept the EAST villager at 100 health. Opening it dropped health to 73, and closing it stopped further damage. In the reverse attack the UP villager dropped to 79. With two targets visible, the closer villager dropped to 82 and the farther villager stayed at 100. The ordinary Overworld attack also landed.
 
+### Hoglin and zoglin throws across UP and EAST
+
+The dedicated `hoglin-fold-control` replay used Cubism `65e99fa`. Both mobs' shared throw helper resolved the horizontal push from the distance between storage strips. From UP to EAST, the victim's velocity was (0.13743745, 0.47305933, −0.45851175). From EAST to UP it was (−0.13743745, 0.47305933, 0.45851175).
+
+The `hoglin-fold-candidate` replay measured (0.46941314, 0.47305933, −0.09366630) toward EAST and (−0.43557625, 0.47305933, 0.19848276) toward UP. Both vectors matched the corresponding flat controls to eight decimal places. The same-face and ordinary samples matched the control jar. Each replay seeded the world random source before calling the actual Forge throw helper used for adult melee and shield recoil.
+
+The `hoglin-fixed-melee-control` and `hoglin-fixed-melee-candidate` replays spawned the mobs and called each adult's melee entry point with attack damage set to 0.5. Every attack left the victim at 19.5 health. With the fix, both directions matched the flat control's combined base knockback and throw velocity. The ordinary and same-face attacks matched the original build. These runs cover server-side melee and the shared throw helper. They leave natural AI pursuit and live blocking with a shield for separate checks. The tested Cubism jar had SHA-256 `193f05808d97de88a5ce142b33eb1c0cc6349e83aaffab7cd8109e0682ecd521`.
+
 ### Voxy occupancy between terrain uploads
 
 At the first raster transport draw in `transport-bind-sample`, the OpenGL program’s Voxy occupancy sampler on unit 5 had texture ID 0 and width 0. RF and fluid lighting each had a 64-wide texture. The first terrain upload later supplied a 256-wide occupancy texture. The driver emitted its unsigned 3D sampler warning inside the raster propagation draw.
