@@ -31,6 +31,8 @@ In `kit-0461-current-planet`, the upgraded existing planet reopened with 37 diam
 
 The `dedicated-0461-current` replay exercised concurrent dimensions, both directions of seam walking, reconnect, restart, return and death. The first reconnect completed after a diagnostic read request resumed the stalled Forge login. [Dedicated replay](AURAM_RENDER_VERIFICATION.md#dedicated-lifecycle-on-neo-voxy-0461)
 
+The subsequent `dedicated-0461-nio-login` replay used the same integration stack with a Cubism client fix for the stalled NIO login. Reconnect completed unaided while a second player stayed online. Dedicated restart, return and death passed in the same run. The full-pack save rehearsals above apply to the pinned archive. [Clean reconnect replay](AURAM_RENDER_VERIFICATION.md#dedicated-reconnect-with-the-nio-login-fix)
+
 ### Folded mob targeting candidate
 
 Cubism `ff58c22` adds folded entity search, sight and melee reach. The dedicated Forge replay verified a zombie attacking a villager in both directions across UP/EAST and a stone block preventing damage. The candidate archive uses the same shader, Voxy, Core and companion as the rehearsed archive. Its SHA-256 is `31378b065cf0ae0cc61a0d303676f9020c9fda3438130bfb454aa535b888ee2a`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-ff58c22-4c53d4c-f1d56c1-3ded4fe.zip) · [Dedicated mob replay](AURAM_RENDER_VERIFICATION.md#zombie-targeting-across-upeast)

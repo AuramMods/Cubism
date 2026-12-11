@@ -1247,6 +1247,14 @@ The traveler's first reconnect stalled during Forge login. The server sent the l
 
 A fresh client joined after the dedicated server saved and restarted. It recovered the planet and furnace, returned to its saved Overworld position and respawned in the Overworld after dying on the planet. The four clients used GLA 4.6 and the matching AuramBliss tree. They stayed hidden and recorded zero foreground activations. The first reconnect required the diagnostic read request described above.
 
+### Dedicated reconnect with the NIO login fix
+
+In `dedicated-0461-nio-login`, Cubism moved the NIO login read pause onto the Netty event loop. This keeps a queued interest-mask removal from taking effect after Forge enables reads. The replay used the reobfuscated Cubism jar with SHA-256 `01b6a039d4240c7b2e3f9b4dcf05c4957fbf8910101e760dfae0b17816a74f76`, plus the Neo-Voxy 0.4.61 kit's Core, shader, companion and both datapacks.
+
+The traveler disconnected and rejoined the same dedicated server without a diagnostic read request. The new Vapor session received the layout, orbital map and exactly one source from the EAST furnace at (578, 71, 0). The observer stayed online with its original Overworld Vapor session and its own furnace at (56, 122, 0).
+
+After saving and restarting the server, the traveler rejoined on the planet with the same furnace. `/cubism return` restored the saved Overworld position (55.5, 122, 0.5). Death on a second visit respawned the traveler in the Overworld with ordinary layout, map and source state. Both servers exited successfully. All four clients bound Neo-Voxy's Iris pipeline on GLA 4.6 and exited with zero foreground activations. The world snapshots reported GL error zero.
+
 ### Zombie targeting across UP/EAST
 
 The dedicated `folded-mob-target-baseline` replay placed a stationary zombie on UP and a villager on the adjacent EAST face. The ordinary Overworld zombie reduced its villager's health from 100 to 76. Across the fold, the original jar left the villager at 100 with either an open ray or a stone block in the way.
