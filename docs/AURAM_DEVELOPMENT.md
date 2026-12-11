@@ -6,6 +6,8 @@ The development archive for Auram `4209064b` pins Cubism `9682886`, AuramCore 1.
 
 The preceding `6da383a0` archive used the same jars with AuramBliss `752a9472`. Its exact Cubism jar passed all 34 dedicated crossing markers and the six barrel placement cases with Sable installed. The full Auram ship replay tested placement and smoke transfer after crossing. [Earlier archive](../build/distributions/Auram-Planet-Forge-1.20.1-9682886-f57df43-ac277f4-752a947.zip) · [Placement and ship evidence](AURAM_RENDER_VERIFICATION.md#barrel-placement-across-upeast)
 
+The current archive passed the full Auram upgrade and rollback rehearsals on copies of an ordinary save and an existing planet. Both reopened from the title screen and kept all 978 installed files byte for byte. The existing planet kept both 37-diamond barrels and passed survival bucket placement and pickup across UP/EAST. The ordinary save's new planet kept its barrel and exercised the ship across the same fold. [Save rehearsal details](#rollback-from-the-packaged-development-kits)
+
 The Forge mod is opt-in per save. Enable the flat or noise planet datapack and keep the selected AuramBliss options and Prism GLA launch settings. The matching builds cover folded terrain in Embeddium and Neo-Voxy, FloodFill and Vapor, and predicted walking, creative flight and elytra turns. Use this Cubism build on both the client and server because the flight change updates the movement channel.
 
 Copy the chosen datapack into the save’s `datapacks` directory. An operator can run `/cubism enter auram:planet` for the flat planet or `/cubism enter auram:noise_folded` for the generated planet. Use `/cubism return` to go back to the saved departure point. Auram can choose a progression trigger separately from the generator settings. The Nether and End keep the pack's ordinary generators. The End portal remembers the point of entry on the planet.
@@ -285,8 +287,8 @@ LIBS="$PACK/../../libraries"
 | Working directory | Command | Artifact under `build/libs` |
 |---|---|---|
 | Cubism | `./gradlew --offline build` | `cubism-0.4.0-auram.1.jar` |
-| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.61-beta.1-mc1.20.1-forge-client.jar` |
-| AuramCore | `./gradlew --offline clean reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.325-all.jar` |
+| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.63-beta.1-mc1.20.1-forge-client.jar` |
+| AuramCore | `./gradlew --offline clean test reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.328-all.jar` |
 | Auram's `tools/auramphoton-compat` | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
 
 For Core validation, run `test` and `reobfJarJar` explicitly. Core's `build` task also runs `deployToModpack`, which copies `Auram.jar` into the mods directory named by `modpack_deploy`.
@@ -302,7 +304,7 @@ DH333="$(mktemp -d)/dh333.jar"
 git -C "$PACK" show be0d314f:minecraft/mods/DistantHorizons-3.3.3-1.20.1-fabric-forge.jar > "$DH333"
 ```
 
-Rename the Core and Neo-Voxy build outputs to the install names in the profile before assembling the kit. For changes to the pinned sources, make a separate profile with the new source revisions and jar hashes. Reopen a disposable save and test the changed path with that matched set before updating the profile used by other players.
+Rename the Core and Neo-Voxy build outputs to the install names in the profile before assembling the kit. The Core manifest includes a build timestamp, so a fresh jar can have a different digest even at the same commit. Use a copy of the profile with the new jar hashes and any changed revisions. Reopen a disposable save and test the changed path with that matched set before updating the profile used by other players.
 
 ## Run and restore a development copy
 
@@ -521,6 +523,10 @@ A second full-pack process loaded the restored save, entered the planet and retu
 
 
 ## Rollback from the packaged development kits
+
+The `9682886-f57df43-ac277f4-4d25d93` archive passed the `kit-0463-portal-grading-ordinary` and `kit-0463-portal-grading-planet` rehearsals. Both full-pack clients entered the planet, saved and returned to the Overworld. On reopen the ordinary save still had its new planet barrel, and the existing planet had its original and new barrels. Survival bucket placement and pickup across the fold succeeded on the existing planet. The ordinary upgrade also verified the ship's light weight of 1.0 and its populated Vapor texture in the Overworld, on UP and after crossing to EAST. All 978 installed files retained their archive hashes on both copies.
+
+Rollback reproduced 7,021 files including 90 Voxy paths on the ordinary copy, and 7,641 files including 131 Voxy paths on the existing planet. A fresh client opened each restored save. The restored planet retained the original barrel and had air where the upgrade had added the second barrel. Both clients returned to the ordinary Overworld with AuramBliss and GL error zero. The four upgrade and restore clients exited with zero foreground activations.
 
 The `63978b9-5d2942e4-1bfbc11` archive passed `kit-generation-ordinary` and `kit-generation-planet`. Each full-pack client entered the planet, saved a barrel with 37 diamonds, returned home and reopened the upgraded save from the title screen. All 962 installed files matched the archive after play.
 
