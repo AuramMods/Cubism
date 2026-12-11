@@ -1377,3 +1377,9 @@ Each recipient's real explosion packet round-tripped through the 1.20.1 encoder 
 The dedicated boat probe ran the vanilla boat tick with the `06a7ac2` control and a reobfuscated build with the boat port. At the UP edge the new build changed airborne velocity by approximately (−0.0134, −0.0377, 0). The old build and both Overworld controls added (0, −0.04, 0). The no-gravity test stayed at zero in both dimensions.
 
 A water block over only the side of the hull counted as submersion in the Overworld and cleared the submersion flag at the planet edge. Water over the center submerged both. A spawned boat with a pig in its passenger list crossed UP/EAST in both directions on the dedicated server. Both receiving-face checks found the same passenger still seated. Player steering and continuous travel over a generated sea were outside this fixture. The tested jar had SHA-256 `46990ca685f85cf8e4d2dd15efdbc664a64129bb3ad4a77593ef2c42aa86410e`.
+
+### Fire starters across UP/EAST
+
+The `folded-fire-old` replay used the normal Forge item-use path with a fake player and a netherrack fixture. The earlier jar returned `FAIL` with both fire starters in both directions on the planet. The Overworld control placed fire with each item.
+
+In `folded-fire-first`, flint and steel and a fire charge each placed fire at EAST (576, 73, 0) from UP and at UP (65, 73, 0) from EAST. The Forge sound event used the owning block's center. Flint and steel took one durability damage and the fire charge was consumed. The Overworld control matched the earlier build. The replay verified server placement and the sound event position. Client playback and portal ignition remain separate checks. The tested jar had SHA-256 `10f8f0ddcdb509520f5f791d03500fd4b1a7dce551eb89df913840b474f7f167`.
