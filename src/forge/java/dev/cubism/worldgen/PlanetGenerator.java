@@ -40,6 +40,10 @@ public interface PlanetGenerator {
     PlanetLayout layout();
     Face spawnFace();
 
+    default int terrainRounding() {
+        return 0;
+    }
+
     default ChunkPos arrivalChunk() {
         return new ChunkPos(layout().offsetX(spawnFace()) >> 4, 0);
     }

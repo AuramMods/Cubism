@@ -274,4 +274,19 @@ public record PlanetLayout(int diameterChunks) {
         Vec3 edge = face.rotate(new Vec3(x - offsetX(face), across, z));
         return owner(edge.x, edge.y, edge.z) == face ? floor : floor + 1;
     }
+
+    public boolean insideTerrainContour(BlockPos pos, int rounding) {
+        Face face = region(pos.getX(), pos.getZ());
+        if (face == null || face == Face.SPACE) return false;
+        int x = Math.abs(pos.getX() - offsetX(face));
+        int y = Math.abs(pos.getY() - centerY());
+        int z = Math.abs(pos.getZ());
+        int radius = radius();
+        if (rounding == 0) return x <= radius && y <= radius && z <= radius;
+        int core = radius - rounding;
+        double dx = Math.max(0, x - core);
+        double dy = Math.max(0, y - core);
+        double dz = Math.max(0, z - core);
+        return dx * dx + dy * dy + dz * dz < rounding * rounding;
+    }
 }

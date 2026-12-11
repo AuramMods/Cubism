@@ -391,6 +391,18 @@ The generated `wedge-dungeon-save` fixture retained the zombie spawner at (24, 5
 
 The selective client opened that save with Neo-Voxy 0.4.65 and AuramBliss on GLA 4.6 Metal. The first camera view returned an empty Voxy depth buffer while the regular sections were available. The retry withheld regular column 2 and read 20,883 occupied Voxy depth pixels with GL error zero. After restoring the column, the server confirmed the saved spawner and loot chest in both dimensions. The client returned to the Overworld with GL error zero. Both launches exited without taking focus.
 
+### Decoration reads across a fold
+
+Within the build height, biome decoration sees stone when a position lies outside its owning wedge and inside the generator's nominal contour. The region reports air beyond the contour, and no fluid or block entity in either case. Flat and version 1 noise planets use the square contour. Folded noise versions 2 and 3 use the rounded contour. The read scope covers `PlacedFeature` predicates and feature placement. Structures and reads at other generation stages use the backing region.
+
+In `decoration-reads-before`, a datapack predicate saw air at (50, 57, 0) on every planet. The same probe in `decoration-reads-after` found stone there. At (54, 56, 0), the flat and version 1 predicates found stone and the version 3 predicate found air. At (58, 56, 0), all three planets reported air. The ordinary noise dimension kept its own water and placed the same markers in both builds.
+
+The `decoration-region-verified` probe put lava in the backing cells on both sides of the contour. The scoped read returned virtual stone or air and an empty fluid state. A whole placement staged water next to a virtual stone read without attempting an off-wedge write. The transaction discarded its water and queued update. A second placement three blocks from the read kept both. The backing lava became visible again when the scope exited, including after an exception. The reobfuscated jar has SHA-256 `c7ef227e18d564a1e7523a20820a232a90d2d64e945d4cfd815dbf9477f80f2c`.
+
+All 24 predicate results matched after reopening the save. The saved ice spike, ordinary iceberg, tree, lake and dungeon replays matched their preceding results. The planet iceberg fixture still had no packed ice at the targeted edge and retained the 2,907 packed-ice cells in the interior sample. The wider scan found 949 additional packed-ice cells outside those samples and zero cells outside the owning wedge.
+
+The `decoration-reads-selective-client` replay reopened the same save with Neo-Voxy 0.4.65, AuramBliss and GLA 4.6 Metal. The server confirmed the flat, rounded and ordinary markers. With regular column 2 withheld, Voxy returned 34,332 occupied depth pixels with GL error zero. The client restored the column, returned to the Overworld and exited without a foreground activation. This replay used 15 selected jars.
+
 ### Choosing structures for a noise planet
 
 Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.
