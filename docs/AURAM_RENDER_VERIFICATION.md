@@ -1268,6 +1268,14 @@ The `fractional-0462-lit-cache` replay installed Cubism `1102c08`, Core `666fe86
 
 From 85.5 blocks away along Z, the furnace column was outside the full client chunk cache. The cached lamp material read 196, 0 and 196 through removal and replacement. Vapor held 93 occupied cells at the same origin in a 260³ volume, with density sums of 819, 819 and 813. The adjacent regular and Voxy depth reads and the field samples reported GL error zero. The player returned to the Overworld with AuramBliss active. The client exited with zero foreground activations and all 972 installed files still matched the archive.
 
+### Cached glass on Core 1.0.328 and Neo-Voxy 0.4.63
+
+On the `06a7ac2` kit, the probe withheld the EAST near draw. The server drained the cached basin and filled its top layer with clear glass. The four sampled LOD-0 storage cells contained glass and Voxy baked its model as translucent. The center pixel of the raw framebuffer still read the opaque floor. A 96×96 region in the same frame contained 1,210 pixels with front depth at least 0.01 closer than opaque depth. Their largest depth gap was 0.058408. After removal, all four stored cells read air and the region had zero separated pixels. A shader reload and the restored EAST mesh then produced near depth again.
+
+The separate `fractional-0463-glass-model` replay placed clear and white stained glass in the empty basin. The Voxy framebuffer had distinct center depths for stained glass, 0.736657 opaque and 0.679647 front. Packed depth also recorded a clear-glass center sample at 0.735580 opaque and 0.694848 front. The following raw clear-glass center sample had coincident depths. The clear model has transparent pixels, so use the paired depth attachments across an area for its acceptance check. The client returned to the Overworld and exited with zero foreground activations.
+
+The `fractional-0463-transition` route also tested a furnace outside the full client chunk cache. The GPU and CPU material for the EAST lamp both read 196, 0 and 196 as the server removed and replaced it. The three Vapor samples retained the same origin and 93 occupied cells in a 260³ volume. Density sums were 819, 819 and 813. The field and terrain depth readbacks reported GL error zero on the GLA 4.6 Metal context.
+
 ### Dedicated lifecycle on Neo-Voxy 0.4.62
 
 The `dedicated-0462-current` replay installed the pinned archive on a reduced Forge server and two GLA clients. The traveler walked across UP/EAST in survival in both directions and kept the same Vapor session and EAST furnace at (578, 71, 0). The simultaneous observer stayed in the Overworld. Its field session held only the ordinary furnace at (56, 122, 0).
