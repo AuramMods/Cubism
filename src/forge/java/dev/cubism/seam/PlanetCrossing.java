@@ -3,6 +3,7 @@ package dev.cubism.seam;
 import dev.cubism.Cubism;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
+import dev.cubism.mixin.PathNavigationAccess;
 import dev.cubism.network.PlanetLayouts;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +17,7 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -29,6 +31,7 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = Cubism.ID)
 public final class PlanetCrossing {
+    private static final double TURN_MARGIN = 1;
     private PlanetCrossing() {}
 
     @SubscribeEvent
@@ -62,7 +65,7 @@ public final class PlanetCrossing {
             if (stored.y > 312 || layout.region(Mth.floor(stored.x), Mth.floor(stored.z)) != owner) return null;
         } else if (altitude > layout.atmosphereTop() + 24) {
             to = Face.SPACE;
-        } else if (from == owner || altitude - from.unrotate(center).y <= 1) {
+        } else if (from == owner || altitude - from.unrotate(center).y <= TURN_MARGIN) {
             return null;
         }
         return new Crossing(entity, from, to, center, null);
@@ -101,6 +104,14 @@ public final class PlanetCrossing {
                 for (Entity passenger : entity.getIndirectPassengers()) riders.add(turn(passenger));
             }
             if (entity.teleportTo(level, feet.x, feet.y, feet.z, Set.of(), root.yaw, root.pitch)) {
+                if (entity instanceof Mob mob) {
+                    var navigation = mob.getNavigation();
+                    navigation.stop();
+                    // A queued recomputation would otherwise restore the target in the previous frame.
+                    var state = (PathNavigationAccess)navigation;
+                    state.cubism$setTargetPos(null);
+                    state.cubism$setDelayedRecomputation(false);
+                }
                 root.applyVelocity();
                 for (Motion rider : riders) rider.turnInSeat(entity);
             }
@@ -118,6 +129,48 @@ public final class PlanetCrossing {
             }
             return standingFeet(level, living, feet);
         }
+    }
+
+    public static @Nullable Vec3 groundTurnWaypoint(Mob mob, Vec3 approach, PlanetInteraction.Target target) {
+        var layout = target.layout();
+        var from = target.from();
+        var to = target.to();
+        Vec3 outward = from.unrotate(to.rotate(new Vec3(0, 1, 0)));
+        if (outward.y != 0) return null;
+
+        double halfHeight = mob.getBbHeight() * 0.5;
+        var center = layout.toCube(from, approach.add(0, halfHeight, 0));
+        if (PlanetLayout.owner(center.x, center.y, center.z) != from) return null;
+
+        // Leave enough room for vanilla's waypoint tolerance before it advances the path.
+        double tolerance = Math.max(0.75, mob.getBbWidth() * 0.5);
+        double gap = from.unrotate(center).y - to.unrotate(center).y;
+        int steps = Mth.floor(gap + TURN_MARGIN + tolerance) + 1;
+        if (steps > Mth.ceil(halfHeight + TURN_MARGIN + tolerance) + 2) return null;
+
+        var level = mob.level();
+        var delta = outward.scale(steps);
+        var approachBox = mob.getBoundingBox().move(approach.subtract(mob.position()));
+        if (!level.noCollision(mob, approachBox.expandTowards(delta))) return null;
+
+        var crossed = center.add(from.rotate(delta));
+        if (PlanetLayout.owner(crossed.x, crossed.y, crossed.z) != to) return null;
+        var feet = layout.toStorage(to, crossed).subtract(0, halfHeight, 0);
+        // Falling below the old floor carries the mob inward along the receiving face.
+        var inward = to.unrotate(from.rotate(new Vec3(0, -1, 0)));
+        int fall = mob.getMaxFallDistance();
+        for (int drop = 0; drop <= Math.min(steps, fall); drop++) {
+            var possibleFeet = feet.add(inward.scale(drop));
+            var pos = BlockPos.containing(possibleFeet);
+            if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) continue;
+            var landing = standingFeet(level, mob, possibleFeet);
+            if (landing == null) continue;
+            var landingBox = mob.getBoundingBox().move(landing.subtract(mob.position()));
+            if (level.getBlockCollisions(mob, landingBox.expandTowards(0, -fall, 0)).iterator().hasNext()) {
+                return approach.add(delta);
+            }
+        }
+        return null;
     }
 
     public static @Nullable PlayerTurn playerTurn(PlanetLayout layout, Player player) {
@@ -193,7 +246,10 @@ public final class PlanetCrossing {
             }
         }
         if (step == 0) return feet;
-        if (step > entity.maxUpStep() || level.getBlockCollisions(entity, box.move(0, step, 0)).iterator().hasNext()) return null;
+        // A tall body can reach the floor with its side before its rotated feet clear it.
+        double turnAllowance = (entity.getBbHeight() - entity.getBbWidth()) * 0.5;
+        if (step > Math.max(entity.maxUpStep(), turnAllowance) + 1.0E-6
+                || level.getBlockCollisions(entity, box.move(0, step, 0)).iterator().hasNext()) return null;
         return feet.add(0, step, 0);
     }
 
