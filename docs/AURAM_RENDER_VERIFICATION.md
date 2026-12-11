@@ -1328,6 +1328,10 @@ In `snow-golem-short-release`, a snow golem damaged the blaze on the other face 
 
 The `potion-splash-release` replay broke a splash potion against a block on UP. Its WEST recipient dropped from 100 to 96 health, matching the same-face control. The splash water potion brought a WEST blaze to 99. The farther recipients stayed at 100 in all three cases. With the previous jar, both WEST recipients stayed at 100.
 
+### Blaze fireballs across UP/WEST
+
+The `folded-blaze-muzzle-short` replay measured health and fire ticks on both sides of the fold. The villagers stayed at 100 health and zero fire ticks behind stone. After removal, a blaze hit from each starting face. Both targets dropped to 95 health and caught fire. The ordinary control also dropped to 95 and caught fire. Initial longer-range replays landed a hit in only one direction per run. The closer replay used the reobfuscated jar with SHA-256 `434b99e60f31dedd44a3e3c1fa8881215df1b8ba30e49aafceaba35205ee4db7`.
+
 ### Lingering potion effects across UP/WEST
 
 In `lingering-cloud-release`, a lingering harming potion broke on UP and formed a cloud whose edge reached a villager on WEST. The villager dropped from 100 to 94 health, matching the ordinary Overworld control. A villager inside the broad query box but outside the cloud's radius stayed at 100. With the previous jar, both WEST villagers stayed at 100. The candidate jar had SHA-256 `7ab49cf1de73a1fc86fde06801ba308f833201f3c293a3bfcb00b5ed8cf35bb6`.
