@@ -405,7 +405,7 @@ The `decoration-reads-selective-client` replay reopened the same save with Neo-V
 
 ### Jigsaw structures at a surface fold
 
-Set `"fold_jigsaws": true` inside the flat or noise planet's `generator` object before creating the world. The default is false, including for planet saves created before the option existed. Set `structure_overrides` to choose which structure sets the planet can generate. A valid start can cross one nominal surface edge when each surviving piece fits its owning wedge. Starts that span two edges, split a tall template, or exceed the vanilla chunk reference range use the existing whole-placement rule.
+Set `"fold_jigsaws": true` inside the flat or noise planet's `generator` object before creating the world. The default is false, including for planet saves created before the option existed. Set `structure_overrides` to choose which structure sets the planet can generate. A start can cross one surface edge when each surviving piece fits its owning wedge. Starts that span two edges, split a tall template, or exceed the vanilla chunk reference range use the existing whole-placement rule.
 
 The destination chunk recreates the source start from the dimension's seed, biome source, and structure sets. It rotates incoming jigsaw pieces and their junctions into local storage. Each piece keeps its template origin and saves its own placement clip. Vanilla's structure references can then find both halves through their local chunk stores. This lets either face generate first without loading chunks from the other strip during world generation.
 
@@ -415,7 +415,19 @@ The destination-first replay reproduced the saved clips, references, chest facin
 
 The `folded-jigsaw-selective-client` replay reopened the fixtures with Neo-Voxy 0.4.65 and AuramBliss on GLA 4.6 Metal. With regular column 3 withheld, Voxy returned 23,194 occupied depth pixels with GL error zero. The server confirmed the saved chests on the flat planet, the rounded planet, and the ordinary control. The client returned to the Overworld and exited without taking focus.
 
-These templates follow the fixed nominal hinge at Y=64. On the rounded fixture, the ground falls below parts of the template. Terrain-following village placement and underground folds still need their own ports and replays.
+The marker templates use an absolute start and follow the nominal hinge at Y=64. On the rounded fixture, the ground falls below parts of those templates.
+
+### Terrain-projected villages
+
+The village planner samples the ground on the face that would own each column. On rounded planets it searches inward from the nominal edge until both faces have ground at their first owned row. The source and destination use the same hinge for planning and piece placement. The starting template moves inward to fit on its face. When a proposed child would cut a house or reach a second edge, the planner can try another child at the same connector.
+
+In `village-fold-before`, Forge rejected the plains village at source chunk (12, 0) on both planet types. The rounded planet sampled an empty column and set the fountain's base to Y=−65. In `village-fold-final`, the flat planet seated the fountain at Y=64 and the rounded planet at Y=62. The vanilla planner placed 23 houses across the two flat faces and 17 across the two rounded faces. The ordinary control retained its 156 pieces.
+
+With Lithostitched 1.4.11 and Structure Layout Optimizer 1.0.11 active, the destination-first replay saved 23 flat-planet houses and 18 rounded-planet houses. Their horizontal placement clips covered each entire house. Saved street and junction counts matched after restart, and the destination columns referenced their own start chunk. The flat fixture had six adjoining dirt path block pairs at the fold. The rounded fixture still had a grade break between the sampled road ends. Underground folds remain open. The Forge jar SHA-256 is `70aa98f56f517a622f7a16f3197890340a7952cce0a6b98d46d74d40d06e4891`.
+
+The hidden `folded-village-selective-client` opened the same save with both structure mods, Neo-Voxy 0.4.65, AuramBliss, and GLA 4.6 Metal. The integrated server confirmed the flat road, the rounded fountain and house furnishings, and the ordinary fountain. With regular column 12 withheld, the flat village view reported 46,285 Voxy depth pixels and GL error zero. The client returned to the Overworld and exited without a foreground activation.
+
+The fixed-height regression reproduced the previous 625-block footprints, chest facings, and loot seeds on all three tested folds. It also reproduced the folding-disabled planet and the ordinary control.
 
 ### Choosing structures for a noise planet
 

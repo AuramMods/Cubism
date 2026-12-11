@@ -1,6 +1,7 @@
 package dev.cubism.mixin;
 
 import dev.cubism.worldgen.JigsawPlacementClip;
+import dev.cubism.worldgen.JigsawTerrain;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -10,10 +11,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
+import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -30,6 +34,7 @@ public abstract class FoldedJigsawPieceMixin implements JigsawPlacementClip {
 
     @Shadow public abstract void place(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
                                        RandomSource random, BoundingBox writable, BlockPos reference, boolean keepJigsaws);
+    @Shadow public abstract void move(int x, int y, int z);
 
     @Override
     public BoundingBox cubism$clip() {
@@ -45,6 +50,15 @@ public abstract class FoldedJigsawPieceMixin implements JigsawPlacementClip {
     public void cubism$setClip(BoundingBox clip, @Nullable ChunkPos foldSource) {
         cubism$clip = clip;
         cubism$foldSource = foldSource;
+    }
+
+    @Inject(method = "<init>(Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/world/level/levelgen/structure/pools/StructurePoolElement;Lnet/minecraft/core/BlockPos;ILnet/minecraft/world/level/block/Rotation;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;)V", at = @At("RETURN"))
+    private void cubism$seatRoot(StructureTemplateManager templates, StructurePoolElement element, BlockPos pos, int delta,
+                                 Rotation rotation, BoundingBox box, CallbackInfo callback) {
+        JigsawTerrain plan = JigsawTerrain.active();
+        if (plan == null) return;
+        var shift = plan.seatRoot(box);
+        if (!shift.equals(BlockPos.ZERO)) move(shift.getX(), 0, shift.getZ());
     }
 
     @Inject(method = "<init>(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePieceSerializationContext;Lnet/minecraft/nbt/CompoundTag;)V",

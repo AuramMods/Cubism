@@ -1,6 +1,7 @@
 package dev.cubism.mixin;
 
 import dev.cubism.cube.PlanetLayout;
+import dev.cubism.worldgen.JigsawTerrain;
 import dev.cubism.worldgen.NoisePlanetGenerator;
 import dev.cubism.worldgen.PlanetLayers;
 import dev.cubism.worldgen.PlanetSurfaceColumn;
@@ -21,7 +22,9 @@ public abstract class PlanetHeightContextMixin implements PlanetLayers.Context, 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void cubism$fromGenerator(ChunkGenerator generator, LevelHeightAccessor heights, CallbackInfo ci) {
         if (generator instanceof NoisePlanetGenerator planet) {
-            cubism$layers = planet.layers();
+            JigsawTerrain jigsaw = JigsawTerrain.active();
+            // Height-projected starts sample an offset above ground.
+            if (jigsaw == null || !jigsaw.samplesRootOffset(generator)) cubism$layers = planet.layers();
             cubism$surfaceLayout = planet.surfaceLayout();
         }
     }

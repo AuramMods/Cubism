@@ -12,11 +12,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -56,9 +59,12 @@ final class PlanetJigsawFolds {
         starts.replaceAll((type, start) -> {
             if (!start.isValid() || start.getPieces().stream().anyMatch(piece ->
                 piece instanceof JigsawPlacementClip clip && clip.cubism$clip() != null)) return start;
-            Crossing crossing = split(planet, face, start, templates);
-            return crossing == null ? planet.fitStart(start, chunk, state.randomState())
-                : new StructureStart(type, host, start.getReferences(), new PiecesContainer(crossing.source()));
+            JigsawTerrain terrain = terrainFor(planet, start, chunk, state.randomState());
+            Crossing crossing = split(planet, face, start, templates, terrain);
+            if (crossing != null) return new StructureStart(type, host, start.getReferences(), new PiecesContainer(crossing.source()));
+            // Terrain adaptation expands a start's bounds beyond its actual templates.
+            if (terrain != null && start.getPieces().stream().allMatch(piece -> fits(planet, piece.getBoundingBox(), host))) return start;
+            return planet.fitStart(start, chunk, state.randomState());
         });
 
         var middle = new BlockPos(host.getMiddleBlockX(), PlanetLayout.SURFACE_Y, host.getMiddleBlockZ());
@@ -74,14 +80,15 @@ final class PlanetJigsawFolds {
             if (!planet.intersectsWedge(sourceChunk)) continue;
             vanilla.create(registries, state, structures, sourceChunk, templates);
             sourceChunk.getAllStarts().forEach((type, start) -> {
-                Crossing crossing = split(planet, sourceFace, start, templates);
+                var terrain = terrainFor(planet, start, sourceChunk, state.randomState());
+                Crossing crossing = split(planet, sourceFace, start, templates, terrain);
                 if (crossing != null && crossing.fold().to() == face) append(starts, type, host, source, crossing.destination());
             });
         }
         if (!starts.equals(chunk.getAllStarts())) chunk.setAllStarts(starts);
     }
 
-    private static boolean startsOnFace(PlanetLayout layout, Face face, ChunkPos pos) {
+    static boolean startsOnFace(PlanetLayout layout, Face face, ChunkPos pos) {
         int x = pos.getMinBlockX() - layout.offsetX(face);
         int z = pos.getMinBlockZ();
         int radius = layout.radius();
@@ -102,6 +109,14 @@ final class PlanetJigsawFolds {
         return type.getClass() == JigsawStructure.class;
     }
 
+    @Nullable
+    private static JigsawTerrain terrainFor(PlanetGenerator planet, StructureStart start, LevelHeightAccessor heights, RandomState random) {
+        if (start.isValid() && start.getStructure() instanceof JigsawTerrain.Projected projected && projected.cubism$projectsToTerrain()) {
+            return JigsawTerrain.forStart((ChunkGenerator)planet, heights, random, start.getChunkPos());
+        }
+        return null;
+    }
+
     private static void append(Map<Structure, StructureStart> starts, Structure type, ChunkPos host, ChunkPos source,
                                List<StructurePiece> pieces) {
         StructureStart start = starts.get(type);
@@ -117,14 +132,15 @@ final class PlanetJigsawFolds {
     }
 
     @Nullable
-    private static Crossing split(PlanetGenerator planet, Face face, StructureStart start, StructureTemplateManager templates) {
+    private static Crossing split(PlanetGenerator planet, Face face, StructureStart start, StructureTemplateManager templates,
+                                  @Nullable JigsawTerrain terrain) {
         PlanetLayout layout = planet.layout();
         if (!start.isValid() || !isJigsaw(start.getStructure()) || !startsOnFace(layout, face, start.getChunkPos())) return null;
         var pieces = start.getPieces();
         BoundingBox box = BoundingBox.encapsulatingBoxes(pieces.stream().map(StructurePiece::getBoundingBox).toList()).orElseThrow();
         SurfaceFold fold = null;
         for (Direction edge : Direction.Plane.HORIZONTAL) {
-            var candidate = new SurfaceFold(layout, face, edge);
+            var candidate = terrain == null ? new SurfaceFold(layout, face, edge) : terrain.fold(edge);
             if (!candidate.crosses(box)) continue;
             if (fold != null) return null;
             fold = candidate;
@@ -132,7 +148,9 @@ final class PlanetJigsawFolds {
         if (fold == null) return null;
 
         ChunkPos origin = start.getChunkPos();
-        ChunkPos host = new ChunkPos(fold.apply(new BlockPos(origin.getMiddleBlockX(), PlanetLayout.SURFACE_Y, origin.getMiddleBlockZ())));
+        // The storage anchor is the nominal fold so its owner can find the source before generating the village.
+        var nominal = new SurfaceFold(layout, face, fold.edge());
+        ChunkPos host = new ChunkPos(nominal.apply(new BlockPos(origin.getMiddleBlockX(), PlanetLayout.SURFACE_Y, origin.getMiddleBlockZ())));
         var source = new ArrayList<StructurePiece>();
         var destination = new ArrayList<StructurePiece>();
         for (StructurePiece piece : pieces) {

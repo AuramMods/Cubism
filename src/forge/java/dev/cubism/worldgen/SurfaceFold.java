@@ -9,9 +9,13 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.Vec3;
 
 /** Unfolds the horizontal plane of a structure while leaving its local up direction upright. */
-record SurfaceFold(PlanetLayout layout, Face from, Direction edge, Face to) {
+record SurfaceFold(PlanetLayout layout, Face from, Direction edge, Face to, int radius) {
     SurfaceFold(PlanetLayout layout, Face from, Direction edge) {
-        this(layout, from, edge, adjacent(from, edge));
+        this(layout, from, edge, layout.radius());
+    }
+
+    SurfaceFold(PlanetLayout layout, Face from, Direction edge, int radius) {
+        this(layout, from, edge, adjacent(from, edge), radius);
     }
 
     private static Face adjacent(Face from, Direction edge) {
@@ -31,7 +35,7 @@ record SurfaceFold(PlanetLayout layout, Face from, Direction edge, Face to) {
     }
 
     private int cut() {
-        BlockPos hinge = new BlockPos(layout.offsetX(from), PlanetLayout.SURFACE_Y, 0).relative(edge, layout.radius());
+        BlockPos hinge = new BlockPos(layout.offsetX(from), layout.centerY() + radius, 0).relative(edge, radius);
         int coordinate = edge.getAxis().choose(hinge.getX(), hinge.getY(), hinge.getZ());
         // Exactly one wedge owns the level row at the hinge.
         return layout.firstOwnedY(hinge.getX(), hinge.getZ()) <= hinge.getY() ? coordinate : coordinate - edge.getAxisDirection().getStep();
@@ -50,8 +54,21 @@ record SurfaceFold(PlanetLayout layout, Face from, Direction edge, Face to) {
             : new BoundingBox(box.minX(), box.minY(), min, box.maxX(), box.maxY(), max);
     }
 
+    boolean crosses(int x, int z) {
+        int along = edge.getAxis().choose(x, 0, z);
+        return (along - cut()) * edge.getAxisDirection().getStep() > 0;
+    }
+
+    BlockPos inset(BoundingBox box) {
+        if (!crosses(box)) return BlockPos.ZERO;
+        int x = edge == Direction.EAST ? box.maxX() : box.minX();
+        int z = edge == Direction.SOUTH ? box.maxZ() : box.minZ();
+        int along = edge.getAxis().choose(x, 0, z);
+        return edge.getAxis() == Direction.Axis.X ? new BlockPos(cut() - along, 0, 0) : new BlockPos(0, 0, cut() - along);
+    }
+
     BlockPos apply(BlockPos pos) {
-        return BlockPos.containing(turn(pos.getX() - layout.offsetX(from), pos.getZ(), 2 * layout.radius()))
+        return BlockPos.containing(turn(pos.getX() - layout.offsetX(from), pos.getZ(), 2 * radius))
             .offset(layout.offsetX(to), pos.getY(), 0);
     }
 

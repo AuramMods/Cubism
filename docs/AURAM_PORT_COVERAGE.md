@@ -159,11 +159,11 @@ Auram installs Chunky 1.3.146. Port the selection and per-face workload bounds t
 
 ## cubism.compat.lithostitched.mixins.json
 
-Auram installs Lithostitched 1.4.11. Resolve its jigsaw placement hook when porting structure clipping.
+Auram's Lithostitched 1.4.11 replaces the vanilla jigsaw generator. The Forge port scopes terrain queries to structure planning and hooks the alternate planner's child collision check.
 
 | Upstream hook | Upstream target | Upstream selectors | Forge status |
 |---|---|---|---|
-| [StructurePoolGeneratorMixin](../src/main/java/dev/cubism/compat/lithostitched/mixin/StructurePoolGeneratorMixin.java) | dev.worldgen.lithostitched.impl.worldgen.structure.AlternateJigsawGenerator$StructurePoolGenerator | `findValidChildPiece` | Open |
+| [StructurePoolGeneratorMixin](../src/main/java/dev/cubism/compat/lithostitched/mixin/StructurePoolGeneratorMixin.java) | dev.worldgen.lithostitched.impl.worldgen.structure.AlternateJigsawGenerator$StructurePoolGenerator | `findValidChildPiece` | Ported for surface jigsaws through [LithostitchedJigsawChildrenMixin](../src/forge/java/dev/cubism/mixin/LithostitchedJigsawChildrenMixin.java). The 1.4.11 planner selected intact village houses and saved rotated roads and junctions on the neighbor face. [Village replay](AURAM_DEVELOPMENT.md#terrain-projected-villages) |
 
 ## cubism.compat.voxyworldgenv3.mixins.json
 
@@ -248,9 +248,9 @@ Server gameplay, geometry and world generation. Native Forge owns the flat gener
 | [structure.ChunkGeneratorInvoker](../src/main/java/dev/cubism/mixin/structure/ChunkGeneratorInvoker.java) | ChunkGenerator | `getStructureGeneratingAt` | Open |
 | [structure.ChunkGeneratorMixin](../src/main/java/dev/cubism/mixin/structure/ChunkGeneratorMixin.java) | ChunkGenerator | `createState`, `createStructures` | Open |
 | [structure.ChunkGeneratorStructureStateMixin](../src/main/java/dev/cubism/mixin/structure/ChunkGeneratorStructureStateMixin.java) | ChunkGeneratorStructureState | `generateRingPositions`, `possibleStructureSets` | Ported for opted-in noise planet strongholds. The generator assigns the start positions to its own structure state. The paired Nether sets remain open. |
-| [structure.JigsawPlacerMixin](../src/main/java/dev/cubism/mixin/structure/JigsawPlacerMixin.java) | net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement$Placer | `tryPlacingChildren` | Open |
-| [structure.JigsawStructureAccessor](../src/main/java/dev/cubism/mixin/structure/JigsawStructureAccessor.java) | JigsawStructure | `projectStartToHeightmap` | Open |
-| [structure.JigsawStructureMixin](../src/main/java/dev/cubism/mixin/structure/JigsawStructureMixin.java) | JigsawStructure | `findGenerationPoint` | Open |
+| [structure.JigsawPlacerMixin](../src/main/java/dev/cubism/mixin/structure/JigsawPlacerMixin.java) | net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement$Placer | `tryPlacingChildren` | Partial · Vanilla can try another child when a piece would split a tall template or reach a second surface edge. Deep room planning remains open. |
+| [structure.JigsawStructureAccessor](../src/main/java/dev/cubism/mixin/structure/JigsawStructureAccessor.java) | JigsawStructure | `projectStartToHeightmap` | Ported. The heightmap flag selects the terrain-projected planner for opted-in planets. |
+| [structure.JigsawStructureMixin](../src/main/java/dev/cubism/mixin/structure/JigsawStructureMixin.java) | JigsawStructure | `findGenerationPoint` | Partial · Forge seats the root on its owning face and samples the mapped terrain while planning projected structures. Ancient-city elevation remains open. |
 | [structure.PoolElementStructurePieceAccessor](../src/main/java/dev/cubism/mixin/structure/PoolElementStructurePieceAccessor.java) | PoolElementStructurePiece | `liquidSettings`, `structureTemplateManager` | Replaced for surface jigsaws. The 1.20.1 generator already supplies the template manager and the piece constructor has no liquid setting. Forge copies positions, rotations and junctions. |
 | [structure.RandomSpreadStructurePlacementMixin](../src/main/java/dev/cubism/mixin/structure/RandomSpreadStructurePlacementMixin.java) | RandomSpreadStructurePlacement | `getPotentialStructureChunk`, `isPlacementChunk` | Open |
 | [structure.SpreadingPlacementAccessor](../src/main/java/dev/cubism/mixin/structure/SpreadingPlacementAccessor.java) | AbstractSpreadingStructurePlacement | `frequency` | Open |
