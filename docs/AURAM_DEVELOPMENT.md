@@ -441,6 +441,16 @@ The 18-jar `village-grade-clearance-client` reopened that save with Neo-Voxy 0.4
 
 The `folded-jigsaw-grade-clearance-regression` replay matched the fixed-height control on all three tested edges. Footprints, chest rotations, and loot seeds matched on both planet generators. The folding-disabled and ordinary dimensions matched their controls.
 
+### Ancient cities above the core
+
+On a noise planet with a configured bedrock core, an ancient city keeps its original biome check. If the city would intersect the core or its clearance, Forge raises the connected pieces and their junctions. The city's lowest block leaves four blocks of clearance above the core. A city that needs to rise and would then exceed the underground ceiling has no valid start. This applies when new chunks generate their structure starts.
+
+In `ancient-city-core-before`, a 33-chunk planet with `core_depth` of 72 saved a 94-piece city at Y=−52 through Y=−22. The core prevented those blocks from generating. In `ancient-city-core-after`, the same city moved up 49 blocks. All piece rotations and junctions matched after allowing for the move, the core still had bedrock at Y=−8, and the city center placed all 56 reinforced deepslate blocks. The ordinary dimension and the planet with `core_depth` of 126 kept the original city bounds. The 32-block crust and the plains biome control produced no valid city start.
+
+The dedicated restart preserved the piece and gateway results in all five dimensions. The separate runs with Lithostitched 1.4.11 and Structure Layout Optimizer 1.0.11 matched their 107-piece baseline after allowing for the same 49-block lift. Both structure planners placed all 56 reinforced deepslate blocks in the raised center. The fixtures use fixed biomes and controlled terrain. The Forge jar SHA-256 is `08fbe588a7045181854f65d9f7577c0bff046cd1cbe3801e7a3bc58fa5b06ec0`.
+
+The 18-jar `ancient-city-core-cavern-client` reopened a separate cavern fixture with both structure mods, Neo-Voxy 0.4.65, and AuramBliss on GLA 4.6 Metal. The server confirmed reinforced deepslate in the raised frame and bedrock in the core. The camera captured the gateway with Night Vision active, then returned to the ordinary Overworld. Both dimensions reported GL error zero, and the client exited with zero foreground activations.
+
 ### Choosing structures for a noise planet
 
 Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.

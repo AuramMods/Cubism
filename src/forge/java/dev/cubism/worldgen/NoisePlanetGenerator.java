@@ -40,9 +40,12 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pools.JigsawJunction;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator implements PlanetGenerator {
@@ -274,6 +277,30 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
                 Math.min(chunk.getMaxBuildHeight() - 1, getSeaLevel() - 10));
         }
         return PlanetGenerator.super.fitStart(start, chunk, random);
+    }
+
+    public Structure.GenerationStub planAncientCity(Structure.GenerationStub start, LevelHeightAccessor heights) {
+        if (coreTop == Integer.MIN_VALUE) return start;
+        int floor = Math.max(heights.getMinBuildHeight(), coreTop + 5);
+        int ceiling = Math.min(heights.getMaxBuildHeight() - 1, PlanetLayout.SURFACE_Y - 16);
+        // The stub position belongs to the biome check. Lift the connected pieces before Forge saves their bounds.
+        return new Structure.GenerationStub(start.position(), builder -> {
+            var generated = start.getPiecesBuilder();
+            if (generated.isEmpty()) return;
+            var bounds = generated.getBoundingBox();
+            int lift = Math.max(0, floor - bounds.minY());
+            if (lift > 0 && bounds.maxY() + lift > ceiling) return;
+            for (var piece : generated.build().pieces()) {
+                if (lift > 0) {
+                    piece.move(0, lift, 0);
+                    if (piece instanceof PoolElementStructurePiece pool) {
+                        pool.getJunctions().replaceAll(junction -> new JigsawJunction(junction.getSourceX(),
+                            junction.getSourceGroundY() + lift, junction.getSourceZ(), junction.getDeltaY(), junction.getDestProjection()));
+                    }
+                }
+                builder.addPiece(piece);
+            }
+        });
     }
 
     @Override
