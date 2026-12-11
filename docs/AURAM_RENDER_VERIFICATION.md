@@ -563,7 +563,17 @@ After resuming ingestion, the cache supplied the blue roof at the original camer
 
 The mixed depth read counted 2,961 regular and 4,477 Voxy opaque pixels in the 96×96 center region. The center showed the yellow floor and the cached roof remained visible around it. Repainting the floor changed the Voxy image from yellow to blue at the same depth. On restoring the regular mesh and reloading Bliss, the regular floor showed the blue edit at 48.49 blocks. The frame immediately after reload was brighter across the scene.
 
-One cold direct read of the Voxy translucent texture returned out-of-range values away from the center. Bliss's packed read at that stage counted zero cached depth samples in (0, 1), and the center stayed clear with the regular roof held. The source of the raw values remains open. The client returned home with Bliss active and GL error zero, all 1,009 runtime hashes matched, and macOS recorded zero activations of the test client. The raw logs, `roof-handoff-verification.json`, and the capture sheet are under `selective-0469-cbfabab-cold-roof` in the QA cache.
+One cold direct read of the Voxy translucent texture returned out-of-range values away from the center. Bliss's packed read counted zero cached depth samples in (0, 1), and the center stayed clear with the regular roof held. The follow-up traced the raw values to the diagnostic's direct texture read. The client returned home with Bliss active and GL error zero, all 1,009 runtime hashes matched, and macOS recorded zero activations of the test client. The raw logs, `roof-handoff-verification.json`, and the capture sheet are under `selective-0469-cbfabab-cold-roof` in the QA cache. [Depth readback comparison](#gla-depth-texture-readback)
+
+#### GLA depth texture readback
+
+The `selective-0469-depth-copy` replay used the same archive. The probe initialized the readback buffers with known values, compared depth and stencil immediately after Voxy's opaque-to-translucent copy, and repeated the comparison after Bliss compositing. It read each attachment both through `glGetTextureImage` and from the bound framebuffer with `glReadPixels`.
+
+With the cache held cold, `glGetTextureImage` left every output element untouched for the translucent attachment and reported GL error zero. The first window produced 426,300 untouched elements. Resizing increased the count to 539,429, and reloading Bliss reproduced that count. Framebuffer reads wrote every element. Both attachments had depth 1 throughout and exactly matching packed D24/S8 values at both stages. The earlier diagnostic had allocated its buffer without initializing it, which let it report the previous contents of CPU memory as depth values.
+
+After Voxy drew the roof, both read methods filled their buffers and matched. Both attachments held 13,517 depth pixels and the same stencil. The client returned to the Overworld with Bliss active and GL error zero. The replay checked all 1,009 runtime hashes and exited without a foreground activation.
+
+The corrected probe reads the framebuffer with `glReadPixels`, checks that every depth value is finite and in [0, 1], and restores the previous framebuffer and pixel-pack state. In `selective-0469-depth-copy-water`, the two attachments matched immediately after the copy. After Voxy rendered the basin water, 2,116 depth pixels differed at 870×490 and 2,663 differed at 979×551. Stencil matched throughout. Draining the basin brought both complete depth images back into agreement. Both replays kept the same production jars and shader tree.
 
 ### Native daylight, twilight and monster spawning
 
