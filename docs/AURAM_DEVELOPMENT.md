@@ -2,6 +2,16 @@
 
 ## Current development build
 
+The development archive for Auram `f5aebed4` uses Cubism `277bf8f`, AuramCore 1.0.333 from `561268a`, and Neo-Voxy 0.4.67-beta.1 from `fc6c8a2`. The lighting companion and AuramBliss come from `e093942`. The base supplies AuramAdapt 3.0.7 and Optics Portals 0.1.4. The archive SHA-256 is `ddf8da6cfd47df3f89ab458c8e36e6a51b1f92de603d75640c29466f2a25e241`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-277bf8f-fc6c8a2-561268a-e093942.zip) · [Release profile](../distribution/auram.json)
+
+The archives with the provisional and committed source manifests contain the same four jars, 996 shader files, and two optional datapacks. Core passed 309 tests. Neo-Voxy passed 134 tests and skipped one. The selected GLA replays exercised regular and cached terrain, compute and raster FloodFill, compute Vapor, and an edited marker seen through Optics. [Renderer replay](AURAM_RENDER_VERIFICATION.md#cached-fields-on-neo-voxy-0467-and-core-10333)
+
+The `kit-0467-core333-selective-ordinary` and `kit-0467-core333-selective-planet` rehearsals each used 15 selected jars, including the lifecycle probe. Both saves kept their original barrel and recovered the new planet barrel with 37 diamonds after reopening from the title screen. All 1,006 installed files matched their expected hashes. Rollback restored 1,046 files on the ordinary copy and 1,043 on the existing planet copy, including 45 Voxy paths each. The restored planet reopened with the original barrel and air at the upgrade barrel's position. All four test clients exited with zero foreground activations.
+
+The standalone Cubism jar also passed planet entry and return with Auram's shipped Core, Voxy, lighting companion, and Bliss in a 16-jar fixture. Use the matched archive to exercise folded LOD, FloodFill, and Vapor. The current development archive has been rehearsed with selected mods. The full-pack rehearsal is pending.
+
+### Earlier Neo-Voxy 0.4.65 archive
+
 The development archive for Auram `45bf7e7c` pins Cubism `10f7607`, AuramCore 1.0.328, Neo-Voxy 0.4.65-beta.1 from `3387dc5` and AuramBliss `0f615ef`. Its base supplies Optics Portals 0.1.3. The archive rebuilt byte for byte with SHA-256 `60ccbc8d0c4fdf4ccdd7d9ead82d9f4e13bcc4048769d65ca598c6494cc2c39d`. Neo-Voxy passed 131 tests and skipped the opt-in compression benchmark. The Cubism jar is the same one that passed 34 dedicated crossing checks. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-10f7607-3387dc5-ac277f4-0f615ef.zip) · [Release profile](../distribution/auram.json) · [Renderer replay](AURAM_RENDER_VERIFICATION.md#cached-fields-on-neo-voxy-0465)
 
 The local Auram overlay at `ceff2466` matched all 986 shared files and passed the release script's dry run for build 1672.
@@ -273,7 +283,7 @@ The Forge fork uses ForgeGradle, Mojang's 1.20.1 mappings, and the Mixin annotat
 | Cubism, this checkout | `forge-1.20.1` |
 | AuramCore, under `~/development/workspace/AuramMods` | `auram/planet-fields` |
 | voxy, under `~/development/workspace/AuramMods` | `work/auram-offscreen-lod` |
-| Auram, the parent of the pack's `minecraft` directory | `auram/planet-lighting` for the lighting companion and `release/planet-forge-1.20.1` for AuramBliss |
+| Auram, the parent of the pack's `minecraft` directory | `release/planet-forge-1.20.1` for the lighting companion and AuramBliss |
 
 | Change | Starting points at the pinned revision |
 |---|---|
@@ -293,8 +303,8 @@ LIBS="$PACK/../../libraries"
 | Working directory | Command | Artifact under `build/libs` |
 |---|---|---|
 | Cubism | `./gradlew --offline build` | `cubism-0.4.0-auram.1.jar` |
-| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.65-beta.1-mc1.20.1-forge-client.jar` |
-| AuramCore | `./gradlew --offline clean test reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.328-all.jar` |
+| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.67-beta.1-mc1.20.1-forge-client.jar` |
+| AuramCore | `./gradlew --offline clean test reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.7.jar"` | `auram-1.0.333-all.jar` |
 | Auram's `tools/auramphoton-compat` | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
 
 For Core validation, run `test` and `reobfJarJar` explicitly. Core's `build` task also runs `deployToModpack`, which copies `Auram.jar` into the mods directory named by `modpack_deploy`.

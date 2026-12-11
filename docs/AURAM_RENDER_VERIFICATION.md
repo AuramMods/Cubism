@@ -1432,6 +1432,23 @@ The cached EAST lamp edit changed the same 14×12 pixel region from mean RGB (16
 
 In the Overworld an Optics aperture showed the server's lime-to-magenta wool edit. The edit changed 850 pixels inside the marker's 16×54 footprint with the same channel thresholds as the preceding run. This fixture used one default aperture. Optics Portals 0.1.2 supplies `AURAM_OPTICS_PORTALS`. Held views require the separate frame cache macro and runtime data from an Optics build that supplies them. The client returned to the ordinary Overworld with AuramBliss active and exited with zero foreground activations.
 
+### Cached fields on Neo-Voxy 0.4.67 and Core 1.0.333
+
+The `selective-0467-core333-depth-light-portal` and `selective-0467-core333-raster` replays used Cubism `277bf8f`, the planet builds of Neo-Voxy 0.4.67-beta.1 and AuramCore 1.0.333, and Optics Portals 0.1.4. Both used 16 selected jars, including the readback mod. Neo-Voxy bound the Iris pipeline on GLA 4.6 Metal and used a 1085×609 framebuffer in a 1276×717 window.
+
+With the EAST regular column held, cached water wrote a distinct front depth. Draining the basin made the front and opaque depths agree. Plain glass used the native Voxy cutout model. White stained glass used the translucent model and wrote a separate front depth at 2,627 pixels in the 96×96 probe region. The largest separation was 0.058361. Removing the stained glass cleared the separation at all sampled pixels. Releasing the regular column and reloading Bliss restored regular depth in the compute replay.
+
+The EAST furnace column remained outside the full client chunk cache during the lamp edits. The cached lamp's CPU and GPU material reads returned 196, 0, and 196 after removal and replacement. The fixed 14×12 crop around the lamp measured these mean RGB values.
+
+| FloodFill backend | Lamp lit | Lamp removed | Lamp replaced |
+| --- | --- | --- | --- |
+| OpenGL compute | (164.8, 140.1, 93.9) | (114.6, 101.6, 70.5) | (166.0, 141.0, 94.4) |
+| Raster | (166.5, 141.6, 94.1) | (118.3, 104.2, 69.8) | (156.5, 132.5, 95.4) |
+
+Vapor used OpenGL compute in both runs. The 260³ texture held 93 occupied cells throughout the edits, with density sums of 819, 819, and 813. The depth and field readbacks reported GL error zero. The Overworld portal showed 846 lime-to-magenta pixels within the 16×53 wool marker. Both clients exited with zero foreground activations.
+
+The first phase of `dedicated-0467-core333` used the same runtime artifacts with Create Aeronautics 1.3.5 and Sable 2.0.5-port.1 on a reduced Forge server. The traveler entered the planet and received exactly one furnace source from EAST at (578, 71, 0). The simultaneous first-join observer in Auram Zero reported an empty source list and no planet layout or map. Reading the observer left the traveler's planet Vapor session intact. The replay's origin confirmation left the observer in Zero. This phase establishes dimension isolation at first join. The origin transition needs a separate replay that observes the server's origin preparation state.
+
 ### Cached fields on Neo-Voxy 0.4.65
 
 The selective `selective-0465-depth-light-portal` replay used Cubism `10f7607`, Core 1.0.328, Neo-Voxy `3387dc5`, Optics Portals 0.1.3 and AuramBliss `0f615ef`. On the M4 Max, Neo-Voxy bound the Iris pipeline on GLA 4.6 Metal with a 1085×609 Voxy framebuffer in a 1276×717 window.
