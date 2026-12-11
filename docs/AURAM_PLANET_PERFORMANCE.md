@@ -1,5 +1,7 @@
 # Auram planet rendering costs on the M4 Max
 
+FPS benchmarking is paused while other clients are loading the CPU. These are measurements of the recorded builds and routes. The Neo-Voxy 0.4.64 archive has separate functional replay results. [Renderer verification](AURAM_RENDER_VERIFICATION.md#cached-fields-on-neo-voxy-0464)
+
 Two sequential hidden full-pack clients followed the same route in separate copies of the surveyed ocean save, seed 84756342. Each stationary and moving window contains 90 frames. The client ran Forge 47.4.10 and GLA on Metal, with AuramBliss at 1280×720, five chunks of near render distance, simulation distance five, vsync off and a 120 FPS cap. The moving window displaced the observer four blocks in X and turned the camera 12 degrees. The ordinary control used Kitchen Sink. The planet route used a furnace, glowstone and the same center, edge, corner and SPACE camera positions for each effect setting.
 
 The first launch cleared Voxy caches. The second used the first run’s 35 world cache files and five server cache files. File-name and content digests matched before the second client joined. Neither run had an instance-level `.voxy` directory at that point. Each route warms its own caches as the player travels, so later positions include earlier visits. The survey region files existed at both starts. These measurements describe cold and warm *launches*.
