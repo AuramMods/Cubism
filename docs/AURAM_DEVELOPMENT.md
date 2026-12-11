@@ -60,6 +60,8 @@ The subsequent `dedicated-0461-nio-login` replay used the same integration stack
 
 ### Base knockback candidate
 
+Cubism `d14ddcb` lets ground mobs pursue a target across a fold and clears the old path when they turn. The candidate combines that jar with the pinned Core 1.0.326, Neo-Voxy 0.4.62, lighting companion and AuramBliss. Its SHA-256 is `3ea75ba2d0284ad3ec74f0e785ee44731d193c950cc4227752931d852cb1a13e` and a second assembly reproduced the archive byte for byte. A dedicated Forge replay ran its exact Cubism jar and flat datapack and passed all 34 edge, corner, space and re-entry markers. The full-pack save and renderer evidence above applies to the pinned `1102c08` archive. [Ground pursuit archive](../build/distributions/Auram-Planet-Forge-1.20.1-d14ddcb-ae3a002-666fe86-bac663d.zip) · [Dedicated pursuit replay](AURAM_RENDER_VERIFICATION.md#ground-pursuit-across-upeast)
+
 Cubism `4a5fd09` uses the victim's face to calculate base knockback. The dedicated damage replay verified both directions across UP/EAST and matched the ordinary Overworld control. The archive uses the Core 1.0.326 and Neo-Voxy 0.4.62 stack. It rebuilt byte for byte with SHA-256 `bcd1110e2a180b8f83e564e5e0ed5fc9094a2f41e4dd869c83ceb45695931265`. The dedicated server loaded the Cubism jar and flat datapack from that archive and reached all 34 markers at edges, corners, orbit and re-entry. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-4a5fd09-ae3a0023-666fe86.zip) · [Gameplay coverage](AURAM_PORT_COVERAGE.md#cubismmixinsjson)
 
 ### Folded mob targeting candidate
