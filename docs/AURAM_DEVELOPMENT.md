@@ -381,6 +381,16 @@ The `wedge-trees-before` replay generated five oak logs, 378 leaves, and an occu
 
 The selective renderer replay loaded that save with Neo-Voxy 0.4.65 and AuramBliss on GLA 4.6 Metal. The server confirmed the cleared planet edge, the intact interior tree and its occupied nest, and the tree at the ordinary edge-site coordinates. Voxy returned 7,739 occupied depth pixels in the planet view. The Overworld return reported GL error zero. The client exited without taking focus. Fresh ice-generation checks also matched the packed-ice positions from the previous jar in both planets and the ordinary control.
 
+### Lakes and dungeon rooms at a fold
+
+Vanilla lake and monster-room features stage their excavation and decorations until the region accepts the whole placement. Lake carving ticks and postprocessing marks are queued with the placement. A rejected room discards its spawner and loot data along with its blocks.
+
+The `wedge-excavation` dedicated fixtures supplied the same solid shell to an interior site and a fold site, so the vanilla features reached their write phase. The old jar's clipped lake left 51 lava cells and 128 cave-air cells, queued 159 ticks, and marked 140 cells for postprocessing. Its clipped dungeon left 168 cave-air cells, 89 masonry blocks, a spider spawner, and two loot chests. The new jar rejected both placements without changes to the prepared shell or saved updates. The six accepted planet and ordinary fixtures matched the previous jar. The natural lake replay matched all sampled cave-air and barrier positions across four planet dimensions and four ordinary dimensions.
+
+The generated `wedge-dungeon-save` fixture retained the zombie spawner at (24, 58, 8) and the dungeon loot table and seed at (23, 58, 11) in both its planet and ordinary control after a dedicated restart. The verified Forge jar had SHA-256 `464ea976adc483d630213a94edff7fbb27b8aac207361fb2f7fbf426f734602e`.
+
+The selective client opened that save with Neo-Voxy 0.4.65 and AuramBliss on GLA 4.6 Metal. The first camera view returned an empty Voxy depth buffer while the regular sections were available. The retry withheld regular column 2 and read 20,883 occupied Voxy depth pixels with GL error zero. After restoring the column, the server confirmed the saved spawner and loot chest in both dimensions. The client returned to the Overworld with GL error zero. Both launches exited without taking focus.
+
 ### Choosing structures for a noise planet
 
 Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.
