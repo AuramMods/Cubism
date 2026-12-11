@@ -1,6 +1,7 @@
 package dev.cubism.worldgen;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
@@ -49,6 +50,7 @@ import net.minecraft.world.level.levelgen.structure.pools.JigsawJunction;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator implements PlanetGenerator {
+    private static final MapCodec<Boolean> FOLD_MINESHAFTS = PlanetGenerator.setting("fold_mineshafts", Codec.BOOL, false);
     public static final Codec<NoisePlanetGenerator> CODEC = codec(Terrain.STORAGE);
     public static final Codec<NoisePlanetGenerator> FOLDED_CODEC = codec(Terrain.FOLDED);
     public static final Codec<NoisePlanetGenerator> ROUNDED_SEA_CODEC = codec(Terrain.ROUNDED_SEA);
@@ -68,10 +70,11 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             PlanetClimate.CODEC.forGetter(g -> g.climate),
             PlanetGenerator.setting("face_biomes", PlanetFaceBiomes.SETS, Map.of()).forGetter(g -> g.faceBiomes),
             PlanetGenerator.setting("surface_strongholds", Codec.BOOL, false).forGetter(g -> g.surfaceStrongholds),
-            FOLD_JIGSAWS.forGetter(NoisePlanetGenerator::foldJigsaws)
-        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate, sets, strongholds, jigsaws) ->
+            FOLD_JIGSAWS.forGetter(NoisePlanetGenerator::foldJigsaws),
+            FOLD_MINESHAFTS.forGetter(g -> g.foldMineshafts)
+        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate, sets, strongholds, jigsaws, mines) ->
             new NoisePlanetGenerator(biomes, settings, new PlanetLayout(size), terrain, structures, landing, core, deepslate,
-                spawnFace, climate, sets, strongholds, jigsaws)));
+                spawnFace, climate, sets, strongholds, jigsaws, mines)));
     }
 
     private final PlanetLayout layout;
@@ -86,13 +89,15 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     private final Optional<Integer> deepslateDepth;
     private final boolean surfaceStrongholds;
     private final boolean foldJigsaws;
+    private final boolean foldMineshafts;
     private final PlanetLayers layers;
     private final int coreTop;
 
     private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, PlanetLayout layout, Terrain terrain,
                                  Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth,
                                  Optional<Integer> deepslateDepth, Face spawnFace, PlanetClimate climate,
-                                 Map<Direction, List<ResourceKey<Biome>>> sets, boolean surfaceStrongholds, boolean foldJigsaws) {
+                                 Map<Direction, List<ResourceKey<Biome>>> sets, boolean surfaceStrongholds, boolean foldJigsaws,
+                                 boolean foldMineshafts) {
         super(PlanetFaceBiomes.apply(biomes, layout, sets), settings);
         faceBiomes = Map.copyOf(sets);
         this.layout = layout;
@@ -106,6 +111,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         this.deepslateDepth = deepslateDepth;
         this.surfaceStrongholds = surfaceStrongholds;
         this.foldJigsaws = foldJigsaws;
+        this.foldMineshafts = foldMineshafts;
         int effectiveCore = Math.min(layout.radius() - 1, coreDepth.orElse(128));
         layers = deepslateDepth.map(depth -> new PlanetLayers(Math.min(depth, effectiveCore - 1), effectiveCore)).orElse(null);
         coreTop = coreDepth.isPresent() || layers != null ? PlanetLayout.SURFACE_Y - effectiveCore : Integer.MIN_VALUE;
@@ -131,6 +137,14 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     @Override
     public boolean foldJigsaws() {
         return foldJigsaws;
+    }
+
+    boolean foldMineshafts() {
+        return foldMineshafts;
+    }
+
+    int decorationFloor(LevelHeightAccessor heights) {
+        return Math.max(heights.getMinBuildHeight(), coreTop + 1);
     }
 
     public Holder<NoiseGeneratorSettings> randomSettings() {
@@ -272,6 +286,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
 
     @Override
     public StructureStart fitStart(StructureStart start, ChunkAccess chunk, RandomState random) {
+        if (foldMineshafts && PlanetMineshafts.hasSavedPlacement(start)) return start;
         if (surfaceStrongholds && start.getStructure().type() == StructureType.STRONGHOLD) {
             return PlanetStrongholds.fit(this, start, Math.max(chunk.getMinBuildHeight(), coreTop + 1),
                 Math.min(chunk.getMaxBuildHeight() - 1, getSeaLevel() - 10));

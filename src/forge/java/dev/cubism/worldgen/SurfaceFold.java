@@ -89,6 +89,10 @@ record SurfaceFold(PlanetLayout layout, Face from, Direction edge, Face to, int 
         };
     }
 
+    SurfaceFold reverse() {
+        return new SurfaceFold(layout, to, rotation().rotate(edge).getOpposite(), from, radius);
+    }
+
     BoundingBox apply(BoundingBox box) {
         return BoundingBox.fromCorners(apply(new BlockPos(box.minX(), box.minY(), box.minZ())),
             apply(new BlockPos(box.maxX(), box.maxY(), box.maxZ())));

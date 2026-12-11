@@ -49,6 +49,9 @@ final class PlanetJigsawFolds {
                              Generation vanilla) {
         boolean ownsTerrain = planet.intersectsWedge(chunk);
         if (ownsTerrain) vanilla.create(registries, state, structures, chunk, templates);
+        if (planet instanceof NoisePlanetGenerator noise && noise.foldMineshafts()) {
+            PlanetMineshafts.createStarts(noise, registries, state, structures, chunk, templates, vanilla);
+        }
         if (!planet.foldJigsaws()) {
             if (ownsTerrain) planet.discardClippedStarts(chunk, state.randomState());
             return;

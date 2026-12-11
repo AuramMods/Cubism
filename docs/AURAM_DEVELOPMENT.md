@@ -451,6 +451,14 @@ The dedicated restart preserved the piece and gateway results in all five dimens
 
 The 18-jar `ancient-city-core-cavern-client` reopened a separate cavern fixture with both structure mods, Neo-Voxy 0.4.65, and AuramBliss on GLA 4.6 Metal. The server confirmed reinforced deepslate in the raised frame and bedrock in the core. The camera captured the gateway with Night Vision active, then returned to the ordinary Overworld. Both dimensions reported GL error zero, and the client exited with zero foreground activations.
 
+### Mineshaft corridors across an underground fold
+
+Set `"fold_mineshafts": true` in a noise planet's `generator` object before generating its structure starts. Include `minecraft:mineshafts` if you set `structure_overrides`. The setting applies to the vanilla normal mineshaft. The planner keeps the main room and its entrances on their original face. It takes the hinge height from the floor of a straight corridor and keeps the connected passages on the two faces. Each side stores its own pieces and references. The receiver reconstructs the same start from the world seed, allowing either face to generate first.
+
+In `mineshaft-fold-wedge-before`, the normal generator made 118 pieces in the ordinary dimension and discarded the corresponding start on the 28-chunk planet. With folding enabled, `mineshaft-fold-final` saved 110 pieces on UP and 10 on EAST, including corridor fragments on both sides. The main room kept all three entrances. Region reads found a connected sequence of tunnel cells through the diagonal. The destination-first run and its dedicated restart matched the saved starts, references, and tunnel cells. The ordinary and folding-disabled controls matched their respective baselines. The fixed-height surface jigsaw regression also matched its previous footprints, chest rotations, and loot seeds.
+
+The `mineshaft-fold-final-client` reopened the destination-first save with Neo-Voxy 0.4.65 and AuramBliss on GLA 4.6 Metal. The survival player held forward from UP at Z=−19.5 and reached EAST storage (829.70, 12, −19.5). The client returned to the ordinary Overworld with GL error zero and exited with zero foreground activations. The Forge jar SHA-256 is `22fec41c34178dc20a911a9771c378738f2e5b87787585341b5eb0127e814fe8`.
+
 ### Choosing structures for a noise planet
 
 Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.

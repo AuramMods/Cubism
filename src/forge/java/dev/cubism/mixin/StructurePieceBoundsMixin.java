@@ -1,6 +1,6 @@
 package dev.cubism.mixin;
 
-import dev.cubism.worldgen.JigsawPlacementClip;
+import dev.cubism.worldgen.StructurePlacementClip;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class StructurePieceBoundsMixin {
     @Inject(method = "getBoundingBox", at = @At("HEAD"), cancellable = true)
     private void cubism$foldedBounds(CallbackInfoReturnable<BoundingBox> callback) {
-        if (this instanceof JigsawPlacementClip placement && placement.cubism$clip() != null) {
+        if (this instanceof StructurePlacementClip placement && placement.cubism$clip() != null) {
             callback.setReturnValue(placement.cubism$clip());
         }
     }
