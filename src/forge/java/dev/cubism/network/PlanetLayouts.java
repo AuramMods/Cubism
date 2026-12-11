@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -203,15 +204,21 @@ public final class PlanetLayouts {
     }
 
     @SubscribeEvent
-    public static void loggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+    public static void syncLayouts(OnDatapackSyncEvent event) {
+        // The client needs the layout before it stores the initial terrain packets.
+        var player = event.getPlayer();
+        if (player == null) return;
         var layouts = new HashMap<ResourceLocation, PlanetLayout>();
         for (ServerLevel level : player.serverLevel().getServer().getAllLevels()) {
             PlanetLayout layout = of(level);
             if (layout != null) layouts.put(level.dimension().location(), layout);
         }
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Snapshot(layouts));
-        sendSurface(player);
+    }
+
+    @SubscribeEvent
+    public static void loggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) sendSurface(player);
     }
 
     private record Snapshot(Map<ResourceLocation, PlanetLayout> layouts) {
