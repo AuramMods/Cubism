@@ -20,6 +20,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ChunkPos;
@@ -115,6 +116,12 @@ public final class PlanetCrossing {
                     if (navigation instanceof WallClimberNavigationAccess climber) climber.cubism$setClimbTarget(null);
                 }
                 root.applyVelocity();
+                if (entity instanceof AbstractHurtingProjectile projectile) {
+                    Vec3 power = rotate(new Vec3(projectile.xPower, projectile.yPower, projectile.zPower));
+                    projectile.xPower = power.x;
+                    projectile.yPower = power.y;
+                    projectile.zPower = power.z;
+                }
                 for (Motion rider : riders) rider.turnInSeat(entity);
             }
         }
