@@ -737,6 +737,14 @@ In `folded-shield-control` on Cubism `b9eeff6`, a shielded villager used the ord
 
 The `folded-shield-candidate` replay returned the same facing decisions in both directions as the flat controls. Front hits left the villager at 20 health with shield recoil, and rear hits left it at 14. The arrow check matched melee and the sonic boom still bypassed the shield. Ordinary Overworld and same-face results matched the original jar. The replay exercised the real server melee damage path and inspected the same facing check for arrows. It leaves live player shield prediction and shield durability for a separate replay. The tested jar had SHA-256 `57420090186cf47100a76e81fc846bec001ab20cd85c6a62448fbdd357e5fbbc`.
 
+### Player shields and entity interactions across UP and EAST
+
+In `combat-client-6f715dd-named`, a hidden Forge client raised a shield through Minecraft's normal item-use method. The client began using it immediately, and both sides reported a raised shield before the attack. A six-damage front hit cost seven points of shield durability and left the player at full health. The rear hit cost six health and left the shield undamaged. The ordinary Overworld and both directions across UP/EAST produced the same readings on the client and integrated server.
+
+That archive's crosshair selected the ordinary husk and lowered its health to 16.06. The client had both planet targets loaded and aimed at their folded bounds, but the crosshair missed them and both stayed at 20 health. In `combat-client-entity-fix-b`, normal left-clicks selected and damaged both husks to 16.06, matching the ordinary control. The wall still took priority over the entity, and Forge reported the distant target outside the server's permitted reach.
+
+Normal right-clicks sent the same target-relative hit points to Forge on both sides. The recorded offsets were (−0.300000, 0.532853, 0) into the EAST entity and (0.300000, 0.784340, 0) into the UP entity. Both replays entered and left the planet with AuramBliss and Neo-Voxy active on GLA 4.6 Metal. All 1,009 runtime hashes matched after each replay, and the clients exited without a foreground activation. The fix's Cubism jar had SHA-256 `a6ea88110eb73c02e6c62c5852c25eef4543b65e4640c651debdae5c9e9a09c8`. The interaction replay used the integrated server and a reduced mod set. Dedicated-server latency and the full pack's reach modifiers still need a replay.
+
 ### Voxy occupancy between terrain uploads
 
 At the first raster transport draw in `transport-bind-sample`, the OpenGL program’s Voxy occupancy sampler on unit 5 had texture ID 0 and width 0. RF and fluid lighting each had a 64-wide texture. The first terrain upload later supplied a 256-wide occupancy texture. The driver emitted its unsigned 3D sampler warning inside the raster propagation draw.

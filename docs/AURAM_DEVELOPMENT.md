@@ -1,5 +1,13 @@
 # Building the Auram planet fixture
 
+## Remaining acceptance for the current Auram pack
+
+The live Auram checkout at `788dcfae` has the base Core 1.0.335, Neo-Voxy 0.4.69-beta.1 and lighting companion builds. All three installed JARs match that checkout. Their bytes differ from the planet archive's builds despite sharing filenames. The archive also carries a different AuramBliss tree. The live `AuramBliss.txt` contains instance settings and stays with the user's copy. [Archive installation and rollback](../distribution/INSTALL.md)
+
+1. In a disposable copy of the current full mod set, install the matched archive together and keep the selected shader settings. Verify ordinary Overworld, Nether and custom-dimension controls while another player uses the opt-in planet. Replay fold travel, entry and return, regular-to-Voxy terrain handoff, and the combined smoke and colored-light route on that stack.
+2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
+3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
+
 ## Copied-save rehearsal after the ravager fix
 
 The isolated archive pins Cubism `b9eeff6`, Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd`, and the lighting companion at `e093942`. The Cubism jar reproduced byte for byte, and two archive assemblies matched SHA-256 `05aa7565b60c07b606a4b7e32a125dd87a081dd95dbb478337c3083a7c6be880`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-b9eeff6-a4bed81-ed27cac-b718bbd.zip) · [Ravager replay](AURAM_RENDER_VERIFICATION.md#ravager-roar-and-shield-recoil-across-up-and-east)
