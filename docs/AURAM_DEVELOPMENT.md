@@ -29,6 +29,24 @@ In `kit-0462-planet`, the existing planet reopened with 37 diamonds in each of t
 
 The two-client dedicated replay loaded the exact archive jars. It passed both directions of survival seam walking, separate planet and Overworld field sessions, reconnect without intervention, dedicated restart, return and death. [Dedicated lifecycle replay](AURAM_RENDER_VERIFICATION.md#dedicated-lifecycle-on-neo-voxy-0462)
 
+### Save rehearsal with the potion and snowball ports
+
+The `e4401db` archive adds the cross-face witch, snow golem, splash potion and lingering cloud ports to the same Auram `7ec3803c` base. Its SHA-256 is `3b094c3c47fb4a8d72493bad51c6543ce89148b9465d81e32a15cb6c350a63e4`. It rebuilt byte for byte and passed all 34 dedicated crossing markers. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-e4401db-ae3a002-666fe86-bac663d.zip)
+
+The `kit-throwables-ordinary` and `kit-throwables-planet` rehearsals each matched all 972 installed runtime files after play. Both clients reopened their saves. The planet replay verified the original and added barrels and both cross-face water bucket operations. The ordinary restore matched 7,008 files, including 90 Voxy paths. The planet restore matched 7,641 files, including 131 Voxy paths. All four clients exited with zero foreground activations.
+
+### Core 1.0.328 and Neo-Voxy 0.4.63 development candidate
+
+The next candidate targets Auram `6da383a0` with Optics Portals 0.1.2. Its manifest pins Cubism `69dabee`, Core `ac277f4a`, Neo-Voxy `f57df43e`, the lighting companion `3a8ebf8d` and AuramBliss `752a9472`. The archive rebuilt byte for byte with SHA-256 `733c9434575e058b5e208a5c1525ae41eb1d76561b61e2b44da7705514ddf046`. Its dedicated crossing route passed all 34 markers. Core passed 309 tests. Neo-Voxy passed 131 tests and skipped the opt-in compression benchmark. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-69dabee-f57df43-ac277f4-752a947.zip)
+
+The `fractional-0463-lit-cache` replay used GLA 4.6 and Neo-Voxy's Iris pipeline. At 1276×717 and 85% scale, the Voxy depth attachments were 1085×609. Cached water had distinct front and opaque depths, which converged after draining. The server placed 240 glass blocks in the same basin, but all 31 subsequent center readbacks had identical opaque and front depths. The replay ended at the glass check, before the lamp edit, Vapor and reload steps.
+
+In `kit-328-0463-ship`, the full pack reopened a copied ordinary save after adding the planet and verified the 37-diamond barrel. The same client assembled a campfire and froglight on a Sable ship. The GPU probe reported light weight 1.0, one occupied ship Vapor cell and GL error zero in the Overworld, on UP and after the ship crossed to EAST. Its GPU pose matched the projected ship position at all three samples. The largest quaternion error, measured as one minus the absolute dot product, was approximately `2e-8`. The client returned to the Overworld and exited with zero foreground activations. All 977 installed files still matched the archive.
+
+The rollback restored all 7,020 files from the ordinary backup, including 90 Voxy paths. A fresh full-pack client reopened the restored Overworld with AuramBliss, received the server's home check and exited with zero foreground activations. This rehearsal used the `69dabee` archive.
+
+The `06a7ac2` archive adds the ghast and explosion ports to the same stack. It rebuilt byte for byte with SHA-256 `614eb15ea7f5861647b92f2f1ad2b7facd3bded2f757a336834298d7b98972bc`. The exact jar and flat datapack passed all 34 dedicated crossing markers. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-06a7ac2-f57df43-ac277f4-752a947.zip) · [Explosion replay](AURAM_RENDER_VERIFICATION.md#explosions-across-upwest)
+
 ### Earlier Neo-Voxy 0.4.61 archive
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
