@@ -365,6 +365,14 @@ The next development jar restores directional redstone across folds. It also com
 
 The fresh-terrain replay measured chunk receipt directly from the client cache. Voxy supplied depth while regular meshes arrived, and the candidate completed the orbital view, return and save. The accompanying dedicated tests verified torch support and comparator updates across the fold. [Fresh terrain and attachment replays](AURAM_RENDER_VERIFICATION.md#folded-shape-updates-during-fresh-terrain-generation)
 
+### Ice features at a fold
+
+Biome decoration stages a vanilla iceberg or ice spike's block writes in its generation region. The feature can read its staged blocks while it builds and carves its shape. If the owning wedge rejects a block, the region discards the entire placement. This applies to new decoration in flat and noise planets.
+
+The dedicated `wedge-ice-before` and `wedge-ice-after` replays used seed 714938 and the same placed features. A region scan after restart found no packed ice in the sampled edge band where the previous jar left 672 iceberg blocks and 59 ice-spike blocks. The interior checks at (22, 63, 6) and (23, 65, 7) both retained packed ice. All 17,676 packed-ice positions in the ordinary noise dimension matched. The verified Forge jar had SHA-256 `e5f5f6f0aae579bf2758cbe7fb849facaf8efc187a3946f5baae40ccce0c00fc`.
+
+The `wedge-ice-selective-client` replay opened a copy of that save with Neo-Voxy 0.4.65 and AuramBliss on GLA 4.6 Metal. The server confirmed the cleared edge and preserved interior in both planets. Neo-Voxy returned 11,210 occupied depth pixels in the ocean view. Both planet snapshots and the Overworld return reported GL error zero. The client exited without a foreground activation.
+
 ### Choosing structures for a noise planet
 
 Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.
