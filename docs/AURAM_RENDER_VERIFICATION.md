@@ -1239,6 +1239,12 @@ In `voxy-0461-planet-candidate`, GLA 4.6 and AuramBliss `3ded4fe` drew both cach
 
 An Optics aperture from the Nether displayed a distant Overworld wool marker. Changing its color turned 673 pixels magenta in the marker crop. Voxy's destination depth probe read 118.50 blocks with GL error zero. The client returned to the Overworld with AuramBliss active and macOS recorded zero foreground activations.
 
+### Zombie targeting across UP/EAST
+
+The dedicated `folded-mob-target-baseline` replay placed a stationary zombie on UP and a villager on the adjacent EAST face. The ordinary Overworld zombie reduced its villager's health from 100 to 76. Across the fold, the original jar left the villager at 100 with either an open ray or a stone block in the way.
+
+The `folded-mob-target-separated` replay used the reobfuscated jar and the same scene. With the stone in place, the villager stayed at 100. Removing it let the zombie attack from UP, reducing the villager's health to 73. Restoring the stone stopped attacks even though the zombie had already acquired the target. A zombie attacking from EAST reduced the UP villager's health to 79. With two villagers visible, the zombie hit the nearer EAST villager and the farther UP villager stayed at 100. The ordinary control again ended at 76. These replays cover targeting, sight and melee reach. Cross-face pursuit and attack knockback still need their own replays.
+
 ### Docked craft on Create Aeronautics 1.3.5
 
 The focused `sable-docking-135-restart` server used the pinned Cubism, Core 1.0.325, and Neo-Voxy 0.4.60-beta.1 jars with Create Aeronautics 1.3.5, Sable `2.0.5-port.1`, and Optics Portals 0.1.1. Both craft crossed UP to EAST in the same four-tick sample window. The docking connectors stayed locked, and the craft held a separation of 4.66667 blocks through tick 40. The first restart found the same connected pair on UP. The final pre-save position was unsampled while the craft still had velocity.
