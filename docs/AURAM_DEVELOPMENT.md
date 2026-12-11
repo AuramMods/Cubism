@@ -373,6 +373,14 @@ The dedicated `wedge-ice-before` and `wedge-ice-after` replays used seed 714938 
 
 The `wedge-ice-selective-client` replay opened a copy of that save with Neo-Voxy 0.4.65 and AuramBliss on GLA 4.6 Metal. The server confirmed the cleared edge and preserved interior in both planets. Neo-Voxy returned 11,210 occupied depth pixels in the ocean view. Both planet snapshots and the Overworld return reported GL error zero. The client exited without a foreground activation.
 
+### Trees and bee nests at a fold
+
+Biome decoration stages each vanilla tree's trunk, canopy, and decorations while the tree checks and writes its footprint. The region discards the placement if the owning wedge rejects a block. When the placement fits, the region installs the staged block states and block-entity data before running vanilla's neighbor shape updates.
+
+The `wedge-trees-before` replay generated five oak logs, 378 leaves, and an occupied bee nest at the edge site (56, 65, 8) on seed 714938. The ordinary control generated 403 leaves at the same site. The `wedge-trees-after` replay discarded the clipped edge tree and its nest. At (24, 65, 8), all five logs and 404 leaves kept their positions and block states. Its nest at (25, 67, 8) kept both bees after the dedicated server restarted. The ordinary control matched all 105 log and 8,431 leaf positions and block states. The tree jar had SHA-256 `f4e8e0a8843a0b752801ad795694bf5ad9d4523036791c0fa821113844141413`.
+
+The selective renderer replay loaded that save with Neo-Voxy 0.4.65 and AuramBliss on GLA 4.6 Metal. The server confirmed the cleared planet edge, the intact interior tree and its occupied nest, and the tree at the ordinary edge-site coordinates. Voxy returned 7,739 occupied depth pixels in the planet view. The Overworld return reported GL error zero. The client exited without taking focus. Fresh ice-generation checks also matched the packed-ice positions from the previous jar in both planets and the ordinary control.
+
 ### Choosing structures for a noise planet
 
 Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.
