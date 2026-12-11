@@ -10,6 +10,14 @@ The two-client `dedicated-0469-pinned-restart` replay passed dimension isolation
 
 In a disposable Auram clone, release-preview tree `a8458b9f` contained all 1,007 archive files at their pack destinations, with the planet definitions under `minecraft/optional-save-datapacks`. Auram's `scripts/release.py --dry-run` previewed build 1691 from that tree. It produced a changelist preview only. The pack publication and signing workflow remains pending.
 
+### Block contact across UP/EAST
+
+The dedicated `edge-contact-ocelot-control` replay landed on an EAST bed from UP. The collision stopped the animal, but the contact state was air and walking made no step sound. With the contact hooks, the same walk played `minecraft:block.wood.step`. In `edge-contact-selected-create`, the side of the bed gave a pig ordinary fall damage and zero rebound. The Overworld bed bounced it at 2.64 blocks per tick. Slime bounced at 4.0 in both scenes, and the blue ice slide matched the ordinary control.
+
+The selected server used Malum 1.6.7, Sable 2.0.5-port.1, Create 6.0.8 and Create Aeronautics 1.3.5. With a partial-height fixture block, Forge's step sound, running effects and landing effects all received the actual EAST position and state. The fall sound hook reads the material after Sable's support lookup so both mixins can apply. The dedicated test recorded sound events and effect calls. Client particle appearance and contacts inside blocks remain open.
+
+The same jar passed the minimal contact replay and all 34 dedicated edge, corner, orbit and re-entry markers in `matrix-edge-contact`. The renderer and save rollback results above describe the pinned archive.
+
 ## Optics Portals 0.1.5 candidate
 
 The candidate for Auram `f53f2a3e` combines Cubism `2ae2810`, Core 1.0.335 at `ed27cac`, Neo-Voxy 0.4.68-beta.1 at `60ee5ae`, and the planet shader branch at `b718bbd`. It keeps the lighting companion at `e093942` and uses Optics Portals 0.1.5 from the base. Two assemblies produced SHA-256 `485548a17fae29c44c8645b0ad4ab491b37de725936ea4ea1202ede42526a36a`. The archive's shader bytes match the selected Optics replay. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-2ae2810-60ee5ae-ed27cac-b718bbd.zip) · [Optics and field replay](AURAM_RENDER_VERIFICATION.md#cached-fields-on-neo-voxy-0468-and-optics-portals-015) · [Item interactions](AURAM_RENDER_VERIFICATION.md#boat-and-lily-pad-placement-across-upeast)
