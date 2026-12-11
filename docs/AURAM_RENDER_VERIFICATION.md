@@ -1392,6 +1392,8 @@ The dedicated `placement-0463-baseline` replay used Forge item use with a fake p
 
 In `placement-0463-candidate`, the adjacent barrel kept its name and faced down on EAST. Direct hits placed barrels facing down on EAST and east on UP. The pig caused placement to fail and the player kept the item. After removal the barrel placed with its custom name. The Overworld barrel faced west and kept its name in both runs. The replay verified server item use. The candidate jar had SHA-256 `0dc36fecd0123941095c32ee8717d71c63278539c3d0b259008eae56d248a679`.
 
+That candidate collided with Sable's redirect of the direction lookup and stopped the dedicated server during startup. Cubism now rotates the lookup's result before the clicked-side adjustment. The `placement-0463-sable` replay started with Sable 2.0.5-port.1 and Create Aeronautics 1.3.5, repeated the same six operations with the same results, and saved on shutdown. The replacement jar had SHA-256 `9020baca1ffedd79d0da5311a289e24cb0e300e0c18a6e23c3ceb64040382c0c`.
+
 ### Ship smoke in the world volume after crossing
 
 The guarded full-pack `ship-leak-0463-current` replay used the `1e91c6d` archive with Core 1.0.328, Neo-Voxy 0.4.63-beta.1, and AuramBliss on GLA 4.6 Metal. Ship Vapor remained populated and ship light reached a weight of 1.0 in the Overworld, on UP, and after the UP ship crossed to EAST. The largest measured ship basis error was 0.00000002. In separate 17³ reads of the nearby world Vapor texture, 100, 136 and 222 cells held smoke. The EAST sample can include smoke that escaped before the turn. A fresh post-crossing deposit still needs a direct check. The GPU reads reported GL error zero and the client exited with zero foreground activations.

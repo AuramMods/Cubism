@@ -7,6 +7,7 @@ import dev.cubism.network.PlanetLayouts;
 import static dev.cubism.compat.sable.SubLevelFrame.face;
 import static dev.cubism.compat.sable.SubLevelFrame.point;
 import static dev.cubism.compat.sable.SubLevelFrame.vector;
+import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.SubLevelHelper;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.companion.math.BoundingBox3d;
@@ -20,10 +21,12 @@ import dev.ryanhcode.sable.sublevel.system.ticket.PhysicsChunkTicketManager;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
@@ -38,6 +41,10 @@ public final class PlanetSubLevels {
     public static void register() {
         MinecraftForge.EVENT_BUS.addListener(PlanetSubLevels::beforePhysics);
         MinecraftForge.EVENT_BUS.addListener(PlanetSubLevels::afterPhysics);
+    }
+
+    public static boolean contains(Level level, BlockPos pos) {
+        return Sable.HELPER.getContaining(level, pos) != null;
     }
 
     private static void beforePhysics(ForgeSablePrePhysicsTickEvent event) {
