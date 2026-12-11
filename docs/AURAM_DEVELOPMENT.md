@@ -1,8 +1,18 @@
 # Building the Auram planet fixture
 
-## Neo-Voxy 0.4.69 development archive
+## Neo-Voxy 0.4.69 archive with folded block contacts
 
-The archive for Auram `788dcfae` uses Cubism `2ae2810`, Neo-Voxy `a4bed81`, Core `ed27cac`, and AuramBliss `b718bbd`. It retains Optics Portals 0.1.5 and the companion at `e093942`. Voxy checks Embeddium readiness in the storage frame of each terrain face when setting its near plane. The shadow depth correction preserves the section and face used for folded terrain coverage. Two assemblies matched SHA-256 `cd2dac8ac1dcf168d6cb5dc83e3ede3d9fbe086469241bdb03ef11c078e4c634`. All packaged jars and shaders matched the selected GLA replay. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-2ae2810-a4bed81-ed27cac-b718bbd.zip) · [Development profile](../distribution/auram.json) · [Depth and field replay](AURAM_RENDER_VERIFICATION.md#near-clipping-on-neo-voxy-0469)
+The archive for Auram `788dcfae` pins Cubism `3bf4283`, Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd` and the companion at `e093942`. It uses Optics Portals 0.1.5 from the base. Two assemblies matched SHA-256 `d3cbab519c6b817de18788d499067c1fcb47e3a406ea6b34e79ee35c34a1e25a`. The hidden rendering replay checked all 1,009 runtime file hashes after play. The exact archive passed all 34 dedicated crossing markers in `matrix-contact-3bf4283-archive`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3bf4283-a4bed81-ed27cac-b718bbd.zip) · [Development profile](../distribution/auram.json) · [Combined render replay](AURAM_RENDER_VERIFICATION.md#sprint-particles-and-cached-fields-on-neo-voxy-0469)
+
+Both `kit-0469-contact-selective-ordinary` and `kit-0469-contact-selective-planet` reopened from the title screen and recovered the original inventories and the new barrel with 37 diamonds. The upgraded worlds kept all 1,009 installed file hashes. Rollback restored 1,049 ordinary files and 1,239 planet files, including 45 and 96 Voxy paths respectively. All four launches used GLA 4.6 Metal, AuramBliss and Neo-Voxy's Iris pipeline with zero foreground activations.
+
+The saved data confirmed that both replays preserved the Overworld generator and seed. The existing planet kept its seven-chunk `cubism:flat_planet_v1` generator through upgrade and rollback. The restored planet held its three original barrels, and the upgrade barrel position was air. The restored ordinary world held its original inventory and registered the three vanilla dimensions and Auram Zero, matching the earlier ordinary restore. The players' saved locations after upgrade and after rollback were in the Overworld.
+
+The disposable Auram preview tree `2649a945` matched all 1,007 archive files placed at pack destinations. The release script previewed build 1691. Dedicated reconnect and restart on this revision, full-pack verification and publication remain pending.
+
+## Initial Neo-Voxy 0.4.69 development archive
+
+The initial archive for Auram `788dcfae` used Cubism `2ae2810`. Voxy checks Embeddium readiness in the storage frame of each terrain face when setting its near plane. The shadow depth correction preserves the section and face used for folded terrain coverage. Two assemblies matched SHA-256 `cd2dac8ac1dcf168d6cb5dc83e3ede3d9fbe086469241bdb03ef11c078e4c634`. All packaged jars and shaders matched the selected GLA replay. [Initial archive](../build/distributions/Auram-Planet-Forge-1.20.1-2ae2810-a4bed81-ed27cac-b718bbd.zip) · [Depth and field replay](AURAM_RENDER_VERIFICATION.md#near-clipping-on-neo-voxy-0469)
 
 Both `kit-0469-optics015-selective-ordinary` and `kit-0469-optics015-selective-planet` reopened the upgraded save and kept the original inventories and the new 37-diamond barrel. All 1,009 installed files retained their hashes. Rollback restored 1,049 ordinary files and 1,239 planet files, including 45 and 96 Voxy paths respectively. Fresh clients opened both restored copies. The restored planet kept all three original barrels and the new barrel position returned to air. All four clients used AuramBliss with Neo-Voxy's Iris pipeline on GLA 4.6 Metal and recorded zero foreground activations.
 
@@ -19,8 +29,6 @@ The selected server used Malum 1.6.7, Sable 2.0.5-port.1, Create 6.0.8 and Creat
 The hidden GLA client created 12 sprint particles from the EAST bed using the normal terrain particle provider. The first particle drew beside the player at (64.615, 72.1, 0.700) and looked up its model data at the EAST bed (577, 72, 0). The control looked up the model data at projected air (64, 71, 0). The ordinary bed used its original source (55, 181, 0) in both builds. Remote landing particles and contacts inside blocks remain open.
 
 Cubism `82e2de3` passed the minimal contact replay and all 34 dedicated edge, corner, orbit and re-entry markers in `matrix-edge-contact`.
-
-The sprint-particle candidate uses Cubism `3bf4283` with the same Auram base, Neo-Voxy, Core, lighting companion and AuramBliss revisions as the pinned archive. Two assemblies matched SHA-256 `d3cbab519c6b817de18788d499067c1fcb47e3a406ea6b34e79ee35c34a1e25a`. The hidden render fixture checked all 1,009 runtime file hashes after play. The exact archive passed all 34 dedicated markers in `matrix-contact-3bf4283-archive`. The ordinary and existing-planet save drills above apply to the pinned `2ae2810` archive. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-3bf4283-a4bed81-ed27cac-b718bbd.zip) · [Combined render replay](AURAM_RENDER_VERIFICATION.md#sprint-particles-and-cached-fields-on-neo-voxy-0469)
 
 ## Optics Portals 0.1.5 candidate
 
