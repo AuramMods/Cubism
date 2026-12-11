@@ -2,11 +2,9 @@ package dev.cubism.mixin;
 
 import dev.cubism.seam.PlanetCrossing;
 import dev.cubism.seam.PlanetInteraction;
-import dev.cubism.seam.PlanetMobTargeting;
 import java.util.ArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -18,19 +16,12 @@ import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(GroundPathNavigation.class)
 public abstract class GroundPathNavigationMixin extends PathNavigation {
     protected GroundPathNavigationMixin(Mob mob, Level level) {
         super(mob, level);
-    }
-
-    @Redirect(method = "createPath(Lnet/minecraft/world/entity/Entity;I)Lnet/minecraft/world/level/pathfinder/Path;",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;blockPosition()Lnet/minecraft/core/BlockPos;"))
-    private BlockPos cubism$pathToFoldedEntity(Entity target) {
-        return PlanetMobTargeting.blockInFrame(mob, target);
     }
 
     @Inject(method = "createPath(Lnet/minecraft/core/BlockPos;I)Lnet/minecraft/world/level/pathfinder/Path;",

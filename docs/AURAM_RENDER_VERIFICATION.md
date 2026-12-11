@@ -1286,7 +1286,13 @@ The `folded-mob-target-separated` replay used the reobfuscated jar and the same 
 
 The `folded-pursuit-release` dedicated replay tested the reobfuscated jar with SHA-256 `1f0fd998953f07500cb07366525d1d22f1b04686fd713c1cf83b8b807a19c84f`. Villager-attributed damage gave each zombie a target before the gate opened. With the gate closed, both zombies stayed on their starting face and the villagers stayed at 100 health. When the gate opened, the UP zombie reached EAST at X=577.91 and the EAST zombie reached UP at X=64.29. Both targets dropped to 97 health. The ordinary Overworld zombie also reduced its villager to 97.
 
-The `standing-grazing-release` replay measured both receiving positions at Y=81. A two-block obstruction kept the third zombie on UP. Removing the obstruction let it land at (569.025, 81, 2.5) on EAST. The `ground-recompute-release` probe queued an old-face target just before each turn, then read the navigator at the start of the first tick on the receiving face. Both directions had a null target and a cleared recomputation flag. The base knockback replay with this jar matched all three ordinary and folded velocity samples from the original test. Flight, wall climbing and brain-driven pursuit still need gameplay coverage.
+The `standing-grazing-release` replay measured both receiving positions at Y=81. A two-block obstruction kept the third zombie on UP. Removing the obstruction let it land at (569.025, 81, 2.5) on EAST. The `ground-recompute-release` probe queued an old-face target just before each turn, then read the navigator at the start of the first tick on the receiving face. Both directions had a null target and a cleared recomputation flag. The base knockback replay with this jar matched all three ordinary and folded velocity samples from the original test. Wall climbing and brain-driven pursuit still need gameplay coverage.
+
+### Bee pursuit across UP/EAST and UP/WEST
+
+The `folded-west-bee-baseline` replay provoked a bee on UP with villager-attributed damage. The villager waited above WEST. In 281 ticks the bee stayed on UP and the villager stayed at 100 health. The reverse route and the ordinary Overworld control both recorded a sting.
+
+The `folded-bee-pursuit-release` replay used the reobfuscated jar with SHA-256 `74e12dbd9fae66ec3cbf7c2c4a4c26d372003202f110404b6f817879fda8bdcb`. Bees entered the other face and damaged their target on all four directed routes. On UP-to-WEST, the bee reached X=2000.77 on WEST and the villager dropped to 98 health. The ordinary Overworld control also ended at 98. The `folded-pursuit-flying-release` replay with the same jar repeated the zombie gate test and passed both directions and the ordinary control.
 
 ### Docked craft on Create Aeronautics 1.3.5
 
