@@ -2,6 +2,8 @@
 
 ## Current development build
 
+For a copy of Auram `6da383a0`, use the Core 1.0.328 and Neo-Voxy 0.4.63 candidate below. The installation table here covers the preceding Auram `7ec3803c` build.
+
 The Forge mod is opt-in per save. Enable the flat or noise planet datapack and keep the selected AuramBliss options and Prism GLA launch settings. The matching builds cover folded terrain in Embeddium and Neo-Voxy, FloodFill and Vapor, and predicted walking, creative flight and elytra turns. Use this Cubism build on both the client and server because the flight change updates the movement channel.
 
 Copy the chosen datapack into the save’s `datapacks` directory. An operator can run `/cubism enter auram:planet` for the flat planet or `/cubism enter auram:noise_folded` for the generated planet. Use `/cubism return` to go back to the saved departure point. Auram can choose a progression trigger separately from the generator settings. The Nether and End keep the pack's ordinary generators. The End portal remembers the point of entry on the planet.
@@ -47,7 +49,11 @@ The rollback restored all 7,020 files from the ordinary backup, including 90 Vox
 
 The `06a7ac2` archive adds the ghast and explosion ports to the same stack. It rebuilt byte for byte with SHA-256 `614eb15ea7f5861647b92f2f1ad2b7facd3bded2f757a336834298d7b98972bc`. The exact jar and flat datapack passed all 34 dedicated crossing markers. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-06a7ac2-f57df43-ac277f4-752a947.zip) · [Explosion replay](AURAM_RENDER_VERIFICATION.md#explosions-across-upwest)
 
+The full-pack `kit-328-0463-existing-planet` rehearsal reopened a copied planet with both 37-diamond barrels intact. Survival water placement and pickup crossed UP/EAST, and all 977 installed files still matched the `06a7ac2` archive. Rollback restored all 7,641 files, including 131 Voxy paths. A fresh client found the original barrel and air at the added barrel's position, then returned to the Overworld with AuramBliss and GL error zero. Both clients exited with zero foreground activations. The local Auram overlay commit `e91e8d3a` matches the archive's 979 shared files and passed the Auram release dry run.
+
 The `330834c` archive adds the boat port. Both builds of this archive matched SHA-256 `89060663fc4a65d73639e7dc0de455298de86d94a00ab7b3bea16f8e5ffea440`. Its exact Cubism jar and flat datapack passed all 34 dedicated crossing markers. [Boat development archive](../build/distributions/Auram-Planet-Forge-1.20.1-330834c-f57df43-ac277f4-752a947.zip) · [Dedicated boat replay](AURAM_RENDER_VERIFICATION.md#boats-across-upeast)
+
+The `1e91c6d` archive also includes the fire starter port. Its rebuild matched SHA-256 `5f8a8cede3b18227b747ffa425f3d77e151550356e523b9dea42b2005312782e`. The dedicated run from that archive passed all 34 crossing markers. [Fire starter development archive](../build/distributions/Auram-Planet-Forge-1.20.1-1e91c6d-f57df43-ac277f4-752a947.zip) · [Dedicated fire starter replay](AURAM_RENDER_VERIFICATION.md#fire-starters-across-upeast)
 
 ### Earlier Neo-Voxy 0.4.61 archive
 
