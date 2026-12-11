@@ -1440,6 +1440,8 @@ With the source chunk absent from the full client cache, the EAST lamp's CPU and
 
 The Overworld portal showed the wool edit in 847 pixels inside the 16×53 marker. This replay used Optics Portals 0.1.2, whose Voxy integration calls the standard portal draws. Cropped draws and held views need a compatible Optics runtime and their own fixture. The final Overworld snapshot reported GL error zero. macOS recorded zero foreground activations.
 
+The selective `selective-raster-0464-fields` replay used the final archive with Cubism `10f7607` and forced raster FloodFill at 256³. OpenGL compute still ran Vapor. CPU and GPU material reads returned 196, 0 and 196 for the cached lamp. The same lamp crop averaged RGB (166.7, 141.6, 94.1), (115.8, 102.3, 70.2) and (155.5, 131.4, 94.8). Vapor held 93 occupied cells with density sums of 819, 819 and 815. The readbacks and final Overworld snapshot reported GL error zero. The client exited with zero foreground activations.
+
 ### Sound across UP/EAST
 
 The `folded-audio-0463-matched-control` server emitted a block sound and an entity sound at EAST storage (578.5, 73.5, 2.5) while the listener stood on UP. Neither sound reached an OpenAL channel. The ordinary Overworld point sound reached its channel at (2.5, 174.5, 2.5). Both positional loops kept their EAST storage coordinates while the fixture teleported the listener from UP to EAST and back.
