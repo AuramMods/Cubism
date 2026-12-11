@@ -3,21 +3,24 @@
   "forge": "47.4.10",
   "java": 17,
   "revisions": {
-    "Cubism": "277bf8fd5db09df2d0fddfab3042f5d16bfdf621",
-    "AuramCore": "561268adca53294c2d3dafe49aa33b86235f0f9d",
-    "Neo-Voxy": "fc6c8a217bef1e0b74911bbcfb8ae5980fac4426",
+    "Cubism": "0fd0ebe0ba2cad2ee9716ca1b70030d1e4e5b8df",
+    "AuramCore": "ed27cacd1ae2b4fe2eb894648facc697edae4507",
+    "Neo-Voxy": "60ee5aed6acb55da188f2203b2dc2dc0ab13908c",
     "lighting companion": "e093942cee1cc7596c58b7e8c6bdfb86566ae4d0",
-    "AuramBliss": "e093942cee1cc7596c58b7e8c6bdfb86566ae4d0"
+    "AuramBliss": "e0b793ebd9a5376a8eb5cd3a14e7e5cac2485747"
   },
   "mods": {
-    "AuramCore-1.0.333.jar": "59a850a76c7725dc425d6bfaa91b66963fa91ef8a3bd1d9218df7133853b01c7",
-    "neo-voxy-0.4.67-beta.1.jar": "fac1e99404d18d35fd1b00a14c7c15f8d829ff605ee894d789212619fea5ba92",
+    "AuramCore-1.0.335.jar": "456b1a433910be5816093c0c49d17f27034f31ecdf7a1d63119532d051a33e32",
     "auramphoton-compat-0.1.0-dh333.jar": "2b44c835af8b9dd8eabe0f755b3a89a820c8d86eb40d2a3ef06f66b8cfa26ea9",
-    "cubism-0.4.0-auram.1.jar": "22fec41c34178dc20a911a9771c378738f2e5b87787585341b5eb0127e814fe8"
+    "cubism-0.4.0-auram.1.jar": "08e921ad791461ca1e97e02adc143504c5f855cefb65e45deed1b4d458a40034",
+    "neo-voxy-0.4.68-beta.1.jar": "54702c4dd80991cf8dd7773fdcf1d6fbbc42263897a44d36d83707908e764ccb"
   },
-  "auramBase": "f5aebed4f9ec6d4801fffc92f3362f5260ee3dae",
+  "auramBase": "7ec5fbf0b8a2fc592ab2f243e74de644d78c3753",
   "baseMods": {
+    "AuramAdapt-3.0.7.jar": "6fc273890cd9bc8e3fc8f8c7d6556ce96778ef04c0025bee2db3d4923188078e",
     "OpticsPortals-0.1.4.jar": "91eec86d393ce8ee72f151999703b5b7072096c63e4e1a0cdb283a8d9132ce50",
-    "AuramAdapt-3.0.7.jar": "6fc273890cd9bc8e3fc8f8c7d6556ce96778ef04c0025bee2db3d4923188078e"
+    "curios-forge-5.14.1+1.20.1.jar": "1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f",
+    "lodestone-1.20.1-1.6.4.1.jar": "e9f8b7bc70ba99d97005f2acee2061b149785fbae3c1e37db08c79197bcc7c2d",
+    "malum-1.20.1-1.6.7.jar": "ceda6ce4cc19de21ff6c21a732d8f9270ecc83cdae69027b13aaa24b536307f8"
   }
 }
