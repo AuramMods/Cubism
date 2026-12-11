@@ -2,7 +2,9 @@
 
 ## Current development build
 
-The development archive for Auram `678c8288` pins Cubism `9682886`, AuramCore 1.0.328, Neo-Voxy 0.4.63-beta.1 and AuramBliss `d3e3fa0`, including the portal surface shading changes. It uses the base pack's Optics Portals 0.1.2 and Create Aeronautics 1.3.5. The archive rebuilt byte for byte with SHA-256 `d22b38303f4b98cd5d95b6a76724d36142d4c7ae857ff383211633c7c72cd4c1`. The local Auram overlay at `b21a9fa2` matches all 983 shared files, and Auram's release dry run passed. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-9682886-f57df43-ac277f4-d3e3fa0.zip) · [Release profile](../distribution/auram.json) · [Renderer replay](AURAM_RENDER_VERIFICATION.md#optics-surface-shading-and-planet-fields)
+The development archive for Auram `ef3b9bf7` pins Cubism `10f7607`, AuramCore 1.0.328, Neo-Voxy 0.4.64-beta.1 and AuramBliss `476159d8`. The pack's Flerovium and Dynamic Surroundings range checks use the listener's face. The archive rebuilt byte for byte with SHA-256 `edf3cda70bff5ada97e1982c72e27f11218d6079844430dd7203604ecdedbbf8`. The local Auram overlay at `873d3ad0` matches all 985 shared files and passed the Auram release dry run. The exact Cubism jar passed 34 dedicated crossing checks. Neo-Voxy passed 131 tests and skipped the opt-in compression benchmark. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-10f7607-c5bce10-ac277f4-476159d.zip) · [Release profile](../distribution/auram.json) · [Renderer replay](AURAM_RENDER_VERIFICATION.md#cached-fields-on-neo-voxy-0464) · [Full-pack audio replay](AURAM_RENDER_VERIFICATION.md#sound-across-upeast)
+
+The earlier `678c8288` archive used Cubism `9682886`, Core 1.0.328, Neo-Voxy 0.4.63-beta.1 and AuramBliss `d3e3fa0`. The archive rebuilt byte for byte with SHA-256 `d22b38303f4b98cd5d95b6a76724d36142d4c7ae857ff383211633c7c72cd4c1`. The local Auram overlay at `b21a9fa2` matched all 983 shared files and passed the Auram release dry run. [Earlier archive](../build/distributions/Auram-Planet-Forge-1.20.1-9682886-f57df43-ac277f4-d3e3fa0.zip) · [Renderer replay](AURAM_RENDER_VERIFICATION.md#optics-surface-shading-and-planet-fields)
 
 The preceding `6da383a0` archive used the same jars with AuramBliss `752a9472`. Its exact Cubism jar passed all 34 dedicated crossing markers and the six barrel placement cases with Sable installed. The full Auram ship replay tested placement and smoke transfer after crossing. [Earlier archive](../build/distributions/Auram-Planet-Forge-1.20.1-9682886-f57df43-ac277f4-752a947.zip) · [Placement and ship evidence](AURAM_RENDER_VERIFICATION.md#barrel-placement-across-upeast)
 
@@ -287,7 +289,7 @@ LIBS="$PACK/../../libraries"
 | Working directory | Command | Artifact under `build/libs` |
 |---|---|---|
 | Cubism | `./gradlew --offline build` | `cubism-0.4.0-auram.1.jar` |
-| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.63-beta.1-mc1.20.1-forge-client.jar` |
+| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.64-beta.1-mc1.20.1-forge-client.jar` |
 | AuramCore | `./gradlew --offline clean test reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.328-all.jar` |
 | Auram's `tools/auramphoton-compat` | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
 
