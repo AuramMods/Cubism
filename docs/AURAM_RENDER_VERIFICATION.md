@@ -1512,6 +1512,16 @@ The center pixel remained magenta throughout. The initial and restored samples m
 
 The same client moved beyond regular chunk range of the EAST furnace and edited its neighboring lamp. CPU and GPU cached material reads both returned 196, 0, and 196. The lamp crop averaged RGB (173.0, 145.4, 95.7), (134.8, 114.7, 70.6), and (172.3, 144.2, 96.3). Compute Vapor read 73, 73, and 74 occupied cells in its 260³ texture, with density sums of 885, 885, and 892. All field reads and the final Overworld snapshot reported GL error zero. The client exited with zero foreground activations.
 
+### Dedicated restart on the folded contact archive
+
+The `dedicated-0469-contact-restart` replay used Cubism `3bf4283` from the pinned archive. The client confirmed loaded stone and collision underfoot before each survival walk. The dedicated server confirmed both UP/EAST crossings. The traveler kept the same planet layout, orbital map and EAST furnace throughout the walks. The Overworld observer kept its own furnace and Vapor session. When the traveler disconnected and rejoined in the same process, the client recovered the planet and exactly one EAST furnace in a fresh session.
+
+The observer visited Twilight Forest, the Nether and the Overworld while the traveler remained on the planet. Voxy opened a dimension-specific multiplayer LOD stream on each visit. The Twilight Forest session acquired its local furnace. The Nether session had an empty source list. The Overworld session recovered its original furnace at (56, 122, 0). The traveler's planet session stayed active through all three visits.
+
+Both clients reconnected after the server saved and restarted. The traveler recovered the planet, map and EAST furnace at (578, 71, 0). The observer recovered the Overworld and its own furnace. The return command sent the traveler to the saved departure at (55.5, 122, 0.5). On the next visit, death respawned the traveler in the Overworld with the ordinary furnace and cleared the planet map and layout. The observer's Overworld session stayed active.
+
+The sampled views used AuramBliss on GLA 4.6 Metal and reported GL error zero. Two server processes saved and stopped, and both hidden clients exited with zero AppKit activations. The archive and base-mod hashes matched 2,022 installed file copies after shutdown. This fixture used Forge TCP. Sable reported an unreachable UDP port with the fixture's ephemeral server port.
+
 ### Sprint particles and cached fields on Neo-Voxy 0.4.69
 
 The `contact-render-candidate` fixture used Cubism `3bf4283` with Neo-Voxy 0.4.69-beta.1, Core 1.0.335 and AuramBliss `b718bbd`. On GLA 4.6 Metal, Forge created red-bed particles beside the player on UP and resolved the sprite at the bed on EAST. The ordinary control still used its original bed position. [Contact coordinates](AURAM_DEVELOPMENT.md#block-contact-across-upeast)

@@ -8,7 +8,9 @@ Both `kit-0469-contact-selective-ordinary` and `kit-0469-contact-selective-plane
 
 The saved data confirmed that both replays preserved the Overworld generator and seed. The existing planet kept its seven-chunk `cubism:flat_planet_v1` generator through upgrade and rollback. The restored planet held its three original barrels, and the upgrade barrel position was air. The restored ordinary world held its original inventory and registered the three vanilla dimensions and Auram Zero, matching the earlier ordinary restore. The players' saved locations after upgrade and after rollback were in the Overworld.
 
-The disposable Auram preview tree `2649a945` matched all 1,007 archive files placed at pack destinations. The release script previewed build 1691. Dedicated reconnect and restart on this revision, full-pack verification and publication remain pending.
+The two-client dedicated replay on this archive passed survival walking in both directions at UP/EAST, dimension isolation, same-client reconnect, server restart, return and respawn. The replay checked 2,022 installed file copies across the server and clients after shutdown. [Dedicated replay](AURAM_RENDER_VERIFICATION.md#dedicated-restart-on-the-folded-contact-archive)
+
+The disposable Auram preview tree `2649a945` matched all 1,007 archive files placed at pack destinations. The release script previewed build 1691. Full-pack verification and publication remain pending.
 
 ## Initial Neo-Voxy 0.4.69 development archive
 
