@@ -725,6 +725,12 @@ The `hoglin-fold-candidate` replay measured (0.46941314, 0.47305933, −0.093666
 
 The `hoglin-fixed-melee-control` and `hoglin-fixed-melee-candidate` replays spawned the mobs and called each adult's melee entry point with attack damage set to 0.5. Every attack left the victim at 19.5 health. With the fix, both directions matched the flat control's combined base knockback and throw velocity. The ordinary and same-face attacks matched the original build. These runs cover server-side melee and the shared throw helper. They leave natural AI pursuit and live blocking with a shield for separate checks. The tested Cubism jar had SHA-256 `193f05808d97de88a5ce142b33eb1c0cc6349e83aaffab7cd8109e0682ecd521`.
 
+### Ravager roar and shield recoil across UP and EAST
+
+The `ravager-fold-control` replay used Cubism `24a2545`. It ticked a ravager with its saved roar timer one tick from activation. The roar damaged the ordinary and same-face villagers for six health and missed the villagers across UP/EAST. The strong recoil branch of the shield callback gave the across-fold villager about 0.008 blocks per tick of horizontal velocity because it measured the distance between storage strips.
+
+In `ravager-fold-candidate`, the ravager's roar damaged the cross-fold villagers for six health and pushed pillagers without damaging them. Other ravagers and the out-of-range controls took no roar damage or knockback. In the victim's frame, the strong shield recoil measured (0.86767896, 0.2, 1.64859002) toward EAST and (−1.04224240, 0.2, −1.20015792) toward UP. Each vector matched its flat control to eight decimal places. The ordinary and same-face samples matched the previous jar. The replay called the server shield callback with a fixed random seed. Live player blocking and the random stun branch still need separate checks. The tested jar had SHA-256 `cfdd1777c012f446c18f3daf9603911cbd8036267af61ac922b53e7948327d97`.
+
 ### Voxy occupancy between terrain uploads
 
 At the first raster transport draw in `transport-bind-sample`, the OpenGL program’s Voxy occupancy sampler on unit 5 had texture ID 0 and width 0. RF and fluid lighting each had a 64-wide texture. The first terrain upload later supplied a 256-wide occupancy texture. The driver emitted its unsigned 3D sampler warning inside the raster propagation draw.
