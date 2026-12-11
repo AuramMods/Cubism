@@ -1409,3 +1409,11 @@ The same run placed a barrel through Forge item use in the ship plot in the Over
 The `dedicated-0463-sable-kit` replay used the `9682886` archive with AuramBliss `752a9472`. Both clients ran GLA 4.6 Metal and bound Neo-Voxy's Iris pipeline. The server confirmed survival walking across UP/EAST in both directions. The traveler kept one EAST furnace source and its original planet Vapor session through both turns. The concurrent observer kept only its own Overworld furnace and Vapor session.
 
 The traveler reconnected unaided and recovered the planet layout, orbital map and furnace in a new field session. The observer then visited the Nether. It had an ordinary field session with no planet layout, map or furnace, while the traveler kept its planet session. The fixture then tried to send the same observer to Auram Zero after it had already chosen an origin. AuramCore rejected that travel, and the observer's saved dimension was still the Nether. The follow-up uses a first-join player to exercise Auram Zero.
+
+### Portal grading and cached fields
+
+The `portal-grading-0463-fields` replay used the `9682886` archive with AuramBliss `4d25d933`. The shader includes Auram's portal path and endpoint grading changes. The GLA 4.6 client bound Neo-Voxy's Iris pipeline, drew cached water, drained the basin and restored near terrain after a shader reload. The cached framebuffer measured 1085×609 at 85% scale in a 1276×717 window.
+
+With the furnace column absent from the full client cache, removing and replacing the EAST lamp changed its CPU and GPU material from 196 to 0 and back to 196. Vapor stayed at 93 occupied cells in its 260³ world volume, with density sums of 819, 819 and 812. The field and depth readbacks reported GL error zero.
+
+In the Overworld the distant wool marker changed from lime to magenta through an Optics aperture. All 845 pixels that gained at least 19 red and 13 blue levels and lost at least 19 green levels were inside the marker's 16×53 pixel bounds. The fixture already contained a portal at the intended baseline camera, so the captures establish the marker edit through a single aperture at its default grade. The final Overworld snapshot reported GL error zero and the client exited with zero foreground activations.
