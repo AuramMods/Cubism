@@ -31,6 +31,12 @@ In `kit-portal-shadow-ordinary`, the full pack entered a newly enabled planet, s
 
 In `kit-portal-shadow-planet`, the upgraded save reopened with 37 diamonds in each of two barrels. The server confirmed survival bucket placement and pickup across UP/EAST. All 972 installed runtime files matched the archive. Rollback restored 7,641 files byte for byte, including 131 Voxy paths. A fresh client entered the restored planet, found the original barrel and air at the second barrel's position, then returned to the Overworld. Both clients reported GL error zero and exited without taking foreground focus.
 
+### Neo-Voxy 0.4.61 candidate
+
+Auram `053dbb4b` updates the base pack to Neo-Voxy 0.4.61-beta.1. The matching planet build at `4c53d4cc` incorporates the per-model-factory texture baking change and retains folded terrain, cache and FloodFill support. The slim jar SHA-256 is `64939e776eba390fee447f3a1934a604eabc6bf760677e809b842849add5a42d`. The candidate archive SHA-256 is `dbbe274cbb4cfbc1b3c56cb2d760808f71f0cfa7e4530058e6ec5765d8b07790`. [Download the 0.4.61 candidate](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-4c53d4c-f1d56c1-3ded4fe.zip)
+
+The focused replay exercised cached water and glass, near mesh handoff, and a Nether-to-Overworld portal. The full-pack save rehearsals above cover the 0.4.60 archive. [0.4.61 rendering replay](AURAM_RENDER_VERIFICATION.md#portal-world-texture-baking-on-neo-voxy-0461)
+
 ### Sable update and full-pack rehearsals
 
 Cubism `67ad015` fixes Sable’s render-frame interpolation and the single-block lighting lookup. Its archive passed the lectern and book replay. The datapacks, Core, Neo-Voxy, lighting companion and shader files match the preceding `2f378ae` archive. Auram's release script completed its dry run on the local release branch at `361170b2`. [Sable replay](AURAM_RENDER_VERIFICATION.md#sable-single-block-lighting-and-render-interpolation) · [Sable archive](../build/distributions/Auram-Planet-Forge-1.20.1-67ad015-25229a8-d7b4024.zip)

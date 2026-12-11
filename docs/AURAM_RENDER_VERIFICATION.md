@@ -1231,6 +1231,14 @@ On return from orbit, the first corner read with compute FloodFill found an empt
 
 The `optics-vapor-return` replay repeated the orbit reloads and returned to the same furnace with compute FloodFill active. The server and client confirmed the furnace was lit. The client received one source and merged one source in all four captures. Three reads before reload and one after reload measured 45 occupied cells and a total current density of 380. The empty first read did not recur. Both clients returned to the Overworld with GL error zero and zero macOS foreground activations.
 
+### Portal world texture baking on Neo-Voxy 0.4.61
+
+Neo-Voxy `4c53d4cc` gives each model factory its own mip-generation scratch buffer and queue. The Forge edition passed 131 tests with one skip, including the concurrent texture baking test inherited from the Auram release.
+
+In `voxy-0461-planet-candidate`, GLA 4.6 and AuramBliss `3ded4fe` drew both cached water and clear glass while the EAST near mesh was withheld. The clear glass front depth read 0.695057 with opaque depth 0.735761. Removing the glass made both depths 0.735211. Restoring the near mesh and reloading Bliss brought back regular depth 0.998455.
+
+An Optics aperture from the Nether displayed a distant Overworld wool marker. Changing its color turned 673 pixels magenta in the marker crop. Voxy's destination depth probe read 118.50 blocks with GL error zero. The client returned to the Overworld with AuramBliss active and macOS recorded zero foreground activations.
+
 ### Docked craft on Create Aeronautics 1.3.5
 
 The focused `sable-docking-135-restart` server used the pinned Cubism, Core 1.0.325, and Neo-Voxy 0.4.60-beta.1 jars with Create Aeronautics 1.3.5, Sable `2.0.5-port.1`, and Optics Portals 0.1.1. Both craft crossed UP to EAST in the same four-tick sample window. The docking connectors stayed locked, and the craft held a separation of 4.66667 blocks through tick 40. The first restart found the same connected pair on UP. The final pre-save position was unsampled while the craft still had velocity.
