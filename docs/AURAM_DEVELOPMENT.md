@@ -2,11 +2,13 @@
 
 ## Current development build
 
-For a copy of Auram `6da383a0`, use the Core 1.0.328 and Neo-Voxy 0.4.63 candidate below. The installation table here covers the preceding Auram `7ec3803c` build.
+The development archive for Auram `6da383a0` pins Cubism `9682886`, AuramCore 1.0.328, Neo-Voxy 0.4.63-beta.1 and AuramBliss `752a9472`. It uses the base pack's Optics Portals 0.1.2 and Create Aeronautics 1.3.5. The archive rebuilt byte for byte with SHA-256 `ae11ce4fd5694a46f0e67e3ac4f13e00e60d98433aab145059ebb91a088f5d59`. Its jar passed all 34 dedicated crossing markers and the six barrel placement cases with Sable installed. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-9682886-f57df43-ac277f4-752a947.zip) · [Release profile](../distribution/auram.json) · [Placement replay](AURAM_RENDER_VERIFICATION.md#barrel-placement-across-upeast)
 
 The Forge mod is opt-in per save. Enable the flat or noise planet datapack and keep the selected AuramBliss options and Prism GLA launch settings. The matching builds cover folded terrain in Embeddium and Neo-Voxy, FloodFill and Vapor, and predicted walking, creative flight and elytra turns. Use this Cubism build on both the client and server because the flight change updates the movement channel.
 
 Copy the chosen datapack into the save’s `datapacks` directory. An operator can run `/cubism enter auram:planet` for the flat planet or `/cubism enter auram:noise_folded` for the generated planet. Use `/cubism return` to go back to the saved departure point. Auram can choose a progression trigger separately from the generator settings. The Nether and End keep the pack's ordinary generators. The End portal remembers the point of entry on the planet.
+
+### Earlier Auram 7ec3803c archive
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
