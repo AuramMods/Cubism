@@ -1369,3 +1369,9 @@ The impact probe recorded the ball on the receiving face with its propulsion rot
 The dedicated `folded-blast-open` replay detonated a power-four blast with an off-face Forge fake player and a wool block on the receiving face. UP-to-WEST recorded 10 damage and WEST-to-UP recorded 18. The server destroyed the owning wool block in both directions. The obsidian control left the wool intact and reduced the blast to vanilla's minimum 1 damage and zero knockback. The ordinary Overworld control recorded 29 damage and removed its wool.
 
 Each recipient's real explosion packet round-tripped through the 1.20.1 encoder and decoder. It retained the near block positions and its impulse matched the server's vector to within `1e-6` per component. Normal server block updates carry changes too far from the projected center for the packet's signed-byte offsets. The fixture did not exercise client audio. The tested jar had SHA-256 `95b5291dcd04817afa1b07a5e2d8526e3eaf1871fdf29b26bf592caf9135e470`.
+
+### Boats across UP/EAST
+
+The dedicated boat probe ran the vanilla boat tick with the `06a7ac2` control and a reobfuscated build with the boat port. At the UP edge the new build changed airborne velocity by approximately (−0.0134, −0.0377, 0). The old build and both Overworld controls added (0, −0.04, 0). The no-gravity test stayed at zero in both dimensions.
+
+A water block over only the side of the hull counted as submersion in the Overworld and cleared the submersion flag at the planet edge. Water over the center submerged both. A spawned boat with a pig in its passenger list crossed UP/EAST in both directions on the dedicated server. Both receiving-face checks found the same passenger still seated. Player steering and continuous travel over a generated sea were outside this fixture. The tested jar had SHA-256 `46990ca685f85cf8e4d2dd15efdbc664a64129bb3ad4a77593ef2c42aa86410e`.
