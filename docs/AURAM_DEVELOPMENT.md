@@ -12,6 +12,8 @@ The two-client dedicated replay on this archive passed survival walking in both 
 
 The same archive passed compute and raster FloodFill replays on the loaded three-face furnace, with an ordinary Overworld control for each backend. A separate raster replay verified lamp edits and live Vapor beyond the regular client cache. [Light and smoke readbacks](AURAM_RENDER_VERIFICATION.md#compute-and-raster-floodfill-on-the-folded-contact-archive)
 
+The water replay verified the near-to-Voxy handoff, drain and refill, resize, and Bliss reload in the EAST basin. Projection readbacks put the floor about 60 blocks from the camera and the water front about 50 blocks away in both renderers. The Voxy depth textures agreed after the basin's stained glass was removed. [Water and stained-glass readbacks](AURAM_RENDER_VERIFICATION.md#water-handoff-on-the-folded-contact-archive)
+
 The disposable Auram preview tree `2649a945` matched all 1,007 archive files placed at pack destinations. The release script previewed build 1691. Full-pack verification and publication remain pending.
 
 ## Initial Neo-Voxy 0.4.69 development archive

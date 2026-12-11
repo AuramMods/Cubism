@@ -1542,6 +1542,20 @@ The `selective-0469-contact-cached-raster` replay used the same archive with ras
 
 The cached readbacks and final Overworld snapshot reported GL error zero. All 1,009 runtime file hashes matched after play, and the hidden client exited with zero foreground activations.
 
+### Water handoff on the folded contact archive
+
+The `selective-0469-contact-water-handoff` replay used Cubism `3bf4283`, Neo-Voxy 0.4.69-beta.1, Core 1.0.335, and AuramBliss `b718bbd` on GLA 4.6 Metal. From UP the camera looked into an EAST basin. With the EAST regular mesh held out of both submission and coverage, Voxy drew the basin floor and a separate water front. The water front survived a resize from 1276×717 to 1024×576. Draining the basin made the two depths equal. Refilling restored the front depth, which persisted through a Bliss reload.
+
+Releasing the EAST mesh restored regular depth at the center pixel and cleared both Voxy depths there. The view returned to the Overworld with AuramBliss active and GL error zero. All 1,009 runtime file hashes matched after play.
+
+The `selective-0469-water-view-depth` replay inverted the actual regular and Voxy projection matrices before comparing depth. At 85% render scale, two center samples placed the opaque floor at 60.15–60.34 blocks through the regular renderer and 60.20–60.39 blocks through Voxy. Voxy placed the water front at 49.80–49.95 blocks. The sampled Voxy near plane dropped from 16 blocks to 0.05 while the regular mesh was withheld. These samples cover one basin and camera position.
+
+The follow-up `selective-0469-water-glass-view-depth` also read the regular depth after translucency. Two regular samples put the water front at 49.66–49.81 blocks. The two Voxy samples measured 50.00 blocks. After draining, Voxy measured 60.08 blocks for both the front and the floor.
+
+With the EAST regular mesh still withheld, placing white stained glass brought the Voxy front back to 49.56 blocks. The opaque floor measured 60.27 blocks. After removal, the four sampled Voxy cache cells read air and both center depths measured 60.15 blocks. Direct texture reads found zero pixels with a nearer translucent depth in the central 96×96 region after removal.
+
+The glass probe initially waited for a 0.01 normalized-depth gap from the older projection. The largest gap with the glass present was 0.000182. The follow-up controller continued the same client using the published cache states and depth separation. The client returned to the Overworld with AuramBliss active and GL error zero. All 1,009 runtime file hashes matched, and macOS reported no activation of the test client.
+
 ### Cached fields on Neo-Voxy 0.4.68 and Optics Portals 0.1.5
 
 The `selective-0468-optics015-water` replay used Cubism `f46a841`, AuramCore 1.0.335, Neo-Voxy 0.4.68-beta.1, and the revised AuramBliss files committed at `b718bbd`. The client loaded Malum 1.6.7 and Optics Portals 0.1.5 and ran Neo-Voxy's Iris pipeline on GLA 4.6 Metal. Plain glass still used the native cutout model. The replay exercised cached water, draining, regular chunks returning after the hold, and shader reload.
