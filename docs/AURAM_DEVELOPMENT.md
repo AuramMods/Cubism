@@ -1,5 +1,9 @@
 # Building the Auram planet fixture
 
+## Mob knockback and stained-glass candidate
+
+This candidate uses Cubism `65e99fa` with the folded contact archive's companion jars, shader tree, and datapacks. Two assemblies matched SHA-256 `410bdc8ca69abea33541265b2f3059c5f5b8e08f89fa6669c530b80bef3d0fa4`. It passed the dedicated mob knockback replay and the isolated FloodFill transmission replay with regular and cached materials. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-65e99fa-a4bed81-ed27cac-b718bbd.zip) · [Mob knockback](AURAM_RENDER_VERIFICATION.md#mob-weapon-knockback-across-up-and-east) · [Stained-glass replay](AURAM_RENDER_VERIFICATION.md#floodfill-through-stained-glass-across-up-and-east)
+
 ## Sword sweep candidate on Neo-Voxy 0.4.69
 
 The candidate archive uses Cubism `cbfabab` with the same companion jars, shader tree, and datapacks as the folded contact archive. Two assemblies matched SHA-256 `657aba8dc8c702f8a8f055f1bb3d06b23e4e0265a19ab8ee6e9217c3a867dd4e`. The candidate passed dedicated sword sweeps and the isolated cold and mixed terrain replay. The regular and cached floor depths matched within 0.1 blocks at the observed opening. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-cbfabab-a4bed81-ed27cac-b718bbd.zip) · [Sword replay](AURAM_RENDER_VERIFICATION.md#sword-sweeps-across-up-and-east) · [Terrain replay](AURAM_RENDER_VERIFICATION.md#cold-and-mixed-terrain-on-neo-voxy-0469)

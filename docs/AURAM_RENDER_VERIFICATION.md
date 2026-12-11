@@ -1590,6 +1590,18 @@ The `selective-0469-contact-cached-raster` replay used the same archive with ras
 
 The cached readbacks and final Overworld snapshot reported GL error zero. All 1,009 runtime file hashes matched after play, and the hidden client exited with zero foreground activations.
 
+### FloodFill through stained glass across UP and EAST
+
+The `selective-0469-transmission` replay used Cubism `65e99fa`, Neo-Voxy 0.4.69-beta.1, Core 1.0.335, and AuramBliss on GLA 4.6 Metal. A sealed stone tunnel held a sea lantern at cube cell (61, 62, 0) on UP and a removable filter at (63, 62, 0) on EAST. The flat control translated the same blocks 128 cells up. The probe sampled the published FloodFill texture, the regular terrain occupancy atlas, and Voxy's LOD-0 material texture.
+
+With both strips loaded, all seven sampled RGB values matched the flat control for the open tunnel, red stained glass, blue stained glass, and stone. At the first cell after the filter, the open tunnel measured (45, 95, 126), red glass measured (100, 6, 8), blue glass measured (1, 1, 123), and stone measured (0, 0, 0). The two occupancy producers agreed on material IDs 315 for red glass, 303 for blue glass, and 1 for stone.
+
+The follow-up `selective-0469-transmission-settled` reopened the same copied save. From the distant camera, the EAST filter column was absent from the full client chunk cache. The UP lantern column remained resident, but both the lantern and filter cells read zero in the regular occupancy atlas. Voxy supplied their materials to FloodFill. The probe checked actual chunk objects because `ClientLevel.hasChunk` returns true regardless of residency.
+
+The settled compute readings matched the flat control at all seven cells. The initial far replay sampled blue material while downstream light was still red. On the repeat, the first downstream blue sample read (2, 1, 122), then settled at (1, 1, 123). Removing the lantern cleared all seven samples. With the red filter in place, returning the lantern restored (100, 6, 8) at the first downstream cell.
+
+Raster FloodFill matched the compute results for blue glass and stone. With red glass, the largest difference from the flat compute control was one green value. Both clients returned to the Overworld with AuramBliss active and GL error zero. All 1,009 runtime hashes matched in each replay, and macOS recorded zero foreground activations.
+
 ### Water handoff on the folded contact archive
 
 The `selective-0469-contact-water-handoff` replay used Cubism `3bf4283`, Neo-Voxy 0.4.69-beta.1, Core 1.0.335, and AuramBliss `b718bbd` on GLA 4.6 Metal. From UP the camera looked into an EAST basin. With the EAST regular mesh held out of both submission and coverage, Voxy drew the basin floor and a separate water front. The water front survived a resize from 1276×717 to 1024×576. Draining the basin made the two depths equal. Refilling restored the front depth, which persisted through a Bliss reload.
