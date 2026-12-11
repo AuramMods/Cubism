@@ -10,32 +10,40 @@ Copy the chosen datapack into the save’s `datapacks` directory. An operator ca
 |---|---|---|
 | Cubism, Forge 1.20.1 | `806f673` | `bdb5266d4123cb517261aad1820817c78737ff3c003873c85d9659a89d0fcc7d` |
 | AuramCore 1.0.325 | `f1d56c14` | `63ce668a187e465b874f1ba6365aa0e9916c8ccac635942544d1f4dd11c2cb2b` |
-| Neo-Voxy 0.4.60-beta.1, Forge client edition | `1836f55b` | `8d8a2d9cba6138b82c0748e10bcae23235aff2546eb48d41431f34569459b575` |
+| Neo-Voxy 0.4.61-beta.1, Forge client edition | `4c53d4cc` | `64939e776eba390fee447f3a1934a604eabc6bf760677e809b842849add5a42d` |
 | Lighting companion | Auram `3a8ebf8d` | `bb9abaa5e6c97d7615d0b838cf33079adefb5383b2fd2745a3e83b3a2d6a1ed7` |
 | AuramBliss | Auram `3ded4fe` | Shader subtree `3fd5789e2c77eb082bdafed612f94ea90ab1b3d2` |
 | Optics Portals 0.1.1 from the base pack | Auram `f9826c43` | `8e9140d30b0a1ef6aa9b3696269668b6dcd54274c0d36e0967ea21fb20fd5ce8` |
 | Create Aeronautics 1.3.5 from the base pack | Auram `0072d804` | `73382eff9f6f94ee2c4946541927e9567cb57662f38601f2c5ba0904ae1b90ac` |
 | Planet datapacks | Cubism `806f673` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
 
-Use Auram `0072d804` with Optics Portals 0.1.1, Adapt 3.0.4, Create Aeronautics 1.3.5, and Sable `2.0.5-port.1`. Replace the Core and Neo-Voxy jars using the packaged filenames `AuramCore-1.0.325.jar` and `neo-voxy-0.4.60-beta.1.jar`. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. From the Auram repo, extract the entire matched shader into an empty development directory.
+Use Auram `053dbb4b` with Optics Portals 0.1.1, Adapt 3.0.4, Create Aeronautics 1.3.5, and Sable `2.0.5-port.1`. Replace the Core and Neo-Voxy jars using the packaged filenames `AuramCore-1.0.325.jar` and `neo-voxy-0.4.61-beta.1.jar`. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. From the Auram repo, extract the entire matched shader into an empty development directory.
 
 ```sh
 git archive 3ded4fe minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
 ```
 
-The archive SHA-256 is `ed542606219d768139d5d4e486e7ac3458753464f0cabfa1fc4eb83739d8dfef`. A second assembly reproduced all 976 files and the archive digest. The current jars are byte-identical to the previous kit. Core passed 309 tests. Neo-Voxy passed 130, with one skip. [Download the archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-1836f55-f1d56c1-3ded4fe.zip)
+The archive SHA-256 is `dbbe274cbb4cfbc1b3c56cb2d760808f71f0cfa7e4530058e6ec5765d8b07790`. A second assembly reproduced the archive byte for byte. Core passed 309 tests. Neo-Voxy passed 131, with one skip. The Auram release overlay at `4165e6a8` matches all 974 shared files in the archive. Auram's release dry run passed. [Download the archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-4c53d4c-f1d56c1-3ded4fe.zip)
+
+In `kit-0461-current-ordinary`, the full pack added a planet to a copied ordinary save. After reopening from the title screen, the server recovered 37 diamonds from the new planet and the player returned home. All 972 installed runtime files matched the archive. Rollback restored 7,202 files byte for byte, including 90 Voxy paths. A fresh client reopened the original Overworld with its original AuramBliss shader.
+
+In `kit-0461-current-planet`, the upgraded existing planet reopened with 37 diamonds in each of two barrels. Survival bucket placement and pickup passed across UP/EAST. All 972 installed runtime files still matched. Rollback restored 7,641 files, including 131 Voxy paths. A fresh client entered the restored planet, verified the original barrel and the absence of the second, then returned home. All four clients ran AuramBliss on GLA 4.6 with no macOS foreground activations. [0.4.61 rendering replay](AURAM_RENDER_VERIFICATION.md#portal-world-texture-baking-on-neo-voxy-0461)
+
+The `dedicated-0461-current` replay exercised concurrent dimensions, both directions of seam walking, reconnect, restart, return and death. The first reconnect completed after a diagnostic read request resumed the stalled Forge login. [Dedicated replay](AURAM_RENDER_VERIFICATION.md#dedicated-lifecycle-on-neo-voxy-0461)
+
+### Folded mob targeting candidate
+
+Cubism `ff58c22` adds folded entity search, sight and melee reach. The dedicated Forge replay verified a zombie attacking a villager in both directions across UP/EAST and a stone block preventing damage. The candidate archive uses the same shader, Voxy, Core and companion as the rehearsed archive. Its SHA-256 is `31378b065cf0ae0cc61a0d303676f9020c9fda3438130bfb454aa535b888ee2a`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-ff58c22-4c53d4c-f1d56c1-3ded4fe.zip) · [Dedicated mob replay](AURAM_RENDER_VERIFICATION.md#zombie-targeting-across-upeast)
+
+### Neo-Voxy 0.4.60 portal shadow archive
+
+The archive SHA-256 is `ed542606219d768139d5d4e486e7ac3458753464f0cabfa1fc4eb83739d8dfef`. A second assembly reproduced all 976 files and the archive digest. Its jars are byte-identical to the previous cloud kit. Core passed 309 tests. Neo-Voxy passed 130, with one skip. [Download the archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-1836f55-f1d56c1-3ded4fe.zip)
 
 The local Auram release branch at `85ba458c` pins the portal shadow fix. `python3 scripts/release.py --dry-run` completed on that branch. The shader retains the planet cloud decks between storage Y=112 and Y=272, with the same heights for cloud shadows and water reflections. [Portal replay](AURAM_RENDER_VERIFICATION.md#portal-occlusion-on-the-planet-shader-branch) · [Cloud replay](AURAM_RENDER_VERIFICATION.md#planet-clouds-from-low-orbit) · [Previous cloud archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-1836f55-f1d56c1-8f126a0a.zip)
 
 In `kit-portal-shadow-ordinary`, the full pack entered a newly enabled planet, stored a barrel with 37 diamonds and returned home. The server confirmed the same inventory after reopening from the title screen. All 972 installed runtime files matched the archive after gameplay. Rollback restored 7,202 files byte for byte, including 90 Voxy paths. A fresh client reopened the original Overworld with AuramBliss. Both clients stayed hidden and unfocused with GL error zero and zero macOS foreground activations.
 
 In `kit-portal-shadow-planet`, the upgraded save reopened with 37 diamonds in each of two barrels. The server confirmed survival bucket placement and pickup across UP/EAST. All 972 installed runtime files matched the archive. Rollback restored 7,641 files byte for byte, including 131 Voxy paths. A fresh client entered the restored planet, found the original barrel and air at the second barrel's position, then returned to the Overworld. Both clients reported GL error zero and exited without taking foreground focus.
-
-### Neo-Voxy 0.4.61 candidate
-
-Auram `053dbb4b` updates the base pack to Neo-Voxy 0.4.61-beta.1. The matching planet build at `4c53d4cc` incorporates the per-model-factory texture baking change and retains folded terrain, cache and FloodFill support. The slim jar SHA-256 is `64939e776eba390fee447f3a1934a604eabc6bf760677e809b842849add5a42d`. The candidate archive SHA-256 is `dbbe274cbb4cfbc1b3c56cb2d760808f71f0cfa7e4530058e6ec5765d8b07790`. [Download the 0.4.61 candidate](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-4c53d4c-f1d56c1-3ded4fe.zip)
-
-The focused replay exercised cached water and glass, near mesh handoff, and a Nether-to-Overworld portal. The full-pack save rehearsals above cover the 0.4.60 archive. [0.4.61 rendering replay](AURAM_RENDER_VERIFICATION.md#portal-world-texture-baking-on-neo-voxy-0461)
 
 ### Sable update and full-pack rehearsals
 
@@ -204,7 +212,7 @@ LIBS="$PACK/../../libraries"
 | Working directory | Command | Artifact under `build/libs` |
 |---|---|---|
 | Cubism | `./gradlew --offline build` | `cubism-0.4.0-auram.1.jar` |
-| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.60-beta.1-mc1.20.1-forge-client.jar` |
+| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.61-beta.1-mc1.20.1-forge-client.jar` |
 | AuramCore | `./gradlew --offline clean reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.4.jar"` | `auram-1.0.325-all.jar` |
 | Auram's `tools/auramphoton-compat` | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
 

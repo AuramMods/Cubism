@@ -1239,6 +1239,14 @@ In `voxy-0461-planet-candidate`, GLA 4.6 and AuramBliss `3ded4fe` drew both cach
 
 An Optics aperture from the Nether displayed a distant Overworld wool marker. Changing its color turned 673 pixels magenta in the marker crop. Voxy's destination depth probe read 118.50 blocks with GL error zero. The client returned to the Overworld with AuramBliss active and macOS recorded zero foreground activations.
 
+### Dedicated lifecycle on Neo-Voxy 0.4.61
+
+The `dedicated-0461-current` replay installed all four jars and both datapacks from the rehearsed archive in a reduced dedicated fixture. The traveler crossed UP/EAST and back with the same planet layout, surface and EAST furnace source. The observer kept only its ordinary Overworld furnace and received neither the planet layout nor the map in Auram Zero, the Overworld or the Nether.
+
+The traveler's first reconnect stalled during Forge login. The server sent the login payloads and the client's TCP receive queue held 228,643 bytes. The live client channel reported automatic reading enabled with a selector interest mask of zero. A diagnostic read request on that same connection drained the queue and completed login. The traveler received a new planet field session and the same furnace. The observer's field session stayed in place.
+
+A fresh client joined after the dedicated server saved and restarted. It recovered the planet and furnace, returned to its saved Overworld position and respawned in the Overworld after dying on the planet. The four clients used GLA 4.6 and the matching AuramBliss tree. They stayed hidden and recorded zero foreground activations. The first reconnect required the diagnostic read request described above.
+
 ### Zombie targeting across UP/EAST
 
 The dedicated `folded-mob-target-baseline` replay placed a stationary zombie on UP and a villager on the adjacent EAST face. The ordinary Overworld zombie reduced its villager's health from 100 to 76. Across the fold, the original jar left the villager at 100 with either an open ray or a stone block in the way.
