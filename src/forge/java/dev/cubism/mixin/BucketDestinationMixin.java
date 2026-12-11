@@ -6,8 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -16,13 +14,6 @@ import org.spongepowered.asm.mixin.injection.Slice;
 
 @Mixin(BucketItem.class)
 public abstract class BucketDestinationMixin {
-    @ModifyVariable(method = "use", at = @At("STORE"), ordinal = 0)
-    private BlockHitResult cubism$useOwningHit(BlockHitResult hit, Level level) {
-        if (hit.getType() != HitResult.Type.BLOCK) return hit;
-        var owner = PlanetInteraction.foldedTarget(level, hit.getBlockPos());
-        return owner == null ? hit : owner.hit(hit);
-    }
-
     // The permission check derives the clicked block from the original adjacent position and side.
     @ModifyVariable(method = "use", at = @At("STORE"), ordinal = 2,
         slice = @Slice(from = @At(value = "INVOKE", remap = false,

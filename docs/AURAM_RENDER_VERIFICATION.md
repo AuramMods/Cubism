@@ -1384,6 +1384,12 @@ The dedicated boat probe ran the vanilla boat tick with the `06a7ac2` control an
 
 A water block over only the side of the hull counted as submersion in the Overworld and cleared the submersion flag at the planet edge. Water over the center submerged both. A spawned boat with a pig in its passenger list crossed UP/EAST in both directions on the dedicated server. Both receiving-face checks found the same passenger still seated. Player steering and continuous travel over a generated sea were outside this fixture. The tested jar had SHA-256 `46990ca685f85cf8e4d2dd15efdbc664a64129bb3ad4a77593ef2c42aa86410e`.
 
+### Boat and lily pad placement across UP/EAST
+
+On Forge 47.4.10, the `water-item-1eda52e-control` replay aimed a player's normal item-use ray at a source of water across the fold. Both rays returned a projected block position in the player's strip. Neither direction planted a lily pad above the source. The boat failed going from UP to EAST and spawned in the wrong strip going from EAST to UP.
+
+The `water-item-folded-candidate` replay returned the owning EAST block at (577, 72, 0) and the owning UP block at (63, 73, 8). Both lily pads placed one block above their source. The saved entities contained the two new boats at X 577.507 and 63.788, with their headings rotated into the respective faces. Both item stacks were consumed once per placement. The Overworld control returned the same hit, lily pad position and spawn heading on both builds. The reobfuscated jar had SHA-256 `00ca95aae85860a97c7f331d5562cb023b80b1ca22ced8532a059df5ba1d7950`.
+
 ### Fire starters across UP/EAST
 
 The `folded-fire-old` replay used the normal Forge item-use path with a fake player and a netherrack fixture. The earlier jar returned `FAIL` with both fire starters in both directions on the planet. The Overworld control placed fire with each item.
