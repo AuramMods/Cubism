@@ -1408,7 +1408,11 @@ The same run placed a barrel through Forge item use in the ship plot in the Over
 
 The `dedicated-0463-sable-kit` replay used the `9682886` archive with AuramBliss `752a9472`. Both clients ran GLA 4.6 Metal and bound Neo-Voxy's Iris pipeline. The server confirmed survival walking across UP/EAST in both directions. The traveler kept one EAST furnace source and its original planet Vapor session through both turns. The concurrent observer kept only its own Overworld furnace and Vapor session.
 
-The traveler reconnected unaided and recovered the planet layout, orbital map and furnace in a new field session. The observer then visited the Nether. It had an ordinary field session with no planet layout, map or furnace, while the traveler kept its planet session. The fixture then tried to send the same observer to Auram Zero after it had already chosen an origin. AuramCore rejected that travel, and the observer's saved dimension was still the Nether. The follow-up uses a first-join player to exercise Auram Zero.
+The traveler reconnected unaided and recovered the planet layout, orbital map and furnace in a new field session. The observer then visited the Nether. It had an ordinary field session with no planet layout, map or furnace, while the traveler kept its planet session. The fixture then tried to send the same observer to Auram Zero after it had already chosen an origin. AuramCore rejected that travel, and the observer's saved dimension was still the Nether.
+
+The `dedicated-0463-portal-grading-zero` replay reopened that world on the same jars with AuramBliss `4d25d933`. The traveler rejoined the planet with its furnace. A first-join observer started in Auram Zero with no planet layout, map or Vapor session. Choosing an origin placed the observer in the ordinary Overworld. The observer visited the Nether and returned, while the traveler kept one planet Vapor session and source.
+
+After the restart, `/cubism return` brought the traveler back to (55.5, 122, 0.5). After another planet visit, death also respawned the traveler in the Overworld with only the ordinary furnace source. The observer's Overworld session stayed active. Both clients used Neo-Voxy's Iris pipeline on GLA 4.6, reported GL error zero and exited with zero foreground activations. The dedicated server saved and exited cleanly.
 
 ### Portal grading and cached fields
 
