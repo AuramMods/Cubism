@@ -1217,6 +1217,20 @@ Neo-Voxy `1836f55b` packages the same 895 jar entries in the same order. The onl
 
 The `core-325-0460-portal-direct-by-id` replay loaded that final jar and reopened the same scene. Optics confirmed removal of the linked opening before the direct capture. The marker crop read mean RGB (121.4, 110.5, 143.0) through the aperture and (175.1, 82.7, 164.9) in the direct view. The marker remained visible in both. The aperture's display color still differed from the direct capture. The client closed with zero AppKit activations.
 
+### Portal occlusion on the planet shader branch
+
+AuramBliss `3ded4fe` applies the Optics screen-space shadow fix on top of the planet cloud profile. The `optics-shadow-isolation-replay` switched the five affected files under the same `AuramBliss` name with TAA upscaling at 85%. A magenta wool wall one block beyond the exit filled most of the aperture. Removing it exposed the distant marker. Optics owned about 248,000 pixels in all five portal captures, and the wall changed the aperture color in both shader variants.
+
+The probe read Optics' pixel ownership texture and the SSAO output from `colortex14`. In the 12,616 floor pixels along the bottom of the aperture that Optics never claimed, wall removal changed occlusion by more than 256 out of 65,535 in 3,653 baseline pixels and zero candidate pixels. Inside the aperture, all 223,672 sampled candidate pixels kept the unoccluded value in both scenes. A repeat of the baseline wall scene also varied at the rim, so the baseline count measures this capture pair. The default SSAO path was active. The alternative indirect-light options did not have separate pixel comparisons.
+
+After removing the portal, the mean absolute display RGB difference between the two shader trees was (0.698, 0.541, 1.007) on a 0–255 scale. The repeated baseline differed by (0.679, 0.529, 1.013). The player returned from orbit to the Overworld with AuramBliss active, the probe read GL error zero, and macOS recorded zero foreground activations for the client.
+
+The first orbital comparison drew cached terrain in both trees, with different readiness at the center depth pixel. The `optics-archive-orbit-fields` replay used a warm cache and installed all 972 runtime files from the archive. A baseline, candidate and repeat baseline captured at Y=448 measured center depths of 0.959146, 0.959139 and 0.959145 with GL error zero. The candidate's mean absolute display RGB difference was (0.097, 0.077, 0.144) on a 0–255 scale, and the repeated baseline differed by (0.098, 0.077, 0.143).
+
+On return from orbit, the first corner read with compute FloodFill found an empty Vapor texture. The raster FloodFill replay kept OpenGL compute Vapor and found density sums of (376, 2, 2) on UP, EAST and SOUTH. Removing the lamp left those sums intact. The sealed cell held zero smoke and reached 249 after opening the chamber.
+
+The `optics-vapor-return` replay repeated the orbit reloads and returned to the same furnace with compute FloodFill active. The server and client confirmed the furnace was lit. The client received one source and merged one source in all four captures. Three reads before reload and one after reload measured 45 occupied cells and a total current density of 380. The empty first read did not recur. Both clients returned to the Overworld with GL error zero and zero macOS foreground activations.
+
 ### Docked craft on Create Aeronautics 1.3.5
 
 The focused `sable-docking-135-restart` server used the pinned Cubism, Core 1.0.325, and Neo-Voxy 0.4.60-beta.1 jars with Create Aeronautics 1.3.5, Sable `2.0.5-port.1`, and Optics Portals 0.1.1. Both craft crossed UP to EAST in the same four-tick sample window. The docking connectors stayed locked, and the craft held a separation of 4.66667 blocks through tick 40. The first restart found the same connected pair on UP. The final pre-save position was unsampled while the craft still had velocity.

@@ -12,7 +12,7 @@ Copy the chosen datapack into the save’s `datapacks` directory. An operator ca
 | AuramCore 1.0.325 | `f1d56c14` | `63ce668a187e465b874f1ba6365aa0e9916c8ccac635942544d1f4dd11c2cb2b` |
 | Neo-Voxy 0.4.60-beta.1, Forge client edition | `1836f55b` | `8d8a2d9cba6138b82c0748e10bcae23235aff2546eb48d41431f34569459b575` |
 | Lighting companion | Auram `3a8ebf8d` | `bb9abaa5e6c97d7615d0b838cf33079adefb5383b2fd2745a3e83b3a2d6a1ed7` |
-| AuramBliss | Auram `8f126a0a` | Shader subtree `a56d62a033f31c0443ced12ad7f9a6879632d847` |
+| AuramBliss | Auram `3ded4fe` | Shader subtree `3fd5789e2c77eb082bdafed612f94ea90ab1b3d2` |
 | Optics Portals 0.1.1 from the base pack | Auram `f9826c43` | `8e9140d30b0a1ef6aa9b3696269668b6dcd54274c0d36e0967ea21fb20fd5ce8` |
 | Create Aeronautics 1.3.5 from the base pack | Auram `0072d804` | `73382eff9f6f94ee2c4946541927e9567cb57662f38601f2c5ba0904ae1b90ac` |
 | Planet datapacks | Cubism `806f673` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
@@ -20,12 +20,16 @@ Copy the chosen datapack into the save’s `datapacks` directory. An operator ca
 Use Auram `0072d804` with Optics Portals 0.1.1, Adapt 3.0.4, Create Aeronautics 1.3.5, and Sable `2.0.5-port.1`. Replace the Core and Neo-Voxy jars using the packaged filenames `AuramCore-1.0.325.jar` and `neo-voxy-0.4.60-beta.1.jar`. Mods Optimizer selected the shipped Core jar in earlier runs that used a different filename. From the Auram repo, extract the entire matched shader into an empty development directory.
 
 ```sh
-git archive 8f126a0a minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
+git archive 3ded4fe minecraft/shaderpacks/AuramBliss | tar -x -C "$development_directory"
 ```
 
-The archive SHA-256 is `f5d7f7a2fa9df22b56365377674b02fc36c04d879e513154fb34994876254f56`. A second assembly reproduced all 976 files and the archive digest. Core passed 309 tests. Neo-Voxy passed 130, with one skip. [Download the archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-1836f55-f1d56c1-8f126a0a.zip)
+The archive SHA-256 is `ed542606219d768139d5d4e486e7ac3458753464f0cabfa1fc4eb83739d8dfef`. A second assembly reproduced all 976 files and the archive digest. The current jars are byte-identical to the previous kit. Core passed 309 tests. Neo-Voxy passed 130, with one skip. [Download the archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-1836f55-f1d56c1-3ded4fe.zip)
 
-The local Auram release branch at `b86706a3` carries the compact cloud profile. The shader fits each face's decks between storage Y=112 and Y=272 and uses the same heights for cloud shadows and water reflections. The preceding `f7325561` archive supplied the full-pack save rehearsals below. [Current rendering replay](AURAM_RENDER_VERIFICATION.md#planet-clouds-from-low-orbit) · [Preceding archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-1836f55-f1d56c1.zip)
+The local Auram release branch at `85ba458c` pins the portal shadow fix. `python3 scripts/release.py --dry-run` completed on that branch. The shader retains the planet cloud decks between storage Y=112 and Y=272, with the same heights for cloud shadows and water reflections. [Portal replay](AURAM_RENDER_VERIFICATION.md#portal-occlusion-on-the-planet-shader-branch) · [Cloud replay](AURAM_RENDER_VERIFICATION.md#planet-clouds-from-low-orbit) · [Previous cloud archive](../build/distributions/Auram-Planet-Forge-1.20.1-806f673-1836f55-f1d56c1-8f126a0a.zip)
+
+In `kit-portal-shadow-ordinary`, the full pack entered a newly enabled planet, stored a barrel with 37 diamonds and returned home. The server confirmed the same inventory after reopening from the title screen. All 972 installed runtime files matched the archive after gameplay. Rollback restored 7,202 files byte for byte, including 90 Voxy paths. A fresh client reopened the original Overworld with AuramBliss. Both clients stayed hidden and unfocused with GL error zero and zero macOS foreground activations.
+
+In `kit-portal-shadow-planet`, the upgraded save reopened with 37 diamonds in each of two barrels. The server confirmed survival bucket placement and pickup across UP/EAST. All 972 installed runtime files matched the archive. Rollback restored 7,641 files byte for byte, including 131 Voxy paths. A fresh client entered the restored planet, found the original barrel and air at the second barrel's position, then returned to the Overworld. Both clients reported GL error zero and exited without taking foreground focus.
 
 ### Sable update and full-pack rehearsals
 
