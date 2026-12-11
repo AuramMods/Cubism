@@ -18,7 +18,9 @@ The selected server used Malum 1.6.7, Sable 2.0.5-port.1, Create 6.0.8 and Creat
 
 The hidden GLA client created 12 sprint particles from the EAST bed using the normal terrain particle provider. The first particle drew beside the player at (64.615, 72.1, 0.700) and looked up its model data at the EAST bed (577, 72, 0). The control looked up the model data at projected air (64, 71, 0). The ordinary bed used its original source (55, 181, 0) in both builds. Remote landing particles and contacts inside blocks remain open.
 
-The same jar passed the minimal contact replay and all 34 dedicated edge, corner, orbit and re-entry markers in `matrix-edge-contact`. The renderer and save rollback results above describe the pinned archive.
+Cubism `82e2de3` passed the minimal contact replay and all 34 dedicated edge, corner, orbit and re-entry markers in `matrix-edge-contact`.
+
+The sprint-particle candidate uses Cubism `3bf4283` with the same Auram base, Neo-Voxy, Core, lighting companion and AuramBliss revisions as the pinned archive. Two assemblies matched SHA-256 `d3cbab519c6b817de18788d499067c1fcb47e3a406ea6b34e79ee35c34a1e25a`. The hidden render fixture checked all 1,009 runtime file hashes after play. The exact archive passed all 34 dedicated markers in `matrix-contact-3bf4283-archive`. The ordinary and existing-planet save drills above apply to the pinned `2ae2810` archive. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-3bf4283-a4bed81-ed27cac-b718bbd.zip) · [Combined render replay](AURAM_RENDER_VERIFICATION.md#sprint-particles-and-cached-fields-on-neo-voxy-0469)
 
 ## Optics Portals 0.1.5 candidate
 

@@ -1512,6 +1512,14 @@ The center pixel remained magenta throughout. The initial and restored samples m
 
 The same client moved beyond regular chunk range of the EAST furnace and edited its neighboring lamp. CPU and GPU cached material reads both returned 196, 0, and 196. The lamp crop averaged RGB (173.0, 145.4, 95.7), (134.8, 114.7, 70.6), and (172.3, 144.2, 96.3). Compute Vapor read 73, 73, and 74 occupied cells in its 260³ texture, with density sums of 885, 885, and 892. All field reads and the final Overworld snapshot reported GL error zero. The client exited with zero foreground activations.
 
+### Sprint particles and cached fields on Neo-Voxy 0.4.69
+
+The `contact-render-candidate` fixture used Cubism `3bf4283` with Neo-Voxy 0.4.69-beta.1, Core 1.0.335 and AuramBliss `b718bbd`. On GLA 4.6 Metal, Forge created red-bed particles beside the player on UP and resolved the sprite at the bed on EAST. The ordinary control still used its original bed position. [Contact coordinates](AURAM_DEVELOPMENT.md#block-contact-across-upeast)
+
+With the EAST mesh withheld, the wall's center switched from packed regular depth 0.989000 to packed Voxy depth 0.988994. Restoring the mesh returned the depth to 0.988999 on the regular path. Voxy's near plane changed from 16 to 0.05 blocks and back to 16. The shadow program linked in all three states.
+
+At the distant furnace, the full client column stayed absent. The lamp material read 196, 0 and 196 on the CPU and GPU. The lamp crop averaged RGB (175.6, 147.8, 96.3), (137.5, 117.0, 70.4) and (174.3, 146.9, 96.0). Compute Vapor kept 73, 73 and 74 occupied cells through the edits. All field reads and the final Overworld snapshot reported GL error zero. The client exited with zero foreground activations.
+
 ### Cached fields on Neo-Voxy 0.4.68 and Optics Portals 0.1.5
 
 The `selective-0468-optics015-water` replay used Cubism `f46a841`, AuramCore 1.0.335, Neo-Voxy 0.4.68-beta.1, and the revised AuramBliss files committed at `b718bbd`. The client loaded Malum 1.6.7 and Optics Portals 0.1.5 and ran Neo-Voxy's Iris pipeline on GLA 4.6 Metal. Plain glass still used the native cutout model. The replay exercised cached water, draining, regular chunks returning after the hold, and shader reload.
