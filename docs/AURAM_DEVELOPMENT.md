@@ -1,5 +1,11 @@
 # Building the Auram planet fixture
 
+## Malum startup and hoglin throws
+
+The isolated archive uses Cubism `24a2545` with Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd`, and the lighting companion at `e093942`. Two assemblies matched SHA-256 `b1809f90d9ba30617490bd3c7fcab0b8164c6bcfc6a84c72b9633c912bbfaff0`. The Cubism jar rebuilt byte for byte. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-24a2545-a4bed81-ed27cac-b718bbd.zip)
+
+The archive's jar passed the Malum 1.6.7 pickup replay and the hoglin and zoglin throw checks in both directions across UP/EAST. In `selective-24a2545-malum-gl46`, the hidden client started with Malum and bound Neo-Voxy's Iris pipeline on GLA 4.6 Metal. It entered and left the planet with AuramBliss active. The loaded top slab reproduced all seven compute FloodFill samples from the prior archive. All 1,009 runtime file hashes matched after play. The client exited with zero foreground activations. Full-pack validation is pending. [Throw replay](AURAM_RENDER_VERIFICATION.md#hoglin-and-zoglin-throws-across-up-and-east) · [Directional FloodFill](AURAM_RENDER_VERIFICATION.md#directional-floodfill-through-slabs-on-east)
+
 ## Mob knockback and stained-glass candidate
 
 This candidate uses Cubism `65e99fa` with the folded contact archive's companion jars, shader tree, and datapacks. Two assemblies matched SHA-256 `410bdc8ca69abea33541265b2f3059c5f5b8e08f89fa6669c530b80bef3d0fa4`. It passed the dedicated mob knockback replay and the isolated FloodFill transmission replay with regular and cached materials. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-65e99fa-a4bed81-ed27cac-b718bbd.zip) · [Mob knockback](AURAM_RENDER_VERIFICATION.md#mob-weapon-knockback-across-up-and-east) · [Stained-glass replay](AURAM_RENDER_VERIFICATION.md#floodfill-through-stained-glass-across-up-and-east)
