@@ -547,6 +547,24 @@ The `cold-0460-roof` replay used the current archive with the same roof and floo
 
 After resuming LOD work and repainting the roof blue, the cached center read 0.515291 in both LOD channels. Opening the slot showed the yellow floor at regular depth 0.998975 or cached depth 0.669787. After repainting the floor blue, both rear samples showed the new color. The regular floor still showed blue after shader reload. The client returned home with AuramBliss active, zero GL errors, and zero AppKit activations.
 
+#### Cold and mixed terrain on Neo-Voxy 0.4.69
+
+The `selective-0469-cbfabab-cold-roof` replay used Cubism `cbfabab`, Neo-Voxy `a4bed81`, Core `ed27cac`, and AuramBliss `b718bbd` on GLA 4.6 Metal. The test started from an ordinary save copy with no planet or planet LOD files. It paused client ingestion and held Voxy's LOD work for 1,176 integrated server ticks. With the EAST regular mesh held, all three packed center depths cleared to 1 and the 96×96 center region contained no terrain. Restoring the mesh brought back the magenta roof, with the center crop within one RGB value of the initial capture.
+
+After resuming ingestion, the cache supplied the blue roof at the original camera. The controller re-entered the saved planet, rebuilt the solid blue roof, and repeated the opening with a single roof column withheld. The probe inverted each renderer's projection and measured distance along the center ray in blocks.
+
+| View | Regular distance | Voxy distance |
+| --- | ---: | ---: |
+| Roof from regular chunks | 32.99 | — |
+| Roof from Voxy | — | 33.06 |
+| Floor through the opening, regular | 48.50 | — |
+| Floor through the opening, mixed | 48.44 | — |
+| Floor through the opening, Voxy | — | 48.49 |
+
+The mixed depth read counted 2,961 regular and 4,477 Voxy opaque pixels in the 96×96 center region. The center showed the yellow floor and the cached roof remained visible around it. Repainting the floor changed the Voxy image from yellow to blue at the same depth. On restoring the regular mesh and reloading Bliss, the regular floor showed the blue edit at 48.49 blocks. The frame immediately after reload was brighter across the scene.
+
+One cold direct read of the Voxy translucent texture returned out-of-range values away from the center. Bliss's packed read at that stage counted zero cached depth samples in (0, 1), and the center stayed clear with the regular roof held. The source of the raw values remains open. The client returned home with Bliss active and GL error zero, all 1,009 runtime hashes matched, and macOS recorded zero activations of the test client. The raw logs, `roof-handoff-verification.json`, and the capture sheet are under `selective-0469-cbfabab-cold-roof` in the QA cache.
+
 ### Native daylight, twilight and monster spawning
 
 The shader-off client now derives the vanilla daylight curve from solar elevation above the rounded cube surface. The sky, cloud color, light texture and star brightness use that curve. At twilight the sky fan and fog tint follow the sun's local horizontal direction. In the unchanged `native-light-control`, the noon sky patch over UP and EAST had the same RGB (120, 167, 255). In `rounded-light-local` it stayed blue over UP and measured (0.1, 0.1, 0.1) over EAST. The noon light-texture input was 1.0 over UP, WEST and NORTH and 0.2 over the other faces. Star brightness was zero and 0.5 respectively. At midnight the readings reversed on UP and DOWN. The ordinary Overworld daylight values before entry and after return matched.

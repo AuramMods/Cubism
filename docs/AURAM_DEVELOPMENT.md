@@ -1,5 +1,9 @@
 # Building the Auram planet fixture
 
+## Sword sweep candidate on Neo-Voxy 0.4.69
+
+The candidate archive uses Cubism `cbfabab` with the same companion jars, shader tree, and datapacks as the folded contact archive. Two assemblies matched SHA-256 `657aba8dc8c702f8a8f055f1bb3d06b23e4e0265a19ab8ee6e9217c3a867dd4e`. The candidate passed dedicated sword sweeps and the isolated cold and mixed terrain replay. The regular and cached floor depths matched within 0.1 blocks at the observed opening. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-cbfabab-a4bed81-ed27cac-b718bbd.zip) · [Sword replay](AURAM_RENDER_VERIFICATION.md#sword-sweeps-across-up-and-east) · [Terrain replay](AURAM_RENDER_VERIFICATION.md#cold-and-mixed-terrain-on-neo-voxy-0469)
+
 ## Neo-Voxy 0.4.69 archive with folded block contacts
 
 The archive for Auram `788dcfae` pins Cubism `3bf4283`, Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd` and the companion at `e093942`. It uses Optics Portals 0.1.5 from the base. Two assemblies matched SHA-256 `d3cbab519c6b817de18788d499067c1fcb47e3a406ea6b34e79ee35c34a1e25a`. The hidden rendering replay checked all 1,009 runtime file hashes after play. The exact archive passed all 34 dedicated crossing markers in `matrix-contact-3bf4283-archive`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3bf4283-a4bed81-ed27cac-b718bbd.zip) · [Development profile](../distribution/auram.json) · [Combined render replay](AURAM_RENDER_VERIFICATION.md#sprint-particles-and-cached-fields-on-neo-voxy-0469)
