@@ -4,7 +4,7 @@
 
 The archive for Auram `2a8d049d` uses Cubism `0fd0ebe`, AuramCore `561268a`, Neo-Voxy `60ee5ae`, and AuramBliss `e0b793e`. The lighting companion comes from `e093942`. Cubism preserves Malum's pickup aura across planet faces. The archive rebuilt byte for byte with SHA-256 `c4e238dbef0ef43ff941d104565806c9ff993875168f950a9c1c37f7e54e3d02`. [Development candidate](../build/distributions/Auram-Planet-Forge-1.20.1-0fd0ebe-60ee5ae-561268a-e0b793e.zip) · [Renderer replay](AURAM_RENDER_VERIFICATION.md#near-terrain-handoff-on-neo-voxy-0468)
 
-The candidate has selected-mod coverage for the Malum launch, GLA depth handoff, and compute FloodFill and Vapor. The 0.4.67 archive below has the paired save reopen and rollback rehearsals. The 0.4.68 raster and distribution rehearsals are pending.
+The Core 1.0.333 candidate passed selected-mod replays for the Malum launch, GLA depth handoff, both FloodFill backends, and compute Vapor. Core 1.0.334 introduces a portable Living Horizon image library and an Item Particles cache. The planet branch build at `e5c70ad` passed the 309 Core tests. All 142 jar entries for Vapor, wind, field coordinates, and ship fields matched the 1.0.333 build. In the ordinary-save rehearsal the first Overworld snapshot arrived while the player was still in Auram Zero, and the runner stopped before the barrel checks. The client switched to the Overworld about two seconds after that snapshot and rebound the Voxy Iris pipeline. Later rehearsals wait for the Overworld after completing origin selection. [Core 1.0.334 archive](../build/distributions/Auram-Planet-Forge-1.20.1-0fd0ebe-60ee5ae-e5c70ad-e0b793e.zip)
 
 ## Rehearsed Neo-Voxy 0.4.67 archive
 

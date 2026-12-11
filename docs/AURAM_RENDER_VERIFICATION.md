@@ -1444,6 +1444,10 @@ Neo-Voxy 0.4.68 uses one set of visible built sections for opaque and translucen
 
 The distant furnace column remained outside the full client chunk cache during the lamp edits. CPU and GPU material reads returned 196, 0, and 196. The 260³ compute Vapor texture held 93 occupied cells in all three reads, with density sums of 819, 813, and 819. Every field read reported GL error zero. The client returned to the Overworld with AuramBliss active. The Optics aperture showed the lime-to-magenta wool edit across 846 pixels within the 16×53 marker. The client exited with zero foreground activations.
 
+The `selective-0468-core333-raster-readiness` replay used the same archive inputs and switched FloodFill to its 256³ raster backend. During the cached lamp edits the material reads again returned 196, 0, and 196. The lamp crop averaged RGB (162.0, 137.2, 95.3) with the lamp present, (133.4, 116.9, 69.6) after removal, and (161.7, 137.2, 93.9) after replacement. Compute Vapor held 93 cells at all three stages. The corresponding density sums were 819, 813, and 813. The sampled GL error was zero and the client exited with zero foreground activations.
+
+White stained glass wrote a separate front depth at 2,627 pixels in the 96×96 region. The first read after the removal command still found glass in all four sampled cache cells and the same depth difference. The follow-up `selective-0468-glass-edit-readiness` sampled the original view while the EAST regular columns stayed held. Its first matching stained-glass read found 1,175 pixels with separate front depth. After removal the differences fell to zero, and all four sampled cache cells read air. The client exited with zero foreground activations.
+
 ### Cached fields on Neo-Voxy 0.4.67 and Core 1.0.333
 
 The `selective-0467-core333-depth-light-portal` and `selective-0467-core333-raster` replays used Cubism `277bf8f`, the planet builds of Neo-Voxy 0.4.67-beta.1 and AuramCore 1.0.333, and Optics Portals 0.1.4. Both used 16 selected jars, including the readback mod. Neo-Voxy bound the Iris pipeline on GLA 4.6 Metal and used a 1085×609 framebuffer in a 1276×717 window.
