@@ -1294,6 +1294,12 @@ The `folded-west-bee-baseline` replay provoked a bee on UP with villager-attribu
 
 The `folded-bee-pursuit-release` replay used the reobfuscated jar with SHA-256 `74e12dbd9fae66ec3cbf7c2c4a4c26d372003202f110404b6f817879fda8bdcb`. Bees entered the other face and damaged their target on all four directed routes. On UP-to-WEST, the bee reached X=2000.77 on WEST and the villager dropped to 98 health. The ordinary Overworld control also ended at 98. The `folded-pursuit-flying-release` replay with the same jar repeated the zombie gate test and passed both directions and the ordinary control.
 
+### Spider fallback across UP/WEST
+
+The `wall-fallback-air-release` replay asked each airborne spider to navigate toward the villager that had damaged it. Forge used its direct fallback because the airborne spider had no ground path. With Cubism jar SHA-256 `bed4ca9b5330b68aab82c6e5a39cf8b687c3874ca1cd528a97cb580eaba6e0cd`, the UP spider aimed at (−90, 87, 0) and the WEST spider aimed at (2010, 88, 0). A probe placed each spider beyond the seam, then read a null fallback target at the first navigation tick on the receiving face.
+
+With the previous jar, both spiders aimed at the villager's remote storage coordinates and retained those targets after turning. The ordinary Overworld spider aimed at (10, 174, 0) with both jars. This replay exercised the actual navigation fallback and receiving state with probe-driven positioning. A natural wall-climbing chase still needs a gameplay replay.
+
 ### Docked craft on Create Aeronautics 1.3.5
 
 The focused `sable-docking-135-restart` server used the pinned Cubism, Core 1.0.325, and Neo-Voxy 0.4.60-beta.1 jars with Create Aeronautics 1.3.5, Sable `2.0.5-port.1`, and Optics Portals 0.1.1. Both craft crossed UP to EAST in the same four-tick sample window. The docking connectors stayed locked, and the craft held a separation of 4.66667 blocks through tick 40. The first restart found the same connected pair on UP. The final pre-save position was unsampled while the craft still had velocity.

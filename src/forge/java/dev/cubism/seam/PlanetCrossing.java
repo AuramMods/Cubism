@@ -4,6 +4,7 @@ import dev.cubism.Cubism;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
 import dev.cubism.mixin.PathNavigationAccess;
+import dev.cubism.mixin.WallClimberNavigationAccess;
 import dev.cubism.network.PlanetLayouts;
 import java.util.ArrayList;
 import java.util.List;
@@ -111,6 +112,7 @@ public final class PlanetCrossing {
                     var state = (PathNavigationAccess)navigation;
                     state.cubism$setTargetPos(null);
                     state.cubism$setDelayedRecomputation(false);
+                    if (navigation instanceof WallClimberNavigationAccess climber) climber.cubism$setClimbTarget(null);
                 }
                 root.applyVelocity();
                 for (Motion rider : riders) rider.turnInSeat(entity);
