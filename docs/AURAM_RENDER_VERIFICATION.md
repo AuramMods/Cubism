@@ -1486,6 +1486,20 @@ The exact `1eda52e` archive also completed both crossings in `dedicated-0468-ear
 
 The server saved the traveler on the planet and restarted. The first reconnect arrived while Forge still reported that the server was starting. A retry after startup completed rejoined from the same client process. Both clients recovered their respective furnace sources. `/cubism return` brought the traveler to (55.5, 122, 0.5). On another planet visit, death respawned the traveler in the Overworld with its ordinary furnace source. The observer's Overworld field stayed active. The server saved and stopped again, and both clients exited with zero foreground activations.
 
+### Near clipping on Neo-Voxy 0.4.69
+
+The `selective-0469-near-and-fields` replay used Cubism `2ae2810`, Neo-Voxy 0.4.69-beta.1 at `a4bed81`, Core 1.0.335, and AuramBliss at `b718bbd`. The client on GLA 4.6 Metal watched a magenta wool wall on EAST from the UP face. The probe withheld EAST's built sections and draw submissions while keeping its cached terrain. All three depth samples used the same camera and the 0.85 render scale.
+
+| EAST mesh | Voxy near plane | Packed regular depth | Packed Voxy opaque depth |
+| --- | ---: | ---: | ---: |
+| Ready | 16 blocks | 0.989002 | 1.000000 |
+| Withheld | 0.05 blocks | 1.000000 | 0.988996 |
+| Restored | 16 blocks | 0.989000 | 1.000000 |
+
+The center pixel remained magenta throughout. The initial and restored samples matched at RGB (196, 73, 152). The Voxy sample measured (201, 75, 159). The GLA shadow program reported `GL_LINK_STATUS` true in all three cases, and the terrain depth reads reported GL error zero. Neo-Voxy passed 134 tests with the opt-in compression benchmark skipped.
+
+The same client moved beyond regular chunk range of the EAST furnace and edited its neighboring lamp. CPU and GPU cached material reads both returned 196, 0, and 196. The lamp crop averaged RGB (173.0, 145.4, 95.7), (134.8, 114.7, 70.6), and (172.3, 144.2, 96.3). Compute Vapor read 73, 73, and 74 occupied cells in its 260³ texture, with density sums of 885, 885, and 892. All field reads and the final Overworld snapshot reported GL error zero. The client exited with zero foreground activations.
+
 ### Cached fields on Neo-Voxy 0.4.68 and Optics Portals 0.1.5
 
 The `selective-0468-optics015-water` replay used Cubism `f46a841`, AuramCore 1.0.335, Neo-Voxy 0.4.68-beta.1, and the revised AuramBliss files committed at `b718bbd`. The client loaded Malum 1.6.7 and Optics Portals 0.1.5 and ran Neo-Voxy's Iris pipeline on GLA 4.6 Metal. Plain glass still used the native cutout model. The replay exercised cached water, draining, regular chunks returning after the hold, and shader reload.
