@@ -5,20 +5,20 @@
   "revisions": {
     "Cubism": "10f7607a47735d5d5b48673616349d7cd52f0205",
     "AuramCore": "ac277f4aa537f4c461557400e44edc784301b9ae",
-    "Neo-Voxy": "c5bce1049e6c525b45caf39bca319848a9970df2",
+    "Neo-Voxy": "3387dc59a0a67668788df867cc67824f2df86241",
     "lighting companion": "3a8ebf8de41f51ef3fab294138383a8ab3ba06d0",
-    "AuramBliss": "476159d8eaa827d38e641665162aba7545936b94"
+    "AuramBliss": "0f615ef504c5c292656bb676b9c2e045bdf0c8b2"
   },
   "mods": {
     "AuramCore-1.0.328.jar": "9d2219a5242c0e4fffdbc8f7aa1d16cdb9137de10b04f226bc08fb5a02fe9c79",
     "auramphoton-compat-0.1.0-dh333.jar": "bb9abaa5e6c97d7615d0b838cf33079adefb5383b2fd2745a3e83b3a2d6a1ed7",
     "cubism-0.4.0-auram.1.jar": "73337123813bca735dd3716b6b7c1f24d7819ae925e4d02a9bcbce1b8706825f",
-    "neo-voxy-0.4.64-beta.1.jar": "c2539cc450c367980fd57cc1bf1975aed96bb65f6f39b007b1a5d883fc22482f"
+    "neo-voxy-0.4.65-beta.1.jar": "89e4f303e5d4c88aafc2890c2a1af46ffeca0b9f5caa9b8b14fd0eada072c906"
   },
-  "auramBase": "ef3b9bf770ada81beef3ae1e5e97a431865d4d2a",
+  "auramBase": "45bf7e7ca242f1f143d25a08db2e0065312b4799",
   "baseMods": {
-    "OpticsPortals-0.1.2.jar": "e7c53c17c2edcde96f494bc12a9405c07cc5f5cb6c8d42117031bea11da836c7",
     "DynamicSurroundings-Fabric-1.20.1-0.3.3.jar": "c4c1b4386d09b91967bba21cafbff58947556057c29c2e2e1fffdd17ecff5493",
-    "flerovium-forge-1.20.1-1.2.17-all.jar": "097125258b0e0ed13ff7087abbb4ab75e95b06b5207448e92f4b66fdc5132640"
+    "flerovium-forge-1.20.1-1.2.17-all.jar": "097125258b0e0ed13ff7087abbb4ab75e95b06b5207448e92f4b66fdc5132640",
+    "OpticsPortals-0.1.3.jar": "5557f5b96b80344ecaa35fd68b7999bae18edefb63ef5deb01ef93b8efbaa8d8"
   }
 }

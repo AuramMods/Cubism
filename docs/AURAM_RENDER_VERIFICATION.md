@@ -1432,6 +1432,18 @@ The cached EAST lamp edit changed the same 14×12 pixel region from mean RGB (16
 
 In the Overworld an Optics aperture showed the server's lime-to-magenta wool edit. The edit changed 850 pixels inside the marker's 16×54 footprint with the same channel thresholds as the preceding run. This fixture used one default aperture. Optics Portals 0.1.2 supplies `AURAM_OPTICS_PORTALS`. Held views require the separate frame cache macro and runtime data from an Optics build that supplies them. The client returned to the ordinary Overworld with AuramBliss active and exited with zero foreground activations.
 
+### Cached fields on Neo-Voxy 0.4.65
+
+The selective `selective-0465-depth-light-portal` replay used Cubism `10f7607`, Core 1.0.328, Neo-Voxy `3387dc5`, Optics Portals 0.1.3 and AuramBliss `0f615ef`. On the M4 Max, Neo-Voxy bound the Iris pipeline on GLA 4.6 Metal with a 1085×609 Voxy framebuffer in a 1276×717 window.
+
+With the EAST regular section held, the packed center sample read 0.735579 for cached opaque depth and 0.680257 for the front of the water. Draining brought both depths to 0.735579. The glass fixture produced distinct depths at 1,119 pixels in a 96×96 region, with a maximum separation of 0.058221. Removing the glass cleared all of those differences. Releasing the regular section and reloading Bliss restored regular depth.
+
+The EAST furnace column was outside the full client chunk cache at all three lamp reads. OpenGL compute ran both FloodFill and Vapor. The lamp material read 196, 0 and 196 on the CPU and GPU through removal and replacement. The 14×12 lamp crop averaged RGB (164.6, 140.0, 93.9), (113.7, 100.7, 70.3) and (166.5, 141.6, 95.0). Vapor kept 93 occupied cells with density sums of 819, 819 and 813. The field readbacks reported GL error zero.
+
+In the ordinary Overworld, the portal showed the lime-to-magenta wool edit. All 845 pixels that gained at least 19 red and 13 blue levels and lost at least 19 green levels were in the marker's 16×53 footprint. The final Overworld snapshot reported GL error zero. macOS recorded zero foreground activations.
+
+The selective `selective-0465-raster-fields` replay used the packaged archive and forced raster FloodFill at 256³. Vapor kept the OpenGL compute backend. The cached lamp's CPU and GPU reads again returned 196, 0 and 196. The same lamp crop averaged RGB (165.9, 141.2, 93.9), (120.0, 105.5, 69.5) and (156.9, 132.8, 93.7). Vapor kept 93 occupied cells with density sums of 819, 819 and 813. The Overworld return and the GPU readbacks reported GL error zero.
+
 ### Cached fields on Neo-Voxy 0.4.64
 
 The `depth-history-0464-fields` replay used Cubism `f33c66c`, Core 1.0.328, Neo-Voxy `c5bce10` and AuramBliss `476159d8`. Neo-Voxy bound its Iris pipeline on GLA 4.6 Metal. The glass probe found 989 pixels with distinct front and opaque depths in a 96×96 region. The largest depth separation was 0.058128. Removing the glass cleared that separation from every pixel. Releasing the held EAST mesh and reloading AuramBliss restored near depth.
