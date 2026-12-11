@@ -1394,6 +1394,8 @@ In `placement-0463-candidate`, the adjacent barrel kept its name and faced down 
 
 That candidate collided with Sable's redirect of the direction lookup and stopped the dedicated server during startup. Cubism now rotates the lookup's result before the clicked-side adjustment. The `placement-0463-sable` replay started with Sable 2.0.5-port.1 and Create Aeronautics 1.3.5, repeated the same six operations with the same results, and saved on shutdown. The replacement jar had SHA-256 `9020baca1ffedd79d0da5311a289e24cb0e300e0c18a6e23c3ceb64040382c0c`.
 
+On the minimal Forge server, the first placement probe ran while the pig's section was outside the entity index. The server accepted the entity, but its bounding-box query returned zero pigs and placement went through. With the same jar and an entity-ticking chunk, the query returned one pig, the placement failed and the held item remained. Removing the pig allowed placement. The settled replay passed all six operations.
+
 ### Ship smoke in the world volume after crossing
 
 The guarded full-pack `ship-leak-0463-current` replay used the `1e91c6d` archive with Core 1.0.328, Neo-Voxy 0.4.63-beta.1, and AuramBliss on GLA 4.6 Metal. Ship Vapor remained populated and ship light reached a weight of 1.0 in the Overworld, on UP, and after the UP ship crossed to EAST. The largest measured ship basis error was 0.00000002. In separate 17³ reads of the nearby world Vapor texture, 100, 136 and 222 cells held smoke. The EAST sample can include smoke that escaped before the turn. The GPU reads reported GL error zero and the client exited with zero foreground activations.
@@ -1401,3 +1403,9 @@ The guarded full-pack `ship-leak-0463-current` replay used the `1e91c6d` archive
 The follow-up `ship-fresh-deposit-0463-sable` used the `9682886` archive on the same full Auram base. It read the pending deposits in the world Vapor session after the ship solver flushed. The probe found four nearby deposits in each scene. After the same ship crossed and stopped on EAST at storage X 505.4593, the first deposit was at X 503. The nearby world texture held 116, 131 and 233 occupied cells in the Overworld, on UP and on EAST. All three GPU reads reported GL error zero.
 
 The same run placed a barrel through Forge item use in the ship plot in the Overworld and on UP. Each attempt consumed the item and the resulting block was read from the plot. The player returned to the Overworld with AuramBliss on GLA 4.6. The client exited with zero foreground activations and every installed archive file matched its original checksum.
+
+### Dedicated seam walking and reconnect on Neo-Voxy 0.4.63
+
+The `dedicated-0463-sable-kit` replay used the `9682886` archive with AuramBliss `752a9472`. Both clients ran GLA 4.6 Metal and bound Neo-Voxy's Iris pipeline. The server confirmed survival walking across UP/EAST in both directions. The traveler kept one EAST furnace source and its original planet Vapor session through both turns. The concurrent observer kept only its own Overworld furnace and Vapor session.
+
+The traveler reconnected unaided and recovered the planet layout, orbital map and furnace in a new field session. The observer then visited the Nether. It had an ordinary field session with no planet layout, map or furnace, while the traveler kept its planet session. The fixture then tried to send the same observer to Auram Zero after it had already chosen an origin. AuramCore rejected that travel, and the observer's saved dimension was still the Nether. The follow-up uses a first-join player to exercise Auram Zero.
