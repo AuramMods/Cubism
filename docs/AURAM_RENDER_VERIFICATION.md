@@ -1431,3 +1431,11 @@ The `optical-surface-0463-fields` replay used AuramBliss `d3e3fa0` with the comm
 The cached EAST lamp edit changed the same 14×12 pixel region from mean RGB (165.4, 140.5, 94.4) to (112.0, 99.6, 70.5) and then (164.5, 139.7, 93.5). Compute Vapor retained 93 occupied cells in all three stages with density sums of 819, 819 and 813. The readbacks reported GL error zero.
 
 In the Overworld an Optics aperture showed the server's lime-to-magenta wool edit. The edit changed 850 pixels inside the marker's 16×54 footprint with the same channel thresholds as the preceding run. This fixture used one default aperture. Optics Portals 0.1.2 supplies `AURAM_OPTICS_PORTALS`. Held views require the separate frame cache macro and runtime data from an Optics build that supplies them. The client returned to the ordinary Overworld with AuramBliss active and exited with zero foreground activations.
+
+### Sound across UP/EAST
+
+The `folded-audio-0463-control` server emitted a block sound and an entity sound at EAST storage (578.5, 73.5, 2.5) while the listener stood on UP. Neither sound reached an OpenAL channel. The ordinary Overworld point sound reached its channel at (2.5, 174.5, 2.5).
+
+In `folded-audio-0463-candidate`, with Sable 2.0.5-port.1 and Sound Physics Remastered 1.5.1 installed, both EAST emissions reached OpenAL at (65.5, 70.5, 2.5) in the UP listener's frame. A stationary loop moved to the EAST storage coordinates when the listener crossed and back to the UP image on return. The same OpenAL channel remained active. A ticking loop also followed its changing Z coordinate through the turns. A third channel kept its listener-relative flag and its original coordinates at all three stops. The ordinary point sound matched the control. The probe used OpenAL's No Output device and all reads reported audio error zero. The reobfuscated Cubism jar had SHA-256 `98cadcde8f124d08cc9692172ff2ba7f6421d691eb8e2bf60d5c5d9c240123a2`.
+
+The same client returned to the Overworld, reloaded AuramBliss with FloodFill disabled, and captured the Optics portal view with Neo-Voxy's Iris pipeline active and GL error zero. macOS recorded zero foreground activations.
