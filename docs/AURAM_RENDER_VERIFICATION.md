@@ -669,6 +669,16 @@ In `touch-malum-candidate`, a dedicated Forge server exercised the actual `Playe
 
 The hidden clients in `pickup-draw-control` and `pickup-draw-candidate` rendered a controlled pickup at three ages with the player on UP. With the item one physical block away on EAST, the original draw offsets along camera X were 498.3611, 384.4500 and 156.6278 blocks. With the fix, the offsets were 0.9722, 0.7500 and 0.3056. All three XYZ positions matched the same-face item under Bliss and the cross-face item with shaders disabled. Ordinary draws matched before and after planet travel. Both clients returned to the Overworld with AuramBliss and GL error zero. These samples measure the center passed to the item renderer.
 
+### Sword sweeps across UP and EAST
+
+The dedicated Forge replays `sword-sweep-baseline-forced` and `sword-sweep-candidate-forced` ran `Player.attack` with Malum 1.6.7, Lodestone, and Curios. The fixture held both storage strips loaded and verified that the secondary target was visible to its local entity query. The archived Cubism jar left that target at 20 health. With the folded query and reach check, a sweep lowered the secondary target to 19 health in both directions across UP and EAST. An UP attacker hitting a primary target on EAST also swept a secondary target on UP.
+
+The allied target and the target outside Forge's three-block entity reach stayed at 20 health in all three scenes. Both runs produced identical Overworld health and knockback samples.
+
+In the cross-face attacks, the Forge knockback event reported horizontal inputs of approximately (0, −0.707107) for both the sweep and Knockback II. The original direct hit passed (0.707107, −0.707107) from the attacker's face. The separate base damage knockback samples matched the original. The fixture called the server attack method with a Forge fake player and measured damage and events before the next tick.
+
+The `sword-sweep-apothic-baseline` and `sword-sweep-apothic-candidate` replays added Apothic Attributes 1.3.7 and Placebo 8.6.3. Both sets of health and knockback results matched their respective replays. The exported candidate `Player` class included both mods' sweep hooks. The candidate jar SHA-256 was `983a9cfa571754ee88e378dcc2909e6283adebad1a536938342034b4826bf1dc`. All four runs saved the world and stopped.
+
 ### Voxy occupancy between terrain uploads
 
 At the first raster transport draw in `transport-bind-sample`, the OpenGL program’s Voxy occupancy sampler on unit 5 had texture ID 0 and width 0. RF and fluid lighting each had a 64-wide texture. The first terrain upload later supplied a 256-wide occupancy texture. The driver emitted its unsigned 3D sampler warning inside the raster propagation draw.
