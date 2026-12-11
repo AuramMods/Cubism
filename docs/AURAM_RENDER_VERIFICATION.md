@@ -1255,11 +1255,24 @@ The traveler disconnected and rejoined the same dedicated server without a diagn
 
 After saving and restarting the server, the traveler rejoined on the planet with the same furnace. `/cubism return` restored the saved Overworld position (55.5, 122, 0.5). Death on a second visit respawned the traveler in the Overworld with ordinary layout, map and source state. Both servers exited successfully. All four clients bound Neo-Voxy's Iris pipeline on GLA 4.6 and exited with zero foreground activations. The world snapshots reported GL error zero.
 
+### Fractional Voxy viewport on Core 1.0.326
+
+The `fractional-0462-lit-cache` replay installed Cubism `1102c08`, Core `666fe86e`, Neo-Voxy `ae3a0023`, the lighting companion `3a8ebf8d`, and AuramBliss `bac663d6`. With a 1276×717 view and 85% render scale, Neo-Voxy's opaque and translucent depth attachments were 1085×609. The client bound the Iris terrain pipeline on GLA 4.6 Metal and used OpenGL compute for Vapor. The probe withheld EAST near terrain for the first three samples.
+
+| Center sample | Regular depth | Voxy opaque depth | Voxy front depth |
+|---|---:|---:|---:|
+| Cached water | 1.000000 | 0.734549 | 0.679011 |
+| Drained basin | 1.000000 | 0.735464 | 0.735464 |
+| Cached clear glass | 1.000000 | 0.735464 | 0.694720 |
+| Near terrain restored after shader reload | 0.998455 | 1.000000 | 1.000000 |
+
+From 85.5 blocks away along Z, the furnace column was outside the full client chunk cache. The cached lamp material read 196, 0 and 196 through removal and replacement. Vapor held 93 occupied cells at the same origin in a 260³ volume, with density sums of 819, 819 and 813. The adjacent regular and Voxy depth reads and the field samples reported GL error zero. The player returned to the Overworld with AuramBliss active. The client exited with zero foreground activations and all 972 installed files still matched the archive.
+
 ### Zombie targeting across UP/EAST
 
 The dedicated `folded-mob-target-baseline` replay placed a stationary zombie on UP and a villager on the adjacent EAST face. The ordinary Overworld zombie reduced its villager's health from 100 to 76. Across the fold, the original jar left the villager at 100 with either an open ray or a stone block in the way.
 
-The `folded-mob-target-separated` replay used the reobfuscated jar and the same scene. With the stone in place, the villager stayed at 100. Removing it let the zombie attack from UP, reducing the villager's health to 73. Restoring the stone stopped attacks even though the zombie had already acquired the target. A zombie attacking from EAST reduced the UP villager's health to 79. With two villagers visible, the zombie hit the nearer EAST villager and the farther UP villager stayed at 100. The ordinary control again ended at 76. These replays cover targeting, sight and melee reach. Cross-face pursuit and attack knockback still need their own replays.
+The `folded-mob-target-separated` replay used the reobfuscated jar and the same scene. With the stone in place, the villager stayed at 100. Removing it let the zombie attack from UP, reducing the villager's health to 73. Restoring the stone stopped attacks even though the zombie had already acquired the target. A zombie attacking from EAST reduced the UP villager's health to 79. With two villagers visible, the zombie hit the nearer EAST villager and the farther UP villager stayed at 100. The ordinary control again ended at 76. The stationary zombies exercised targeting, sight and melee reach. Cross-face pursuit remains open. [Base knockback replay](AURAM_PORT_COVERAGE.md#cubismmixinsjson)
 
 ### Docked craft on Create Aeronautics 1.3.5
 

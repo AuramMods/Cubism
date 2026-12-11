@@ -8,6 +8,29 @@ Copy the chosen datapack into the save’s `datapacks` directory. An operator ca
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
 |---|---|---|
+| Cubism, Forge 1.20.1 | `1102c08` | `01b6a039d4240c7b2e3f9b4dcf05c4957fbf8910101e760dfae0b17816a74f76` |
+| AuramCore 1.0.326 | `666fe86e` | `b2dbda3b051ce9433ba3adce7f94b5b168e7cd7e02b308b61777365a9453ed6b` |
+| Neo-Voxy 0.4.62-beta.1, Forge client edition | `ae3a0023` | `d0786aa6b0612acd82b82667f3ed545d2653c537b287fa3a15938247a906a763` |
+| Lighting companion | Auram `3a8ebf8d` | `bb9abaa5e6c97d7615d0b838cf33079adefb5383b2fd2745a3e83b3a2d6a1ed7` |
+| AuramBliss | Auram `bac663d6` | Shader subtree `07ff010ab220a9ed80df31111d77a5a4bd84423d` |
+| Optics Portals 0.1.1 from the base pack | Auram `f9826c43` | `8e9140d30b0a1ef6aa9b3696269668b6dcd54274c0d36e0967ea21fb20fd5ce8` |
+| Create Aeronautics 1.3.5 from the base pack | Auram `0072d804` | `73382eff9f6f94ee2c4946541927e9567cb57662f38601f2c5ba0904ae1b90ac` |
+| Planet datapacks | Cubism `1102c08` | Flat `832ac0a4f92e9326a24683a84c83d8eadb9532ed` and noise `b2b26d85a6e314f3abbaf1207b0a4c7e06fa8828` |
+
+Use a copy of Auram `7ec3803c` with Optics Portals 0.1.1, Adapt 3.0.4, Create Aeronautics 1.3.5 and Sable `2.0.5-port.1`. Install the archive's four named jars and complete shader tree. Keep the copied instance's `AuramBliss.txt` shader options. [Installation and rollback](../distribution/INSTALL.md)
+
+The archive SHA-256 is `68688d5c425cf7a2a763b9bb231201d19284a9ab6257d34b90428e05cd8b3836`. A second assembly reproduced it byte for byte. The Auram overlay at `7244bc3c` matches all 974 shared runtime, source manifest and license files in the archive. Auram's release dry run passed. [Download the archive](../build/distributions/Auram-Planet-Forge-1.20.1-1102c08-ae3a002-666fe86-bac663d.zip)
+
+Core passed 309 tests against Adapt 3.0.4. Neo-Voxy passed 131 tests and skipped the opt-in compression benchmark. The focused GLA replay passed fractional-scale depth handoff, Voxy water and glass, a cached lamp edit, and Vapor readback outside regular chunk distance. [Fractional viewport and field replay](AURAM_RENDER_VERIFICATION.md#fractional-voxy-viewport-on-core-10326)
+
+In `kit-0462-ordinary`, the full pack added a planet to a copied ordinary save and recovered 37 diamonds after reopening from the title screen. All 972 installed runtime files matched the archive. Rollback restored 7,008 files byte for byte, including 90 Voxy paths. A fresh client reopened the original Overworld with its original shader.
+
+In `kit-0462-planet`, the existing planet reopened with 37 diamonds in each of two barrels. Survival bucket placement and pickup passed across UP/EAST. All 972 installed runtime files matched the archive. Rollback restored 7,641 files, including 131 Voxy paths. A fresh client confirmed the original barrel, checked the location of the added barrel was empty, and returned to the Overworld. All four clients used AuramBliss on GLA 4.6 and exited with zero foreground activations.
+
+### Earlier Neo-Voxy 0.4.61 archive
+
+| Component | Source revision | Tested jar SHA-256 or Git tree |
+|---|---|---|
 | Cubism, Forge 1.20.1 | `806f673` | `bdb5266d4123cb517261aad1820817c78737ff3c003873c85d9659a89d0fcc7d` |
 | AuramCore 1.0.325 | `f1d56c14` | `63ce668a187e465b874f1ba6365aa0e9916c8ccac635942544d1f4dd11c2cb2b` |
 | Neo-Voxy 0.4.61-beta.1, Forge client edition | `4c53d4cc` | `64939e776eba390fee447f3a1934a604eabc6bf760677e809b842849add5a42d` |
@@ -31,11 +54,15 @@ In `kit-0461-current-planet`, the upgraded existing planet reopened with 37 diam
 
 The `dedicated-0461-current` replay exercised concurrent dimensions, both directions of seam walking, reconnect, restart, return and death. The first reconnect completed after a diagnostic read request resumed the stalled Forge login. [Dedicated replay](AURAM_RENDER_VERIFICATION.md#dedicated-lifecycle-on-neo-voxy-0461)
 
-The subsequent `dedicated-0461-nio-login` replay used the same integration stack with a Cubism client fix for the stalled NIO login. Reconnect completed unaided while a second player stayed online. Dedicated restart, return and death passed in the same run. The full-pack save rehearsals above apply to the pinned archive. [Clean reconnect replay](AURAM_RENDER_VERIFICATION.md#dedicated-reconnect-with-the-nio-login-fix)
+The subsequent `dedicated-0461-nio-login` replay used the same integration stack with a Cubism client fix for the stalled NIO login. Reconnect completed unaided while a second player stayed online. Dedicated restart, return and death passed in the same run. The full-pack save rehearsals above apply to that earlier archive. [Clean reconnect replay](AURAM_RENDER_VERIFICATION.md#dedicated-reconnect-with-the-nio-login-fix)
+
+### Base knockback candidate
+
+Cubism `4a5fd09` uses the victim's face to calculate base knockback. The dedicated damage replay verified both directions across UP/EAST and matched the ordinary Overworld control. The archive uses the Core 1.0.326 and Neo-Voxy 0.4.62 stack. It rebuilt byte for byte with SHA-256 `bcd1110e2a180b8f83e564e5e0ed5fc9094a2f41e4dd869c83ceb45695931265`. The dedicated server loaded the Cubism jar and flat datapack from that archive and reached all 34 markers at edges, corners, orbit and re-entry. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-4a5fd09-ae3a0023-666fe86.zip) · [Gameplay coverage](AURAM_PORT_COVERAGE.md#cubismmixinsjson)
 
 ### Folded mob targeting candidate
 
-Cubism `ff58c22` adds folded entity search, sight and melee reach. The dedicated Forge replay verified a zombie attacking a villager in both directions across UP/EAST and a stone block preventing damage. The candidate archive uses the same shader, Voxy, Core and companion as the rehearsed archive. Its SHA-256 is `31378b065cf0ae0cc61a0d303676f9020c9fda3438130bfb454aa535b888ee2a`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-ff58c22-4c53d4c-f1d56c1-3ded4fe.zip) · [Dedicated mob replay](AURAM_RENDER_VERIFICATION.md#zombie-targeting-across-upeast)
+Cubism `ff58c22` adds folded entity search, sight and melee reach. The dedicated Forge replay verified a zombie attacking a villager in both directions across UP/EAST and a stone block preventing damage. The candidate archive uses the earlier Neo-Voxy 0.4.61 stack. Its SHA-256 is `31378b065cf0ae0cc61a0d303676f9020c9fda3438130bfb454aa535b888ee2a`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-ff58c22-4c53d4c-f1d56c1-3ded4fe.zip) · [Dedicated mob replay](AURAM_RENDER_VERIFICATION.md#zombie-targeting-across-upeast)
 
 ### Neo-Voxy 0.4.60 portal shadow archive
 
