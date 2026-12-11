@@ -1300,6 +1300,12 @@ The `wall-fallback-air-release` replay asked each airborne spider to navigate to
 
 With the previous jar, both spiders aimed at the villager's remote storage coordinates and retained those targets after turning. The ordinary Overworld spider aimed at (10, 174, 0) with both jars. This replay exercised the actual navigation fallback and receiving state with probe-driven positioning. A natural wall-climbing chase still needs a gameplay replay.
 
+### Villager sensing across UP/WEST
+
+The `brain-sensor-release` dedicated replay read the villager's brain memories after the vanilla living-entity sensor ran. The Cubism jar SHA-256 was `7724ab63bb47a66367efb9baa2bfb596b7d886e0c836a0829d804a2ca89fcd38`. A villager on either side of UP/WEST listed the physically closer villager across the fold before the farther villager on its own face. Adding a stone wall kept both in the nearby memory and left only the farther villager in the visible memory.
+
+With the previous jar, only the same-face villager appeared in either memory. Both jars ordered the ordinary Overworld pair by distance and saw both villagers. The replay checks sensing. Brain-driven pursuit still needs a movement replay.
+
 ### Docked craft on Create Aeronautics 1.3.5
 
 The focused `sable-docking-135-restart` server used the pinned Cubism, Core 1.0.325, and Neo-Voxy 0.4.60-beta.1 jars with Create Aeronautics 1.3.5, Sable `2.0.5-port.1`, and Optics Portals 0.1.1. Both craft crossed UP to EAST in the same four-tick sample window. The docking connectors stayed locked, and the craft held a separation of 4.66667 blocks through tick 40. The first restart found the same connected pair on UP. The final pre-save position was unsampled while the craft still had velocity.
