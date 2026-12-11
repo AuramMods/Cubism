@@ -1618,6 +1618,16 @@ The `selective-0469-contact-cached-raster` replay used the same archive with ras
 
 The cached readbacks and final Overworld snapshot reported GL error zero. All 1,009 runtime file hashes matched after play, and the hidden client exited with zero foreground activations.
 
+### Combined smoke and colored light on the entity interaction archive
+
+The `selective-4dec30c-combined-corner` replay installed the `4dec30c` archive and entered `auram:planet` from the ordinary Overworld. All five lit FloodFill cells matched their flat controls byte for byte with both lighting backends. After lamp removal the sampled faces darkened. The largest remaining flat-to-planet difference was four green values with compute and zero with raster.
+
+Both lighting configurations kept one furnace source and 45 occupied Vapor cells with the hatch sealed. Density summed to (376, 2, 2) on UP, EAST and SOUTH when the lamp was present and after removal. The sealed sample stayed zero and rose to 249 after opening the hatch, matching the flat controls. The furnace produced 13 iron ingots. All 1,009 installed runtime files retained their hashes. The GLA 4.6 Metal client returned to the Overworld with AuramBliss and Neo-Voxy active, reported GL error zero and exited without taking focus.
+
+The selected-mods `selective-4dec30c-composite-and-cache` replay used the same archive with the live instance's saved Bliss options copied into the fixture. It captured the final Bliss image with Vapor enabled and disabled, both with and without the green lamp at the three-face corner. With the lamp lit, the visible plume gained 6.42 green values relative to red after subtracting the matching background captures. In the 184 plume pixels with nearly unchanged backgrounds, green rose by 1.39 values on average.
+
+The replay then switched lighting to raster and moved the camera beyond the machine's near chunk. The center pixel used Voxy depth with no near surface. Removing and replacing the lamp changed the cached material from 196 to 0 and back to 196 in both the CPU and GPU reads. Vapor still occupied 93 cells in each capture. The hidden client returned to the Overworld with GL error zero, saved and exited without a foreground activation. All 1,009 runtime file hashes matched after exit.
+
 ### FloodFill through stained glass across UP and EAST
 
 The `selective-0469-transmission` replay used Cubism `65e99fa`, Neo-Voxy 0.4.69-beta.1, Core 1.0.335, and AuramBliss on GLA 4.6 Metal. A sealed stone tunnel held a sea lantern at cube cell (61, 62, 0) on UP and a removable filter at (63, 62, 0) on EAST. The flat control translated the same blocks 128 cells up. The probe sampled the published FloodFill texture, the regular terrain occupancy atlas, and Voxy's LOD-0 material texture.

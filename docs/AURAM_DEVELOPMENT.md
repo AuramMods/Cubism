@@ -8,6 +8,10 @@ The live Auram checkout at `788dcfae` has the base Core 1.0.335, Neo-Voxy 0.4.69
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
+## Entity interaction archive with smoke and colored light
+
+The `4dec30c` archive combines Cubism's folded entity selection and interaction with Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd`, and the lighting companion `e093942`. Two assemblies matched SHA-256 `c76e2f67e97f345a4a47b80a9fa97293c661b0192561361ffe38b70a42221984`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-4dec30c-a4bed81-ed27cac-b718bbd.zip) · [Combined corner replay](AURAM_RENDER_VERIFICATION.md#combined-smoke-and-colored-light-on-the-entity-interaction-archive)
+
 ## Copied-save rehearsal after the ravager fix
 
 The isolated archive pins Cubism `b9eeff6`, Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd`, and the lighting companion at `e093942`. The Cubism jar reproduced byte for byte, and two archive assemblies matched SHA-256 `05aa7565b60c07b606a4b7e32a125dd87a081dd95dbb478337c3083a7c6be880`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-b9eeff6-a4bed81-ed27cac-b718bbd.zip) · [Ravager replay](AURAM_RENDER_VERIFICATION.md#ravager-roar-and-shield-recoil-across-up-and-east)
