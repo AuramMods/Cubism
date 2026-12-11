@@ -1602,6 +1602,20 @@ The settled compute readings matched the flat control at all seven cells. The in
 
 Raster FloodFill matched the compute results for blue glass and stone. With red glass, the largest difference from the flat compute control was one green value. Both clients returned to the Overworld with AuramBliss active and GL error zero. All 1,009 runtime hashes matched in each replay, and macOS recorded zero foreground activations.
 
+### Directional FloodFill through slabs on EAST
+
+The `selective-0469-directional` replay used the same archive and the sealed tunnel from the stained-glass test. The flat control turned the tunnel upright so that light entered the slab along its local up axis in both worlds. On the planet, EAST's local up points along positive cube X. The sea lantern remained on UP and the slab occupied cube cell (63, 62, 0) on EAST.
+
+All seven sampled RGB values matched byte for byte across the flat control, the loaded planet chunks, and the cached planet samples for both FloodFill backends.
+
+| Filter | Cell before filter | Filter cell | Cell after filter |
+| --- | --- | --- | --- |
+| Air | (76, 161, 212) | (60, 128, 169) | (45, 95, 126) |
+| Top slab | (76, 160, 211) | (47, 98, 129) | (0, 0, 0) |
+| Bottom slab | (76, 160, 211) | (0, 0, 0) | (0, 0, 0) |
+
+The regular atlas and Voxy agreed on material IDs 407 and 408 when the EAST column was resident. From the distant camera, the full client cache had no EAST filter column and the regular atlas read zero at the filter and source. Voxy supplied the correct slab and lantern IDs. The replay covers one UP/EAST tunnel with light entering from UP. All 18 samples and the final Overworld view reported GL error zero. All 1,009 runtime hashes matched after play, and the client exited without a foreground activation.
+
 ### Water handoff on the folded contact archive
 
 The `selective-0469-contact-water-handoff` replay used Cubism `3bf4283`, Neo-Voxy 0.4.69-beta.1, Core 1.0.335, and AuramBliss `b718bbd` on GLA 4.6 Metal. From UP the camera looked into an EAST basin. With the EAST regular mesh held out of both submission and coverage, Voxy drew the basin floor and a separate water front. The water front survived a resize from 1276×717 to 1024×576. Draining the basin made the two depths equal. Refilling restored the front depth, which persisted through a Bliss reload.
