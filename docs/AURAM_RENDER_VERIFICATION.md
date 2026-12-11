@@ -707,6 +707,16 @@ In the cross-face attacks, the Forge knockback event reported horizontal inputs 
 
 The `sword-sweep-apothic-baseline` and `sword-sweep-apothic-candidate` replays added Apothic Attributes 1.3.7 and Placebo 8.6.3. Both sets of health and knockback results matched their respective replays. The exported candidate `Player` class included both mods' sweep hooks. The candidate jar SHA-256 was `983a9cfa571754ee88e378dcc2909e6283adebad1a536938342034b4826bf1dc`. All four runs saved the world and stopped.
 
+### Mob weapon knockback across UP and EAST
+
+The dedicated `mob-knockback-control` and `mob-knockback-candidate` replays used a zombie's ordinary melee attack with a Knockback II sword. Both runs loaded Malum and Apothic Attributes. The control applied the attacker's horizontal direction directly to the victim. The candidate turned the extra knockback into the victim's frame. From UP to EAST, Forge received horizontal inputs (0, −0.707107) and the victim's resulting velocity was (0.093149, 0.400000, 1.176984). From EAST to UP, Forge received (0, 0.707107) and the resulting velocity was (−0.131137, 0.400000, −1.151007).
+
+Base knockback and damage matched the control. The ordinary Overworld, same-face, and unenchanted attacks also matched. Cancelling the extra Forge knockback event produced exactly the same final velocity as the unenchanted attack. The probe called the zombie's melee attack directly and sampled the result before the next tick.
+
+The player sweep replays used the same candidate jar, SHA-256 `1bbc47b97e73f361c9e0b4601b02de20e93fee20627dc1c7f430315e2e2c3c85`. The fixture set the test player's Apothic critical chance to zero. Every player health and knockback sample matched the earlier sword sweep jar on the same fixture.
+
+The `mob-melee-targeting-regression` run let vanilla zombie AI choose and attack its targets with the same candidate. The wall kept the EAST villager at 100 health. Opening it dropped health to 73, and closing it stopped further damage. In the reverse attack the UP villager dropped to 79. With two targets visible, the closer villager dropped to 82 and the farther villager stayed at 100. The ordinary Overworld attack also landed.
+
 ### Voxy occupancy between terrain uploads
 
 At the first raster transport draw in `transport-bind-sample`, the OpenGL program’s Voxy occupancy sampler on unit 5 had texture ID 0 and width 0. RF and fluid lighting each had a 64-wide texture. The first terrain upload later supplied a 256-wide occupancy texture. The driver emitted its unsigned 3D sampler warning inside the raster propagation draw.

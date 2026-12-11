@@ -36,6 +36,18 @@ public final class PlanetMobTargeting {
         return local == position ? observer.distanceToSqr(target) : observer.distanceToSqr(local);
     }
 
+    public static void attackKnockback(LivingEntity attacker, LivingEntity receiver, double strength, double x, double z) {
+        var frame = receiver.level() == attacker.level()
+            ? PlanetInteraction.frameChange(attacker.level(), attacker.blockPosition(), receiver.blockPosition()) : null;
+        if (frame != null) {
+            // Vanilla applies horizontal knockback in the receiver's local frame.
+            var direction = frame.direction(new Vec3(x, 0, z));
+            x = direction.x;
+            z = direction.z;
+        }
+        receiver.knockback(strength, x, z);
+    }
+
     public static @Nullable Vec3 foldedArrowAim(LivingEntity shooter, LivingEntity target, Projectile arrow) {
         if (shooter.level() != target.level()) return null;
         var aim = new Vec3(target.getX(), target.getY(1.0 / 3.0), target.getZ());
