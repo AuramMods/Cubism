@@ -1449,6 +1449,10 @@ Vapor used OpenGL compute in both runs. The 260³ texture held 93 occupied cells
 
 The first phase of `dedicated-0467-core333` used the same runtime artifacts with Create Aeronautics 1.3.5 and Sable 2.0.5-port.1 on a reduced Forge server. The traveler entered the planet and received exactly one furnace source from EAST at (578, 71, 0). The simultaneous first-join observer in Auram Zero reported an empty source list and no planet layout or map. Reading the observer left the traveler's planet Vapor session intact. The replay's origin confirmation left the observer in Zero. This phase establishes dimension isolation at first join. The origin transition needs a separate replay that observes the server's origin preparation state.
 
+The `dedicated-0467-core333-resume` replay reopened that dedicated save from a copy. The traveler reconnected on the planet and recovered its layout, orbital map, and single furnace source. The second client reached the connection screen at the end of the harness's startup deadline. This run ended before the survival walking and concurrent return checks. The next replay allows client startup to finish before measuring the connection timeout and uses the saved Voxy data to reduce background generation.
+
+The headless `crossing-277bf8f-0467-matched` replay extracted the Cubism jar and flat planet datapack from the committed archive. The server confirmed all 34 marker positions, covering both directions at 12 edges, eight corners, orbit, and re-entry. These markers exercise server seam transforms. The survival walking and camera checks use clients.
+
 ### Cached fields on Neo-Voxy 0.4.65
 
 The selective `selective-0465-depth-light-portal` replay used Cubism `10f7607`, Core 1.0.328, Neo-Voxy `3387dc5`, Optics Portals 0.1.3 and AuramBliss `0f615ef`. On the M4 Max, Neo-Voxy bound the Iris pipeline on GLA 4.6 Metal with a 1085×609 Voxy framebuffer in a 1276×717 window.
