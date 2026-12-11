@@ -1385,3 +1385,13 @@ A water block over only the side of the hull counted as submersion in the Overwo
 The `folded-fire-old` replay used the normal Forge item-use path with a fake player and a netherrack fixture. The earlier jar returned `FAIL` with both fire starters in both directions on the planet. The Overworld control placed fire with each item.
 
 In `folded-fire-first`, flint and steel and a fire charge each placed fire at EAST (576, 73, 0) from UP and at UP (65, 73, 0) from EAST. The Forge sound event used the owning block's center. Flint and steel took one durability damage and the fire charge was consumed. The Overworld control matched the earlier build. The replay verified server placement and the sound event position. Client playback and portal ignition remain separate checks. The tested jar had SHA-256 `10f8f0ddcdb509520f5f791d03500fd4b1a7dce551eb89df913840b474f7f167`.
+
+### Barrel placement across UP/EAST
+
+The dedicated `placement-0463-baseline` replay used Forge item use with a fake player. An adjacent folded barrel lost its custom name, direct hits on the owning faces oriented barrels in the player's storage frame, and a pig across the fold failed to block placement.
+
+In `placement-0463-candidate`, the adjacent barrel kept its name and faced down on EAST. Direct hits placed barrels facing down on EAST and east on UP. The pig caused placement to fail and the player kept the item. After removal the barrel placed with its custom name. The Overworld barrel faced west and kept its name in both runs. The replay verified server item use. The candidate jar had SHA-256 `0dc36fecd0123941095c32ee8717d71c63278539c3d0b259008eae56d248a679`.
+
+### Ship smoke in the world volume after crossing
+
+The guarded full-pack `ship-leak-0463-current` replay used the `1e91c6d` archive with Core 1.0.328, Neo-Voxy 0.4.63-beta.1, and AuramBliss on GLA 4.6 Metal. Ship Vapor remained populated and ship light reached a weight of 1.0 in the Overworld, on UP, and after the UP ship crossed to EAST. The largest measured ship basis error was 0.00000002. In separate 17³ reads of the nearby world Vapor texture, 100, 136 and 222 cells held smoke. The EAST sample can include smoke that escaped before the turn. A fresh post-crossing deposit still needs a direct check. The GPU reads reported GL error zero and the client exited with zero foreground activations.

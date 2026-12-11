@@ -17,6 +17,10 @@ public final class PlanetInteraction {
             return SeamStates.rotate(from, to, direction);
         }
 
+        public Vec3 direction(Vec3 vector) {
+            return to.unrotate(from.rotate(vector));
+        }
+
         public BlockHitResult hit(BlockHitResult hit) {
             var point = layout.toStorage(to, layout.toCube(from, hit.getLocation()));
             return new BlockHitResult(point, direction(hit.getDirection()), pos, hit.isInside());
@@ -31,6 +35,14 @@ public final class PlanetInteraction {
         var real = layout.ownerStorage(from, pos);
         var to = layout.region(real.getX(), real.getZ());
         return to == null || to == from ? null : new Target(layout, from, to, real);
+    }
+
+    public static Target frameChange(Level level, BlockPos original, BlockPos destination) {
+        var layout = PlanetLayouts.of(level);
+        if (layout == null) return null;
+        var from = layout.region(original.getX(), original.getZ());
+        var to = layout.region(destination.getX(), destination.getZ());
+        return from == null || to == null || from == to ? null : new Target(layout, from, to, destination);
     }
 
     public static BlockPos reachPosition(Player player, BlockPos pos) {
