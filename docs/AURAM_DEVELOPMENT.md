@@ -622,6 +622,12 @@ A second full-pack process loaded the restored save, entered the planet and retu
 
 ## Rollback from the packaged development kits
 
+### Selective save rehearsal after the village and ancient-city changes
+
+The `cef4238-3387dc5-ac277f4-0f615ef` archive passed both selective rehearsals. Each upgraded save entered the planet, placed a second 37-diamond barrel, returned home, and reopened from the title screen. The server found both the original and the new barrel after reopen. All 985 installed files matched their expected hashes on both copies, including the Optics jar from the base.
+
+Rollback restored all 1,024 files from the ordinary save rehearsal and all 1,030 from the existing planet rehearsal. Each backup included 45 Voxy paths. The restored ordinary save opened at home with the original barrel. The restored planet kept its original barrel and had air where the upgrade placed the new one. Both restored clients ran AuramBliss with GL error zero. macOS recorded zero foreground activations across the four launches. See `kit-cef4238-selective-ordinary` and `kit-cef4238-selective-planet`.
+
 ### Selective save rehearsal on Neo-Voxy 0.4.65
 
 The `10f7607-3387dc5-ac277f4-0f615ef` archive passed the ordinary-save and existing-planet rehearsals. The copies used 14 and 15 selected jars respectively, including the lifecycle probe, with GLA 4.6 and a 3 GB Java heap. Each upgrade kept its original 37-diamond barrel, added a second barrel in the planet, returned home and reopened the save from the title screen. The server found both inventories after reopening. All 985 installed files, including the Optics jar from the base, kept their expected hashes in both runs.
