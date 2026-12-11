@@ -1,6 +1,12 @@
 # Building the Auram planet fixture
 
-## Current development build
+## Neo-Voxy 0.4.68 development candidate
+
+The archive for Auram `2a8d049d` uses Cubism `0fd0ebe`, AuramCore `561268a`, Neo-Voxy `60ee5ae`, and AuramBliss `e0b793e`. The lighting companion comes from `e093942`. Cubism preserves Malum's pickup aura across planet faces. The archive rebuilt byte for byte with SHA-256 `c4e238dbef0ef43ff941d104565806c9ff993875168f950a9c1c37f7e54e3d02`. [Development candidate](../build/distributions/Auram-Planet-Forge-1.20.1-0fd0ebe-60ee5ae-561268a-e0b793e.zip) · [Renderer replay](AURAM_RENDER_VERIFICATION.md#near-terrain-handoff-on-neo-voxy-0468)
+
+The candidate has selected-mod coverage for the Malum launch, GLA depth handoff, and compute FloodFill and Vapor. The 0.4.67 archive below has the paired save reopen and rollback rehearsals. The 0.4.68 raster and distribution rehearsals are pending.
+
+## Rehearsed Neo-Voxy 0.4.67 archive
 
 The development archive for Auram `f5aebed4` uses Cubism `277bf8f`, AuramCore 1.0.333 from `561268a`, and Neo-Voxy 0.4.67-beta.1 from `fc6c8a2`. The lighting companion and AuramBliss come from `e093942`. The base supplies AuramAdapt 3.0.7 and Optics Portals 0.1.4. The archive SHA-256 is `ddf8da6cfd47df3f89ab458c8e36e6a51b1f92de603d75640c29466f2a25e241`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-277bf8f-fc6c8a2-561268a-e093942.zip) · [Release profile](../distribution/auram.json)
 
