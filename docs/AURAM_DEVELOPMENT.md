@@ -1,5 +1,13 @@
 # Building the Auram planet fixture
 
+## Copied-save rehearsal after the ravager fix
+
+The isolated archive pins Cubism `b9eeff6`, Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd`, and the lighting companion at `e093942`. The Cubism jar reproduced byte for byte, and two archive assemblies matched SHA-256 `05aa7565b60c07b606a4b7e32a125dd87a081dd95dbb478337c3083a7c6be880`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-b9eeff6-a4bed81-ed27cac-b718bbd.zip) · [Ravager replay](AURAM_RENDER_VERIFICATION.md#ravager-roar-and-shield-recoil-across-up-and-east)
+
+Both `kit-0469-ravager-selective-ordinary` and `kit-0469-ravager-selective-planet` entered the planet, added a barrel with 37 diamonds, and found it after reopening from the title screen. Both upgrades retained all 1,009 installed file hashes. Rollback restored 1,049 ordinary files and 1,239 planet files, including 45 and 96 Voxy paths respectively. Fresh clients reopened each restored copy. All four clients used GLA 4.6 Metal, AuramBliss and Neo-Voxy's Iris pipeline. Every snapshot reported GL error zero and no client took foreground focus.
+
+The stopped saves retained the original Overworld generator and seed. The existing planet retained its saved seven-chunk generator and all three original barrels. The upgrade barrel was absent after rollback, and the restored ordinary copy again had no planet dimension. Both restored player records pointed to the Overworld. This rehearsal used reduced mod sets. Full-pack validation is pending.
+
 ## Malum startup and hoglin throws
 
 The isolated archive uses Cubism `24a2545` with Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd`, and the lighting companion at `e093942`. Two assemblies matched SHA-256 `b1809f90d9ba30617490bd3c7fcab0b8164c6bcfc6a84c72b9633c912bbfaff0`. The Cubism jar rebuilt byte for byte. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-24a2545-a4bed81-ed27cac-b718bbd.zip)
