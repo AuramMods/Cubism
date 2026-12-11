@@ -1312,6 +1312,10 @@ The `brain-walk-tick-release` replay set one vanilla `WALK_TARGET` memory per vi
 
 The `brain-follow-tick-release` replay used an entity-backed walk target. The server moved the target four blocks after issuing the walk memory. The followers reached (582.05, 81, 0.5) on EAST and (59.96, 81, 0.5) on UP, each within one block of the relocated target. The Overworld follower also reached the new destination. The probe supplied the vanilla walk memory and measured the result at tick time.
 
+### Skeleton arrows across UP/WEST
+
+In `skeleton-bow-provoked-release`, villager-attributed damage gave each stationary skeleton an attack target across UP/WEST. The villager stayed at 100 health behind the stone wall. After removal, the skeleton fired from its starting face and the villager fell to 96 health in both directions. With the previous jar, the villager stayed at 100 after removal for more than 200 ticks. Both jars landed the ordinary Overworld control shot. The reobfuscated candidate jar had SHA-256 `c1c583fcabba986d2faf598d6fe08545e51624a83b65041970e52548b35d6c9e`.
+
 ### Docked craft on Create Aeronautics 1.3.5
 
 The focused `sable-docking-135-restart` server used the pinned Cubism, Core 1.0.325, and Neo-Voxy 0.4.60-beta.1 jars with Create Aeronautics 1.3.5, Sable `2.0.5-port.1`, and Optics Portals 0.1.1. Both craft crossed UP to EAST in the same four-tick sample window. The docking connectors stayed locked, and the craft held a separation of 4.66667 blocks through tick 40. The first restart found the same connected pair on UP. The final pre-save position was unsampled while the craft still had velocity.
