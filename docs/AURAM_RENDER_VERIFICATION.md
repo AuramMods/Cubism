@@ -1316,6 +1316,10 @@ The `brain-follow-tick-release` replay used an entity-backed walk target. The se
 
 In `skeleton-bow-provoked-release`, villager-attributed damage gave each stationary skeleton an attack target across UP/WEST. The villager stayed at 100 health behind the stone wall. After removal, the skeleton fired from its starting face and the villager fell to 96 health in both directions. With the previous jar, the villager stayed at 100 after removal for more than 200 ticks. Both jars landed the ordinary Overworld control shot. The reobfuscated candidate jar had SHA-256 `c1c583fcabba986d2faf598d6fe08545e51624a83b65041970e52548b35d6c9e`.
 
+### Crossbows across UP/WEST
+
+The `pillager-crossbow-release` and `piglin-crossbow-release` replays used the same wall and provocation fixture. In both directions the villager stayed at 100 health with the wall present and dropped to 96 after removal. The pillagers and piglins fired from their starting faces. Both Overworld controls dropped to 96 as well. The stationary pillager exercised the crossbow goal. The stationary piglin exercised the brain's range and visibility checks. The reobfuscated jar had SHA-256 `a539a3dab082be03725bdf78e8477da15e24d95c40aea5ef5938d0d7bcf6a650`. The `skeleton-bow-crossbow-release` replay passed the bow fixture with the same jar.
+
 ### Docked craft on Create Aeronautics 1.3.5
 
 The focused `sable-docking-135-restart` server used the pinned Cubism, Core 1.0.325, and Neo-Voxy 0.4.60-beta.1 jars with Create Aeronautics 1.3.5, Sable `2.0.5-port.1`, and Optics Portals 0.1.1. Both craft crossed UP to EAST in the same four-tick sample window. The docking connectors stayed locked, and the craft held a separation of 4.66667 blocks through tick 40. The first restart found the same connected pair on UP. The final pre-save position was unsampled while the craft still had velocity.

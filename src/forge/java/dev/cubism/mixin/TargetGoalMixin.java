@@ -13,9 +13,6 @@ public abstract class TargetGoalMixin {
     @Redirect(method = "canContinueToUse", at = @At(value = "INVOKE", target =
         "Lnet/minecraft/world/entity/Mob;distanceToSqr(Lnet/minecraft/world/entity/Entity;)D"))
     private double cubism$keepTargetInPhysicalRange(Mob mob, Entity target) {
-        if (mob.level() != target.level()) return mob.distanceToSqr(target);
-        var position = target.position();
-        var projected = PlanetMobTargeting.inFrame(mob, position);
-        return projected == position ? mob.distanceToSqr(target) : mob.distanceToSqr(projected);
+        return PlanetMobTargeting.distanceToSqr(mob, target);
     }
 }

@@ -1,8 +1,11 @@
 package dev.cubism.seam;
 
 import dev.cubism.network.PlanetLayouts;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
 
 public final class PlanetMobTargeting {
@@ -24,5 +27,24 @@ public final class PlanetMobTargeting {
         var position = target.position();
         var local = inFrame(observer, position);
         return local == position ? target.blockPosition() : BlockPos.containing(local);
+    }
+
+    public static double distanceToSqr(Entity observer, Entity target) {
+        if (observer.level() != target.level()) return observer.distanceToSqr(target);
+        var position = target.position();
+        var local = inFrame(observer, position);
+        return local == position ? observer.distanceToSqr(target) : observer.distanceToSqr(local);
+    }
+
+    public static @Nullable Vec3 foldedArrowAim(LivingEntity shooter, LivingEntity target, Projectile arrow) {
+        if (shooter.level() != target.level()) return null;
+        var aim = new Vec3(target.getX(), target.getY(1.0 / 3.0), target.getZ());
+        var local = inFrame(shooter, aim);
+        if (local == aim) return null;
+
+        double x = local.x - shooter.getX();
+        double z = local.z - shooter.getZ();
+        double y = local.y - arrow.getY() + Math.sqrt(x * x + z * z) * (double)0.2F;
+        return new Vec3(x, y, z);
     }
 }
