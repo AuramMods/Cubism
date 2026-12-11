@@ -1530,6 +1530,18 @@ With the EAST mesh withheld, the wall's center switched from packed regular dept
 
 At the distant furnace, the full client column stayed absent. The lamp material read 196, 0 and 196 on the CPU and GPU. The lamp crop averaged RGB (175.6, 147.8, 96.3), (137.5, 117.0, 70.4) and (174.3, 146.9, 96.0). Compute Vapor kept 73, 73 and 74 occupied cells through the edits. All field reads and the final Overworld snapshot reported GL error zero. The client exited with zero foreground activations.
 
+### Compute and raster FloodFill on the folded contact archive
+
+The `selective-0469-contact-corner` replay used the pinned `3bf4283` archive with Neo-Voxy 0.4.69-beta.1 and Core 1.0.335 on GLA 4.6 Metal. It sampled five cells directly from the published 256³ FloodFill texture for both backends. For each backend the five lit samples matched the flat control byte for byte. On the sealed planet, compute and raster differed by one red value with the lamp on. After removal, all three faces darkened. Folded compute still differed from flat compute by up to eight green values at the former lamp cell. Folded raster matched flat raster in that sample.
+
+OpenGL compute Vapor received one furnace source throughout. With either FloodFill backend, the sealed planet plume occupied 45 cells in the 260³ texture. The density sums on UP, EAST and SOUTH were (376, 2, 2) while the lamp was on and after it was removed. The sealed chamber sample stayed at zero in all four world and backend combinations. Opening the hatch raised that cell to 249 in all four. The furnace on the planet produced 13 iron ingots.
+
+All 12 field samples and the final Overworld snapshot reported GL error zero. All 1,009 runtime file copies retained their hashes after play. The client exited with zero foreground activations. The captures, raw field readbacks and comparisons are under `selective-0469-contact-corner` in the QA cache.
+
+The `selective-0469-contact-cached-raster` replay used the same archive with raster FloodFill and OpenGL compute Vapor. The furnace column stayed outside the regular client cache. The sampled pixel had Voxy opaque depth and clear regular depth. CPU and GPU lamp material both read 196, 0 and 196 through removal and replacement. The lamp crop averaged RGB (166.7, 141.7, 93.9), (116.9, 102.9, 69.8) and (155.1, 131.2, 94.6). Vapor held 93 occupied cells at each stage, with density sums of 819, 819 and 813.
+
+The cached readbacks and final Overworld snapshot reported GL error zero. All 1,009 runtime file hashes matched after play, and the hidden client exited with zero foreground activations.
+
 ### Cached fields on Neo-Voxy 0.4.68 and Optics Portals 0.1.5
 
 The `selective-0468-optics015-water` replay used Cubism `f46a841`, AuramCore 1.0.335, Neo-Voxy 0.4.68-beta.1, and the revised AuramBliss files committed at `b718bbd`. The client loaded Malum 1.6.7 and Optics Portals 0.1.5 and ran Neo-Voxy's Iris pipeline on GLA 4.6 Metal. Plain glass still used the native cutout model. The replay exercised cached water, draining, regular chunks returning after the hold, and shader reload.

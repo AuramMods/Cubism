@@ -10,6 +10,8 @@ The saved data confirmed that both replays preserved the Overworld generator and
 
 The two-client dedicated replay on this archive passed survival walking in both directions at UP/EAST, dimension isolation, same-client reconnect, server restart, return and respawn. The replay checked 2,022 installed file copies across the server and clients after shutdown. [Dedicated replay](AURAM_RENDER_VERIFICATION.md#dedicated-restart-on-the-folded-contact-archive)
 
+The same archive passed compute and raster FloodFill replays on the loaded three-face furnace, with an ordinary Overworld control for each backend. A separate raster replay verified lamp edits and live Vapor beyond the regular client cache. [Light and smoke readbacks](AURAM_RENDER_VERIFICATION.md#compute-and-raster-floodfill-on-the-folded-contact-archive)
+
 The disposable Auram preview tree `2649a945` matched all 1,007 archive files placed at pack destinations. The release script previewed build 1691. Full-pack verification and publication remain pending.
 
 ## Initial Neo-Voxy 0.4.69 development archive
