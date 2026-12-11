@@ -1326,7 +1326,11 @@ The reobfuscated Cubism jar had SHA-256 `19b06dcd665b22e514028bf6194b9fd09fa4710
 
 In `snow-golem-short-release`, a snow golem damaged the blaze on the other face after the wall came down. Health fell from 100 to 94 on UP-to-WEST and from 100 to 97 on WEST-to-UP. The ordinary target also dropped to 97. The first fixture at a longer range produced only a WEST-to-UP hit within the observation window.
 
-The `potion-splash-release` replay broke a splash potion against a block on UP. Its WEST recipient dropped from 100 to 96 health, matching the same-face control. The splash water potion brought a WEST blaze to 99. The farther recipients stayed at 100 in all three cases.
+The `potion-splash-release` replay broke a splash potion against a block on UP. Its WEST recipient dropped from 100 to 96 health, matching the same-face control. The splash water potion brought a WEST blaze to 99. The farther recipients stayed at 100 in all three cases. With the previous jar, both WEST recipients stayed at 100.
+
+### Lingering potion effects across UP/WEST
+
+In `lingering-cloud-release`, a lingering harming potion broke on UP and formed a cloud whose edge reached a villager on WEST. The villager dropped from 100 to 94 health, matching the ordinary Overworld control. A villager inside the broad query box but outside the cloud's radius stayed at 100. With the previous jar, both WEST villagers stayed at 100. The candidate jar had SHA-256 `7ab49cf1de73a1fc86fde06801ba308f833201f3c293a3bfcb00b5ed8cf35bb6`.
 
 ### Docked craft on Create Aeronautics 1.3.5
 
