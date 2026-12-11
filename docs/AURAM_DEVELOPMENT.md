@@ -532,6 +532,18 @@ A second full-pack process loaded the restored save, entered the planet and retu
 
 ## Rollback from the packaged development kits
 
+### Selective save rehearsal on Neo-Voxy 0.4.64
+
+The `10f7607-c5bce10-ac277f4-476159d` archive passed `kit-0464-selective-ordinary` and `kit-0464-selective-planet`. Each upgraded copy loaded 15 selected jars and used GLA 4.6 with a 3 GB Java heap. The two test saves came from dedicated Forge servers. One started with the ordinary generator, and the other used the earlier Cubism jar and the flat planet datapack. Each fixture had an original barrel with 37 diamonds. Forge's experimental-world confirmation was recorded in the disposable fixtures before taking their backups.
+
+Both upgraded clients added a second barrel, returned home, went to the title screen and reopened the same save. The server found both diamond stacks. All 983 archive files retained their installed hashes after the upgrade runs. Rollback restored 1,024 ordinary files and 1,030 planet files, including 45 Voxy-related paths in each backup.
+
+The first ordinary restore used a test probe that read a field specific to the modified Neo-Voxy build. The restored stock build lacked that field. The retry restored all 1,024 hashes again and swapped in the lifecycle probe before launch. The client found the original barrel and player in the ordinary Overworld. The restored planet kept its original barrel and had air where the upgrade placed its second barrel. Both restored clients opened with AuramBliss, Neo-Voxy and GL error zero. macOS recorded zero foreground activations in all four successful launches.
+
+The earlier full-pack ordinary upgrade on this archive reopened its new planet barrel and read the Create Aeronautics ship's light and Vapor in the Overworld, on UP and on EAST. The full-pack queue stopped before its rollback phase. The current rollback results come from the selective instances.
+
+### Earlier rehearsals
+
 The `9682886-f57df43-ac277f4-4d25d93` archive passed the `kit-0463-portal-grading-ordinary` and `kit-0463-portal-grading-planet` rehearsals. Both full-pack clients entered the planet, saved and returned to the Overworld. On reopen the ordinary save still had its new planet barrel, and the existing planet had its original and new barrels. Survival bucket placement and pickup across the fold succeeded on the existing planet. The ordinary upgrade also verified the ship's light weight of 1.0 and its populated Vapor texture in the Overworld, on UP and after crossing to EAST. All 978 installed files retained their archive hashes on both copies.
 
 Rollback reproduced 7,021 files including 90 Voxy paths on the ordinary copy, and 7,641 files including 131 Voxy paths on the existing planet. A fresh client opened each restored save. The restored planet retained the original barrel and had air where the upgrade had added the second barrel. Both restored clients finished in the ordinary Overworld with AuramBliss and GL error zero. The four upgrade and restore clients exited with zero foreground activations.
