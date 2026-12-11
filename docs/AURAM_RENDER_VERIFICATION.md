@@ -1320,6 +1320,14 @@ In `skeleton-bow-provoked-release`, villager-attributed damage gave each station
 
 The `pillager-crossbow-release` and `piglin-crossbow-release` replays used the same wall and provocation fixture. In both directions the villager stayed at 100 health with the wall present and dropped to 96 after removal. The pillagers and piglins fired from their starting faces. Both Overworld controls dropped to 96 as well. The stationary pillager exercised the crossbow goal. The stationary piglin exercised the brain's range and visibility checks. The reobfuscated jar had SHA-256 `a539a3dab082be03725bdf78e8477da15e24d95c40aea5ef5938d0d7bcf6a650`. The `skeleton-bow-crossbow-release` replay passed the bow fixture with the same jar.
 
+### Witch potions and snowballs across UP/WEST
+
+The reobfuscated Cubism jar had SHA-256 `19b06dcd665b22e514028bf6194b9fd09fa47109d7234597bb8477c77314f266`. In `witch-potion-release`, the villager stayed at 100 health behind stone and dropped to 99 after the witch could throw across the fold. Both directions and the ordinary Overworld control passed. The witch fired from its starting face in both planet runs.
+
+In `snow-golem-short-release`, a snow golem damaged the blaze on the other face after the wall came down. Health fell from 100 to 94 on UP-to-WEST and from 100 to 97 on WEST-to-UP. The ordinary target also dropped to 97. The first fixture at a longer range produced only a WEST-to-UP hit within the observation window.
+
+The `potion-splash-release` replay broke a splash potion against a block on UP. Its WEST recipient dropped from 100 to 96 health, matching the same-face control. The splash water potion brought a WEST blaze to 99. The farther recipients stayed at 100 in all three cases.
+
 ### Docked craft on Create Aeronautics 1.3.5
 
 The focused `sable-docking-135-restart` server used the pinned Cubism, Core 1.0.325, and Neo-Voxy 0.4.60-beta.1 jars with Create Aeronautics 1.3.5, Sable `2.0.5-port.1`, and Optics Portals 0.1.1. Both craft crossed UP to EAST in the same four-tick sample window. The docking connectors stayed locked, and the craft held a separation of 4.66667 blocks through tick 40. The first restart found the same connected pair on UP. The final pre-save position was unsampled while the craft still had velocity.
