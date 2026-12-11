@@ -1355,3 +1355,9 @@ Reconnecting after a dedicated-server restart restored the traveler to the plane
 The dedicated `folded-ghast-height` replay kept each ghast stationary and used a Forge fake player as a live target. The target was six storage blocks above each ghast but only three blocks below it after projection into the ghast's face. A stone wall prevented a direct hit during each four-second control. After removal, natural target selection and charging produced a direct fireball hit in each direction. The ordinary Overworld control also hit after its wall came down.
 
 The impact probe recorded the ball on the receiving face with its propulsion rotated. UP-to-WEST hit with local power approximately (−0.0450, 0.0893, 0). WEST-to-UP hit with (0.0420, 0.0908, 0). The fixture observed the direct fireball damage source. Cross-face blast effects and client fireball interpolation still need their own checks. The reobfuscated Cubism jar had SHA-256 `1180c461d8359ddc8ec0269e539c940a8129dd2d2ca20daf251a35a928688b4d`.
+
+### Explosions across UP/WEST
+
+The dedicated `folded-blast-open` replay detonated a power-four blast with an off-face Forge fake player and a wool block on the receiving face. UP-to-WEST recorded 10 damage and WEST-to-UP recorded 18. The server destroyed the owning wool block in both directions. The obsidian control left the wool intact and reduced the blast to vanilla's minimum 1 damage and zero knockback. The ordinary Overworld control recorded 29 damage and removed its wool.
+
+Each recipient's real explosion packet round-tripped through the 1.20.1 encoder and decoder. It retained the near block positions and its impulse matched the server's vector to within `1e-6` per component. Normal server block updates carry changes too far from the projected center for the packet's signed-byte offsets. The fixture did not exercise client audio. The tested jar had SHA-256 `95b5291dcd04817afa1b07a5e2d8526e3eaf1871fdf29b26bf592caf9135e470`.
