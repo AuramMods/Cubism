@@ -1268,6 +1268,14 @@ The `fractional-0462-lit-cache` replay installed Cubism `1102c08`, Core `666fe86
 
 From 85.5 blocks away along Z, the furnace column was outside the full client chunk cache. The cached lamp material read 196, 0 and 196 through removal and replacement. Vapor held 93 occupied cells at the same origin in a 260³ volume, with density sums of 819, 819 and 813. The adjacent regular and Voxy depth reads and the field samples reported GL error zero. The player returned to the Overworld with AuramBliss active. The client exited with zero foreground activations and all 972 installed files still matched the archive.
 
+### Dedicated lifecycle on Neo-Voxy 0.4.62
+
+The `dedicated-0462-current` replay installed the pinned archive on a reduced Forge server and two GLA clients. The traveler walked across UP/EAST in survival in both directions and kept the same Vapor session and EAST furnace at (578, 71, 0). The simultaneous observer stayed in the Overworld. Its field session held only the ordinary furnace at (56, 122, 0).
+
+The traveler disconnected and rejoined on the same server. Forge login completed unaided. The traveler had the same planet layout and orbital map, and the new Vapor session restored the EAST furnace. The observer's Overworld session stayed in place.
+
+After a save and dedicated restart, a fresh client rejoined on the planet with the layout, map and furnace. `/cubism return` restored (55.5, 122, 0.5) in the Overworld. Death after another planet visit respawned the traveler in the Overworld with the ordinary furnace and cleared the layout and map. All four clients bound Neo-Voxy's Iris pipeline with AuramBliss on GLA 4.6. Sampled views reported GL error zero, and both servers and all four hidden clients exited with zero client activations.
+
 ### Zombie targeting across UP/EAST
 
 The dedicated `folded-mob-target-baseline` replay placed a stationary zombie on UP and a villager on the adjacent EAST face. The ordinary Overworld zombie reduced its villager's health from 100 to 76. Across the fold, the original jar left the villager at 100 with either an open ray or a stone block in the way.

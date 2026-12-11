@@ -27,6 +27,8 @@ In `kit-0462-ordinary`, the full pack added a planet to a copied ordinary save a
 
 In `kit-0462-planet`, the existing planet reopened with 37 diamonds in each of two barrels. Survival bucket placement and pickup passed across UP/EAST. All 972 installed runtime files matched the archive. Rollback restored 7,641 files, including 131 Voxy paths. A fresh client confirmed the original barrel, checked the location of the added barrel was empty, and returned to the Overworld. All four clients used AuramBliss on GLA 4.6 and exited with zero foreground activations.
 
+The two-client dedicated replay loaded the exact archive jars. It passed both directions of survival seam walking, separate planet and Overworld field sessions, reconnect without intervention, dedicated restart, return and death. [Dedicated lifecycle replay](AURAM_RENDER_VERIFICATION.md#dedicated-lifecycle-on-neo-voxy-0462)
+
 ### Earlier Neo-Voxy 0.4.61 archive
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
