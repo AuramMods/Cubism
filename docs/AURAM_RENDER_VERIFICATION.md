@@ -1304,7 +1304,13 @@ With the previous jar, both spiders aimed at the villager's remote storage coord
 
 The `brain-sensor-release` dedicated replay read the villager's brain memories after the vanilla living-entity sensor ran. The Cubism jar SHA-256 was `7724ab63bb47a66367efb9baa2bfb596b7d886e0c836a0829d804a2ca89fcd38`. A villager on either side of UP/WEST listed the physically closer villager across the fold before the farther villager on its own face. Adding a stone wall kept both in the nearby memory and left only the farther villager in the visible memory.
 
-With the previous jar, only the same-face villager appeared in either memory. Both jars ordered the ordinary Overworld pair by distance and saw both villagers. The replay checks sensing. Brain-driven pursuit still needs a movement replay.
+With the previous jar, only the same-face villager appeared in either memory. Both jars ordered the ordinary Overworld pair by distance and saw both villagers.
+
+### Villager walk targets across UP/EAST
+
+The `brain-walk-tick-release` replay set one vanilla `WALK_TARGET` memory per villager and let the normal brain and navigation execute it. With jar SHA-256 `15f1c6a613a07ea08af451dcddb3e2d9ccfb74ab0d8c16c3c50c8cf2774d578d`, villagers arrived within one block of their destinations in both directions across UP/EAST and in the ordinary Overworld. On EAST-to-UP, the previous jar left the villager on EAST at (568.50, 81, 3.39).
+
+The `brain-follow-tick-release` replay used an entity-backed walk target. The server moved the target four blocks after issuing the walk memory. The followers reached (582.05, 81, 0.5) on EAST and (59.96, 81, 0.5) on UP, each within one block of the relocated target. The Overworld follower also reached the new destination. The probe supplied the vanilla walk memory and measured the result at tick time.
 
 ### Docked craft on Create Aeronautics 1.3.5
 
