@@ -1,7 +1,9 @@
 package dev.cubism.mixin;
 
 import dev.cubism.worldgen.JigsawPlacementClip;
+import dev.cubism.worldgen.JigsawRoadGrade;
 import dev.cubism.worldgen.JigsawTerrain;
+import dev.cubism.worldgen.PlanetGenerator;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -29,8 +31,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class FoldedJigsawPieceMixin implements JigsawPlacementClip {
     @Unique private static final String CUBISM_CLIP = "CubismClip";
     @Unique private static final String CUBISM_SOURCE = "CubismFoldSource";
+    @Unique private static final String CUBISM_ROAD = "CubismRoadGrade";
     @Unique private BoundingBox cubism$clip;
     @Unique private ChunkPos cubism$foldSource;
+    @Unique private JigsawRoadGrade cubism$road;
 
     @Shadow public abstract void place(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
                                        RandomSource random, BoundingBox writable, BlockPos reference, boolean keepJigsaws);
@@ -47,9 +51,10 @@ public abstract class FoldedJigsawPieceMixin implements JigsawPlacementClip {
     }
 
     @Override
-    public void cubism$setClip(BoundingBox clip, @Nullable ChunkPos foldSource) {
+    public void cubism$setClip(BoundingBox clip, @Nullable ChunkPos foldSource, @Nullable JigsawRoadGrade road) {
         cubism$clip = clip;
         cubism$foldSource = foldSource;
+        cubism$road = road;
     }
 
     @Inject(method = "<init>(Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/world/level/levelgen/structure/pools/StructurePoolElement;Lnet/minecraft/core/BlockPos;ILnet/minecraft/world/level/block/Rotation;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;)V", at = @At("RETURN"))
@@ -68,6 +73,7 @@ public abstract class FoldedJigsawPieceMixin implements JigsawPlacementClip {
             cubism$clip = BoundingBox.CODEC.parse(NbtOps.INSTANCE, tag.get(CUBISM_CLIP)).result()
                 .orElseThrow(() -> new IllegalArgumentException("Invalid Cubism jigsaw clip"));
             if (tag.contains(CUBISM_SOURCE, Tag.TAG_LONG)) cubism$foldSource = new ChunkPos(tag.getLong(CUBISM_SOURCE));
+            if (tag.contains(CUBISM_ROAD)) cubism$road = JigsawRoadGrade.CODEC.parse(NbtOps.INSTANCE, tag.get(CUBISM_ROAD)).result().orElse(null);
         }
     }
 
@@ -76,6 +82,8 @@ public abstract class FoldedJigsawPieceMixin implements JigsawPlacementClip {
         if (cubism$clip != null) {
             BoundingBox.CODEC.encodeStart(NbtOps.INSTANCE, cubism$clip).result().ifPresent(encoded -> tag.put(CUBISM_CLIP, encoded));
             if (cubism$foldSource != null) tag.putLong(CUBISM_SOURCE, cubism$foldSource.toLong());
+            if (cubism$road != null) JigsawRoadGrade.CODEC.encodeStart(NbtOps.INSTANCE, cubism$road).result()
+                .ifPresent(encoded -> tag.put(CUBISM_ROAD, encoded));
         }
     }
 
@@ -90,6 +98,10 @@ public abstract class FoldedJigsawPieceMixin implements JigsawPlacementClip {
         var box = new BoundingBox(Math.max(writable.minX(), cubism$clip.minX()), writable.minY(),
             Math.max(writable.minZ(), cubism$clip.minZ()), Math.min(writable.maxX(), cubism$clip.maxX()),
             writable.maxY(), Math.min(writable.maxZ(), cubism$clip.maxZ()));
-        place(level, structures, generator, random, box, reference, false);
+        if (cubism$road != null && generator instanceof PlanetGenerator planet) {
+            cubism$road.place(level, planet, () -> place(level, structures, generator, random, box, reference, false));
+        } else {
+            place(level, structures, generator, random, box, reference, false);
+        }
     }
 }

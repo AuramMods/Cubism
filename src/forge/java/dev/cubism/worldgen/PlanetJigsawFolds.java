@@ -2,6 +2,7 @@ package dev.cubism.worldgen;
 
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
+import dev.cubism.mixin.SinglePoolElementTemplateAccess;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -27,6 +28,8 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawJunction;
+import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
@@ -161,17 +164,25 @@ final class PlanetJigsawFolds {
             // Neighboring faces have different up axes. A tall room split here would open a gap above the hinge.
             if (kept != null && moved != null && jigsaw.getElement().getBoundingBox(templates,
                 jigsaw.getPosition(), jigsaw.getRotation()).getYSpan() > 3) return null;
+            boolean grade = terrain != null && kept != null && moved != null && isStreet(jigsaw);
             if (kept != null) {
                 if (!fits(planet, kept, origin)) return null;
-                source.add(copy(jigsaw, kept, fold, templates, null));
+                source.add(copy(jigsaw, kept, fold, templates, null, grade));
             }
             if (moved != null) {
                 var target = fold.apply(moved);
                 if (!fits(planet, target, host)) return null;
-                destination.add(copy(jigsaw, target, fold, templates, origin));
+                destination.add(copy(jigsaw, target, fold, templates, origin, grade));
             }
         }
         return source.isEmpty() || destination.isEmpty() ? null : new Crossing(fold, source, destination);
+    }
+
+    private static boolean isStreet(PoolElementStructurePiece piece) {
+        if (!(piece.getElement() instanceof SinglePoolElement element)
+            || element.getProjection() != StructureTemplatePool.Projection.TERRAIN_MATCHING) return false;
+        return ((SinglePoolElementTemplateAccess)element).cubism$template().left().filter(id -> "minecraft".equals(id.getNamespace())
+            && id.getPath().startsWith("village/") && id.getPath().contains("/streets/")).isPresent();
     }
 
     private static boolean fits(PlanetGenerator planet, BoundingBox box, ChunkPos host) {
@@ -181,7 +192,7 @@ final class PlanetJigsawFolds {
     }
 
     private static PoolElementStructurePiece copy(PoolElementStructurePiece piece, BoundingBox clipped, SurfaceFold fold,
-                                                  StructureTemplateManager templates, @Nullable ChunkPos foldSource) {
+                                                  StructureTemplateManager templates, @Nullable ChunkPos foldSource, boolean grade) {
         boolean moved = foldSource != null;
         var copy = new PoolElementStructurePiece(templates, piece.getElement(), moved ? fold.apply(piece.getPosition()) : piece.getPosition(),
             piece.getGroundLevelDelta(), moved ? piece.getRotation().getRotated(fold.rotation()) : piece.getRotation(),
@@ -194,7 +205,7 @@ final class PlanetJigsawFolds {
             var position = moved ? fold.apply(original) : original;
             copy.addJunction(new JigsawJunction(position.getX(), position.getY(), position.getZ(), junction.getDeltaY(), junction.getDestProjection()));
         }
-        ((JigsawPlacementClip)copy).cubism$setClip(clipped, foldSource);
+        ((JigsawPlacementClip)copy).cubism$setClip(clipped, foldSource, grade ? fold.roadGrade(moved) : null);
         return copy;
     }
 }

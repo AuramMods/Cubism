@@ -93,4 +93,14 @@ record SurfaceFold(PlanetLayout layout, Face from, Direction edge, Face to, int 
         return BoundingBox.fromCorners(apply(new BlockPos(box.minX(), box.minY(), box.minZ())),
             apply(new BlockPos(box.maxX(), box.maxY(), box.maxZ())));
     }
+
+    JigsawRoadGrade roadGrade(boolean moved) {
+        int y = layout.centerY() + radius;
+        Direction.Axis axis = edge.getAxis();
+        if (!moved) return new JigsawRoadGrade(edge, cut(), y);
+        var source = axis == Direction.Axis.X ? new BlockPos(cut(), y, 0) : new BlockPos(layout.offsetX(from), y, cut());
+        var target = apply(source.relative(edge));
+        var outward = rotation().rotate(edge).getOpposite();
+        return new JigsawRoadGrade(outward, outward.getAxis().choose(target.getX(), y, target.getZ()), y);
+    }
 }

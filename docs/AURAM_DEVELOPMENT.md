@@ -429,6 +429,18 @@ The hidden `folded-village-selective-client` opened the same save with both stru
 
 The fixed-height regression reproduced the previous 625-block footprints, chest facings, and loot seeds on all three tested folds. It also reproduced the folding-disabled planet and the ordinary control.
 
+#### Village road grades at the hinge
+
+The planner saves `CubismRoadGrade` on split, terrain-matching vanilla streets. Each half records its hinge row, height, and outward direction. After the terrain processors run, the street grades the four rows nearest the hinge to meet the road on the other face. Placement can cut or fill up to four blocks in a dry column. The first row outside the hinge can still have raised terrain, so placement also clears up to two natural blocks above that row where it meets the road. Water and block entities prevent the cut. Rigid pieces still use their original placement.
+
+In `village-grade-clearance-vanilla`, the rounded UP/EAST fixture gained 10 pairs of adjoining dirt path blocks at Y=59. With Lithostitched 1.4.11 and Structure Layout Optimizer 1.0.11, `village-grade-clearance-litho-optimizer-reverse-pending` gained 14 pairs. Both rounded controls had zero adjoining pairs in the same scan. The flat fixtures each retained 15 pairs. The ordinary controls retained their original piece counts, and the rounded fixtures kept 17 and 18 whole houses respectively.
+
+The modded run stopped with both road starts at `structure_starts`. The saved UP and EAST pieces recorded outward directions of east and west respectively. After restart, the road generated from those saved starts. At Z=18, placement cleared the stone at EAST storage (733, 60, 18) while the neighboring stone at Z=17 remained.
+
+The 18-jar `village-grade-clearance-client` reopened that save with Neo-Voxy 0.4.65 and AuramBliss on GLA 4.6 Metal. A survival player held forward from UP and landed on the first EAST dirt path block at (734.70, 59.9375, 18.5). The next one-block rise stopped forward-only input. The integrated server confirmed the saved roads and house furnishings. With regular column 12 withheld, Voxy returned 34,914 occupied depth pixels with GL error zero. The client returned to the Overworld and exited with zero foreground activations. The Forge jar SHA-256 is `a6cfbb9ee11e8883a025f68abe22622bf155c197c6f30ba0b24e990853f1276b`.
+
+The `folded-jigsaw-grade-clearance-regression` replay matched the fixed-height control on all three tested edges. Footprints, chest rotations, and loot seeds matched on both planet generators. The folding-disabled and ordinary dimensions matched their controls.
+
 ### Choosing structures for a noise planet
 
 Set `structure_overrides` inside the dimension's `generator` object to choose which registered structure sets can start on that planet. For example, `"structure_overrides": ["minecraft:igloos"]` selects the igloo set. Use a structure-set tag such as `"#auram:camp"` to maintain the selection in pack data. An empty list disables structure starts. Omitting the field preserves the generator's normal selection. Biome rules, the world seed and the requirement that a start fit within its wedge still apply.
