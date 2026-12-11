@@ -731,6 +731,12 @@ The `ravager-fold-control` replay used Cubism `24a2545`. It ticked a ravager wit
 
 In `ravager-fold-candidate`, the ravager's roar damaged the cross-fold villagers for six health and pushed pillagers without damaging them. Other ravagers and the out-of-range controls took no roar damage or knockback. In the victim's frame, the strong shield recoil measured (0.86767896, 0.2, 1.64859002) toward EAST and (−1.04224240, 0.2, −1.20015792) toward UP. Each vector matched its flat control to eight decimal places. The ordinary and same-face samples matched the previous jar. The replay called the server shield callback with a fixed random seed. Live player blocking and the random stun branch still need separate checks. The tested jar had SHA-256 `cfdd1777c012f446c18f3daf9603911cbd8036267af61ac922b53e7948327d97`.
 
+### Raised shields across UP and EAST
+
+In `folded-shield-control` on Cubism `b9eeff6`, a shielded villager used the ordinary server item-use and damage methods. On both sides of UP/EAST, facing the incoming attack let a six-damage melee hit through. Turning away blocked it. The arrow facing check returned the same reversed result because the shield measured the damage source in storage coordinates.
+
+The `folded-shield-candidate` replay returned the same facing decisions in both directions as the flat controls. Front hits left the villager at 20 health with shield recoil, and rear hits left it at 14. The arrow check matched melee and the sonic boom still bypassed the shield. Ordinary Overworld and same-face results matched the original jar. The replay exercised the real server melee damage path and inspected the same facing check for arrows. It leaves live player shield prediction and shield durability for a separate replay. The tested jar had SHA-256 `57420090186cf47100a76e81fc846bec001ab20cd85c6a62448fbdd357e5fbbc`.
+
 ### Voxy occupancy between terrain uploads
 
 At the first raster transport draw in `transport-bind-sample`, the OpenGL program’s Voxy occupancy sampler on unit 5 had texture ID 0 and width 0. RF and fluid lighting each had a 64-wide texture. The first terrain upload later supplied a 256-wide occupancy texture. The driver emitted its unsigned 3D sampler warning inside the raster propagation draw.
