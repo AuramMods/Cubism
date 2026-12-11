@@ -1448,6 +1448,22 @@ The `selective-0468-core333-raster-readiness` replay used the same archive input
 
 White stained glass wrote a separate front depth at 2,627 pixels in the 96×96 region. The first read after the removal command still found glass in all four sampled cache cells and the same depth difference. The follow-up `selective-0468-glass-edit-readiness` sampled the original view while the EAST regular columns stayed held. Its first matching stained-glass read found 1,175 pixels with separate front depth. After removal the differences fell to zero, and all four sampled cache cells read air. The client exited with zero foreground activations.
 
+### Three-face furnace on the pinned archive
+
+The `selective-0468-early-layout-corner` replay used the `1eda52e` archive with Core 1.0.335, Neo-Voxy 0.4.68-beta.1 and the unmodified AuramBliss files from the archive. The client bound Neo-Voxy's Iris pipeline on GLA 4.6 Metal. The real furnace at cube cell (62, 62, 62) produced ten iron ingots. A verdant froglight at (62, 62, 65) on SOUTH lit air in all three faces. The ordinary control translated the same furnace, chamber and lamp up by 128 blocks.
+
+Five cells were read directly from the published 256³ FloodFill texture. With the lamp present, compute matched the ordinary control byte for byte. Raster differed from folded compute by one red level in the EAST cell. The three rows show the green channel before and after removing the lamp at UP (62, 63, 62), EAST (64, 62, 62) and SOUTH (62, 62, 64).
+
+| World and backend | UP | EAST | SOUTH |
+| --- | --- | --- | --- |
+| Ordinary compute | 173 → 149 | 187 → 135 | 226 → 136 |
+| Planet compute | 173 → 149 | 187 → 136 | 226 → 136 |
+| Planet raster | 173 → 149 | 187 → 136 | 226 → 136 |
+
+The Vapor worker read one continuous furnace source at every burning sample. With either lighting backend, the 260³ Vapor texture held 45 occupied cells on the planet while the chamber was sealed. Summed current-density bytes on UP, EAST and SOUTH were (376, 2, 2) with the lamp on or off. The sealed air cell at (62, 65, 62) read zero in both light and density. Opening the chamber under raster FloodFill raised its light to RGB (135, 99, 1) and its density byte to 249. The opened ordinary control reached the same values. These samples cover the loaded corner fixture.
+
+All eight field samples reported GL error zero. The final Overworld snapshot also reported GL error zero, and the hidden client exited with zero foreground activations. The run verified all 1,009 installed artifact hashes after play. The production captures, console log and `field-verification.json` are under `selective-0468-early-layout-corner` in the QA cache.
+
 ### Joining a saved planet on Core 1.0.335
 
 In `dedicated-0468-core335-joint`, Cubism `0fd0ebe` walked from UP to EAST while the Overworld observer kept its own Vapor session and furnace. On the reverse walk the server confirmed stone at (72, 80, 0) on UP. The traveler saw void air at the same position and no collision at the projected EAST block (568, 80, 0). The server recorded its final feet at (568.57, 81, 0.5), still on EAST. The traveler then disconnected and rejoined in the same client process. It recovered the planet layout and its EAST furnace in a new Vapor session. The Overworld observer kept its original session. The observer's move to the Nether cleared its furnace while the traveler kept the planet field. The next step tried to move that existing player to Auram Zero. AuramCore restricts Zero to origin selection, which this player had already completed, and the replay stopped before the dedicated restart.
