@@ -1276,6 +1276,8 @@ The separate `fractional-0463-glass-model` replay placed clear and white stained
 
 The `fractional-0463-transition` route also tested a furnace outside the full client chunk cache. The GPU and CPU material for the EAST lamp both read 196, 0 and 196 as the server removed and replaced it. The three Vapor samples retained the same origin and 93 occupied cells in a 260³ volume. Density sums were 819, 819 and 813. The field and terrain depth readbacks reported GL error zero on the GLA 4.6 Metal context.
 
+In the fixed-camera captures, the 14×12 pixel region around the lamp averaged RGB (163, 135, 85), (107, 93, 60) and (163, 135, 84) through the same edits. The client returned to the Overworld with AuramBliss active and exited without taking focus.
+
 ### Dedicated lifecycle on Neo-Voxy 0.4.62
 
 The `dedicated-0462-current` replay installed the pinned archive on a reduced Forge server and two GLA clients. The traveler walked across UP/EAST in survival in both directions and kept the same Vapor session and EAST furnace at (578, 71, 0). The simultaneous observer stayed in the Overworld. Its field session held only the ordinary furnace at (56, 122, 0).

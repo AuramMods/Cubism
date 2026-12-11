@@ -47,6 +47,8 @@ The rollback restored all 7,020 files from the ordinary backup, including 90 Vox
 
 The `06a7ac2` archive adds the ghast and explosion ports to the same stack. It rebuilt byte for byte with SHA-256 `614eb15ea7f5861647b92f2f1ad2b7facd3bded2f757a336834298d7b98972bc`. The exact jar and flat datapack passed all 34 dedicated crossing markers. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-06a7ac2-f57df43-ac277f4-752a947.zip) · [Explosion replay](AURAM_RENDER_VERIFICATION.md#explosions-across-upwest)
 
+The `330834c` archive adds the boat port. Both builds of this archive matched SHA-256 `89060663fc4a65d73639e7dc0de455298de86d94a00ab7b3bea16f8e5ffea440`. Its exact Cubism jar and flat datapack passed all 34 dedicated crossing markers. [Boat development archive](../build/distributions/Auram-Planet-Forge-1.20.1-330834c-f57df43-ac277f4-752a947.zip) · [Dedicated boat replay](AURAM_RENDER_VERIFICATION.md#boats-across-upeast)
+
 ### Earlier Neo-Voxy 0.4.61 archive
 
 | Component | Source revision | Tested jar SHA-256 or Git tree |
