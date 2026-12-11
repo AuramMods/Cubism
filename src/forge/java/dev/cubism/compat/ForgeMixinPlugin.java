@@ -26,8 +26,11 @@ public final class ForgeMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void postApply(String targetClassName, ClassNode target, String mixinClassName, IMixinInfo mixin) {
-        if (!mixinClassName.equals("dev.cubism.mixin.BlockFeedbackViewMixin")) return;
+        if (mixinClassName.equals("dev.cubism.mixin.PlanetSkyLightMixin")) foldFleroviumSoundRange(target);
+        if (mixinClassName.equals("dev.cubism.mixin.BlockFeedbackViewMixin")) restoreFoldedCrackDraw(target);
+    }
 
+    private static void restoreFoldedCrackDraw(ClassNode target) {
         for (var method : target.methods) {
             if (!method.name.endsWith("$flerovium$fasterBlockBreakingRendering")
                     || !method.desc.startsWith("(L" + CRACK_MAP + ";")
@@ -46,6 +49,20 @@ public final class ForgeMixinPlugin implements IMixinConfigPlugin {
             vanillaOnPlanets.add(optimized);
             vanillaOnPlanets.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
             method.instructions.insert(vanillaOnPlanets);
+        }
+    }
+
+    private static void foldFleroviumSoundRange(ClassNode target) {
+        for (var method : target.methods) {
+            if (!method.name.endsWith("$flerovium$onPlaySoundDistanceCull")) continue;
+
+            // Flerovium checks range before ClientLevel creates a sound instance.
+            for (var instruction : method.instructions.toArray()) {
+                if (!(instruction instanceof MethodInsnNode call) || !call.owner.equals("net/minecraft/world/phys/Vec3")
+                    || !call.desc.equals("(DDD)D") || !(call.name.equals("m_82531_") || call.name.equals("distanceToSqr"))) continue;
+                method.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC,
+                    "dev/cubism/client/FoldedSoundDistance", "squared", "(Lnet/minecraft/world/phys/Vec3;DDD)D", false));
+            }
         }
     }
 }
