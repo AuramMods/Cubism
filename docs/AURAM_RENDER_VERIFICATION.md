@@ -1628,6 +1628,10 @@ The selected-mods `selective-4dec30c-composite-and-cache` replay used the same a
 
 The replay then switched lighting to raster and moved the camera beyond the machine's near chunk. The center pixel used Voxy depth with no near surface. Removing and replacing the lamp changed the cached material from 196 to 0 and back to 196 in both the CPU and GPU reads. Vapor still occupied 93 cells in each capture. The hidden client returned to the Overworld with GL error zero, saved and exited without a foreground activation. All 1,009 runtime file hashes matched after exit.
 
+### First-person items on the side and underside
+
+Two reduced clients used the `4dec30c` archive on GLA 4.6 Metal. The player held magenta concrete in the right hand and cyan stained glass in the left. The replay compared framebuffer captures with the same held items present and with only their model draws suppressed. At the centers of UP, EAST and DOWN, the concrete stayed on the right in Bliss's solid hand pass and the glass stayed on the left in its translucent hand pass. The same passes drew the items in the ordinary Overworld control. Both models also appeared on all three faces with shaders disabled. The native replay returned to the Overworld, reloaded Bliss and saved without taking focus. All 1,009 runtime file hashes matched after exit.
+
 ### FloodFill through stained glass across UP and EAST
 
 The `selective-0469-transmission` replay used Cubism `65e99fa`, Neo-Voxy 0.4.69-beta.1, Core 1.0.335, and AuramBliss on GLA 4.6 Metal. A sealed stone tunnel held a sea lantern at cube cell (61, 62, 0) on UP and a removable filter at (63, 62, 0) on EAST. The flat control translated the same blocks 128 cells up. The probe sampled the published FloodFill texture, the regular terrain occupancy atlas, and Voxy's LOD-0 material texture.

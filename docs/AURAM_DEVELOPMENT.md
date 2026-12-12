@@ -2,7 +2,7 @@
 
 ## Remaining acceptance for the current Auram pack
 
-The live Auram checkout at `788dcfae` has the base Core 1.0.335, Neo-Voxy 0.4.69-beta.1 and lighting companion builds. All three installed JARs match that checkout. Their bytes differ from the planet archive's builds despite sharing filenames. The archive also carries a different AuramBliss tree. The live `AuramBliss.txt` contains instance settings and stays with the user's copy. [Archive installation and rollback](../distribution/INSTALL.md)
+The Optics Portals 0.1.5 rehearsal used Auram base `788dcfae`. Its Core 1.0.335, Neo-Voxy 0.4.69-beta.1 and lighting companion builds share filenames with the planet versions but have different hashes. The archive carries the matching AuramBliss tree. Keep the instance's `AuramBliss.txt` when replacing the shader tree. [Archive installation and rollback](../distribution/INSTALL.md)
 
 1. In a disposable copy of the current full mod set, install the matched archive together and keep the selected shader settings. Verify ordinary Overworld, Nether and custom-dimension controls while another player uses the opt-in planet. Replay fold travel, entry and return, regular-to-Voxy terrain handoff, and the combined smoke and colored-light route on that stack.
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
@@ -11,6 +11,8 @@ The live Auram checkout at `788dcfae` has the base Core 1.0.335, Neo-Voxy 0.4.69
 ## Entity interaction archive with smoke and colored light
 
 The `4dec30c` archive combines Cubism's folded entity selection and interaction with Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd`, and the lighting companion `e093942`. Two assemblies matched SHA-256 `c76e2f67e97f345a4a47b80a9fa97293c661b0192561361ffe38b70a42221984`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-4dec30c-a4bed81-ed27cac-b718bbd.zip) · [Combined corner replay](AURAM_RENDER_VERIFICATION.md#combined-smoke-and-colored-light-on-the-entity-interaction-archive)
+
+Use `sources.json` from that archive as the `--profile` argument to reproduce the candidate with the kit assembler. The documented command rebuilt the same bytes. The disposable Auram preview commit `be9b6364` matched all 1,006 files placed at pack destinations and all five base mod JARs pinned by the candidate. Auram's `scripts/release.py --dry-run` previewed build 1691 from that tree, with the planet definitions under `minecraft/optional-save-datapacks`. The full-mod-set rehearsal and publication are pending.
 
 ## Copied-save rehearsal after the ravager fix
 
