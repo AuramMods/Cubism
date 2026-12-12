@@ -767,11 +767,17 @@ The `editor-diameter-reopen-clean` client started a separate process with the ed
 
 ## Choosing the arrival face
 
-Set `"spawn_face": "west"` in the planet generator before creating a world. Both flat and noise planets accept `up`, `east`, `down`, `west`, `south` and `north`. Omitting the field keeps the upper-face landing used by existing worlds. The arrival ticket and safe-surface search use the center chunk of that face. A noise planet with `water_landing_block` can generate its deck in the same chunk. The return point stays at the departure position in the original dimension.
+In Create New World, open **More → Planet settings** after enabling a planet datapack. Choose the planet dimension and its **Arrival face**, then select **Done**. The selector and **Generator settings** edit the same `spawn_face` value. Use `up`, `east`, `down`, `west`, `south` or `north` when editing a flat or noise planet's JSON directly. Omitting the field defaults to Up.
+
+The arrival ticket and safe-surface search use the center chunk of that face. A noise planet with `water_landing_block` can generate its deck in the same chunk. The return point stays at the departure position in the original dimension.
 
 The hidden Forge replays `spawn-faces-first` and `spawn-faces-reopened` exercised eight entries each, in survival. For seven-chunk flat planets, the server confirmed landings at Y 65 and storage X 0.5, 640.5, 1280.5, 1920.5, 2560.5 and 3200.5 in the face order above. The legacy generator with no field also landed at X 0.5. A submerged noise planet landed the player at (1920.5, 64, 0.5). The second process confirmed oak planks at opposite corners of its saved west-face deck while the player was there. All sixteen returns reached (0.5, 110, 0.5) in the ordinary Overworld. The tested Cubism jar was `spawn-face.jar`, SHA-256 `aeb5d46a961c71fff810d1112145ef1fcdb74acb5566e7094bfc9de9d1794603`.
 
 The `strict-face-editor` replay exercised the field through the generator editor. Entering `"diagonal"` or the number `3` kept the editor open with the invalid input. Entering `"south"` applied the settings. The new world's server read SOUTH, the edited 12-chunk width and a gold top block. Its Overworld used the ordinary noise generator. The reobfuscated jar had SHA-256 `c96162285fa8c9b937b307c0a9ef36b6df00b56e558a1c2bdb6044853a858d15`.
+
+In `arrival-face-editor-origin-cd52a94`, the selector cycled through all six faces and Cancel preserved the original settings. The editor read East from the selector and returned South after a valid JSON edit. The selector then saved North for a 12-chunk planet with a gold surface. After Auram's Kitchen Sink origin selection, `/cubism enter auram:planet` landed at (3680.5, 65, 0.5) on gold. `/cubism return` reached the original departure point in the ordinary Overworld. A fresh client reopened the save and repeated both trips. The saved region contained the gold block below the landing. The dimension datapack and `level.dat` agreed on the face and width, and the Overworld kept its ordinary noise generator.
+
+Both clients used the reduced Auram fixture with GLA 4.6 Metal, AuramBliss and Neo-Voxy. Neither activated a foreground window. The reobfuscated Cubism jar had SHA-256 `25b4c7a2d0b43a079efc13e35fb706a03423e5475993db983d3b35d9ebd9a342`.
 
 ## Ordinary save rollback on the full pack
 

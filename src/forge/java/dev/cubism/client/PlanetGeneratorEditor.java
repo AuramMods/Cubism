@@ -5,7 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import dev.cubism.worldgen.PlanetGenerator;
-import java.util.function.Consumer;
+import java.util.function.BiConsumer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineEditBox;
@@ -19,12 +19,13 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 final class PlanetGeneratorEditor extends Screen {
     private final Screen parent;
     private final WorldCreationContext context;
-    private final Consumer<JsonObject> accept;
+    private final BiConsumer<JsonObject, PlanetGenerator> accept;
     private String draft;
     private MultiLineEditBox editor;
     private Component error;
 
-    PlanetGeneratorEditor(Screen parent, WorldCreationContext context, JsonObject generator, Consumer<JsonObject> accept) {
+    PlanetGeneratorEditor(Screen parent, WorldCreationContext context, JsonObject generator,
+                          BiConsumer<JsonObject, PlanetGenerator> accept) {
         super(Component.translatable("cubism.create.generator"));
         this.parent = parent;
         this.context = context;
@@ -58,11 +59,11 @@ final class PlanetGeneratorEditor extends Screen {
                 error = Component.literal(decoded.error().get().message());
                 return;
             }
-            if (!(decoded.result().orElseThrow() instanceof PlanetGenerator)) {
+            if (!(decoded.result().orElseThrow() instanceof PlanetGenerator planet)) {
                 error = Component.translatable("cubism.create.planet_generator_required");
                 return;
             }
-            accept.accept(json);
+            accept.accept(json, planet);
             onClose();
         } catch (RuntimeException invalid) {
             error = Component.literal(invalid.getMessage() == null ? invalid.toString() : invalid.getMessage());
