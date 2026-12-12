@@ -372,13 +372,19 @@ The regular and Voxy depths use different projections. Within each projection th
 
 ## Billboard particles across an edge
 
-A tick function emitted six normal-range magenta dust particles at EAST (578.5,74.5,0.5) per tick. A spectator on UP at (60.5,70,0.5) watched the source using Embeddium with shaders off, then with Bliss. The original server found zero eligible recipients. A first change delivered the packet but missed Embeddium’s fast billboard draw. The Forge port now projects recipient distance, client spawn distance and frustum bounds and supplies the projected camera origin during the actual sprite draw. Particle simulation and light lookup keep their original storage coordinates.
+A tick function emitted six normal-range magenta dust particles at EAST (578.5,74.5,0.5) per tick. A spectator on UP at (60.5,70,0.5) watched the source using Embeddium with shaders off, then with Bliss. The original server found zero eligible recipients. A first change delivered the packet but missed Embeddium’s fast billboard draw. The Forge port now projects recipient distance, client spawn distance and frustum bounds and supplies the projected camera origin during the actual sprite draw.
 
-The `billboard-arrival-baseline` captures had zero magenta pixels. In `billboard-arrival-folded`, the native frame had 8,257 and the Bliss frame had 8,039. Eight seconds after emission stopped, the Bliss frame had zero. The mask required red > 80, red > green + 30 and blue > green + 25. Both clients returned to the Overworld with Bliss active and GL error zero. This exercise covers billboard dust. Particle simulation crossing, custom mesh particles and item-pickup animation remain open.
+The `billboard-arrival-baseline` captures had zero magenta pixels. In `billboard-arrival-folded`, the native frame had 8,257 and the Bliss frame had 8,039. Eight seconds after emission stopped, the Bliss frame had zero. The mask required red > 80, red > green + 30 and blue > green + 25. Both clients returned to the Overworld with Bliss active and GL error zero. Custom mesh particles still need a replay.
 
 The full-pack replay `full-pack-dust-tick` used AsyncParticles 2.4.0-beta.3, Cubism `1094a04` and the temporal AuramBliss revision. The tick function ran for 397 enabled ticks and the last emission command succeeded. The same color mask found 6,605 pixels with native rendering, 7,146 with Bliss and zero after the source stopped. The client returned to the ordinary Overworld with Bliss active and GL error zero. An AsyncParticles negative-alpha warning originated in the Ars Nouveau sky pass before the player entered the planet.
 
 ![Baseline and projected dust in the native view, Bliss view and after emission stops](auram-particles.jpg)
+
+### Campfire smoke motion across a fold
+
+The hidden `particle-motion-pinned` replay used the Optics 0.1.8 archive with Cubism `4dec30c`. Campfire smoke hit a wall in both directions across the UP/EAST fold. The particle stayed in its departure strip for all 14 sampled ticks, so its velocity and local vertical axis also stayed in that face's frame.
+
+The candidate replays replaced the Cubism jar and ran with AuramBliss, Neo-Voxy and GLA reporting OpenGL 4.6.0 Metal. The smoke turned on tick 2 in both directions. Its previous sample matched the preceding tick in cube coordinates. The receiving collision box reached the wall at local `y=75` on tick 7 and stayed outside it. The Overworld control hit `x=67` on tick 7 in every run. `particle-motion-candidate-default` ran on the render thread. `particle-motion-candidate-async` used the AsyncParticles 2.4.0-beta.3 tick worker. Both clients returned to the Overworld with GL error zero. These samples cover vanilla campfire smoke using `Particle.move`.
 
 ### Mixed sections and drained water
 
