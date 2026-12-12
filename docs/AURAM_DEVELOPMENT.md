@@ -2,15 +2,23 @@
 
 ## Remaining acceptance for the current Auram pack
 
-Use the hashes in `sources.json` to identify the planet builds of Core and Neo-Voxy. The stock jars can have the same filenames. The archive carries the matching AuramBliss tree. Keep the instance's `AuramBliss.txt` when replacing the shader tree. [Archive installation and rollback](../distribution/INSTALL.md)
+Use the hashes in `sources.json` to identify the matched builds of Core, Neo-Voxy, and Optics. The stock jars can have the same filenames. The archive carries the matching AuramBliss tree. Keep the instance's `AuramBliss.txt` when replacing the shader tree. [Archive installation and rollback](../distribution/INSTALL.md)
 
 1. In a disposable copy of the current full mod set, install the matched archive together and keep the selected shader settings. Verify ordinary Overworld, Nether and custom-dimension controls while another player uses the opt-in planet. Replay fold travel, entry and return, regular-to-Voxy terrain handoff, and the combined smoke and colored-light route on that stack.
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
-## Development archive for Forge-managed Voxy settings
+## Development archive for folded trains through Optics
 
-This archive uses Cubism `ecdaab7`, Neo-Voxy 0.4.71-beta.1 at `735735cd`, and AuramCore 1.0.363 at `ed20b9ac`. The Voxy and Core release hashes match Auram `f09b7869`. AuramBliss stays at `5b14cbe2` with lighting companion `e093942` and Optics Portals 0.1.8. Two assemblies matched SHA-256 `7813ff3b128f6540eb82d72ee0dd9e12618946fe988e368573b6e6e1ae70ca72`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-ecdaab7-735735c-core363.zip)
+This archive pins Cubism `493387c` and Optics `97c93dc`. Clean builds from both merged revisions reproduced the exact jars used in the dedicated crossing replays. Neo-Voxy 0.4.71, AuramCore 1.0.363, AuramBliss, and the lighting companion retain their verified pins. Two assemblies reproduced SHA-256 `d7f6da16e6c29e6e881915f22428120474079bd2f7f9e6c5ad9c27433eedac23`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-493387c-97c93dc-core363.zip)
+
+The `optics071-coupled-fold-archive` replay installed the archive jars on dedicated Forge and its hidden client. It kept all six actors through the WEST/SOUTH crossing and submitted their transformed geometry and motion shadows while the observer stayed in the Overworld. The SOUTH portal also retained all six actors. Leaving the portal cleared the stream, the last read reported GL error zero, and 1,019 runtime file copies matched after shutdown. [Crossing controls and draw evidence](AURAM_RENDER_VERIFICATION.md#watching-a-train-cross-the-fold-through-optics)
+
+The disposable release preview `dc23ce29` staged the matched Optics jar in the optional planet profile on Auram `f09b7869`. It verified 1,002 shared files and 11 optional files and previewed build 1819. [Installation and rollback](../distribution/INSTALL.md)
+
+## Previous development archive for Forge-managed Voxy settings
+
+This archive uses Cubism `ecdaab7`, Neo-Voxy 0.4.71-beta.1 at `735735cd`, and AuramCore 1.0.363 at `ed20b9ac`. The Voxy and Core release hashes match Auram `f09b7869`. AuramBliss stays at `5b14cbe2` with lighting companion `e093942` and Optics Portals 0.1.8. Two assemblies matched SHA-256 `7813ff3b128f6540eb82d72ee0dd9e12618946fe988e368573b6e6e1ae70ca72`. [Source and jar pins](https://github.com/AuramMods/Cubism/blob/ea753ef/distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-ecdaab7-735735c-core363.zip)
 
 Forge manages Neo-Voxy's server settings again in 0.4.71. With Global Server Config and Core on the Auram base, the file is `config/serverconfig/voxy-server.toml`. The selective field replay confirmed this path by disabling generation there while enabling it in both older locations. [Installer](../distribution/INSTALL.md) · [Compute and raster field replay](AURAM_RENDER_VERIFICATION.md#neo-voxy-0471-smoke-and-cached-lighting)
 
@@ -448,13 +456,13 @@ In the dedicated container replay the same-face hopper and the UP hopper both de
 
 ### Assemble the matched kit
 
-The release profile in [distribution/auram.json](../distribution/auram.json) pins the source commits and the SHA-256 of each installed jar. Put the four tested files under the filenames in its `mods` section in one directory. From the Cubism checkout run:
+The release profile in [distribution/auram.json](../distribution/auram.json) pins the source commits and the SHA-256 of each installed jar. Put the tested jars under the filenames in its `mods` section in one directory. From the Cubism checkout run:
 
 ```sh
 python3 distribution/package.py --pack "$PACK" --mods "$JAR_DIRECTORY" --output build/distributions/auram-planet.zip
 ```
 
-The packer reads the committed shader and datapacks from Git, packages the four jars, then reads back every member before publishing the output. Two assemblies of the build above produced the same archive digest. To package a different tested combination, copy the profile, update the changed commits and jar digests, and supply the copy with `--profile`. The Cubism and Auram checkouts must contain the two revisions supplying the datapacks and shader.
+The packer reads the committed shader and datapacks from Git, packages the pinned jars, then reads back every member before publishing the output. Two assemblies of the build above produced the same archive digest. To package a different tested combination, copy the profile, update the changed commits and jar digests, and supply the copy with `--profile`. The Cubism and Auram checkouts must contain the two revisions supplying the datapacks and shader.
 
 ## Adjust camera tilt at an edge
 

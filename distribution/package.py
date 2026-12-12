@@ -67,7 +67,7 @@ def assemble(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pack", required=True, type=Path, help="Auram pack Git checkout")
-    parser.add_argument("--mods", required=True, type=Path, help="Directory with the four named release jars")
+    parser.add_argument("--mods", required=True, type=Path, help="Directory with the release jars named in the profile")
     parser.add_argument("--profile", type=Path, default=HERE / "auram.json")
     parser.add_argument("--output", required=True, type=Path)
     assemble(parser.parse_args())
