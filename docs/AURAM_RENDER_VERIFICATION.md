@@ -589,6 +589,12 @@ The mixed depth read counted 2,961 regular and 4,477 Voxy opaque pixels in the 9
 
 One cold direct read of the Voxy translucent texture returned out-of-range values away from the center. Bliss's packed read counted zero cached depth samples in (0, 1), and the center stayed clear with the regular roof held. The follow-up traced the raw values to the diagnostic's direct texture read. The client returned home with Bliss active and GL error zero, all 1,009 runtime hashes matched, and macOS recorded zero activations of the test client. The raw logs, `roof-handoff-verification.json`, and the capture sheet are under `selective-0469-cbfabab-cold-roof` in the QA cache. [Depth readback comparison](#gla-depth-texture-readback)
 
+#### Cold and mixed terrain on Neo-Voxy 0.4.71
+
+The hidden `reduced-core379-roof-handoff` client used Cubism `493387c`, Neo-Voxy `735735cd`, Core `9175eb2d` and AuramBliss `5b14cbe2` on GLA 4.6 Metal. The fixture ran without Create and Optics. Cold entry started from an ordinary save. The probe paused client ingest and held server LOD work for 1,190 ticks. With the EAST regular mesh withheld, all three packed center depths read 1 and the center patch contained no terrain. Restoring the mesh brought back the magenta roof with a center color within one display value of the first view.
+
+After ingest resumed, Neo-Voxy drew the blue roof at the same camera. The regular and cached roof distances were both 33.03 blocks. Removing a slot in the roof exposed the yellow floor at 48.47 blocks in regular chunks, 48.49 in the mixed view, and 48.44 in Voxy. The 96×96 mixed patch contained 6,814 regular pixels and 671 Voxy opaque pixels. Repainting the floor blue updated the cached view. The regular view showed the same edit after reloading Bliss. The client returned to the Overworld, reported GL error zero, and exited without taking focus. All 1,009 installed runtime files matched after shutdown.
+
 #### GLA depth texture readback
 
 The `selective-0469-depth-copy` replay used the same archive. The probe initialized the readback buffers with known values, compared depth and stencil immediately after Voxy's opaque-to-translucent copy, and repeated the comparison after Bliss compositing. It read each attachment both through `glGetTextureImage` and from the bound framebuffer with `glReadPixels`.
@@ -598,6 +604,14 @@ With the cache held cold, `glGetTextureImage` left every output element untouche
 After Voxy drew the roof, both read methods filled their buffers and matched. Both attachments held 13,517 depth pixels and the same stencil. The client returned to the Overworld with Bliss active and GL error zero. The replay checked all 1,009 runtime hashes and exited without a foreground activation.
 
 The corrected probe reads the framebuffer with `glReadPixels`, checks that every depth value is finite and in [0, 1], and restores the previous framebuffer and pixel-pack state. In `selective-0469-depth-copy-water`, the two attachments matched immediately after the copy. After Voxy rendered the basin water, 2,116 depth pixels differed at 870×490 and 2,663 differed at 979×551. Stencil matched throughout. Draining the basin brought both complete depth images back into agreement. Both replays kept the same production jars and shader tree.
+
+#### Water handoff on Neo-Voxy 0.4.72
+
+The reduced `reduced-core382-voxy072-water` client reused the saved EAST basin. It used the Neo-Voxy 0.4.72-beta.1 and AuramCore 1.0.382 jars from Auram `e7152422`. Both jars match their GitHub release checksums. The release tags resolve to `8ec31573` and `ca9393d9`. Cubism `493387c`, AuramBliss `5b14cbe2` and the lighting companion were the same as in the roof replay. Create and Optics were absent. Two assemblies of the candidate overlay matched SHA-256 `fde9ad708d03f374ad429358572d49ec8e731f841485795ceb80eb6345ae107d`.
+
+With the EAST regular mesh withheld, the center packed depths were 0.999170 for the basin and 0.998996 for the water surface. Direct framebuffer reads matched both values. The two depth attachments matched immediately after Voxy's copy. Water rendering then changed 2,116 depth pixels at 1024×576. After resizing to 1152×648, it changed 2,663. Stencil matched at both sizes.
+
+The first sample after draining still showed water. The next sample had the basin floor in both depth channels. After restoring the regular mesh and reloading Bliss, the regular front and opaque depths agreed and the cached channels cleared. The client returned to the Overworld with GL error zero and exited without taking focus. All 1,009 runtime file hashes matched after shutdown.
 
 ### Native daylight, twilight and monster spawning
 
