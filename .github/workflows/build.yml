@@ -12,9 +12,15 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 25
+          java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew build
+      - name: Build the Forge jar
+        run: |
+          sable_jar="$RUNNER_TEMP/sable-forge-1.20.1-2.0.5-port.1.jar"
+          curl --fail --silent --show-error --location \
+            'https://raw.githubusercontent.com/AuramMods/Auram/4ca464af7702b9dc926ffe69a95b394f643eb001/minecraft/mods/sable-forge-1.20.1-2.0.5-port.1.jar' \
+            --output "$sable_jar"
+          ./gradlew build "-PsableJar=$sable_jar"
       - uses: actions/upload-artifact@v4
         with:
           name: cubism

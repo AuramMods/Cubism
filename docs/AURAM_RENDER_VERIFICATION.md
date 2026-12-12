@@ -1638,6 +1638,12 @@ The `selective-4dec30c-optics018` client used Optics Portals 0.1.8 and AuramBlis
 
 With raster lighting, the distant furnace column was outside the full client chunk cache and Voxy supplied the center pixel's depth. Removing and replacing the lamp changed the sampled material from 196 to 0 and back to 196 on both CPU and GPU. Vapor held 94 occupied cells in all three snapshots. In the Overworld, the projected view changed 835 marker pixels from lime to magenta after an edit at the portal destination. The client reported GL error zero, saved and exited without taking focus. All 1,009 runtime file hashes matched after exit.
 
+### Dedicated restart with Optics Portals 0.1.8
+
+The `dedicated-4dec30c-optics018-restart` replay used Forge 47.4.10, the pinned optional archive and a disposable server save. The traveler walked UP to EAST and back in survival. In the same planet visit, the observer took the Overworld furnace into view, visited Twilight Forest and the Nether, and returned. The observer's Vapor source list followed each dimension while the traveler kept the planet furnace and did not create a new Vapor session on the fold.
+
+Both clients rejoined after the server saved and restarted. The traveler's earlier disconnect and reconnect also used the same client process. The saved planet and its furnace came back after both reconnects. The traveler returned to the original Overworld coordinates and respawned there after dying on the planet. Both clients opened Voxy multiplayer streams with AuramBliss on GLA 4.6 Metal, and all snapshots reported GL error zero. Both server phases saved every dimension and exited. The hidden clients took no foreground focus. The stopped fixture matched 2,022 deployed file copies to the archive and pinned base mods.
+
 ### FloodFill through stained glass across UP and EAST
 
 The `selective-0469-transmission` replay used Cubism `65e99fa`, Neo-Voxy 0.4.69-beta.1, Core 1.0.335, and AuramBliss on GLA 4.6 Metal. A sealed stone tunnel held a sea lantern at cube cell (61, 62, 0) on UP and a removable filter at (63, 62, 0) on EAST. The flat control translated the same blocks 128 cells up. The probe sampled the published FloodFill texture, the regular terrain occupancy atlas, and Voxy's LOD-0 material texture.
