@@ -2,15 +2,31 @@
 
 ## Remaining acceptance for the current Auram pack
 
-The Optics Portals 0.1.5 rehearsal used Auram base `788dcfae`. Its Core 1.0.335, Neo-Voxy 0.4.69-beta.1 and lighting companion builds share filenames with the planet versions but have different hashes. The archive carries the matching AuramBliss tree. Keep the instance's `AuramBliss.txt` when replacing the shader tree. [Archive installation and rollback](../distribution/INSTALL.md)
+Use the hashes in `sources.json` to identify the planet builds of Core and Neo-Voxy. The stock jars can have the same filenames. The archive carries the matching AuramBliss tree. Keep the instance's `AuramBliss.txt` when replacing the shader tree. [Archive installation and rollback](../distribution/INSTALL.md)
 
 1. In a disposable copy of the current full mod set, install the matched archive together and keep the selected shader settings. Verify ordinary Overworld, Nether and custom-dimension controls while another player uses the opt-in planet. Replay fold travel, entry and return, regular-to-Voxy terrain handoff, and the combined smoke and colored-light route on that stack.
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
-## Optics Portals 0.1.8 development archive with particle motion
+## AuramCore 1.0.336 development archive
 
-The default development profile pins Cubism `82dcb73`, including the particle motion fix. It uses Neo-Voxy `a4bed81`, Core `ed27cac` at 1.0.335, AuramBliss `c86e0c86`, and lighting companion `e093942`. A fresh source export built the same Java 17 jar used in the particle and camera replays. Two archive assemblies matched SHA-256 `ff6a35cd829e4d33a9da720e81e40bd9860253ad9d14fce414f030570043a2dc`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-82dcb73-optics-0.1.8.zip)
+The archive pins Core `52919797` at 1.0.336 alongside Cubism `82dcb73`, Neo-Voxy `a4bed81`, AuramBliss `c86e0c86`, and lighting companion `e093942`. It uses Optics Portals 0.1.8. Two assemblies matched SHA-256 `ae53696dbd0510ff4b4c05f4ff3f75b18215d240fc829e212ac68a652f0d1d83`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-82dcb73-core336-optics-0.1.8.zip)
+
+The installed Auram instance matched all 996 bundled shader files and the lighting companion jar. Its same-name Core and Neo-Voxy jars had different hashes and lacked the planet Vapor and LOD code. In a disposable copy, use the matched Core and Neo-Voxy jars from the archive with Cubism and the chosen save datapack. [Installation and rollback](../distribution/INSTALL.md)
+
+In `kit-82dcb73-core336-optics018-selective-ordinary`, the reduced copy started with the Core 1.0.336 and Neo-Voxy 0.4.69-beta.1 jars from the installed Auram instance. The archive replaced both same-name jars. The upgraded save recovered its new 37-diamond planet barrel after reopening. Rollback restored all 1,049 file hashes, including 45 Voxy paths and the original jar bytes. A fresh client reopened the restored save. A stopped-save read confirmed the original Overworld generator, seed, inventory, and player dimension.
+
+In `kit-82dcb73-core336-optics018-selective-planet`, the previous Core 1.0.335 archive supplied the starting planet. Both upgrades matched all 1,009 installed file hashes after play. The upgraded planet recovered all four original barrels and the new barrel. Rollback restored 1,259 file hashes, including 106 Voxy paths. A fresh client reopened the old planet and found the four original barrels and air at the new barrel's location. The stopped save retained its seven-chunk layout and the player was back in the Overworld. All four clients exited without taking focus.
+
+In `dedicated-82dcb73-core336-optics018-restart`, the traveler walked the UP/EAST fold in both directions and recovered the planet layout, map, and furnace source on reconnect and after the server restart. The observer visited Twilight Forest and the Nether while the traveler kept the planet source. Both clients returned to the Overworld and all 2,022 deployed file copies matched after shutdown. Both clients used GLA 4.6 Metal with AuramBliss and Neo-Voxy and reported GL error zero.
+
+The `selective-82dcb73-core336-optics018-fields` compute replay measured a 6.233 increase in green relative to red in the isolated three-face plume. In the raster replay, the full furnace column was out of the client chunk cache and Voxy supplied the center depth. The CPU and GPU lamp material changed from 196 to 0 and back. The Vapor samples contained 164, 126, and 126 occupied cells, respectively. The later reads retained smoke at the same camera pose. The client returned to the Overworld with GL error zero and all 1,009 runtime file hashes matched.
+
+The `selective-82dcb73-core336-lamp-control` replay kept the same redstone lamp block in place. With the lamp held on, Vapor changed from 234 occupied cells to 200 and then settled. Toggling the lever off and back on changed the CPU and GPU material from 217 to 1 and back. Every settled reading contained 200 occupied cells and 3,081 density bytes. The renderer retained the same field origin and session with one furnace source. The furnace column stayed outside the full chunk cache throughout the measurements.
+
+## Optics Portals 0.1.8 development archive with Core 1.0.335
+
+The Core 1.0.335 development profile pins Cubism `82dcb73`, including the particle motion fix. It uses Neo-Voxy `a4bed81`, Core `ed27cac` at 1.0.335, AuramBliss `c86e0c86`, and lighting companion `e093942`. A fresh source export built the same Java 17 jar used in the particle and camera replays. Two archive assemblies matched SHA-256 `ff6a35cd829e4d33a9da720e81e40bd9860253ad9d14fce414f030570043a2dc`. [Source and jar pins](https://github.com/AuramMods/Cubism/blob/72af7f75b31a3597e5255471b3aabb5c5e9f0b41/distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-82dcb73-optics-0.1.8.zip)
 
 Both copied saves recovered the new 37-diamond planet barrel after a title-screen reopen and matched all 1,009 installed file hashes. Rollback restored 1,049 ordinary files and 1,239 planet files, including 45 and 96 Voxy paths. A fresh client reopened each restore. Reads from the stopped saves confirmed the original Overworld generator and seed, the seven-chunk planet layout and its three original barrels, and the players' return to the Overworld. The new barrel was absent from both restores. All four clients exited without taking focus. Replays are `kit-82dcb73-optics018-selective-ordinary` and `kit-82dcb73-optics018-selective-planet`.
 
@@ -30,7 +46,7 @@ The reduced dedicated replay verified walking across UP/EAST in both directions,
 
 ## AuramCore 1.0.336 source integration
 
-AuramCore's default branch contains the pinned 1.0.335 planet source and the same field code on 1.0.336. The 1.0.336 build passed 314 Core tests and one bootstrap test. All 137 compiled field, ship, Vapor, wind and field shader entries matched the pinned 1.0.335 jar. The 1.0.336 replay replaced Core in the pinned archive. The dedicated and rollback results above used the pinned 1.0.335 build. [Core integration](https://github.com/AuramMods/AuramCore/pull/4) · [Core 1.0.336 replay](AURAM_RENDER_VERIFICATION.md#core-10336-smoke-and-cached-lighting)
+AuramCore's default branch contains the pinned 1.0.335 planet source and the same field code on 1.0.336. The 1.0.336 build passed 314 Core tests and one bootstrap test. All 137 compiled field, ship, Vapor, wind and field shader entries matched the pinned 1.0.335 jar. The first 1.0.336 replay replaced Core in the `4dec30c` archive. [Core integration](https://github.com/AuramMods/AuramCore/pull/4) · [Core 1.0.336 replay](AURAM_RENDER_VERIFICATION.md#core-10336-smoke-and-cached-lighting)
 
 ## Entity interaction archive with smoke and colored light
 
