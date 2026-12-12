@@ -8,9 +8,21 @@ Use the hashes in `sources.json` to identify the planet builds of Core and Neo-V
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
-## AuramCore 1.0.336 development archive
+## Development archive with folded mob spawning
 
-The archive pins Core `52919797` at 1.0.336 alongside Cubism `82dcb73`, Neo-Voxy `a4bed81`, AuramBliss `c86e0c86`, and lighting companion `e093942`. It uses Optics Portals 0.1.8. Two assemblies matched SHA-256 `ae53696dbd0510ff4b4c05f4ff3f75b18215d240fc829e212ac68a652f0d1d83`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-82dcb73-core336-optics-0.1.8.zip)
+The default profile pins Cubism `bd59ae7` with the natural spawn placement, scheduling, and despawn fixes. It uses Core 1.0.336 at `52919797`, Neo-Voxy `a4bed81`, AuramBliss `c86e0c86`, lighting companion `e093942`, and Optics Portals 0.1.8. A build from a clean source export reproduced the tested Cubism jar. Two kit assemblies matched SHA-256 `0c57069ce32580bc94cc2ee75346d6f42c26d5ba506223f1ff2af8a0b4193c33`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-bd59ae7-core336-optics-0.1.8.zip)
+
+In `selective-bd59ae7-core336-optics018-fields`, compute FloodFill increased green relative to red by 6.267 values in the isolated three-face Vapor plume. After the switch to raster FloodFill, the furnace column was outside the full client chunk cache. The center pixel used Voxy in all three lamp states, and the packed depth matched the Voxy framebuffer within 0.0002. The lamp's CPU and GPU material changed from 196 to 0 and back. Each read contained 201 occupied Vapor cells. The hidden client returned to the Overworld with GL error zero and all 1,009 runtime file hashes matched.
+
+The copied planet started from the previous Core 1.0.336 kit with five saved barrels. The updated client reopened the save and found those five barrels and a new 37-diamond barrel. Rollback restored 1,273 file hashes, including 115 Voxy paths. A fresh client found the five original barrels and the empty upgrade site. The stopped save retained its seven-chunk layout and Overworld player position.
+
+The copied ordinary save also recovered the new planet barrel after reopening. Its rollback restored 1,049 file hashes, including 45 Voxy paths. The restored save reopened in the Overworld with its original barrel and generator. The planet was absent from the restored save. Both upgrades retained all 1,009 runtime file hashes. All four clients exited without foreground activation. See `kit-bd59ae7-core336-optics018-selective-planet` and `kit-bd59ae7-core336-optics018-selective-ordinary`.
+
+The disposable Auram preview `0268691f` started from `cb0f12b3`. It matched 1,002 shared shader and mod files and verified all ten optional files in the staged Git tree. Auram's release script previewed build 1761. The preview changed only the optional profile. Full-pack play and publication are pending. [Natural spawn replay](AURAM_RENDER_VERIFICATION.md#natural-spawn-scheduling-and-despawn-across-a-fold)
+
+## Previous AuramCore 1.0.336 development archive
+
+The archive pins Core `52919797` at 1.0.336 alongside Cubism `82dcb73`, Neo-Voxy `a4bed81`, AuramBliss `c86e0c86`, and lighting companion `e093942`. It uses Optics Portals 0.1.8. Two assemblies matched SHA-256 `ae53696dbd0510ff4b4c05f4ff3f75b18215d240fc829e212ac68a652f0d1d83`. [Source and jar pins](https://github.com/AuramMods/Cubism/blob/78226a56cd3208ce200312d8c13f6954b30f9188/distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-82dcb73-core336-optics-0.1.8.zip)
 
 The installed Auram instance matched all 996 bundled shader files and the lighting companion jar. Its same-name Core and Neo-Voxy jars had different hashes and lacked the planet Vapor and LOD code. In a disposable copy, use the matched Core and Neo-Voxy jars from the archive with Cubism and the chosen save datapack. [Installation and rollback](../distribution/INSTALL.md)
 
