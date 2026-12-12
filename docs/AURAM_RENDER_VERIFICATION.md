@@ -737,6 +737,20 @@ The full-pack `fresh-albedo-full` client ran AuramBliss on GLA 4.6 Metal over th
 
 A separate composite readout in the same replay compared the production block-light result with the baked torch curve, including exposure, on Voxy-owned coarse terrain outside the LPV. The first orbital capture had 267 matching output pixels, including 102 with light-map red above 8/255 and nonzero block-light output. The higher capture had 46 matches, 20 lit; a repeat had 43 matches, 21 lit. Those three captures had zero mismatch-colored pixels. The counters are from separate frames and stages. The sky control had zero tagged geometry and zero matching output. When the server replaced the lanterns with white concrete, the high camera drew mip 0 only. That frame cannot quantify a coarse-mesh response to lamp removal. The client returned to the ordinary Overworld with AuramBliss and GL error zero.
 
+### Updating baked light in the orbital Voxy cache
+
+In `orbit-mip-edit-3a022b6-fbo`, a hidden reduced-pack client stayed in orbit above UP while the server replaced sea lanterns with white concrete and then put the lanterns back. Cubism was `3a022b6` and Neo-Voxy was `a4bed81`. A read-only SQLite connection decoded the stored block light at UP storage (−14, 96, 4) as each edit reached the Voxy cache.
+
+| Voxy mip | Lit | Removed | Relit | Reopened |
+|---|---:|---:|---:|---:|
+| 0 | 15 | 0 | 15 | 15 |
+| 1 | 14 | 0 | 14 | 14 |
+| 2 | 13 | 0 | 13 | 13 |
+| 3 | 10 | 0 | 10 | 10 |
+| 4 | 6 | 0 | 6 | 6 |
+
+The saved rows advanced revision on both edits. The fresh process read the same revisions as the prior relit stage. Both clients used AuramBliss and Neo-Voxy on GLA 4.6 Metal without foreground activation. The replay also recorded nonempty Voxy framebuffer depth while the camera stayed in orbit. The color readback yielded no mip tags for the edited surface. The mip drawn by the GPU remains unverified in this edit replay.
+
 ### Picking up items and XP across a fold
 
 In the dedicated Forge replay `touch-control`, a fake player ran the normal player AI step and picked up three nearby emeralds. Five emeralds and an experience orb just across UP/EAST stayed in the world. In `touch-candidate` the same step picked up all eight emeralds and removed the orb. Seven emeralds farther away on EAST stayed in place. The ordinary Overworld gave the same result under both builds: three nearby emeralds collected, with both distant stacks and the orb left in the world. This fixture exercises the server contact query and vanilla pickup callbacks.

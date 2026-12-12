@@ -8,6 +8,12 @@ Use the hashes in `sources.json` to identify the planet builds of Core and Neo-V
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
+## Arrival-face archive preview
+
+The `3a022b6` build adds the arrival-face selector and can be assembled with the same Core 1.0.336, Neo-Voxy, AuramBliss, lighting companion and Optics Portals inputs as the archive below. Only the Cubism jar and the two archive manifests changed. Two assemblies matched SHA-256 `72bf840b87ade4913d1896b56dc4ec3b3dd7cd27602b9ab00f7cc4b6bac8dabf`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-core336-optics-0.1.8.zip)
+
+The disposable Auram preview `04b4e82a` started from `cb0f12b3`, verified 1,002 shared files and ten optional files, and previewed build 1761. For the creation and reopen checks on this jar, see [Choosing the arrival face](#choosing-the-arrival-face). The copied-save and dedicated restart checks below refer to the default archive.
+
 ## Development archive with folded mob spawning
 
 The default profile pins Cubism `bd59ae7` with the natural spawn placement, scheduling, and despawn fixes. It uses Core 1.0.336 at `52919797`, Neo-Voxy `a4bed81`, AuramBliss `c86e0c86`, lighting companion `e093942`, and Optics Portals 0.1.8. A build from a clean source export reproduced the tested Cubism jar. Two kit assemblies matched SHA-256 `0c57069ce32580bc94cc2ee75346d6f42c26d5ba506223f1ff2af8a0b4193c33`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-bd59ae7-core336-optics-0.1.8.zip)
