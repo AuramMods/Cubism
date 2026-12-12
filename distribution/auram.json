@@ -5,15 +5,15 @@
   "revisions": {
     "Cubism": "3a022b603d9576b867db20463b2102cb0a247bd4",
     "AuramCore": "52919797a4416c6101f5a56fceb80c9e0a51632f",
-    "Neo-Voxy": "a4bed81f8219e4c5fee3546901e3399c6a8ffa98",
+    "Neo-Voxy": "208c8c301c2e9657f71c2282f63f78d501c6899c",
     "lighting companion": "e093942cee1cc7596c58b7e8c6bdfb86566ae4d0",
-    "AuramBliss": "c86e0c86afd70601da89e4723d19c7edf694c2ee"
+    "AuramBliss": "5b14cbe25900142f9b15cfe9e262df50e2270bab"
   },
   "mods": {
     "AuramCore-1.0.336.jar": "f4d27f88fcae0f6811aaf14161ae914d159ab6cc56826059efd5bc766b23684e",
     "auramphoton-compat-0.1.0-dh333.jar": "2b44c835af8b9dd8eabe0f755b3a89a820c8d86eb40d2a3ef06f66b8cfa26ea9",
     "cubism-0.4.0-auram.1.jar": "25b4c7a2d0b43a079efc13e35fb706a03423e5475993db983d3b35d9ebd9a342",
-    "neo-voxy-0.4.69-beta.1.jar": "087eca3c050648279ee6efb29c7a8682a5b0077220624b8b6316bb9d22c94e02"
+    "neo-voxy-0.4.69-beta.1.jar": "fed0353bb1d7a0b01f1be5da5d365a5f6a6d38de2b2d89341f51aa3922c853a1"
   },
   "auramBase": "d25e9e5bad885d8e6ffad5926cc3b2fd54f56d94",
   "baseMods": {
