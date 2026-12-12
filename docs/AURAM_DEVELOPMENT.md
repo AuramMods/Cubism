@@ -12,13 +12,17 @@ Use the hashes in `sources.json` to identify the planet builds of Core and Neo-V
 
 This archive uses the Neo-Voxy 0.4.70-beta.1 release at `845b25a4` and AuramCore 1.0.344 at `24e63a65`. Their jar hashes match the artifacts in Auram `f77baa0d`. Cubism `3a022b6`, AuramBliss `5b14cbe2`, lighting companion `e093942`, Optics Portals 0.1.8 and the saved planet definitions retain their previous pins. Two archive assemblies matched SHA-256 `fb415dae768efa90c2c618fbd3cdecfc515a620ed96c408b5e182a82b55f5699`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-845b25a-core344.zip)
 
-An offline Java 17 build from the pinned Core source reproduced all jar content except two manifest values. The local build used its directory name and time for `Implementation-Title` and `Implementation-Timestamp`. ZIP entry timestamps differed as well. The archive uses the shipped jar. [The Neo-Voxy release](https://github.com/AuramMods/voxy/releases/tag/v0.4.70-beta.1)
+An offline Temurin 17.0.17 build of Neo-Voxy reproduced the shipped jar byte for byte. The Forge test suite passed 134 tests and skipped one on that JDK. An offline Java 17 build from the pinned Core source reproduced all jar content except two manifest values. The local build used its directory name and time for `Implementation-Title` and `Implementation-Timestamp`. ZIP entry timestamps differed as well. The archive uses the shipped jar. [The Neo-Voxy release](https://github.com/AuramMods/voxy/releases/tag/v0.4.70-beta.1)
 
 The `dedicated-voxy070-core344-restart` replay used this exact archive. The traveler walked UP/EAST in both directions and kept the EAST furnace through both turns. A same-client reconnect and a dedicated restart each restored the layout, orbital map and furnace in a new field session. The observer visited the Overworld, Twilight Forest and the Nether while the traveler kept the planet source. Return and death each put the traveler back in the Overworld at the saved departure.
 
 Both server sessions used the instance Voxy config. The legacy save config enabled generation, but both running servers reported generation disabled. The server and two hidden clients exited after all 18 snapshots reported GL error zero and all 2,022 runtime file copies matched. The saved world kept its original seed and seven-chunk layout, both players were home, and each furnace saved 20 iron ingots. Both planet cache databases passed SQLite `quick_check`. [Compute and raster field replay](AURAM_RENDER_VERIFICATION.md#neo-voxy-0470-smoke-and-cached-lighting)
 
-The disposable release preview `354d4697` staged the optional profile on Auram `f77baa0d`. It matched 1,002 shared files and 10 optional files and previewed build 1780. Testing used reduced copies. The ordinary and existing-planet rollback drills for this archive and the full-pack release are pending. [Installer](../distribution/INSTALL.md)
+The reduced `kit-voxy070-core344-selective-ordinary` and `kit-voxy070-core344-selective-planet` replays installed this archive and saved a new barrel with 37 diamonds on the planet. Both recovered the barrel after reopening from the title screen. The existing planet also kept all seven original barrels. All 1,009 installed runtime files matched after play in each copy.
+
+Rollback restored 1,049 files for the ordinary save and 1,306 for the existing planet. Those backups included 45 and 132 Voxy paths, respectively. Fresh clients reopened both restores. Direct reads of the stopped saves confirmed the original seeds and Overworld generator definitions. The ordinary restore had its original barrel and no planet. The planet restore kept its seven-chunk layout and all seven original barrels. The new barrel was absent. Both players saved in the Overworld. All four launches reported GL error zero on their final reads and exited without foreground activation.
+
+The disposable release preview `354d4697` staged the optional profile on Auram `f77baa0d`. It matched 1,002 shared files and 10 optional files and previewed build 1780. Full-pack validation and publication are pending. [Installer](../distribution/INSTALL.md)
 
 ## Previous development archive with folded train bogeys
 
@@ -481,7 +485,7 @@ The Forge fork uses ForgeGradle, Mojang's 1.20.1 mappings, and the Mixin annotat
 | Vapor emission, range and simulation | In AuramCore, start at `VaporSources`, `FieldCoordinates` or `VaporPlanet`. Machine sources keep their storage positions. The field uses cube coordinates. |
 | FloodFill replay and shader sampling | In Auram, use `tools/auramphoton-compat` for voxel replay. `minecraft/shaderpacks/AuramBliss/shaders/lib` contains the shared field, history and Vapor sampling. |
 
-Use the Prism instance root as `PACK` and its library directory as `LIBS`. Run the game with Java 17. Use JDK 21 when rebuilding the pinned Neo-Voxy jar and Java 17 for the other build commands below. The Neo-Voxy build targets Java 17 bytecode. Compiling it with JDK 17 changes the resulting jar hash.
+Use the Prism instance root as `PACK` and its library directory as `LIBS`. Run Minecraft and the builds below with Java 17. Use Temurin 17.0.17 to reproduce the pinned Neo-Voxy 0.4.70-beta.1 jar. The compiler version can change the resulting jar hash even when the target bytecode version is the same.
 
 ```sh
 PACK="$HOME/Library/Application Support/PrismLauncher/instances/Auram"
@@ -491,8 +495,8 @@ LIBS="$PACK/../../libraries"
 | Working directory | Command | Artifact under `build/libs` |
 |---|---|---|
 | Cubism | `./gradlew --offline build` | `cubism-0.4.0-auram.1.jar` |
-| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.69-beta.1-mc1.20.1-forge-client.jar` |
-| AuramCore | `./gradlew --offline clean test reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.7.jar"` | `auram-1.0.335-all.jar` |
+| `voxy/editions/forge-1.20.1-client` | `./gradlew --offline test slimJar` | `neo-voxy-0.4.70-beta.1-mc1.20.1-forge-client.jar` |
+| AuramCore | `./gradlew --offline clean test reobfJarJar "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.7.jar"` | `auram-1.0.344-all.jar` |
 | Auram's `tools/auramphoton-compat` | `gradle --offline jar "-PprismLibraries=$LIBS" "-PauramMods=$PACK/minecraft/mods" "-PdistantHorizons333Jar=$DH333"` | `auramphoton-compat-0.1.0-dh333.jar` |
 
 For Core validation, run `test` and `reobfJarJar` explicitly. Core's `build` task also runs `deployToModpack`, which copies `Auram.jar` into the mods directory named by `modpack_deploy`.
