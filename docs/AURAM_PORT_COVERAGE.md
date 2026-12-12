@@ -112,7 +112,7 @@ Embeddium 0.3.31 owns regular terrain. The port builds folded batches inside the
 
 ## cubism.compat.voxy.mixins.json
 
-Neo-Voxy `5d2942e4` owns storage padding, mesh traversal, depth handoff and cached materials. Its folded demand planner finds the requested storage sections and draws them in one viewport. The dedicated Forge stream served saved and newly generated orbital tiles. The full pack read back orbital mip-1 geometry and baked block light outside the LPV. A later orbital replay confirmed baked-light edits in stored mips 0–4 through save and reopen. [Cache edit readbacks](AURAM_RENDER_VERIFICATION.md#updating-baked-light-in-the-orbital-voxy-cache) [Renderer evidence](AURAM_RENDER_VERIFICATION.md#dedicated-voxy-streaming-in-orbit)
+Neo-Voxy `5d2942e4` owns storage padding, mesh traversal, depth handoff and cached materials. Its folded demand planner finds the requested storage sections and draws them in one viewport. The dedicated Forge stream served saved and newly generated orbital tiles. The full pack read back orbital mip-1 geometry and baked block light outside the LPV. Orbital edit replays confirmed baked-light updates in stored mips 0–4 and mip-2 draws under Bliss through save and reopen. [Cache and draw readbacks](AURAM_RENDER_VERIFICATION.md#updating-baked-light-in-the-orbital-voxy-cache) [Renderer evidence](AURAM_RENDER_VERIFICATION.md#dedicated-voxy-streaming-in-orbit)
 
 | Upstream hook | Upstream target | Upstream selectors | Forge status |
 |---|---|---|---|
