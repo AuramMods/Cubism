@@ -111,6 +111,24 @@ The `crossing-matrix` server replay moved marker entities through all 12 edges i
 
 At each of the six face centers a separate north-facing barrel held one through six diamonds in slot zero. The dedicated server flushed the disposable save and stopped. A second server process reopened it and verified all six block states, slots and counts at their original storage coordinates. The replay is `replay-face-saves.py`, with both startup logs in `saved-faces`.
 
+### Client selection and depth at every fold
+
+The hidden `face-visibility-main` replay used the Optics 0.1.8 archive and the Cubism jar built from `e9e8ef6`, whose source tree matches `5d7a02e`. It placed 54 luminous blocks and sampled 38 camera poses with the world clock held at noon. The client's selection ray hit the expected block at every pose, including six face centers, both directions at 12 edges, and eight corners. The largest difference between packed depth at the crosshair and the expected marker depth was 0.000032.
+
+Regular terrain drew the center marker in 37 views. At the EAST face center, the regular depth was 1.0 and Voxy supplied the marker at opaque depth 0.985715. The client ran AuramBliss and Neo-Voxy on GLA 4.6 Metal. It returned to the Overworld with GL error zero and exited without taking focus. All 1,009 runtime file hashes matched after exit. `face-visibility-report.json` contains the selection and depth readbacks. The three contact sheets contain the corresponding framebuffer captures. Camera positions in this replay were set by command.
+
+### Player-controlled ground crossings at all 12 edges
+
+The `face-flight-main` fixture placed a creative player above one side of each edge. The player landed before the probe held the forward key for 71 ticks. The client crossed into the expected face and the integrated server confirmed all 24 arrivals. The body traveled 0.312 blocks in cube coordinates on the tick that changed storage strips. Its largest step anywhere in the route was 0.433 blocks.
+
+Across 768 rendered views, the camera's forward direction stayed constant in cube coordinates and its eye stayed within 1.021 blocks of the sampled body center. The run used the same renderer and Cubism builds as the marker replay. It returned to the Overworld with GL error zero and matched all 1,009 runtime file hashes. Per-edge values are in `face-flight-main/face-flight-report.json`.
+
+### Creative flight across all 12 edges
+
+The `face-airborne-main` replay placed the player above each edge and held the forward key along a cardinal heading. The client reported creative flight on all 72 sampled ticks of each route. The client crossed into the expected face in both directions at every edge, and the integrated server confirmed all 24 arrivals.
+
+The largest body step on a storage transfer was 0.440 blocks in cube coordinates. The largest step anywhere in the run was 0.544 blocks. Across 813 frames, the camera's forward direction and the up direction used by the renderer stayed constant in cube coordinates within the probe's precision. The client returned to the Overworld with GL error zero and no foreground activation. All 1,009 runtime file hashes matched after exit. See `face-airborne-main/face-flight-report.json` for the per-edge results.
+
 ### Projectile hits across the fold
 
 The dedicated Forge `projectile-impact-before` and `projectile-impact-candidate` replays used the same flat planet and ordinary Overworld. Both fired real arrows and a snowball through normal projectile ticks. Before the change, targets across UP/EAST stayed at 10 health. With the folded hitboxes, the outbound and inbound arrows each reduced their target to 6. A piercing arrow reduced both its UP and EAST targets to 6, and a snowball reduced an EAST blaze to 7.
