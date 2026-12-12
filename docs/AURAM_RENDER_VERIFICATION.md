@@ -1003,7 +1003,7 @@ The test used Create 6.0.8 from Auram, an assembled carriage with two bogeys fou
 
 In `create-train-anchors` the same train transferred from EAST storage (566.563, 82.141, 0.5) to UP (73.286, 83, 0.5) and reached X=50. In `create-train-rotated` the train changed from a westward heading on SOUTH to a northward heading on WEST and reached (1920.5, 83, 50). Both runs recorded 160 accepted control ticks. The largest physical displacement between successive carriage samples was 1.133 blocks in each run. Their storage coordinates were transformed into the planet frame before measuring displacement.
 
-At a separate UP/EAST joint, Create previously saved the two track ends as separate graphs at X=65 and X=576. The patched server reopened one connected line. Removing the EAST rail split it into two networks. Restoring the rail rejoined them. A separate same-face line stayed connected throughout. The save snapshots are in `create-track-edit-reopen`. A dedicated server launched without Create also passed its ordinary rail join and curve checks at both the face center and edge. These fixtures cover straight rails used by a single carriage. They do not measure the rendered train during a transfer, multi-carriage coupler forces or Bezier junctions.
+At a separate UP/EAST joint, Create previously saved the two track ends as separate graphs at X=65 and X=576. The patched server reopened one connected line. Removing the EAST rail split it into two networks. Restoring the rail rejoined them. A separate same-face line stayed connected throughout. The save snapshots are in `create-track-edit-reopen`. A dedicated server launched without Create also passed its ordinary rail join and curve checks at both the face center and edge. These fixtures cover straight rails used by a single carriage. The two-carriage test below measures coupling separately.
 
 An upgrade from the original disconnected Create graphs exercised stored rail data. On the first prototype, reopening rebuilt the working UP/EAST line but left the old EAST endpoint at X=576 with zero connections. Breaking the EAST rail then saved that endpoint as a third, empty railway. In `create-track-upgrade-clean` the old endpoint disappeared after Create rebuilt its edges. The working line reopened with five nodes, broke into two networks on rail removal and rejoined on replacement. The separate three-node control retained its original nodes at every save.
 
@@ -1014,6 +1014,16 @@ The hidden `train-joint-render` client used Cubism `61b74c2` with the matched Vo
 The server saved a three-way junction on a straight EAST/UP line. A carriage sometimes took an eight-block dead end and stopped on EAST at X=573. In the two-stage dedicated replay, the EAST-only line had a node at X=568. Adding the UP rail joined the fold directly to X=576 while leaving the old X=576 → 568 edge attached. Create's forced-node rule also promotes the preceding rail, which depends on the direction its graph builder approaches the fold.
 
 The Forge hook now retains the shared endpoint in Create's graph-node predicate. In `rail-junction-steps` the joined line had seven nodes, exactly two ends, and no branches. A separate two-bogey carriage crossed SOUTH → WEST on rotated track during 160 accepted control ticks. Its largest physical step was 1.133 blocks. Loading an older graph with the extra branch preserved that saved branch. Removing and replacing the EAST rail at (567,82,0) split and rejoined the line and removed the branch. See `rail-junction-upgrade` and `rail-junction-rotated`.
+
+### Two-carriage Create train across SOUTH and WEST
+
+The dedicated Forge fixture used Create 6.0.8, two carriages with two bogeys each, and a six-block coupler spacing. At the SOUTH station in `coupled-trains-folded-assembly`, Create found all four bogeys but assembled no train. Its scan walked past the last SOUTH node at X=2496 and missed the shared node saved at WEST (1920.5, 82, 74). Cubism now resolves the node lookup in the graph's frame while the station keeps scanning in its own frame.
+
+With only that fix, `coupled-trains-shared-station` assembled both carriages. During the first crossing, the spacing calculation measured two anchors in different storage strips. A carriage moved 58.898 physical blocks in one tick and the consist derailed before the return. Cubism now measures that distance in the coupled carriages' actual dimension and puts both anchors in the same face frame.
+
+The `coupled-trains-framed-spacing` server accepted all 190 outbound and 230 return inputs. Both carriages reached WEST and returned to SOUTH. The maximum spacing error was 0.813 blocks outbound and 0.592 on return. The largest physical step was 1.050 and 1.502 blocks, respectively. The ordinary control's first 190 step records matched those from the station-only build exactly. It accepted the same 230 return inputs and reached the same endpoint.
+
+The stopped save retained both two-carriage trains with six-block spacing and `Derailed` set to zero. A separate server without Create opened the planet and saved successfully. These runs used the reobfuscated jar with SHA-256 `0bfeb3c7a285c0ecfa6eba8fef03cdad4a7a2625ed27eb7757995674a4fc6cc4`. The replay covers server assembly and movement on straight track. Multi-carriage rendering and Bezier junctions need separate coverage.
 
 ### Dedicated lifecycle with the 61b74c2 distribution
 
@@ -1077,7 +1087,7 @@ In `dedicated-portal-train-origin`, an Overworld observer viewed a saved Create 
 
 The server accepted 160 control ticks. The carriage moved 29 blocks along WEST. The three snapshots kept their actor IDs and geometry revisions. Both bogey wheel angles increased from zero to about 4,090° in the received poses, and the Optics draw log recorded those angles. Optics held zero planet actors before the link, three during both measurements and zero four seconds after the observer moved away.
 
-The hidden client captured the stationary train and its closer position after driving. AuramBliss ran on GLA 4.6 Metal. The final Overworld read reported GL error zero, and macOS recorded zero activations of the test client. The server saved, both processes exited, and all 1,017 runtime file hashes matched. The test used a single carriage on straight track on WEST. Portal rendering while a train crosses a fold and multi-carriage trains still need coverage.
+The hidden client captured the stationary train and its closer position after driving. AuramBliss ran on GLA 4.6 Metal. The final Overworld read reported GL error zero, and macOS recorded zero activations of the test client. The server saved, both processes exited, and all 1,017 runtime file hashes matched. The test used a single carriage on straight track on WEST. Viewing a crossing or a multi-carriage train through a portal needs separate coverage.
 
 ### Screen-space water reflections across UP/EAST
 
