@@ -625,6 +625,14 @@ Three dedicated servers ran the `cc4e9ef` source tree with the saved seed 792056
 
 All 317 planet mobs occupied their owning face at spawn and in the saved entity data. Each ordinary control saved 36 mobs with matching totals by type. The engine used its chunk-generation placement path with live natural spawning disabled. Replay directories are `planet-chunk-spawn-sharp`, `planet-chunk-spawn-survey`, and `planet-chunk-spawn-rounded-sea`.
 
+### Natural spawn scheduling and despawn across a fold
+
+With the only player at (40.5, 82, 0.5) on UP, the EAST chunk at (36, 0) was ticking but vanilla's storage-distance lookup excluded the player from both the scheduler and the local mob cap. The Forge hooks use the player's folded simulation tickets and apply the normal chunk spawn radius in the receiving face. The replay counted the UP player once for the EAST chunk. An EAST player at the same-face control, the distant orbital player, and the ordinary Overworld controls returned their original results.
+
+Over 300 normal dedicated-server ticks, the old build reached zero spawn placement checks on EAST even though the target chunk could tick for 298 of those ticks. The combined fix reached 1,502 placement checks and spawned 41 mobs on EAST. All 41 remained alive and registered in the world at the end of the run. A separate call to Minecraft's despawn check showed that the old distance calculation discarded a nearby EAST zombie with a UP player. The folded distance kept it alive, and the distant planet and ordinary Overworld zombies still despawned.
+
+See `planet-spawn-chunks-ticket-control`, `planet-spawn-despawn-candidate`, `planet-live-spawns-retained-control`, and `planet-live-spawns-retained` in the QA cache.
+
 ### Cached furnace and lamp at the selected pack settings
 
 In `selected-material-full` the hidden full-pack client used the selected three-chunk near distance, simulation distance 5, Voxy distance 64, VSync, 120 FPS limit, Oculus shadow distance 0 and LPV size 8. This replay used Cubism `48bf07f` and shader `5ac9fbbe`. GLA reported GL 4.6 Metal on M4 Max and Vapor selected OpenGL compute. The furnace produced five iron ingots. The client reported its source chunk unloaded at each observation.

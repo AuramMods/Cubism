@@ -43,6 +43,12 @@ public final class FaceChunkTickets {
         return views.getOrDefault(level, Map.of());
     }
 
+    public static boolean simulatesNeighbor(ServerLevel level, ServerPlayer player, long chunk) {
+        var windows = levels.get(level);
+        var window = windows == null ? null : windows.get(player.getUUID());
+        return window != null && window.chunks.contains(chunk) && window.section.equals(SectionPos.of(player));
+    }
+
     private record Window(SectionPos section, int radius, int viewRadius, LongSet chunks) {}
     private FaceChunkTickets() {}
 
