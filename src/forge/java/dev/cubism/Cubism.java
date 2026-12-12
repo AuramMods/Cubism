@@ -1,11 +1,13 @@
 package dev.cubism;
 
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import dev.cubism.compat.sable.PlanetSubLevels;
 import dev.cubism.network.PlanetLayouts;
 import dev.cubism.worldgen.FlatPlanetGenerator;
 import dev.cubism.worldgen.NoisePlanetGenerator;
 import dev.cubism.worldgen.PlanetGenerator;
+import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
@@ -18,6 +20,7 @@ import java.util.function.ToDoubleBiFunction;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.Level;
@@ -32,6 +35,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
+import org.joml.Matrix4dc;
 
 @Mod(Cubism.ID)
 public final class Cubism {
@@ -60,6 +64,16 @@ public final class Cubism {
         GENERATORS.register(bus);
         bus.addListener(this::connectVoxy);
         bus.addListener(this::connectFields);
+        bus.addListener(this::connectPortals);
+    }
+
+    private void connectPortals(InterModEnqueueEvent event) {
+        Function<ResourceKey<Level>, List<Pair<AABB, Matrix4dc>>> frames = dimension -> {
+            var layout = PlanetLayouts.forDimension(dimension);
+            return layout == null ? List.of() :
+                layout.storageFrames(Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
+        };
+        InterModComms.sendTo("optics_portals", "cubism_portal_storage_frames_v1", () -> frames);
     }
 
     private void connectFields(InterModEnqueueEvent event) {
