@@ -8,6 +8,12 @@ The Optics Portals 0.1.5 rehearsal used Auram base `788dcfae`. Its Core 1.0.335,
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
+## Optics Portals 0.1.8 archive
+
+The candidate uses the `4dec30c` Cubism archive's jars and datapacks with AuramBliss `c86e0c86` on the local `release/planet-forge-1.20.1` branch. Its Auram base `d25e9e5b` supplies Optics Portals 0.1.8. The installed Optics jar and all seven related shader files in the live instance matched that base commit. The merge keeps the planet's face up for regular terrain and uses the destination's up for projected terrain. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-4dec30c-optics-0.1.8.zip) · [Render replay](AURAM_RENDER_VERIFICATION.md#optics-portals-018-and-planet-fields)
+
+Two assemblies reproduced SHA-256 `18f32f3f8aaaac62820746ad4b6a73a498ba025c1fbd433204f41df11bbaa97e`. The disposable Auram preview commit `c921eb0a` matched 1,007 staged archive files and all five base mod JARs. Auram's `scripts/release.py --dry-run` previewed build 1695 from that tree. The full mod set still needs its own rehearsal.
+
 ## Entity interaction archive with smoke and colored light
 
 The `4dec30c` archive combines Cubism's folded entity selection and interaction with Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd`, and the lighting companion `e093942`. Two assemblies matched SHA-256 `c76e2f67e97f345a4a47b80a9fa97293c661b0192561361ffe38b70a42221984`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-4dec30c-a4bed81-ed27cac-b718bbd.zip) · [Combined corner replay](AURAM_RENDER_VERIFICATION.md#combined-smoke-and-colored-light-on-the-entity-interaction-archive)
