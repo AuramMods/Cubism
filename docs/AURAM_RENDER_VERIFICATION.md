@@ -1644,6 +1644,12 @@ The `dedicated-4dec30c-optics018-restart` replay used Forge 47.4.10, the pinned 
 
 Both clients rejoined after the server saved and restarted. The traveler's earlier disconnect and reconnect also used the same client process. The saved planet and its furnace came back after both reconnects. The traveler returned to the original Overworld coordinates and respawned there after dying on the planet. Both clients opened Voxy multiplayer streams with AuramBliss on GLA 4.6 Metal, and all snapshots reported GL error zero. Both server phases saved every dimension and exited. The hidden clients took no foreground focus. The stopped fixture matched 2,022 deployed file copies to the archive and pinned base mods.
 
+### Core 1.0.336 smoke and cached lighting
+
+The reduced `selective-4dec30c-core336` client used the Optics 0.1.8 archive with a single replacement, the Core 1.0.336 jar built from `52919797`. Compute lighting and Vapor shaded the three-face furnace on GLA 4.6 Metal. After subtraction of the corresponding captures with the smoke draw suppressed, the lit plume gained an average of 6.32 green values relative to red.
+
+With raster lighting and the far machine outside the near chunk cache, both CPU and GPU sampled the lamp as 196, 0, and 196 across removal and replacement. Vapor held 104 occupied cells at all three reads. The client returned to the Overworld with AuramBliss and Voxy bound, reported GL error zero, and exited without taking focus. All 1,009 runtime file hashes matched after exit.
+
 ### FloodFill through stained glass across UP and EAST
 
 The `selective-0469-transmission` replay used Cubism `65e99fa`, Neo-Voxy 0.4.69-beta.1, Core 1.0.335, and AuramBliss on GLA 4.6 Metal. A sealed stone tunnel held a sea lantern at cube cell (61, 62, 0) on UP and a removable filter at (63, 62, 0) on EAST. The flat control translated the same blocks 128 cells up. The probe sampled the published FloodFill texture, the regular terrain occupancy atlas, and Voxy's LOD-0 material texture.

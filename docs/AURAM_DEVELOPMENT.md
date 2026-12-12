@@ -18,6 +18,10 @@ The ordinary and existing-planet save copies both reopened with the new barrel a
 
 The reduced dedicated replay verified walking across UP/EAST in both directions, same-process reconnect, server restart, safe return, and death and respawn on this exact archive. Auram's remote `main` carries the matching jars under `optional/planet/mods`. The shared shader pack, lighting companion and optional datapacks matched the archive. Remove the active AuramCore and Neo-Voxy jars in a disposable copy before enabling the optional profile. The active Core now has a different filename. [Dedicated replay](AURAM_RENDER_VERIFICATION.md#dedicated-restart-with-optics-portals-018) · [Auram install guide](https://github.com/AuramMods/Auram/blob/main/minecraft/optional-save-datapacks/INSTALL.md)
 
+## AuramCore 1.0.336 source integration
+
+AuramCore's default branch contains the pinned 1.0.335 planet source and the same field code on 1.0.336. The 1.0.336 build passed 314 Core tests and one bootstrap test. All 137 compiled field, ship, Vapor, wind and field shader entries matched the pinned 1.0.335 jar. The 1.0.336 replay replaced Core in the pinned archive. The dedicated and rollback results above used the pinned 1.0.335 build. [Core integration](https://github.com/AuramMods/AuramCore/pull/4) · [Core 1.0.336 replay](AURAM_RENDER_VERIFICATION.md#core-10336-smoke-and-cached-lighting)
+
 ## Entity interaction archive with smoke and colored light
 
 The `4dec30c` archive combines Cubism's folded entity selection and interaction with Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd`, and the lighting companion `e093942`. Two assemblies matched SHA-256 `c76e2f67e97f345a4a47b80a9fa97293c661b0192561361ffe38b70a42221984`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-4dec30c-a4bed81-ed27cac-b718bbd.zip) · [Combined corner replay](AURAM_RENDER_VERIFICATION.md#combined-smoke-and-colored-light-on-the-entity-interaction-archive)
@@ -378,12 +382,12 @@ The player cancelled a pending entry, entered again in survival, and landed betw
 
 The Forge fork uses ForgeGradle, Mojang's 1.20.1 mappings, and the Mixin annotation processor. Check out the exact revisions in the release profile for a rebuild. To modify a component, start a branch at its pinned revision in the owning repository. [Release profile](../distribution/auram.json)
 
-| Repository | Local branches containing the pinned sources |
+| Repository | Remote branches containing the pinned sources |
 |---|---|
-| Cubism, this checkout | `forge-1.20.1` |
-| AuramCore, under `~/development/workspace/AuramMods` | `auram/planet-fields` |
-| voxy, under `~/development/workspace/AuramMods` | `work/auram-offscreen-lod` |
-| Auram, the parent of the pack's `minecraft` directory | `release/planet-forge-1.20.1` for the lighting companion and AuramBliss |
+| Cubism, this checkout | `main` |
+| AuramCore, under `~/development/workspace/AuramMods` | `main` |
+| voxy, under `~/development/workspace/AuramMods` | `dev` |
+| Auram, the parent of the pack's `minecraft` directory | `main` for the lighting companion and AuramBliss |
 
 | Change | Starting points at the pinned revision |
 |---|---|
@@ -393,7 +397,7 @@ The Forge fork uses ForgeGradle, Mojang's 1.20.1 mappings, and the Mixin annotat
 | Vapor emission, range and simulation | In AuramCore, start at `VaporSources`, `FieldCoordinates` or `VaporPlanet`. Machine sources keep their storage positions. The field uses cube coordinates. |
 | FloodFill replay and shader sampling | In Auram, use `tools/auramphoton-compat` for voxel replay. `minecraft/shaderpacks/AuramBliss/shaders/lib` contains the shared field, history and Vapor sampling. |
 
-Use the Prism instance root as `PACK` and its library directory as `LIBS`. Build and run with Java 17.
+Use the Prism instance root as `PACK` and its library directory as `LIBS`. Run the game with Java 17. Use JDK 21 when rebuilding the pinned Neo-Voxy jar and Java 17 for the other build commands below. The Neo-Voxy build targets Java 17 bytecode. Compiling it with JDK 17 changes the resulting jar hash.
 
 ```sh
 PACK="$HOME/Library/Application Support/PrismLauncher/instances/Auram"
