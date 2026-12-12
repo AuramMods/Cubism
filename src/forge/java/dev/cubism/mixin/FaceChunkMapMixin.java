@@ -1,5 +1,7 @@
 package dev.cubism.mixin;
 
+import dev.cubism.cube.PlanetLayout;
+import dev.cubism.network.PlanetLayouts;
 import dev.cubism.tracking.FaceChunkTickets;
 import dev.cubism.worldgen.NoisePlanetGenerator;
 import dev.cubism.worldgen.PlanetGenerator;
@@ -95,5 +97,42 @@ public abstract class FaceChunkMapMixin implements FaceChunkTickets.Tracking {
             boolean before, boolean after, CallbackInfo ci) {
         var window = FaceChunkTickets.views(level).get(player.getUUID());
         if (before != after && window != null && window.contains(pos.toLong())) ci.cancel();
+    }
+
+    @Inject(method = "anyPlayerCloseEnoughForSpawning", at = @At("RETURN"), cancellable = true)
+    private void cubism$spawnAcrossFolds(ChunkPos pos, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ()) return;
+        var layout = PlanetLayouts.of(level);
+        if (layout == null) return;
+        for (var player : level.players()) {
+            if (cubism$foldedSpawnRange(layout, pos, player)) {
+                cir.setReturnValue(true);
+                return;
+            }
+        }
+    }
+
+    @Inject(method = "getPlayersCloseForSpawning", at = @At("RETURN"), cancellable = true)
+    private void cubism$countMobsAcrossFolds(ChunkPos pos, CallbackInfoReturnable<List<ServerPlayer>> cir) {
+        var layout = PlanetLayouts.of(level);
+        if (layout == null) return;
+        var current = cir.getReturnValue();
+        List<ServerPlayer> extended = null;
+        for (var player : level.players()) {
+            if (!cubism$foldedSpawnRange(layout, pos, player) || current.contains(player)) continue;
+            if (extended == null) extended = new ArrayList<>(current);
+            extended.add(player);
+        }
+        if (extended != null) cir.setReturnValue(extended);
+    }
+
+    @Unique
+    private boolean cubism$foldedSpawnRange(PlanetLayout layout, ChunkPos pos, ServerPlayer player) {
+        if (player.isSpectator() || !FaceChunkTickets.simulatesNeighbor(level, player, pos.toLong())) return false;
+        int x = pos.getMiddleBlockX(), z = pos.getMiddleBlockZ();
+        var projected = layout.inFrame(layout.region(x, z), player.position());
+        double dx = projected.x - x, dz = projected.z - z;
+        // Keep vanilla's spawn radius in the receiving face, inside the already-ticketed simulation window.
+        return dx * dx + dz * dz < 128.0 * 128.0;
     }
 }
