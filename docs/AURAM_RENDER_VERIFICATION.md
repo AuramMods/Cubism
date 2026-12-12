@@ -607,6 +607,12 @@ At time 4000 a WEST camera facing the sun averaged (169.2, 108.2, 89.5) in a 320
 
 On a dedicated Forge server the probe invoked the registered natural zombie placement rule 1,024 times per position using the same random seed. Every test pad had raw sky light 15. At noon the unlit EAST, DOWN and SOUTH pads each passed 265 attempts. The other faces passed none. At midnight the result reversed. The ordinary Overworld gave zero at noon and 265 at midnight in both builds. Raising block light to 14 rejected all attempts on all pads. The earlier build gave every planet face the Overworld result. These are spawn eligibility checks, independent of a mob cap or a nearby player. See `monster-light-control`, `monster-light-local` and the rounded build replay.
 
+### Natural spawns on the owning face
+
+The dedicated Forge replays `planet-spawn-owner-night` and `planet-spawn-owner-candidate` each ran 4,096 seeded natural spawn attempts per site. A stone block on EAST supported the spawn at UP (63, 62, 0) through the folded block read, even though the spawn cell itself belonged to EAST. The archive spawned 33 zombies in that cell. Applying the ownership check before spawn placement brought the count to zero.
+
+Both builds spawned 33 zombies at the ordinary Overworld site. At the enclosed EAST site, both builds spawned 137 zombies with the fixture player on EAST and 137 with the player on UP. The probe counted actual mobs in Minecraft's after-spawn callback and removed each immediately. This exercised natural spawn placement with the sites loaded on a dedicated server. Chunk-generation spawns and the ordinary server tick's spawn scheduling were outside this replay.
+
 ### Cached furnace and lamp at the selected pack settings
 
 In `selected-material-full` the hidden full-pack client used the selected three-chunk near distance, simulation distance 5, Voxy distance 64, VSync, 120 FPS limit, Oculus shadow distance 0 and LPV size 8. This replay used Cubism `48bf07f` and shader `5ac9fbbe`. GLA reported GL 4.6 Metal on M4 Max and Vapor selected OpenGL compute. The furnace produced five iron ingots. The client reported its source chunk unloaded at each observation.
