@@ -8,9 +8,15 @@ Use the hashes in `sources.json` to identify the planet builds of Core and Neo-V
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
-## Development archive with cached grass lighting
+## Development archive with folded train bogeys
 
-The default profile pins Cubism `3a022b6`, Core 1.0.336 at `52919797`, Neo-Voxy `208c8c30`, AuramBliss `5b14cbe2`, lighting companion `e093942` and Optics Portals 0.1.8. The updated archive changes the Neo-Voxy jar, two Bliss shader files and the two manifests. The Neo-Voxy source rebuilt the tested jar byte for byte. Two archive assemblies matched SHA-256 `4018b2e08c1af071aaa3fea4a1ba9df2075605ebcbbca58af205cbc21b5f5c97`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-208c8c3-5b14cbe.zip)
+The default profile pins Neo-Voxy `3840c88a`, which places distant Create bogeys correctly on folded track. Cubism `3a022b6`, Core 1.0.336 at `52919797`, AuramBliss `5b14cbe2`, lighting companion `e093942`, Optics Portals 0.1.8 and both save datapacks keep their previous pins. The Neo-Voxy build from the merged source matched the tested jar. Two archive assemblies reproduced SHA-256 `bb2b772c31d7803bcce48631841b9a31faf3adf1cb7cbda2b93a81b7a8737d11`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-3840c88-5b14cbe.zip)
+
+The reduced train replay kept all 1,004 archive runtime files, five base mods and Create 6.0.8 at their verified hashes. The disposable Auram preview `a533dbdf` used build 1761 as its base, matched 1,002 shared files and ten optional files, and previewed build 1763. [Folded train and ordinary track replays](AURAM_RENDER_VERIFICATION.md#distant-bogey-anchors-on-the-matched-archive)
+
+## Previous development archive with cached grass lighting
+
+This profile pins Cubism `3a022b6`, Core 1.0.336 at `52919797`, Neo-Voxy `208c8c30`, AuramBliss `5b14cbe2`, lighting companion `e093942` and Optics Portals 0.1.8. The updated archive changes the Neo-Voxy jar, two Bliss shader files and the two manifests. The Neo-Voxy source rebuilt the tested jar byte for byte. Two archive assemblies matched SHA-256 `4018b2e08c1af071aaa3fea4a1ba9df2075605ebcbbca58af205cbc21b5f5c97`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-208c8c3-5b14cbe.zip)
 
 The hidden `grass-context-archive-fields` replay installed the exact archive. At the three-face corner, compute FloodFill raised green relative to red in the isolated Vapor plume by 6.154 display values. After switching to raster FloodFill, the distant furnace column was outside the full client chunk cache, and the center pixel used Voxy. The cached lamp material read 196, 0 and 196 on both CPU and GPU through removal and replacement. Each capture contained 566 occupied Vapor cells. The client returned to the Overworld with GL error zero and all 1,009 runtime files retained their hashes.
 
