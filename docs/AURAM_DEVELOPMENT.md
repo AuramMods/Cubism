@@ -8,9 +8,29 @@ Use the hashes in `sources.json` to identify the matched builds of Core, Neo-Vox
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
-## Development archive for folded trains through Optics
+## Current development archive
 
 This archive pins Cubism `493387c` and Optics `97c93dc`. Clean builds from both merged revisions reproduced the exact jars used in the dedicated crossing replays. Neo-Voxy 0.4.71, AuramCore 1.0.363, AuramBliss, and the lighting companion retain their verified pins. Two assemblies reproduced SHA-256 `d7f6da16e6c29e6e881915f22428120474079bd2f7f9e6c5ad9c27433eedac23`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-493387c-97c93dc-core363.zip)
+
+### Planet travel and save recovery
+
+In the reduced `dedicated-493387c-planet-restart` run, the traveler walked UP/EAST in both directions with one planet furnace source. The observer visited the Overworld, Twilight Forest, and the Nether with no planet layout or surface. The traveler recovered the layout, surface, and furnace in a new field session after reconnecting to the same server and again after a server restart. Return and death sent the traveler to the Overworld at the original departure.
+
+All 18 snapshots reported GL error zero, and all 2,025 runtime file copies matched after shutdown. The stopped save kept its seed and planet generator. Both players were home, both furnace inventories contained 26 iron ingots, and both planet cache databases passed SQLite `quick_check`.
+
+Two reduced save rehearsals entered `auram:planet`, stored 37 diamonds in a new barrel, and recovered them after reopening. Each upgrade kept all 1,010 installed file hashes. Rollback restored 1,049 ordinary-save files and 3,558 existing-planet files, including 45 and 148 Voxy paths. The old planet kept its generator and all nine original inventories. The upgrade barrel was absent from both restores, and both players saved in the Overworld.
+
+The stock and patched Optics jars share a filename. The upgrade installed the patched SHA-256, and rollback restored the stock SHA-256. Four hidden launches reported GL error zero on their final reads. All 14 copied Voxy databases checked across backup, upgrade, and rollback returned `ok` from SQLite `quick_check`. See `kit-493387c-folded-optics-ordinary` and `kit-493387c-folded-optics-planet`.
+
+### FloodFill and Vapor with Core 1.0.379
+
+The reduced `reduced-84e71180-planet-fields` run used AuramCore 1.0.379 at `9175eb2d` from Auram `84e71180`. Its jar SHA-256 is `19f9db05f16a49bb885481f2397dd87638a52d0d759f839ff43b35f6c8eb064e`. The test archive replaced the Core jar and updated the two manifests. The travel and rollback results above apply to the pinned Core 1.0.363 archive.
+
+The hidden client used GLA OpenGL 4.6 Metal with AuramBliss and Neo-Voxy. With compute FloodFill and OpenGL compute Vapor, the green lamp raised green relative to red by 6.194 display values in the isolated three-face plume.
+
+After switching to raster FloodFill, the furnace column was outside the client chunk cache. Neo-Voxy supplied the center pixel in all three lamp states. The packed depth agreed with the Neo-Voxy framebuffer within 0.0002. Removing and replacing the lamp changed the material ID from 196 to 0 and back on both CPU and GPU. Each read retained 94 occupied Vapor cells. The client returned to the Overworld with GL error zero and exited without taking focus. All 1,010 runtime file hashes matched after shutdown.
+
+### Optional Optics compatibility
 
 The `optics071-coupled-fold-archive` replay installed the archive jars on dedicated Forge and its hidden client. It kept all six actors through the WEST/SOUTH crossing and submitted their transformed geometry and motion shadows while the observer stayed in the Overworld. The SOUTH portal also retained all six actors. Leaving the portal cleared the stream, the last read reported GL error zero, and 1,019 runtime file copies matched after shutdown. [Crossing controls and draw evidence](AURAM_RENDER_VERIFICATION.md#watching-a-train-cross-the-fold-through-optics)
 
