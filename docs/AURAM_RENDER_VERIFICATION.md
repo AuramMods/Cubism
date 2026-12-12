@@ -1078,6 +1078,21 @@ The diagnostic in `water-history-mask` evaluated both projections for the same w
 
 The production pack revision is `e4e5d4e8`. With the optional LabPBR material and screen-space reflection settings enabled in `water-history-materials`, the linked material pass received camera deltas (4.12, −2.12, 0) and (−4.12, 2.12, 0). The client reloaded Bliss and returned to the Overworld with GL error zero. All 954 shader files loaded by that client match the distribution. The per-fragment results cover regular water. Voxy water in this shader uses sky and direct-light reflections. The LabPBR replay measured the linked pass inputs only. Both focused clients logged a Forge config cast exception while unloading server configs during runner shutdown, after the final Overworld read.
 
+### LabPBR reflection pixels across UP/EAST
+
+The reduced `labpbr-history-336-first` client loaded the arrival-face archive with Neo-Voxy and AuramBliss on the M4 Max's GLA 4.6 Metal renderer. The fixture put a smooth LabPBR iron floor in front of a concrete wall and enabled Bliss's optional specular and screen-space reflection settings. Two disposable shader edits recorded the material channels, ray hits, previous-frame projection and sampled reflection color from the opaque composite pass. The four runtime jars, both datapacks and the rest of the bundled shader tree matched the archive.
+
+The camera teleported between the UP and EAST viewpoints. On the first rendered frame at each destination, every measured iron-floor ray hit matched the independent storage-face transform within 0.25 pixels and 0.01 blocks of view depth. Every hit sampled history. The former storage-position subtraction put all these hits outside the previous image.
+
+| Wall and direction | Ray hits that matched the folded projection | Median sampled RGB after mapping each linear channel with `c / (1 + c)` to bytes |
+|---|---:|---:|
+| Red, UP to EAST | 6,273 | (201, 82, 112) |
+| Red, EAST to UP | 17,754 | (100, 40, 112) |
+| Blue, UP to EAST | 6,235 | (85, 100, 204) |
+| Blue, EAST to UP | 17,680 | (37, 64, 195) |
+
+Changing the wall changed the reflection color in both directions. The first EAST-to-UP frame with the red wall had a purple tint, and its median red channel exceeded blue two frames later. This was a regular-chunk LabPBR test with Voxy active. The current Voxy shader supplies default roughness and reflectance in place of texture-pack LabPBR values for cached geometry. All readbacks reported GL error zero. The hidden client reloaded Bliss, returned to the Overworld and shut down without taking focus. The QA cache contains `replay-labpbr-336.py`, `verify-labpbr-336.py`, and the framebuffer captures.
+
 ### Integrated server config lifetime on Forge 47.4.10
 
 In the reduced client, returning to the title screen reproduced the config exception after all dimensions saved. The failure began on login. Forge sent `S2CModData` and declared the handshake complete before sending `S2CModList`. The client logged a vanilla connection and loaded in-memory defaults for the Auram, Create, Forge and Voxy server configs. Each still held a `SimpleCommentedConfig` at the title screen. On close, Forge tried to save it as a `CommentedFileConfig`. With the pack's Silent's Gems login payload present, the first login sent the mod list and closed cleanly. The second login in that process skipped the mod list and reproduced the failure.
