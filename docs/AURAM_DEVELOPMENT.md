@@ -8,9 +8,17 @@ Use the hashes in `sources.json` to identify the planet builds of Core and Neo-V
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
-## Development archive with the arrival-face selector
+## Development archive with cached grass lighting
 
-The default profile pins Cubism `3a022b6` with the arrival-face selector, Core 1.0.336 at `52919797`, Neo-Voxy `a4bed81`, AuramBliss `c86e0c86`, lighting companion `e093942` and Optics Portals 0.1.8. The new archive changes the Cubism jar and the two archive manifests. Two assemblies matched SHA-256 `72bf840b87ade4913d1896b56dc4ec3b3dd7cd27602b9ab00f7cc4b6bac8dabf`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-core336-optics-0.1.8.zip)
+The default profile pins Cubism `3a022b6`, Core 1.0.336 at `52919797`, Neo-Voxy `208c8c30`, AuramBliss `5b14cbe2`, lighting companion `e093942` and Optics Portals 0.1.8. The updated archive changes the Neo-Voxy jar, two Bliss shader files and the two manifests. The Neo-Voxy source rebuilt the tested jar byte for byte. Two archive assemblies matched SHA-256 `4018b2e08c1af071aaa3fea4a1ba9df2075605ebcbbca58af205cbc21b5f5c97`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-208c8c3-5b14cbe.zip)
+
+The hidden `grass-context-archive-fields` replay installed the exact archive. At the three-face corner, compute FloodFill raised green relative to red in the isolated Vapor plume by 6.154 display values. After switching to raster FloodFill, the distant furnace column was outside the full client chunk cache, and the center pixel used Voxy. The cached lamp material read 196, 0 and 196 on both CPU and GPU through removal and replacement. Each capture contained 566 occupied Vapor cells. The client returned to the Overworld with GL error zero and all 1,009 runtime files retained their hashes.
+
+The disposable Auram preview tree `5e87096a` used pack base `5b14cbe2`, matched 1,002 shared files and ten optional files, and previewed build 1762. Only the optional profile changed in that preview. All replays used disposable instances. [Cached grass and compatibility replays](AURAM_RENDER_VERIFICATION.md#cached-grass-diffuse-lighting)
+
+## Previous development archive with the arrival-face selector
+
+This profile pins Cubism `3a022b6` with the arrival-face selector, Core 1.0.336 at `52919797`, Neo-Voxy `a4bed81`, AuramBliss `c86e0c86`, lighting companion `e093942` and Optics Portals 0.1.8. The new archive changes the Cubism jar and the two archive manifests. Two assemblies matched SHA-256 `72bf840b87ade4913d1896b56dc4ec3b3dd7cd27602b9ab00f7cc4b6bac8dabf`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-core336-optics-0.1.8.zip)
 
 The disposable Auram preview `04b4e82a` started from `cb0f12b3`, verified 1,002 shared files and ten optional files, and previewed build 1761. For the creation and reopen checks on this jar, see [Choosing the arrival face](#choosing-the-arrival-face). Of the 312 entries in each Cubism jar, the arrival-face jar changes the two creation editor classes and the English translation file.
 

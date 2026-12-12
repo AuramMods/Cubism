@@ -1093,6 +1093,21 @@ The camera teleported between the UP and EAST viewpoints. On the first rendered 
 
 Changing the wall changed the reflection color in both directions. The first EAST-to-UP frame with the red wall had a purple tint, and its median red channel exceeded blue two frames later. This was a regular-chunk LabPBR test with Voxy active. The current Voxy shader supplies default roughness and reflectance in place of texture-pack LabPBR values for cached geometry. All readbacks reported GL error zero. The hidden client reloaded Bliss, returned to the Overworld and shut down without taking focus. The QA cache contains `replay-labpbr-336.py`, `verify-labpbr-336.py`, and the framebuffer captures.
 
+### Cached grass diffuse lighting
+
+The previous shader expected a macro that Neo-Voxy defines after Oculus preprocesses AuramBliss. The linked shader consequently wrote zero grass diffuse weight. Neo-Voxy `208c8c30` supplies the mesh mip, unrotated model face and squared horizontal distance in the owning face. AuramBliss `5b14cbe2` reads these inputs and biases the diffuse normal toward the surface's local up. The shadow-bias normal retains the geometric orientation. Dedicated distant blocks declare the same fragment fields and carry no terrain mip.
+
+The `grass-context-candidate` client used the matched release jars, shader and save datapacks with only the QA observer added. On the M4 Max with GLA 4.6 Metal, the observer read the alpha channel of the normal attachment directly from Voxy's opaque framebuffer. The planet readbacks withheld regular chunk draws. The ordinary Overworld fixture included grass inside, across and beyond the 64–80 block fade.
+
+| View | Zero weight | Partial weight | Full weight |
+|---|---:|---:|---:|
+| UP | 0 | 0 | 55,097 |
+| EAST | 0 | 0 | 53,406 |
+| EAST after shader reload | 0 | 0 | 53,316 |
+| Ordinary Overworld | 2,393 | 245 | 26,467 |
+
+Both dedicated distant block variants linked before planet entry and again after returning to the Overworld. A separate Cubism-free copy with the currently shipped Core, Neo-Voxy and lighting companion loaded the revised shader tree. In `grass-context-legacy-matched`, all 29,176 cached grass samples kept weight zero. Both distant block variants linked and Bliss reloaded with GL error zero. Moving distant Create models still need a replay. The hidden clients exited without foreground activation. [Neo-Voxy change](https://github.com/AuramMods/voxy/pull/2) · [AuramBliss change](https://github.com/AuramMods/Auram/pull/163)
+
 ### Integrated server config lifetime on Forge 47.4.10
 
 In the reduced client, returning to the title screen reproduced the config exception after all dimensions saved. The failure began on login. Forge sent `S2CModData` and declared the handshake complete before sending `S2CModList`. The client logged a vanilla connection and loaded in-memory defaults for the Auram, Create, Forge and Voxy server configs. Each still held a `SimpleCommentedConfig` at the title screen. On close, Forge tried to save it as a `CommentedFileConfig`. With the pack's Silent's Gems login payload present, the first login sent the mod list and closed cleanly. The second login in that process skipped the mod list and reproduced the failure.
