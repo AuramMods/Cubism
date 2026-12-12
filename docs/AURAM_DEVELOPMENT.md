@@ -12,7 +12,11 @@ Use the hashes in `sources.json` to identify the planet builds of Core and Neo-V
 
 The `3a022b6` build adds the arrival-face selector and can be assembled with the same Core 1.0.336, Neo-Voxy, AuramBliss, lighting companion and Optics Portals inputs as the archive below. Only the Cubism jar and the two archive manifests changed. Two assemblies matched SHA-256 `72bf840b87ade4913d1896b56dc4ec3b3dd7cd27602b9ab00f7cc4b6bac8dabf`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-core336-optics-0.1.8.zip)
 
-The disposable Auram preview `04b4e82a` started from `cb0f12b3`, verified 1,002 shared files and ten optional files, and previewed build 1761. For the creation and reopen checks on this jar, see [Choosing the arrival face](#choosing-the-arrival-face). The copied-save and dedicated restart checks below refer to the default archive.
+The disposable Auram preview `04b4e82a` started from `cb0f12b3`, verified 1,002 shared files and ten optional files, and previewed build 1761. For the creation and reopen checks on this jar, see [Choosing the arrival face](#choosing-the-arrival-face). The dedicated restart below used the folded-spawn archive. Of the 312 entries in each Cubism jar, the arrival-face jar changes the two creation editor classes and the English translation file.
+
+The ordinary and planet copies in `kit-3a022b6-core336-optics018-selective-ordinary` and `kit-3a022b6-core336-optics018-selective-planet` each entered the planet, saved a new barrel with 37 diamonds, and recovered it after reopening. The existing planet kept all six original barrels. Both upgrade clients used AuramBliss and Neo-Voxy on GLA 4.6 Metal and retained all 1,009 deployed file hashes after shutdown. Rollback restored 1,049 ordinary files and 1,286 planet files, including 45 and 123 Voxy paths respectively.
+
+Fresh clients opened both restored copies. The ordinary save kept its Overworld generator, seed and original barrel. The restored planet still had its seven-chunk layout and six original barrels, and the new barrel was absent. Direct reads from both stopped saves confirmed that the players were in the Overworld. All four launches exited without foreground activation. The QA cache scripts `rehearse-3a022b6-core336-optics018-kit.py` and `verify-3a022b6-core336-optics018-save-nbt.py` reproduce the install, backup and saved-state checks.
 
 ## Development archive with folded mob spawning
 
