@@ -1766,6 +1766,14 @@ The `dedicated-4dec30c-optics018-restart` replay used Forge 47.4.10, the pinned 
 
 Both clients rejoined after the server saved and restarted. The traveler's earlier disconnect and reconnect also used the same client process. The saved planet and its furnace came back after both reconnects. The traveler returned to the original Overworld coordinates and respawned there after dying on the planet. Both clients opened Voxy multiplayer streams with AuramBliss on GLA 4.6 Metal, and all snapshots reported GL error zero. Both server phases saved every dimension and exited. The hidden clients took no foreground focus. The stopped fixture matched 2,022 deployed file copies to the archive and pinned base mods.
 
+### Neo-Voxy 0.4.70 smoke and cached lighting
+
+In `selective-voxy070-core342-fields`, the reduced client used Neo-Voxy 0.4.70-beta.1 at `845b25a4` and Core 1.0.342 at `96baa6b8`. The server reported distant generation disabled and reused 493 saved chunks in its first report. The instance's `config/voxy-server.toml` disabled generation while the copied save's old config enabled it. All 81 Vapor classes matched Core 1.0.344 byte for byte.
+
+On GLA 4.6 Metal, the three-face furnace used compute FloodFill and compute Vapor. The visible plume gained 6.175 green values relative to red after subtraction of the surrounding scene. After switching FloodFill to raster, the full furnace column stayed outside the regular client chunk cache. Cached lamp material read 196, 0 and 196 on both the CPU and GPU through removal and replacement. The field held 113 occupied cells through all three reads. Voxy supplied the opaque depth at the sampled pixel.
+
+The ordinary Overworld portal showed the marker edit in 845 pixels within a 16×53 footprint. The final Overworld snapshot reported GL error zero. All 1,009 runtime files matched after the hidden client saved and exited, with zero foreground activations.
+
 ### Core 1.0.336 smoke and cached lighting
 
 The reduced `selective-4dec30c-core336` client used the Optics 0.1.8 archive with a single replacement, the Core 1.0.336 jar built from `52919797`. Compute lighting and Vapor shaded the three-face furnace on GLA 4.6 Metal. After subtraction of the corresponding captures with the smoke draw suppressed, the lit plume gained an average of 6.32 green values relative to red.
