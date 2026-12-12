@@ -749,7 +749,19 @@ In `orbit-mip-edit-3a022b6-fbo`, a hidden reduced-pack client stayed in orbit ab
 | 3 | 10 | 0 | 10 | 10 |
 | 4 | 6 | 0 | 6 | 6 |
 
-The saved rows advanced revision on both edits. The fresh process read the same revisions as the prior relit stage. Both clients used AuramBliss and Neo-Voxy on GLA 4.6 Metal without foreground activation. The replay also recorded nonempty Voxy framebuffer depth while the camera stayed in orbit. The color readback yielded no mip tags for the edited surface. The mip drawn by the GPU remains unverified in this edit replay.
+The saved rows advanced revision on both edits. The fresh process read the same revisions as the prior relit stage. Both clients used AuramBliss and Neo-Voxy on GLA 4.6 Metal without foreground activation. The replay also recorded nonempty Voxy framebuffer depth while the camera stayed in orbit. The color readback in that replay yielded no mip tags.
+
+The follow-up `orbit-mip-edit-3a022b6-composite-read` used the same stack, a fixed orbital camera over UP and the 0.85 shader render scale. The probe inserted its mip tag after Oculus preprocessed the opaque shader include, when Neo-Voxy's per-fragment mip data was available. It read the linked draw's attachments and reported the result of Bliss's production block-light function in a separate output. Regular depth stayed at 1 at the center. Packed Voxy opaque and front depth matched there to the recorded precision throughout the edits.
+
+| Lamp state | Voxy mip-2 pixels with depth | Mip-2 pixels with baked block light | Lit Bliss output pixels in the center crop |
+|---|---:|---:|---:|
+| Present | 7,089 | 1,014 | 1,380 |
+| Removed, first sample | 7,081 | 0 | 0 |
+| Removed, second sample | 7,085 | 0 | 0 |
+| Replaced | 7,082 | 1,014 | 1,380 |
+| Fresh client after save and reopen | 7,090 | 1,014 | 1,380 |
+
+At 1,011 fixed framebuffer pixels, the drawn mip stayed at 2 and its baked block light dropped from level 12 or 13 to zero before returning. The 250×250 output crop had 1,334 fixed screen pixels with the same lighting response and mip. All tagged crop pixels were outside the FloodFill volume and matched the baked torch curve, including the exposure term. Both clients exited without foreground activation. The fresh client returned to the ordinary Overworld with AuramBliss active and GL error zero. The replay and comparison scripts in the QA cache are `replay-orbital-composite-0469.py`, `compare-orbital-draws.py` and `compare-orbital-bliss-pixels.py`.
 
 ### Picking up items and XP across a fold
 
