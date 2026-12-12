@@ -1063,6 +1063,14 @@ In `train-junction-west-final`, the hidden AuramBliss client rendered Voxy `24bc
 
 The body draw probe expressed 2,727 successive orientations in the same cube frame. Fifteen samples interpolated between poses from different faces, with interpolation factors from 0.040 to 1.145. The shortest quaternion angle between the last SOUTH draw and the first WEST draw was 0.772°. The largest angle between any consecutive measured draws was 5.963°. The orientation probe sampled the body only. A final Overworld read reported AuramBliss on the hidden window and GL error zero.
 
+### Distant bogey anchors on the matched archive
+
+The hidden `matched-grass-create-train` replay used Create 6.0.8 and the cached-grass archive on GLA 4.6 Metal. The carriage body reached WEST, and the moving interval issued 139 body and 278 bogey draws through AuramBliss. The bogey position probe caught 18 samples in the empty storage gap. Neo-Voxy had averaged the individual wheel positions before accounting for their different storage faces.
+
+The `matched-grass-bogey-anchor` replay used Neo-Voxy `3840c88a`. The snapshot reused Create's bogey anchor, which Cubism computes in the leading wheel's frame. The same carriage route issued 139 body and 278 bogey draws through the linked Bliss program, with zero positions in the storage gap. The snapshot kept its identity and mesh from SOUTH (2507.5, 83, 0.5) to WEST (1920.5, 83, 50). The client was beyond entity tracking range. The body pose had five samples interpolating between the two faces. The orientation changed 9.830° between the last SOUTH sample and the first WEST sample in cube coordinates.
+
+After return, the ordinary Overworld had zero planet snapshots and zero distant train draws during the observation window. A second two-bogey carriage then traveled along ordinary track from (24.5, 161, 0.5) to (−11, 161, 0.5). Its distant interval issued 349 body and 698 bogey draws through Bliss. The server accepted all 140 inputs on each route. Both clients shut down without foreground activation and reported GL error zero. The replay used an integrated server. Dedicated portal snapshot delivery and multi-carriage trains still need separate coverage. [Neo-Voxy fix](https://github.com/AuramMods/voxy/pull/3)
+
 ### Screen-space water reflections across UP/EAST
 
 The client looked over a pool toward a red concrete wall, crossed from UP to EAST and returned twice on GLA 4.6 Metal. Bliss traces each reflected ray against the current depth buffer and samples its color from the previous frame. The old water shader subtracted camera positions in different storage strips. In all four crossing frames it placed every measured reflected hit outside the previous image.
