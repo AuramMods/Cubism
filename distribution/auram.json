@@ -1,0 +1,26 @@
+{
+  "minecraft": "1.20.1",
+  "forge": "47.4.10",
+  "java": 17,
+  "revisions": {
+    "Cubism": "4dec30c9c57bf246926a47187987232e9791cad8",
+    "AuramCore": "ed27cacd1ae2b4fe2eb894648facc697edae4507",
+    "Neo-Voxy": "a4bed81f8219e4c5fee3546901e3399c6a8ffa98",
+    "lighting companion": "e093942cee1cc7596c58b7e8c6bdfb86566ae4d0",
+    "AuramBliss": "c86e0c86afd70601da89e4723d19c7edf694c2ee"
+  },
+  "mods": {
+    "AuramCore-1.0.335.jar": "456b1a433910be5816093c0c49d17f27034f31ecdf7a1d63119532d051a33e32",
+    "auramphoton-compat-0.1.0-dh333.jar": "2b44c835af8b9dd8eabe0f755b3a89a820c8d86eb40d2a3ef06f66b8cfa26ea9",
+    "cubism-0.4.0-auram.1.jar": "a6ea88110eb73c02e6c62c5852c25eef4543b65e4640c651debdae5c9e9a09c8",
+    "neo-voxy-0.4.69-beta.1.jar": "087eca3c050648279ee6efb29c7a8682a5b0077220624b8b6316bb9d22c94e02"
+  },
+  "auramBase": "d25e9e5bad885d8e6ffad5926cc3b2fd54f56d94",
+  "baseMods": {
+    "AuramAdapt-3.0.7.jar": "6fc273890cd9bc8e3fc8f8c7d6556ce96778ef04c0025bee2db3d4923188078e",
+    "curios-forge-5.14.1+1.20.1.jar": "1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f",
+    "lodestone-1.20.1-1.6.4.1.jar": "e9f8b7bc70ba99d97005f2acee2061b149785fbae3c1e37db08c79197bcc7c2d",
+    "malum-1.20.1-1.6.7.jar": "ceda6ce4cc19de21ff6c21a732d8f9270ecc83cdae69027b13aaa24b536307f8",
+    "OpticsPortals-0.1.8.jar": "5276cb5d8f2fac2747df6b56df1dffee3be5caf02a2c51a45316fdad9f67c34f"
+  }
+}

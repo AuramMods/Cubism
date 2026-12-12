@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "cubism:noise_planet_v2",
+    "diameter_chunks": 7,
+    "settings": "minecraft:overworld",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "preset": "minecraft:overworld"
+    },
+    "structure_overrides": ["minecraft:igloos"],
+    "water_landing_block": {"Name": "minecraft:oak_planks"}
+  }
+}

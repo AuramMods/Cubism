@@ -1,5 +1,7 @@
 # Cubism: design
 
+This document describes the preserved upstream Fabric implementation. The [Auram port plan](docs/AURAM_FORGE_PORT.md) and [Forge coverage](docs/AURAM_PORT_COVERAGE.md) describe the opt-in planet, integration changes and current limits of this fork.
+
 ## What the mod is
 
 The overworld is one cube planet in empty space. Each of the six faces is a full Minecraft world. When you walk over an edge, you go onto the next face. The Nether is a smaller cube of the same type. The End is vanilla.

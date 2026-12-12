@@ -1,63 +1,13 @@
-<p align="center"><img src="src/main/resources/assets/cubism/icon.png" width="160" alt="Cubism logo"></p>
+# Cubism for Auram
 
-<h1 align="center">Cubism<br>
-<a href="https://www.curseforge.com/minecraft/mc-mods/cubism"><img src="https://img.shields.io/badge/CurseForge-Cubism-F16436?logo=curseforge&logoColor=white&style=flat" alt="Cubism on CurseForge"></a>
-<a href="https://discord.gg/mu4cBXxt4f"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white&style=flat" alt="Cubism Discord server"></a>
-</h1>
+This branch targets Minecraft 1.20.1, Forge 47.4.10 and Java 17. The Forge implementation lives under `src/forge`. The Fabric sources under `src/main` and `src/client` preserve the implementation at upstream revision `457704b` for reference during the port.
 
-Cubism is a Minecraft mod that makes the overworld a finite cube planet in space.
+Build with `./gradlew build`. The build uses Sable `2.0.5-port.1` from Auram as a compile-only dependency. If Auram is installed elsewhere, run `./gradlew build -PsableJar=/absolute/path/to/sable-forge-1.20.1-2.0.5-port.1.jar`. The jar is tracked in the Auram repository at `4ca464af` under `minecraft/mods`. The reobfuscated Cubism jar is in `build/libs`. Install matching versions on the client and server. Use a disposable instance while the port is in development.
 
-Each of the six faces is a full Minecraft world. When you walk over an edge, gravity turns and you stand on the next face. Above the build height, you can float into space and see the whole planet. Overworld and Nether supported, End not yet supported.
+To enable the seven-chunk flat planet in one save, copy `datapacks/auram-cubism` into that save's `datapacks` directory before starting the server. Its dimension ID is `auram:planet`. An operator can use `/cubism enter auram:planet` to visit the upper face. Any player with a saved return point can use `/cubism return` to go back. If the departure point becomes obstructed, the command looks for a safe landing nearby. The datapack chooses the layer blocks and planet diameter. The generator stores each face upright in its own X strip. For this diameter the six face centers are at X = 0, 640, 1280, 1920, 2560 and 3200, with Z = 0.
 
-Check out our [wiki](https://github.com/CoolpickB/Cubism/wiki)!
+When creating a world with a planet datapack enabled, open **More → Planet settings** to set the face width in chunks for a planet dimension. **Generator settings** opens its editable JSON and checks it against the loaded worldgen registries. Minecraft saves the override with the new world. Re-Create makes a separate world and keeps the source save intact.
 
-## Requirements
+The [Auram port plan](docs/AURAM_FORGE_PORT.md) covers opt-in planet generation, gravity, Embeddium, Neo-Voxy, AuramBliss, FloodFill and Vapor. [DESIGN.md](DESIGN.md) describes the upstream implementation. See [LICENSE](LICENSE) for the MIT license.
 
-- Minecraft 26.3
-- Fabric Loader 0.20.1 or later
-- Fabric API
-- Java 25
-
-To play, select the **Cubism** world type when you create a world. The mod must be on the server and on each client.
-
-## Mod support
-
-Cubism works with Sodium, Iris, Voxy, Lithium, Chunky and more. The [Mod Support](https://github.com/CoolpickB/Cubism/wiki/Mod-Support) page of the wiki lists each mod and its limits.
-
-If you find a problem with another mod, open an issue. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Client options
-
-The client options are in `config/cubism-client.properties`. The game writes this file at the first start.
-
-| Key | Default | Effect |
-|---|---|---|
-| `debugCommands` | `false` | Adds the `/cubelight` and `/cubevoxy` commands. For debugging. |
-| `edgeCameraTilt` | `true` | The camera turns with gravity over an edge. When false, the camera turns only over the last 2 blocks before the seam. You can also set this in the Accessibility options. |
-| `showStorageLine` | `false` | F3 shows the storage position and the chunks that are missing near you. For debugging. |
-| `traceLoads` | `false` | Each world load writes a timeline to `logs/cubism-load-<time>.log`. For debugging. |
-| `traceLook` | `false` | The look and the face of the player go to `logs/cubism-look.log`. For debugging. |
-
-To write the load timeline on a dedicated server, start the server with `-Dcubism.loadTrace=true`.
-
-## Build
-
-1. Install Java 25.
-2. Clone this repository.
-3. Run `./gradlew build`.
-
-The mod jar is in `build/libs`.
-
-To copy each build into the mods folder of a test instance, add this line to `~/.gradle/gradle.properties`:
-
-```properties
-cubism.deployDir=/path/to/instance/mods
-```
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-## AI
-
-This mod was heavily assisted by AI code. I extensively test every new feature by hand, and always respond to issues and feedback myself. All of the assets, currently just a few textures, were and will in the future always be human-made.
+The [development guide](docs/AURAM_DEVELOPMENT.md) lists the four source revisions, build commands and disposable installation steps for the integrated fixture.

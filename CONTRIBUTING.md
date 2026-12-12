@@ -1,5 +1,7 @@
 # Contributing to Cubism
 
+The source layout and shader hooks described below refer to the preserved upstream Fabric implementation. For this fork's Forge paths, builds and in-game replays, see the [Auram development guide](docs/AURAM_DEVELOPMENT.md).
+
 Read [DESIGN.md](DESIGN.md) first. It gives the core model of the cube that every system obeys.
 
 ## What we accept
