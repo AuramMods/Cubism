@@ -613,6 +613,18 @@ The dedicated Forge replays `planet-spawn-owner-night` and `planet-spawn-owner-c
 
 Both builds spawned 33 zombies at the ordinary Overworld site. At the enclosed EAST site, both builds spawned 137 zombies with the fixture player on EAST and 137 with the player on UP. The probe counted actual mobs in Minecraft's after-spawn callback and removed each immediately. This exercised natural spawn placement with the sites loaded on a dedicated server. Chunk-generation spawns and the ordinary server tick's spawn scheduling were outside this replay.
 
+### Chunk-generation spawns on the owning face
+
+Three dedicated servers ran the `cc4e9ef` source tree with the saved seed 792056235. Each force-loaded an 8×8 set of columns on each face of a seven-chunk planet, plus an 8×8 set in an ordinary noise dimension. Both dimensions used Plains so their creature lists matched. The verifier checked every planet mob in Forge's chunk-generation spawn event against an independent ownership calculation and compared the event totals by entity type with the stopped save's entity region files.
+
+| Noise generator | UP | EAST | DOWN | WEST | SOUTH | NORTH | Closest cell to the fold |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V1, sharp edges | 32 | 37 | 27 | 19 | 34 | 16 | 2 blocks |
+| V2, folded noise | 12 | 8 | 14 | 10 | 21 | 9 | 18 blocks |
+| V3, rounded seas | 16 | 8 | 14 | 10 | 21 | 9 | 2 blocks |
+
+All 317 planet mobs occupied their owning face at spawn and in the saved entity data. Each ordinary control saved 36 mobs with matching totals by type. The engine used its chunk-generation placement path with live natural spawning disabled. Replay directories are `planet-chunk-spawn-sharp`, `planet-chunk-spawn-survey`, and `planet-chunk-spawn-rounded-sea`.
+
 ### Cached furnace and lamp at the selected pack settings
 
 In `selected-material-full` the hidden full-pack client used the selected three-chunk near distance, simulation distance 5, Voxy distance 64, VSync, 120 FPS limit, Oculus shadow distance 0 and LPV size 8. This replay used Cubism `48bf07f` and shader `5ac9fbbe`. GLA reported GL 4.6 Metal on M4 Max and Vapor selected OpenGL compute. The furnace produced five iron ingots. The client reported its source chunk unloaded at each observation.
