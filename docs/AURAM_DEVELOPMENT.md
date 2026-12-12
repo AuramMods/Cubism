@@ -8,9 +8,25 @@ Use the hashes in `sources.json` to identify the planet builds of Core and Neo-V
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
-## Development archive for coupled Create trains
+## Development archive for Forge-managed Voxy settings
 
-The current profile pins Cubism `ecdaab7` with the coupled Create train fix. It uses Neo-Voxy 0.4.70-beta.1 at `845b25a4`, AuramCore 1.0.344 at `24e63a65`, AuramBliss `5b14cbe2`, lighting companion `e093942`, and Optics Portals 0.1.8. The merged Cubism source rebuilt the jar used in the replays. Two assemblies reproduced archive SHA-256 `381c099ac13ceaacf17adc50bc6e0a4c6a983534ccf86a55d55c2dd39e2d3de1`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-ecdaab7-845b25a-core344.zip)
+This archive uses Cubism `ecdaab7`, Neo-Voxy 0.4.71-beta.1 at `735735cd`, and AuramCore 1.0.363 at `ed20b9ac`. The Voxy and Core release hashes match Auram `f09b7869`. AuramBliss stays at `5b14cbe2` with lighting companion `e093942` and Optics Portals 0.1.8. Two assemblies matched SHA-256 `7813ff3b128f6540eb82d72ee0dd9e12618946fe988e368573b6e6e1ae70ca72`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-ecdaab7-735735c-core363.zip)
+
+Forge manages Neo-Voxy's server settings again in 0.4.71. With Global Server Config and Core on the Auram base, the file is `config/serverconfig/voxy-server.toml`. The selective field replay confirmed this path by disabling generation there while enabling it in both older locations. [Installer](../distribution/INSTALL.md) · [Compute and raster field replay](AURAM_RENDER_VERIFICATION.md#neo-voxy-0471-smoke-and-cached-lighting)
+
+In `dedicated-voxy071-core363-restart`, the traveler walked UP/EAST in both directions and kept the EAST furnace through both turns. The observer kept a separate field session while visiting the Overworld, Twilight Forest, and the Nether. The same-client reconnect and the dedicated restart restored the layout, orbital surface, and furnace in new field sessions. Return and death both sent the traveler home.
+
+Both servers honored the redirected config with generation disabled. All 18 snapshots from the two hidden clients reported GL error zero. After shutdown, 2,025 installed copies matched their hashes. The save kept its seed and seven-chunk planet, and both players saved at their Overworld departure. Each furnace saved 20 iron ingots. Both planet cache databases passed SQLite `quick_check`.
+
+The ordinary save and the existing Neo-Voxy 0.4.70 planet each kept 1,010 installed file hashes after entering the planet and recovering a new 37-diamond barrel on reopen. Rollback restored 1,049 and 3,546 files, including 45 and 140 Voxy paths, respectively. The restored ordinary save had its original barrel and no planet. The restored planet kept its generator and all eight original barrels. Neither restored save contained the upgrade barrel. Both players were back in the Overworld.
+
+The first planet rollback fixture reused a Voxy cache written with Malum, Lodestone, and Curios but omitted those jars from the backup. Neo-Voxy 0.4.70 rejected the missing block states on load. The successful rerun used the complete stopped snapshot, including its original mods, configs, regions, and cache. All four successful hidden clients reported GL error zero and exited without foreground activation. See `kit-ecdaab7-core363-selective-ordinary` and `kit-ecdaab7-core363-matched-planet`.
+
+The disposable release preview `b6607587` staged the optional profile on Auram `f09b7869`. It verified 1,003 shared files and 10 optional files and previewed build 1819. The current full mod set, performance, and publication remain pending.
+
+## Previous development archive for coupled Create trains
+
+This archive pins Cubism `ecdaab7` with the coupled Create train fix. It uses Neo-Voxy 0.4.70-beta.1 at `845b25a4`, AuramCore 1.0.344 at `24e63a65`, AuramBliss `5b14cbe2`, lighting companion `e093942`, and Optics Portals 0.1.8. The merged Cubism source rebuilt the jar used in the replays. Two assemblies reproduced archive SHA-256 `381c099ac13ceaacf17adc50bc6e0a4c6a983534ccf86a55d55c2dd39e2d3de1`. [Source and jar pins](https://github.com/AuramMods/Cubism/blob/68d0b31/distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-ecdaab7-845b25a-core344.zip)
 
 The integrated replay drove both carriages around the SOUTH/WEST fold beyond entity tracking range. An Overworld observer on dedicated Forge then viewed and tracked both moving carriages through Optics. [Train render replays](AURAM_RENDER_VERIFICATION.md#two-carriages-in-neo-voxy-and-optics)
 

@@ -1786,6 +1786,14 @@ The `dedicated-4dec30c-optics018-restart` replay used Forge 47.4.10, the pinned 
 
 Both clients rejoined after the server saved and restarted. The traveler's earlier disconnect and reconnect also used the same client process. The saved planet and its furnace came back after both reconnects. The traveler returned to the original Overworld coordinates and respawned there after dying on the planet. Both clients opened Voxy multiplayer streams with AuramBliss on GLA 4.6 Metal, and all snapshots reported GL error zero. Both server phases saved every dimension and exited. The hidden clients took no foreground focus. The stopped fixture matched 2,022 deployed file copies to the archive and pinned base mods.
 
+### Neo-Voxy 0.4.71 smoke and cached lighting
+
+In `selective-voxy071-core363-fields`, the reduced client used Cubism `ecdaab7`, Neo-Voxy 0.4.71-beta.1, and Core 1.0.363 from Auram `f09b7869`. The active Forge config disabled distant generation in `config/serverconfig`. The older instance and save config files enabled it. Voxy reported generation disabled and reused existing chunks.
+
+The three-face furnace used compute FloodFill and Vapor on GLA 4.6 Metal. With the colored lamp present, the composited plume gained 6.168 green values relative to red after subtraction of the surrounding scene. After switching FloodFill to raster, the furnace column was outside the regular client chunk cache. The CPU and GPU both read lamp material 196, 0, and 196 when the lamp was removed and replaced. All three reads held 475 occupied Vapor cells. The center pixel took its packed opaque depth from Voxy.
+
+The hidden client saved and exited after returning to the Overworld with AuramBliss and GL error zero. All 1,010 runtime files matched their installed hashes, and macOS recorded zero foreground activations. [Matched archive](AURAM_DEVELOPMENT.md#development-archive-for-forge-managed-voxy-settings)
+
 ### Neo-Voxy 0.4.70 smoke and cached lighting
 
 In `selective-voxy070-core342-fields`, the reduced client used Neo-Voxy 0.4.70-beta.1 at `845b25a4` and Core 1.0.342 at `96baa6b8`. The server reported distant generation disabled and reused 493 saved chunks in its first report. The instance's `config/voxy-server.toml` disabled generation while the copied save's old config enabled it. All 81 Vapor classes matched Core 1.0.344 byte for byte.
