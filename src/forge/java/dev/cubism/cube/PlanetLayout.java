@@ -1,6 +1,9 @@
 package dev.cubism.cube;
 
+import com.mojang.datafixers.util.Pair;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.LongConsumer;
 import java.util.function.LongUnaryOperator;
@@ -11,6 +14,8 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4d;
+import org.joml.Matrix4dc;
 
 public record PlanetLayout(int diameterChunks) {
     public static final int SURFACE_Y = 64;
@@ -96,6 +101,24 @@ public record PlanetLayout(int diameterChunks) {
     // The center of the common block grid is the center of a block on every face.
     public Vec3 toCube(Face face, Vec3 storage) {
         return face.rotate(storage.subtract(offsetX(face) + 0.5, centerY() + 0.5, 0.5));
+    }
+
+    public List<Pair<AABB, Matrix4dc>> storageFrames(double bottom, double top) {
+        var frames = new ArrayList<Pair<AABB, Matrix4dc>>();
+        for (Face face : Face.values()) {
+            int offset = offsetX(face);
+            int half = face == Face.SPACE ? SPACE_HALF : spacing() / 2;
+            int minX = offset - half + (face == Face.SPACE ? 1 : 0);
+            var bounds = new AABB(minX, bottom, 1 - half, offset + half, top, half);
+            var origin = toCube(face, Vec3.ZERO);
+            var x = face.rotate(new Vec3(1, 0, 0));
+            var y = face.rotate(new Vec3(0, 1, 0));
+            var z = face.rotate(new Vec3(0, 0, 1));
+            var matrix = new Matrix4d(x.x, x.y, x.z, 0, y.x, y.y, y.z, 0, z.x, z.y, z.z, 0,
+                origin.x, origin.y, origin.z, 1);
+            frames.add(Pair.of(bounds, matrix));
+        }
+        return List.copyOf(frames);
     }
 
     public Vec3 inFrame(Face observer, Vec3 target) {

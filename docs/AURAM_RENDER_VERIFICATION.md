@@ -1099,6 +1099,16 @@ The dedicated `optics070-coupled-carriages` replay opened that saved train on WE
 
 The dedicated server saved and stopped. The hidden client finished in the Overworld with AuramBliss and GL error zero. All 1,017 checked runtime files kept their hashes. Both client launches recorded zero foreground activations. The portal replay drove the train along WEST after the integrated crossing. [Matched archive](AURAM_DEVELOPMENT.md#development-archive-for-coupled-create-trains)
 
+### Watching a train cross the fold through Optics
+
+The `voxy071-coupled-carriages` replay drove the two-carriage train SOUTH to WEST on the Neo-Voxy 0.4.71 and Core 1.0.363 archive. Both bodies kept their snapshot IDs beyond entity tracking range. Bliss submitted 478 body and 956 bogey draws in the crossing interval. The active Overworld view contained zero planet train snapshots after return.
+
+The dedicated `optics071-coupled-fold` control started from that saved train. Its operator drove WEST to SOUTH while an Overworld observer stayed at a WEST-facing portal. The server accepted all 230 controls. The five moving snapshots contained six, three, three, three, and zero actors. A second portal aimed at SOUTH recovered both bodies and all four bogeys with the same IDs.
+
+Cubism supplies dimension-specific storage frames to Optics. In `optics071-coupled-fold-fixed`, both carriages and all four bogeys kept their IDs and geometry revisions in all five moving snapshots. After both carriages settled on SOUTH, the WEST portal kept all six actors. Its draw probe recorded the two bodies near WEST X=1921 at Y=31.5 and Y=41.5, with the rotated bogeys beside them. The render and shadow passes share the same destination-relative pose. Optics cleared the stream after the observer moved away.
+
+The final Overworld read reported AuramBliss and GL error zero. Both dedicated runs stopped cleanly and matched 1,019 runtime file copies. The patch replay replaced the Cubism and Optics jars from the archive. The opt-in planet and the track layout stayed the same.
+
 ### Screen-space water reflections across UP/EAST
 
 The client looked over a pool toward a red concrete wall, crossed from UP to EAST and returned twice on GLA 4.6 Metal. Bliss traces each reflected ray against the current depth buffer and samples its color from the previous frame. The old water shader subtracted camera positions in different storage strips. In all four crossing frames it placed every measured reflected hit outside the previous image.
