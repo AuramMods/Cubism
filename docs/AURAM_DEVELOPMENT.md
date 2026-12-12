@@ -14,6 +14,8 @@ The candidate uses the `4dec30c` Cubism archive's jars and datapacks with AuramB
 
 Two assemblies reproduced SHA-256 `18f32f3f8aaaac62820746ad4b6a73a498ba025c1fbd433204f41df11bbaa97e`. The disposable Auram preview commit `c921eb0a` matched 1,007 staged archive files and all five base mod JARs. Auram's `scripts/release.py --dry-run` previewed build 1695 from that tree. The full mod set still needs its own rehearsal.
 
+The ordinary and existing-planet save copies both reopened with the new barrel and their original inventories. Rollback restored 1,049 ordinary files, including 45 Voxy paths, and 1,239 planet files, including 96 Voxy paths. Fresh clients reopened both restores. The ordinary save again had no planet, and the restored planet retained its seven-chunk generator and all three original barrels. Both saved players were back in the Overworld. All four reduced clients exited without taking focus. [Default profile](../distribution/auram.json)
+
 ## Entity interaction archive with smoke and colored light
 
 The `4dec30c` archive combines Cubism's folded entity selection and interaction with Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd`, and the lighting companion `e093942`. Two assemblies matched SHA-256 `c76e2f67e97f345a4a47b80a9fa97293c661b0192561361ffe38b70a42221984`. [Candidate archive](../build/distributions/Auram-Planet-Forge-1.20.1-4dec30c-a4bed81-ed27cac-b718bbd.zip) · [Combined corner replay](AURAM_RENDER_VERIFICATION.md#combined-smoke-and-colored-light-on-the-entity-interaction-archive)
@@ -44,7 +46,7 @@ The candidate archive uses Cubism `cbfabab` with the same companion jars, shader
 
 ## Neo-Voxy 0.4.69 archive with folded block contacts
 
-The archive for Auram `788dcfae` pins Cubism `3bf4283`, Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd` and the companion at `e093942`. It uses Optics Portals 0.1.5 from the base. Two assemblies matched SHA-256 `d3cbab519c6b817de18788d499067c1fcb47e3a406ea6b34e79ee35c34a1e25a`. The hidden rendering replay checked all 1,009 runtime file hashes after play. The exact archive passed all 34 dedicated crossing markers in `matrix-contact-3bf4283-archive`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3bf4283-a4bed81-ed27cac-b718bbd.zip) · [Development profile](../distribution/auram.json) · [Combined render replay](AURAM_RENDER_VERIFICATION.md#sprint-particles-and-cached-fields-on-neo-voxy-0469)
+The archive for Auram `788dcfae` pins Cubism `3bf4283`, Neo-Voxy `a4bed81`, Core `ed27cac`, AuramBliss `b718bbd` and the companion at `e093942`. Its profile is `00698d5:distribution/auram.json`. It uses Optics Portals 0.1.5 from the base. Two assemblies matched SHA-256 `d3cbab519c6b817de18788d499067c1fcb47e3a406ea6b34e79ee35c34a1e25a`. The hidden rendering replay checked all 1,009 runtime file hashes after play. The exact archive passed all 34 dedicated crossing markers in `matrix-contact-3bf4283-archive`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3bf4283-a4bed81-ed27cac-b718bbd.zip) · [Combined render replay](AURAM_RENDER_VERIFICATION.md#sprint-particles-and-cached-fields-on-neo-voxy-0469)
 
 Both `kit-0469-contact-selective-ordinary` and `kit-0469-contact-selective-planet` reopened from the title screen and recovered the original inventories and the new barrel with 37 diamonds. The upgraded worlds kept all 1,009 installed file hashes. Rollback restored 1,049 ordinary files and 1,239 planet files, including 45 and 96 Voxy paths respectively. All four launches used GLA 4.6 Metal, AuramBliss and Neo-Voxy's Iris pipeline with zero foreground activations.
 
@@ -108,7 +110,7 @@ The standalone Cubism jar also passed planet entry and return with Auram's shipp
 
 ### Earlier Neo-Voxy 0.4.65 archive
 
-The development archive for Auram `45bf7e7c` pins Cubism `10f7607`, AuramCore 1.0.328, Neo-Voxy 0.4.65-beta.1 from `3387dc5` and AuramBliss `0f615ef`. Its base supplies Optics Portals 0.1.3. The archive rebuilt byte for byte with SHA-256 `60ccbc8d0c4fdf4ccdd7d9ead82d9f4e13bcc4048769d65ca598c6494cc2c39d`. Neo-Voxy passed 131 tests and skipped the opt-in compression benchmark. The Cubism jar is the same one that passed 34 dedicated crossing checks. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-10f7607-3387dc5-ac277f4-0f615ef.zip) · [Release profile](../distribution/auram.json) · [Renderer replay](AURAM_RENDER_VERIFICATION.md#cached-fields-on-neo-voxy-0465)
+The development archive for Auram `45bf7e7c` pins Cubism `10f7607`, AuramCore 1.0.328, Neo-Voxy 0.4.65-beta.1 from `3387dc5` and AuramBliss `0f615ef`. Its profile is `64d390f:distribution/auram.json`. Its base supplies Optics Portals 0.1.3. The archive rebuilt byte for byte with SHA-256 `60ccbc8d0c4fdf4ccdd7d9ead82d9f4e13bcc4048769d65ca598c6494cc2c39d`. Neo-Voxy passed 131 tests and skipped the opt-in compression benchmark. The Cubism jar is the same one that passed 34 dedicated crossing checks. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-10f7607-3387dc5-ac277f4-0f615ef.zip) · [Renderer replay](AURAM_RENDER_VERIFICATION.md#cached-fields-on-neo-voxy-0465)
 
 The local Auram overlay at `ceff2466` matched all 986 shared files and passed the release script's dry run for build 1672.
 
