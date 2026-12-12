@@ -1023,7 +1023,7 @@ With only that fix, `coupled-trains-shared-station` assembled both carriages. Du
 
 The `coupled-trains-framed-spacing` server accepted all 190 outbound and 230 return inputs. Both carriages reached WEST and returned to SOUTH. The maximum spacing error was 0.813 blocks outbound and 0.592 on return. The largest physical step was 1.050 and 1.502 blocks, respectively. The ordinary control's first 190 step records matched those from the station-only build exactly. It accepted the same 230 return inputs and reached the same endpoint.
 
-The stopped save retained both two-carriage trains with six-block spacing and `Derailed` set to zero. A separate server without Create opened the planet and saved successfully. These runs used the reobfuscated jar with SHA-256 `0bfeb3c7a285c0ecfa6eba8fef03cdad4a7a2625ed27eb7757995674a4fc6cc4`. The replay covers server assembly and movement on straight track. Multi-carriage rendering and Bezier junctions need separate coverage.
+The stopped save retained both two-carriage trains with six-block spacing and `Derailed` set to zero. A separate server without Create opened the planet and saved successfully. These runs used the reobfuscated jar with SHA-256 `0bfeb3c7a285c0ecfa6eba8fef03cdad4a7a2625ed27eb7757995674a4fc6cc4`. The replay covers server assembly and movement on straight track. Bezier junctions still need coverage. [Multi-carriage rendering](#two-carriages-in-neo-voxy-and-optics)
 
 ### Dedicated lifecycle with the 61b74c2 distribution
 
@@ -1087,7 +1087,17 @@ In `dedicated-portal-train-origin`, an Overworld observer viewed a saved Create 
 
 The server accepted 160 control ticks. The carriage moved 29 blocks along WEST. The three snapshots kept their actor IDs and geometry revisions. Both bogey wheel angles increased from zero to about 4,090° in the received poses, and the Optics draw log recorded those angles. Optics held zero planet actors before the link, three during both measurements and zero four seconds after the observer moved away.
 
-The hidden client captured the stationary train and its closer position after driving. AuramBliss ran on GLA 4.6 Metal. The final Overworld read reported GL error zero, and macOS recorded zero activations of the test client. The server saved, both processes exited, and all 1,017 runtime file hashes matched. The test used a single carriage on straight track on WEST. Viewing a crossing or a multi-carriage train through a portal needs separate coverage.
+The hidden client captured the stationary train and its closer position after driving. AuramBliss ran on GLA 4.6 Metal. The final Overworld read reported GL error zero, and macOS recorded zero activations of the test client. The server saved, both processes exited, and all 1,017 runtime file hashes matched. The test used a single carriage on straight track on WEST. [Multi-carriage portal replay](#two-carriages-in-neo-voxy-and-optics)
+
+### Two carriages in Neo-Voxy and Optics
+
+In `voxy070-coupled-carriages`, the integrated Forge server assembled two Create 6.0.8 carriages with two bogeys each and six-block coupler spacing. It accepted all 190 outbound controls. The hidden client moved beyond entity tracking range while the train was on SOUTH. Both snapshot IDs survived the turn to WEST. The WEST snapshot put the bodies at (1920.5, 83, 45.91) and (1920.5, 83, 35.91) with neither live entity loaded.
+
+Bliss issued 237 body draws for each distant carriage and 948 bogey draws in the interval through the turn. The position probe recorded no draws with positions in the storage gap. After the player returned to the Overworld, the active Voxy view contained zero planet train snapshots. The final Overworld read reported GL error zero on GLA 4.6 Metal. The 1,010 checked kit and Create files kept their installed hashes.
+
+The dedicated `optics070-coupled-carriages` replay opened that saved train on WEST. Optics Portals 0.1.8 opened a Neo-Voxy stream to the planet for an observer who stayed in the Overworld. It drew both bodies and all four bogeys. All six actors kept their IDs and geometry revisions after the server drove the train 17.625 blocks. The draw log recorded wheel rotation of about 2,486° on each bogey. Optics held zero planet actors before the portal was linked and cleared all six when the observer moved away.
+
+The dedicated server saved and stopped. The hidden client finished in the Overworld with AuramBliss and GL error zero. All 1,017 checked runtime files kept their hashes. Both client launches recorded zero foreground activations. The portal replay drove the train along WEST after the integrated crossing. [Matched archive](AURAM_DEVELOPMENT.md#development-archive-for-coupled-create-trains)
 
 ### Screen-space water reflections across UP/EAST
 

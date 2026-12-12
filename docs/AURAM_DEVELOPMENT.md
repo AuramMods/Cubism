@@ -8,9 +8,19 @@ Use the hashes in `sources.json` to identify the planet builds of Core and Neo-V
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
-## Development archive for Neo-Voxy 0.4.70
+## Development archive for coupled Create trains
 
-This archive uses the Neo-Voxy 0.4.70-beta.1 release at `845b25a4` and AuramCore 1.0.344 at `24e63a65`. Their jar hashes match the artifacts in Auram `f77baa0d`. Cubism `3a022b6`, AuramBliss `5b14cbe2`, lighting companion `e093942`, Optics Portals 0.1.8 and the saved planet definitions retain their previous pins. Two archive assemblies matched SHA-256 `fb415dae768efa90c2c618fbd3cdecfc515a620ed96c408b5e182a82b55f5699`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-845b25a-core344.zip)
+The current profile pins Cubism `ecdaab7` with the coupled Create train fix. It uses Neo-Voxy 0.4.70-beta.1 at `845b25a4`, AuramCore 1.0.344 at `24e63a65`, AuramBliss `5b14cbe2`, lighting companion `e093942`, and Optics Portals 0.1.8. The merged Cubism source rebuilt the jar used in the replays. Two assemblies reproduced archive SHA-256 `381c099ac13ceaacf17adc50bc6e0a4c6a983534ccf86a55d55c2dd39e2d3de1`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-ecdaab7-845b25a-core344.zip)
+
+The integrated replay drove both carriages around the SOUTH/WEST fold beyond entity tracking range. An Overworld observer on dedicated Forge then viewed and tracked both moving carriages through Optics. [Train render replays](AURAM_RENDER_VERIFICATION.md#two-carriages-in-neo-voxy-and-optics)
+
+The copied ordinary and existing-planet saves each opened the planet, saved a new barrel, and recovered its 37 diamonds after reopening. Both upgrades kept all 1,009 installed file hashes. Rollback restored all 1,049 ordinary-save files and all 1,306 existing-planet files, including 45 and 132 Voxy paths. The restored ordinary save kept its original barrel and no planet. The restored planet kept its generator and all seven original barrels. The new barrel was absent from both restored saves, and both players were back in the Overworld. All four hidden launches reported GL error zero on their final reads. See `kit-ecdaab7-core344-selective-ordinary` and `kit-ecdaab7-core344-selective-planet`.
+
+The disposable release preview `3547c47c` staged the optional profile on Auram `f77baa0d`. It verified 1,002 shared files and 10 optional files and previewed build 1780. Full-pack testing, performance measurement, and publication are pending.
+
+## Previous development archive for Neo-Voxy 0.4.70
+
+This archive uses the Neo-Voxy 0.4.70-beta.1 release at `845b25a4` and AuramCore 1.0.344 at `24e63a65`. Their jar hashes match the artifacts in Auram `f77baa0d`. Cubism `3a022b6`, AuramBliss `5b14cbe2`, lighting companion `e093942`, Optics Portals 0.1.8 and the saved planet definitions retain their previous pins. Two archive assemblies matched SHA-256 `fb415dae768efa90c2c618fbd3cdecfc515a620ed96c408b5e182a82b55f5699`. [Source and jar pins](https://github.com/AuramMods/Cubism/blob/df686f3/distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-3a022b6-845b25a-core344.zip)
 
 An offline Temurin 17.0.17 build of Neo-Voxy reproduced the shipped jar byte for byte. The Forge test suite passed 134 tests and skipped one on that JDK. An offline Java 17 build from the pinned Core source reproduced all jar content except two manifest values. The local build used its directory name and time for `Implementation-Title` and `Implementation-Timestamp`. ZIP entry timestamps differed as well. The archive uses the shipped jar. [The Neo-Voxy release](https://github.com/AuramMods/voxy/releases/tag/v0.4.70-beta.1)
 
