@@ -18,6 +18,12 @@ The copied planet started from the previous Core 1.0.336 kit with five saved bar
 
 The copied ordinary save also recovered the new planet barrel after reopening. Its rollback restored 1,049 file hashes, including 45 Voxy paths. The restored save reopened in the Overworld with its original barrel and generator. The planet was absent from the restored save. Both upgrades retained all 1,009 runtime file hashes. All four clients exited without foreground activation. See `kit-bd59ae7-core336-optics018-selective-planet` and `kit-bd59ae7-core336-optics018-selective-ordinary`.
 
+In `dedicated-bd59ae7-core336-optics018-restart`, the traveler walked UP/EAST in both directions and recovered the planet layout, orbital map, and furnace source after reconnecting and after the server restarted. The observer visited Twilight Forest and the Nether and returned to the Overworld. The traveler kept the same furnace source through those observer trips. Return and death each took the traveler back to the Overworld.
+
+Both hidden clients used AuramBliss and Neo-Voxy on GLA 4.6 Metal. Their 18 snapshots reported GL error zero. After shutdown, all 2,022 deployed files matched their archive or base-mod hashes. Both player saves recorded the Overworld, and the save retained the original seed and seven-chunk planet. The planet furnace and Overworld furnace each saved 17 iron ingots. Both planet Neo-Voxy SQLite files passed `PRAGMA quick_check`. The replay used the reduced mod set.
+
+In the QA cache, `replay-4dec30c-optics018-dedicated.py` takes the run name and archive path. Run `verify-optics018-dedicated-profile.py` with the archive path and run directory to check the installed files, client logs, and both server starts. To read the stopped save, run `nbt-tools/bin/python verify-bd59ae7-dedicated-saved-state.py <run-directory>`.
+
 The disposable Auram preview `0268691f` started from `cb0f12b3`. It matched 1,002 shared shader and mod files and verified all ten optional files in the staged Git tree. Auram's release script previewed build 1761. The preview changed only the optional profile. Full-pack play and publication are pending. [Natural spawn replay](AURAM_RENDER_VERIFICATION.md#natural-spawn-scheduling-and-despawn-across-a-fold)
 
 ## Previous AuramCore 1.0.336 development archive
