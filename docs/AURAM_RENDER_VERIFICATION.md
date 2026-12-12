@@ -1069,7 +1069,15 @@ The hidden `matched-grass-create-train` replay used Create 6.0.8 and the cached-
 
 The `matched-grass-bogey-anchor` replay used Neo-Voxy `3840c88a`. The snapshot reused Create's bogey anchor, which Cubism computes in the leading wheel's frame. The same carriage route issued 139 body and 278 bogey draws through the linked Bliss program, with zero positions in the storage gap. The snapshot kept its identity and mesh from SOUTH (2507.5, 83, 0.5) to WEST (1920.5, 83, 50). The client was beyond entity tracking range. The body pose had five samples interpolating between the two faces. The orientation changed 9.830° between the last SOUTH sample and the first WEST sample in cube coordinates.
 
-After return, the ordinary Overworld had zero planet snapshots and zero distant train draws during the observation window. A second two-bogey carriage then traveled along ordinary track from (24.5, 161, 0.5) to (−11, 161, 0.5). Its distant interval issued 349 body and 698 bogey draws through Bliss. The server accepted all 140 inputs on each route. Both clients shut down without foreground activation and reported GL error zero. The replay used an integrated server. Dedicated portal snapshot delivery and multi-carriage trains still need separate coverage. [Neo-Voxy fix](https://github.com/AuramMods/voxy/pull/3)
+After return, the ordinary Overworld had zero planet snapshots and zero distant train draws during the observation window. A second two-bogey carriage then traveled along ordinary track from (24.5, 161, 0.5) to (−11, 161, 0.5). Its distant interval issued 349 body and 698 bogey draws through Bliss. The server accepted all 140 inputs on each route. Both clients shut down without foreground activation and reported GL error zero. The replay used an integrated server. [Neo-Voxy fix](https://github.com/AuramMods/voxy/pull/3)
+
+### Create trains through an Optics portal on dedicated Forge
+
+In `dedicated-portal-train-origin`, an Overworld observer viewed a saved Create 6.0.8 carriage on WEST in `auram:planet`. The reduced Forge 47.4.10 server and client used the matched Neo-Voxy `3840c88a` archive with Optics Portals 0.1.8. The client opened the planet's Voxy portal stream while its main world remained the Overworld. Its Optics draw log included the carriage body and both bogeys.
+
+The server accepted 160 control ticks. The carriage moved 29 blocks along WEST. The three snapshots kept their actor IDs and geometry revisions. Both bogey wheel angles increased from zero to about 4,090° in the received poses, and the Optics draw log recorded those angles. Optics held zero planet actors before the link, three during both measurements and zero four seconds after the observer moved away.
+
+The hidden client captured the stationary train and its closer position after driving. AuramBliss ran on GLA 4.6 Metal. The final Overworld read reported GL error zero, and macOS recorded zero activations of the test client. The server saved, both processes exited, and all 1,017 runtime file hashes matched. The test used a single carriage on straight track on WEST. Portal rendering while a train crosses a fold and multi-carriage trains still need coverage.
 
 ### Screen-space water reflections across UP/EAST
 
