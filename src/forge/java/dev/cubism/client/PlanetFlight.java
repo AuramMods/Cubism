@@ -1,6 +1,5 @@
 package dev.cubism.client;
 
-import dev.cubism.cube.PlanetGravity;
 import dev.cubism.cube.PlanetLayout.Face;
 import dev.cubism.network.PlanetLayouts;
 import javax.annotation.Nullable;
@@ -67,17 +66,9 @@ public final class PlanetFlight {
         if (layout == null) return null;
         var face = layout.region(player.getBlockX(), player.getBlockZ());
         if (face == null || face == Face.SPACE) return null;
-        Vec3 up = PlanetGravity.pull(layout, player.position().add(0, player.getBbHeight() * 0.5, 0)).scale(-1);
+        Vec3 up = PlanetLook.up(player, layout, player.position());
         if (up.x == 0 && up.z == 0) return null;
-        Vec3 look = player.getLookAngle();
-        Vec3 left = up.cross(look);
-        // At a vertical look, the stored yaw still carries the player's heading.
-        if (left.lengthSqr() <= 1e-6) {
-            Vec3 heading = Vec3.directionFromRotation(0, player.getYRot());
-            left = up.cross(heading);
-            if (left.lengthSqr() <= 1e-6) left = new Vec3(0, 1, 0).cross(heading);
-        }
-        left = left.normalize();
+        Vec3 left = PlanetLook.left(player, up);
         return new Frame(left, up, left.cross(up));
     }
 

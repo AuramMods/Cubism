@@ -25,7 +25,7 @@ public final class PlanetEyes {
 
         double middle = player.getBbHeight() * 0.5;
         Vec3 center = vanilla.subtract(0, height - middle, 0);
-        Vec3 up = PlanetGravity.pull(layout, center).scale(-1);
+        Vec3 up = PlanetGravity.playerUp(layout, center, player.getAbilities().flying);
         if (up.x == 0 && up.z == 0) return vanilla;
 
         Vec3 wanted = center.add(up.scale(height - middle));
