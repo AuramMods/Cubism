@@ -401,6 +401,8 @@ The dedicated `edge-contact-ocelot-control` replay landed on an EAST bed from UP
 
 The selected server used Malum 1.6.7, Sable 2.0.5-port.1, Create 6.0.8 and Create Aeronautics 1.3.5. With a partial-height fixture block, Forge's step sound, running effects and landing effects all received the actual EAST position and state. The fall sound hook reads the material after Sable's support lookup so both mixins can apply. The dedicated test recorded sound events and effect calls.
 
+Blueprint 7.1.3 redirects the block-step call to publish its step event. Cubism supplies the folded block, position and state as inputs to that call. The arguments remain correct when Blueprint adds the block receiver to the redirected signature. The reduced Forge client and dedicated server loaded both mods together. The hidden client used Auram’s stock Neo-Voxy 0.4.81-beta.1 and AuramAdapt 3.0.11, walked across UP/EAST in both directions with one furnace source, and returned to the Overworld with GL error zero.
+
 The hidden GLA client created 12 sprint particles from the EAST bed using the normal terrain particle provider. The first particle drew beside the player at (64.615, 72.1, 0.700) and looked up its model data at the EAST bed (577, 72, 0). The control looked up the model data at projected air (64, 71, 0). The ordinary bed used its original source (55, 181, 0) in both builds. Remote landing particles and contacts inside blocks remain open.
 
 Cubism `82e2de3` passed the minimal contact replay and all 34 dedicated edge, corner, orbit and re-entry markers in `matrix-edge-contact`.
