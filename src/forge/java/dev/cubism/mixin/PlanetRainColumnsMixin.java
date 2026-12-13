@@ -10,9 +10,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -29,6 +28,7 @@ public abstract class PlanetRainColumnsMixin {
     }
 
     @Unique private PlanetRainColumns cubism$rainColumns;
+    @Unique private BlockPos.MutableBlockPos cubism$rainPosition;
 
     @ModifyVariable(method = "renderSnowAndRain", at = @At(value = "STORE", ordinal = 0), ordinal = 1)
     private float cubism$drawRainFaces(float rain, LightTexture light, float tick, double x, double y, double z) {
@@ -54,14 +54,26 @@ public abstract class PlanetRainColumnsMixin {
             }
         } finally {
             cubism$rainColumns = null;
+            cubism$rainPosition = null;
         }
         return 0;
     }
 
-    @Redirect(method = "renderSnowAndRain", at = @At(value = "INVOKE",
-        target = "Lnet/minecraft/world/level/Level;getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I"))
-    private int cubism$rainGround(Level level, Heightmap.Types type, int x, int z) {
-        return cubism$rainColumns == null ? level.getHeight(type, x, z) : cubism$rainColumns.ground(level, type, x, z);
+    @ModifyVariable(method = "renderSnowAndRain", at = @At("STORE"), ordinal = 0)
+    private BlockPos.MutableBlockPos cubism$trackRainPosition(BlockPos.MutableBlockPos position) {
+        if (cubism$rainColumns != null) cubism$rainPosition = position;
+        return position;
+    }
+
+    // Read the height after other renderers have supplied it.
+    @ModifyVariable(method = "renderSnowAndRain", at = @At(value = "STORE", ordinal = 0), index = 28)
+    private int cubism$rainGround(int height) {
+        return cubism$rainColumns == null ? height : cubism$rainColumns.ground(level, cubism$rainPosition, height);
+    }
+
+    @Unique
+    private boolean cubism$cullRain(boolean enabled) {
+        return enabled && cubism$rainColumns == null;
     }
 
     @Redirect(method = "renderSnowAndRain", at = @At(value = "INVOKE",
