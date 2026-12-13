@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(Entity.class)
 public abstract class EntityContactMixin {
@@ -48,16 +49,27 @@ public abstract class EntityContactMixin {
         block.updateEntityAfterFallOn(getter, entity);
     }
 
-    @Redirect(method = "move", at = @At(value = "INVOKE",
-        target = "Lnet/minecraft/world/level/block/Block;stepOn(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;)V"))
-    private void cubism$stepOn(Block block, Level level, BlockPos pos, BlockState state, Entity entity) {
-        var contact = SeamContact.at(level, pos);
-        if (contact != null) {
-            state = contact.actingState();
-            block = state.getBlock();
-            pos = contact.pos();
-        }
-        block.stepOn(level, pos, state, entity);
+    private static final String STEP_ON =
+        "Lnet/minecraft/world/level/block/Block;stepOn(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;)V";
+
+    @ModifyVariable(method = "move", ordinal = 0, at = @At(value = "LOAD", ordinal = 1))
+    private Block cubism$stepBlock(Block block) {
+        var entity = (Entity)(Object)this;
+        var contact = SeamContact.at(entity.level(), entity.getOnPosLegacy());
+        return contact == null ? block : contact.actingState().getBlock();
+    }
+
+    // Blueprint's step event redirect prepends the receiver to the arguments.
+    @ModifyArg(method = "move", at = @At(value = "INVOKE", target = STEP_ON))
+    private BlockPos cubism$stepPosition(BlockPos pos) {
+        return SeamContact.realPosition(((Entity)(Object)this).level(), pos);
+    }
+
+    @ModifyArg(method = "move", at = @At(value = "INVOKE", target = STEP_ON))
+    private BlockState cubism$stepState(BlockState state) {
+        var entity = (Entity)(Object)this;
+        var contact = SeamContact.at(entity.level(), entity.getOnPosLegacy());
+        return contact == null ? state : contact.actingState();
     }
 
     @ModifyArg(method = "playStepSound", index = 1, at = @At(value = "INVOKE", remap = false,
