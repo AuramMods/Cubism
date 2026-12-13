@@ -10,7 +10,9 @@ Use the hashes in `sources.json` to identify the matched builds of Core, Neo-Vox
 
 ## Development archive for Auram `6a43a94e`
 
-The default manifest pairs Cubism `8c5989a` and Neo-Voxy `8e1fedcb` with the pack's AuramCore 1.0.404 and AuramAdapt 3.0.10 releases. Both jar hashes match their tagged release assets. The AuramBliss tree, lighting companion, and Optics 0.1.14 are the same as in the Core 1.0.401 archive. Assembly with the default manifest reproduced SHA-256 `bc9d5e2cbaef8c7def42d8527e2f52c5ed4ea6904d69b02fa932f066c69c0d7e`. [Source and jar pins](../distribution/auram.json) · [Core 1.0.404 archive](../build/distributions/Auram-Planet-Forge-1.20.1-8c5989a-8e1fedcb-core404-preview.zip)
+The default manifest pairs Cubism `8c5989a` and Neo-Voxy `2b9542ab` with the pack's AuramCore 1.0.404 and AuramAdapt 3.0.10 releases. The slim Neo-Voxy jar comes from the source revision merged in Voxy PR #15. The AuramBliss tree, lighting companion, and Optics 0.1.14 are shared with the preceding preview. Two assemblies matched SHA-256 `4f4f0557099283827ce2e0a742b90b55c40b05f8377d9e360a281a3a086c3f45`. [Source and jar pins](../distribution/auram.json) · [Core 1.0.404 archive](../build/distributions/Auram-Planet-Forge-1.20.1-8c5989a-2b9542ab-core404-preview.zip) · [Voxy PR #15](https://github.com/AuramMods/voxy/pull/15)
+
+The field, save, roof, and dedicated replays below used the preceding preview with Neo-Voxy `8e1fedcb`. The folded cache refresh and generated ocean checks below used the new archive. [Preceding preview manifest](https://github.com/AuramMods/Cubism/blob/ab7c124/distribution/auram.json)
 
 The reduced `reduced-core404-fields` replay used the instance's shader options and ran with Optics installed on GLA 4.6 Metal. Compute FloodFill raised green relative to red by 6.176 display values in the isolated plume near the three-face corner. After switching to raster FloodFill, Voxy supplied the center depth with the machine's client chunk unloaded. Direct depth and packed depth sampled on separate frames differed by at most 0.000254.
 
@@ -33,6 +35,12 @@ The mixed capture retained 8,079 of 8,080 sampled roof pixels and all 3,099 samp
 In `dedicated-core404-restart`, a player walked across UP/EAST in both directions and kept one EAST furnace source in the same Vapor session. Reconnecting in the same client recovered the source in a fresh session. The second player visited Twilight Forest and the Nether while the traveler stayed on the planet. The ordinary levels received only their own sources and neither planet layout nor orbital surface data.
 
 Both players rejoined after a dedicated restart. The traveler recovered the planet and furnace, returned to the saved Overworld departure, and respawned in the Overworld after dying on a later trip. The stopped save preserved the seven-chunk planet and both furnace inventories. Both planet Voxy databases passed SQLite `quick_check`. All 18 snapshots reported GL error zero on GLA 4.6, and all 2,025 runtime file copies matched the archive and its base jars after shutdown.
+
+### Folded cache refresh and generated ocean
+
+In the warm and cold `auram:noise_folded` replays, Voxy refreshed the EAST lamp cache at the first checkpoint after removal and replacement while the client was on UP. The preceding Voxy build still held the old material at those checkpoints. The cold replay started without the planet Voxy cache. The original furnace remained active, Vapor kept 134 occupied cells, and the cached FloodFill material read 196, 0, then 196 on the CPU and GPU. The traveler reopened the furnace inventory and returned to the Overworld. The ordinary-world lamp edit also refreshed. The Forge test suite passed with one skipped.
+
+The first ocean capture showed a rectangular water band because the disposable probe treated chunk X = −1 as both a real column and its default delay value. It excluded that column from Voxy's near coverage while Embeddium still drew its water. The GPU fragment trace placed both water surfaces in storage section (−1, 3, −2). With the probe corrected, the same camera, water reflections and 85% render scale produced zero overlapping pixels in the 14,080-pixel band sample. With the column deliberately delayed, all 14,080 pixels instead had a cached water front. Releasing the delay restored the original regular water depth at every sampled pixel. Both isolated controls passed. The hidden GLA 4.6 Metal client returned to the Overworld and verified all 1,010 runtime file hashes after shutdown.
 
 ## Earlier development archive for Auram `20cd8311`
 
