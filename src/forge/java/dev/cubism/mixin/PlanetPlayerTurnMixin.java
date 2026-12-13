@@ -1,5 +1,6 @@
 package dev.cubism.mixin;
 
+import dev.cubism.client.PlanetLook;
 import dev.cubism.network.PlanetLayouts;
 import dev.cubism.seam.PlanetCrossing;
 import net.minecraft.client.player.LocalPlayer;
@@ -18,10 +19,14 @@ public abstract class PlanetPlayerTurnMixin {
         var player = (LocalPlayer)(Object)this;
         var layout = PlanetLayouts.of(player.level());
         if (layout == null || !isControlledCamera()) return;
+        PlanetLook.carry(player, layout);
         var turn = PlanetCrossing.playerTurn(layout, player);
         if (turn == null) return;
         // Play packets after this one use the new face, including the regular movement packet below.
         PlanetLayouts.sendPlayerCrossing(player);
+        float yaw = player.getYRot();
+        float pitch = player.getXRot();
         turn.apply(true);
+        PlanetLook.shiftHand(player, player.getYRot() - yaw, player.getXRot() - pitch);
     }
 }
