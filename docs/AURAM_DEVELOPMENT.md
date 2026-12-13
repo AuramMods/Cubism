@@ -5,12 +5,36 @@
 Use the hashes in `sources.json` to identify the matched builds of Core, Neo-Voxy, and Optics. The stock jars can have the same filenames. The archive carries the matching AuramBliss tree. Keep the instance's `AuramBliss.txt` when replacing the shader tree. [Archive installation and rollback](../distribution/INSTALL.md)
 
 1. In a disposable copy of the current full mod set, install the matched archive together and keep the selected shader settings. Verify ordinary Overworld, Nether and custom-dimension controls while another player uses the opt-in planet. Replay fold travel, entry and return, regular-to-Voxy terrain handoff, and the combined smoke and colored-light route on that stack.
-2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. Reduced Core 1.0.409 replays covered both save types, dedicated restart and client reconnect. Repeat them with the full mod set.
-3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
+2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. Reduced Core 1.0.410 replays covered both save types, dedicated restart and client reconnect. Repeat them with the full mod set.
+3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. The reduced replays and optional-profile dry run cover the developer preview. Full-pack verification precedes the pack release.
 
-## Development archive for Auram `35c9c75e`
+## Development archive for Auram `04a262c7`
 
-The default manifest pairs Cubism `45441f1` and Neo-Voxy `2b9542ab` with AuramCore 1.0.409 and Optics 0.1.15. The Cubism jar includes the Blueprint launch fix. A reduced client loaded it with Blueprint 7.1.3, the stock Auram Voxy jar and AuramAdapt 3.0.11, walked across UP/EAST both ways and returned to the Overworld. Dedicated Forge loaded the same Cubism jar with the preview Voxy, both with and without Blueprint. Rebuilding Cubism reproduced the jar copied into Auram for testing. Independent preview assemblies matched SHA-256 `e670940fc0303163af95a44c3640515af76623b5a6116641e0047d86b7db1ca6`. [Source and jar pins](../distribution/auram.json) · [Blueprint hotfix archive](../build/distributions/Auram-Planet-Forge-1.20.1-45441f1-2b9542ab-core409-preview.zip)
+The preview pairs Cubism `9249cb3`, Neo-Voxy `2b9542ab`, AuramCore 1.0.410 (`91a138da`), Optics 0.1.15, AuramAdapt 3.0.11 and JEI 15.20.0.129. Core includes the Nature's Aura and JEI tooltip fixes. Cubism includes the Blueprint, AsyncParticles, Swinging Lanterns and Smooth Third Person Camera fixes and the revised mouse controls. Two assemblies from the pinned files matched SHA-256 `3244373cba14615ce194182bc68ef4dbb6d9a2cb6e1c9d9f00bcd56cc6a2668e`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-9249cb3-2b9542ab-91a138da-preview.zip)
+
+### Atum save and camera compatibility
+
+Smooth Third Person Camera can add a `Camera` receiver ahead of the three coordinates that Cubism adjusts. A disposable copy with the redirect applied first reproduced the first-frame crash. The fixed client crossed UP/EAST and returned with both call signatures. The two runs verified 2,031 file hashes.
+
+In `atum-camera-save-installed` the unmodified camera mods produced the receiver-first signature. The survival player reopened a disposable save in Atum, entered `auram:planet`, reopened on the planet and used `/cubism return`. The stopped save placed the player back at (−98.26, 146, 345.16) in `atum:atum`. All 14 hidden AuramBliss snapshots reported GL error zero and 1,021 file hashes matched. This run used Auram’s installed Neo-Voxy `62fddfc2…`. The archive pins `543816a3…` for per-face native lighting and server LOD edits. Both jars carry the version 0.4.81-beta.1.
+
+Earlier isolated runs verified the other launch fixes. With Cubism `51637c1`, Embeddium folded Swinging Lanterns’ assembled bounds in both culling loops. With Cubism `4b81254` and Blueprint present, the patched AuramCore grafted Golden Leaves and saved the world.
+
+### Matched archive on reduced Forge instances
+
+In `dedicated-jei-410-restart` one player walked across UP/EAST both ways with a single furnace in the same Vapor session. Reconnecting started a fresh session and recovered the source. A second player visited Twilight Forest, the Nether and the Overworld. Both players rejoined in the correct dimensions after a dedicated restart. The traveler returned to (55.5, 122, 0.5) in the Overworld, entered the planet again and respawned at home after dying. The stopped save contained 35 iron ingots in each furnace. Both planet cache databases passed SQLite `quick_check`. All 18 hidden Bliss snapshots reported GL error zero and 2,028 file copies matched.
+
+Auram’s optional-profile dry run on disposable preview `53d1c4bb` checked 996 shader files, 1,005 inherited files and nine staged files. It staged Cubism and Neo-Voxy under `optional/planet/mods`, inherited AuramCore from the base and previewed build 1986. All 61 shader option values matched the live instance at rehearsal time.
+
+In `reduced-jei-410-fields`, compute FloodFill raised green relative to red by 6.224 display values across 12,180 isolated corner plume pixels. After switching to raster FloodFill and unloading the furnace's regular client chunk, Voxy owned the center depth. Removing and replacing the lamp changed its cached material from 196 to 0 and back on the CPU and GPU. Compute Vapor kept 114 occupied cells at all three checkpoints. Toggling smoke moved 117 plume pixels and zero control pixels by more than 16 color levels. The hidden client returned home with GL error zero and verified 1,018 file hashes.
+
+The `look-410-kit-ordinary` rehearsal enabled the planet in a copy of an ordinary save, reopened a new barrel with 37 diamonds and returned to the original Overworld. Rollback restored 1,062 files, including 46 Voxy paths. The restored client reopened the original barrel without the planet dimension. The upgraded and restored runs wrote identical ordinary level definitions, including Blueprint's wrapper around each original vanilla biome source. All four Voxy databases passed SQLite `quick_check`.
+
+The `look-410-kit-planet` rehearsal upgraded an existing seven-chunk planet. All 15 original inventories and the new 37-diamond barrel survived reopening. Rollback restored 3,610 files, including 200 Voxy paths. The restored save kept the original generator and inventories and returned the new barrel's location to air. All nine Voxy databases passed SQLite `quick_check`. Across both save rehearsals, 30 hidden Bliss snapshots reported GL error zero.
+
+## Earlier development archive for Auram `35c9c75e`
+
+That manifest paired Cubism `45441f1` and Neo-Voxy `2b9542ab` with AuramCore 1.0.409 and Optics 0.1.15. The Cubism jar includes the Blueprint launch fix. A reduced client loaded it with Blueprint 7.1.3, the stock Auram Voxy jar and AuramAdapt 3.0.11, walked across UP/EAST both ways and returned to the Overworld. Dedicated Forge loaded the same Cubism jar with the preview Voxy, both with and without Blueprint. Rebuilding Cubism reproduced the jar copied into Auram for testing. Independent preview assemblies matched SHA-256 `e670940fc0303163af95a44c3640515af76623b5a6116641e0047d86b7db1ca6`. [Source and jar pins](https://github.com/AuramMods/Cubism/blob/a9502f6/distribution/auram.json) · [Blueprint hotfix archive](../build/distributions/Auram-Planet-Forge-1.20.1-45441f1-2b9542ab-core409-preview.zip)
 
 The hotfix passed Auram’s optional-profile release dry run in disposable preview `a31e68ef`. It verified all 996 shader files and staged the two planet jars under `optional/planet/mods`.
 
@@ -671,7 +695,9 @@ The packer reads the committed shader and datapacks from Git, packages the pinne
 
 ## Adjust camera tilt at an edge
 
-Open **Options → Accessibility Settings → Edge Camera Tilt**. On uses the normal twelve-block gravity turn. Off narrows the camera turn to the final two blocks on foot. Creative flight, spectator flight and elytra flight keep the full turn. Forge stores the choice in `config/cubism-client.toml`. This setting affects the local camera.
+Open **Options → Accessibility Settings → Edge Camera Tilt**. On uses the normal twelve-block gravity turn. Off narrows the camera turn to the final two blocks on foot. Creative, spectator and elytra flight keep the full turn. Creative and spectator flight widen the transition by half a block per block above the nominal surface. Mouse input follows the local horizon as the player crosses a fold or turns in a shaft. Forge stores the choice in `config/cubism-client.toml`. This setting affects the local camera.
+
+The `planet-look-v2` and `planet-look-v2-edges` replays recorded 5,897 angle samples and 74 hidden snapshots with GL error zero. The largest unsteered roll step on the high corner route fell from 180° to 0.60°. The 24 edge flights peaked at 1.38° per step. In the WEST shaft, holding Space lifted the player from Y=10.8 to Y=70.58.
 
 The hidden Forge client `edge-access-button` clicked the option in the actual accessibility screen and reopened it. At the same eye position (69.5,82.62,0.5), the camera roll contribution changed from −21.59° to 0° on foot. Spectator flight at that position restored −21.59° with the option still off. On returning to the Overworld the contribution was 0°, AuramBliss was active and the snapshot reported GL error zero. The copied instance’s config contained `edgeCameraTilt = false`.
 
