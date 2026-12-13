@@ -18,6 +18,16 @@ Removing and replacing the lamp changed the cached material from 196 to 0 and ba
 
 The disposable optional-profile preview `fd2d9043` verified all 996 shader files and staged the Cubism and Neo-Voxy jars outside the active mod directory. Auram's release script previewed build 1955.
 
+### Regular and cached terrain under Bliss
+
+The reduced `reduced-core401-native-daylight-roof-handoff` client used the pinned archive with `DH_OVERDRAW_PREVENTION=false`. With ingestion disabled and the regular EAST roof withheld, the regular, Voxy opaque and Voxy front depth values were clear at the roof sample. Releasing the mesh recovered the original roof. After ingestion, regular and cached views both placed the roof 33.0 blocks away. Cutting an opening exposed the floor about 48.5 blocks away.
+
+With one regular column withheld, the mixed capture preserved all 8,056 sampled roof pixels and all 3,097 sampled floor pixels shared by the regular-only and cached-only captures. Voxy drew the repainted floor blue after the edit. Regular terrain showed the blue floor after reloading AuramBliss.
+
+The `reduced-core401-native-daylight-water` client used the same archive and option. Both renderers put the water surface about 50 blocks from the camera and the basin floor about 60.5 blocks away. Cached opaque and front depth differed at 2,203 sampled pixels before resize and 2,674 after resize. Draining the basin brought both channels to the floor, and regular terrain recovered the drained floor after shader reload. Direct texture and framebuffer reads agreed in the tested depth attachments.
+
+Both reduced clients returned to the Overworld with AuramBliss active and GL error zero. Each verified 1,009 installed file hashes after shutdown.
+
 ### Dedicated restart and ordinary dimensions
 
 The `dedicated-core401-native-daylight-restart` server and two hidden clients used the same archive. The traveler walked across UP/EAST in both directions and retained one EAST furnace source in the same Vapor session. Reconnecting recovered that source in a fresh session. While the traveler stayed on the planet, the observer visited Twilight Forest and the Nether and returned to the Overworld. Each ordinary dimension kept its own field state and received only its local sources.
