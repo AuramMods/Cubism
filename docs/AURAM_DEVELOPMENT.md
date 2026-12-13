@@ -5,28 +5,41 @@
 Use the hashes in `sources.json` to identify the matched builds of Core, Neo-Voxy, and Optics. The stock jars can have the same filenames. The archive carries the matching AuramBliss tree. Keep the instance's `AuramBliss.txt` when replacing the shader tree. [Archive installation and rollback](../distribution/INSTALL.md)
 
 1. In a disposable copy of the current full mod set, install the matched archive together and keep the selected shader settings. Verify ordinary Overworld, Nether and custom-dimension controls while another player uses the opt-in planet. Replay fold travel, entry and return, regular-to-Voxy terrain handoff, and the combined smoke and colored-light route on that stack.
-2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack rehearsals below cover upgrade, restore, and dedicated restart on the pinned archive.
+2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced Core 1.0.401 rehearsals below passed these checks. Repeat them with the full mod set.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
-## Development archive with native face daylight
+## Development archive for Auram `20cd8311`
 
-The default development manifest pairs Cubism `8c5989a` and Neo-Voxy `8e1fedcb` with AuramCore 1.0.386 and the corrected AuramBliss `4646464a`. The Neo-Voxy filename is the same as the base pack's jar. Use its SHA-256 in the manifest to identify the one that works with Cubism's shader-off face lightmaps. Two assemblies produced SHA-256 `622231b609bb427349fb94f341c3f4b7ec00e32210855a131ba56c6a378bda5b`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-8c5989a-8e1fedcb-native-daylight.zip) · [Shader-off replay](AURAM_RENDER_VERIFICATION.md#shader-off-daylight-across-visible-faces)
+The default development manifest pairs Cubism `8c5989a` and Neo-Voxy `8e1fedcb` with AuramCore 1.0.401 at `1d3a53dd`, AuramBliss, the lighting companion, and the support jars from the committed Auram pack. Two assemblies matched SHA-256 `7637227805c7ed0f2881e9872493432c0d59814adc3b0140e5fd1a2c383e1171`. [Source and jar pins](../distribution/auram.json) · [Core 1.0.401 archive](../build/distributions/Auram-Planet-Forge-1.20.1-8c5989a-8e1fedcb-core401-preview.zip)
+
+The reduced `reduced-core401-native-daylight-fields` replay used the same saved shader options as the preceding fixture. With compute FloodFill, the lamp raised green relative to red by 6.204 display values in the isolated smoke at the three-face corner. After switching to raster FloodFill and moving past regular chunk range, Voxy supplied the sampled center depth. The direct and packed depth reads differed by at most 0.000236 across three frames.
+
+Removing and replacing the lamp changed the cached material from 196 to 0 and back on the CPU and GPU. Compute Vapor retained 94 occupied cells in each sample. The final composite changed 113 plume pixels by over 16 color levels when smoke was toggled, with zero such changes in the comparison crop. The hidden client returned to the Overworld with GL error zero and retained all 1,009 installed file hashes. This field preview used the reduced stack without Optics.
+
+The disposable optional-profile preview `fd2d9043` verified all 996 shader files and staged the Cubism and Neo-Voxy jars outside the active mod directory. Auram's release script previewed build 1955.
+
+### Dedicated restart and ordinary dimensions
+
+The `dedicated-core401-native-daylight-restart` server and two hidden clients used the same archive. The traveler walked across UP/EAST in both directions and retained one EAST furnace source in the same Vapor session. Reconnecting recovered that source in a fresh session. While the traveler stayed on the planet, the observer visited Twilight Forest and the Nether and returned to the Overworld. Each ordinary dimension kept its own field state and received only its local sources.
+
+Both clients rejoined after a dedicated restart. The traveler recovered the planet and furnace, then used `/cubism return` and reached the saved Overworld departure. Death on a later trip also returned the traveler to the Overworld with the ordinary field state. The stopped save kept both players at their Overworld positions, the seven-chunk planet generator, and both furnace inventories. Both planet Voxy databases passed SQLite `quick_check`. All 18 snapshots reported GL error zero on GLA 4.6, and all 2,025 deployed file copies matched after shutdown.
+
+
+### Save upgrade and rollback
+
+The reduced clients upgraded a stock ordinary save and an existing seven-chunk planet from the Core 1.0.386 archive. Each client placed a barrel with 37 diamonds on the planet and found it again after returning home and reopening the save. The existing planet also retained its twelve original barrels. All 1,010 installed file hashes matched after each upgrade.
+
+Rollback restored 1,056 ordinary files and 3,586 existing-planet files, including 46 and 176 Voxy paths respectively. Fresh clients reopened both restores. Direct NBT readback confirmed the original seeds, generators and inventories and found the upgrade barrel only in the upgraded saves. All 14 Voxy databases passed SQLite `quick_check`. All 30 Bliss snapshots reported GL error zero on GLA 4.6. The restored ordinary instance repeated the stock Forge config exception on shutdown after logging that all dimensions were saved.
+
+## Earlier Core 1.0.386 archive with native face daylight
+
+The earlier manifest pairs Cubism `8c5989a` and Neo-Voxy `8e1fedcb` with AuramCore 1.0.386 and the corrected AuramBliss `4646464a`. The Neo-Voxy filename is the same as the base pack's jar. Use its SHA-256 in the manifest to identify the one that works with Cubism's shader-off face lightmaps. Two assemblies produced SHA-256 `622231b609bb427349fb94f341c3f4b7ec00e32210855a131ba56c6a378bda5b`. [Source and jar pins](https://github.com/AuramMods/Cubism/blob/d25fe94/distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-8c5989a-8e1fedcb-native-daylight.zip) · [Shader-off replay](AURAM_RENDER_VERIFICATION.md#shader-off-daylight-across-visible-faces)
 
 The hidden Forge clients installed this archive on an ordinary save and a previously generated seven-chunk planet. Both entered by command, stored 37 diamonds in a new planet barrel, returned to the Overworld and reopened the save. The new barrel and original inventories survived. Each upgrade retained all 1,010 installed file hashes.
 
 Rollback restored 1,056 ordinary files and 3,574 existing-planet files, including 46 and 164 Voxy paths respectively. A fresh client reopened each restore. Direct NBT readback confirmed the ordinary seed and generator, the existing planet's saved generator and eleven inventories, and both players' return to the Overworld. The restored saves lacked the upgrade barrel. All 14 checked Voxy databases passed SQLite `quick_check`. All 30 Bliss snapshots reported GL error zero on GLA 4.6 and all four clients stayed unfocused. The restored ordinary stock stack reproduced its Forge config cast on shutdown after reporting that all dimensions were saved.
 
 The optional-profile dry run `9c763e87` verified the complete 996-file AuramBliss tree and staged the two replacement jars under `optional/planet/mods`. The disposable checkout inherited its active jars and shader options from Auram `9eaa49fe`. Auram's release script previewed build 1911.
-
-### Smoke and colored lighting preview for Auram `20cd8311`
-
-The preview retains Cubism `8c5989a` and Neo-Voxy `8e1fedcb`. It takes AuramCore 1.0.401 at `1d3a53dd`, AuramBliss, the lighting companion, and the support jars from the committed Auram pack. Its SHA-256 is `7637227805c7ed0f2881e9872493432c0d59814adc3b0140e5fd1a2c383e1171`. [Core 1.0.401 preview archive](../build/distributions/Auram-Planet-Forge-1.20.1-8c5989a-8e1fedcb-core401-preview.zip)
-
-The reduced `reduced-core401-native-daylight-fields` replay used the same saved shader options as the preceding fixture. With compute FloodFill, the lamp raised green relative to red by 6.204 display values in the isolated smoke at the three-face corner. After switching to raster FloodFill and moving past regular chunk range, Voxy supplied the sampled center depth. The direct and packed depth reads differed by at most 0.000236 across three frames.
-
-Removing and replacing the lamp changed the cached material from 196 to 0 and back on the CPU and GPU. Compute Vapor retained 94 occupied cells in each sample. The final composite changed 113 plume pixels by over 16 color levels when smoke was toggled, with zero such changes in the comparison crop. The hidden client returned to the Overworld with GL error zero and retained all 1,009 installed file hashes. This field preview used the reduced stack without Optics. The save and rollback rehearsal above used Core 1.0.386.
-
-The disposable optional-profile preview `fd2d9043` verified all 996 shader files and staged the Cubism and Neo-Voxy jars outside the active mod directory. Auram's release script previewed build 1955.
 
 ## Earlier development archive for Auram `9eaa49fe`
 
