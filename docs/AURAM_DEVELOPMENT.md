@@ -18,6 +18,16 @@ Rollback restored 1,056 ordinary files and 3,574 existing-planet files, includin
 
 The optional-profile dry run `9c763e87` verified the complete 996-file AuramBliss tree and staged the two replacement jars under `optional/planet/mods`. The disposable checkout inherited its active jars and shader options from Auram `9eaa49fe`. Auram's release script previewed build 1911.
 
+### Smoke and colored lighting preview for Auram `20cd8311`
+
+The preview retains Cubism `8c5989a` and Neo-Voxy `8e1fedcb`. It takes AuramCore 1.0.401 at `1d3a53dd`, AuramBliss, the lighting companion, and the support jars from the committed Auram pack. Its SHA-256 is `7637227805c7ed0f2881e9872493432c0d59814adc3b0140e5fd1a2c383e1171`. [Core 1.0.401 preview archive](../build/distributions/Auram-Planet-Forge-1.20.1-8c5989a-8e1fedcb-core401-preview.zip)
+
+The reduced `reduced-core401-native-daylight-fields` replay used the same saved shader options as the preceding fixture. With compute FloodFill, the lamp raised green relative to red by 6.204 display values in the isolated smoke at the three-face corner. After switching to raster FloodFill and moving past regular chunk range, Voxy supplied the sampled center depth. The direct and packed depth reads differed by at most 0.000236 across three frames.
+
+Removing and replacing the lamp changed the cached material from 196 to 0 and back on the CPU and GPU. Compute Vapor retained 94 occupied cells in each sample. The final composite changed 113 plume pixels by over 16 color levels when smoke was toggled, with zero such changes in the comparison crop. The hidden client returned to the Overworld with GL error zero and retained all 1,009 installed file hashes. This field preview used the reduced stack without Optics. The save and rollback rehearsal above used Core 1.0.386.
+
+The disposable optional-profile preview `fd2d9043` verified all 996 shader files and staged the Cubism and Neo-Voxy jars outside the active mod directory. Auram's release script previewed build 1955.
+
 ## Earlier development archive for Auram `9eaa49fe`
 
 This archive pairs Cubism `a981fa5` with Neo-Voxy 0.4.81-beta.1 at `09135e08`, AuramCore 1.0.386 at `316eca20`, and AuramBliss at `08c6a1b2`. The pack's Core, Voxy, and Optics Portals 0.1.11 jars match the published release hashes. The lighting companion also matches the pack. Two archive assemblies from the same jars produced SHA-256 `ebc1a940ae264052da5d060e70e7924fb628fef327b361abbb51e7f4262df411`. The CI build from merged Cubism `683f363` matched every jar entry except the generated `cubism.refmap.json`, which contained the same mappings in a different order. Use the archived jar for exact hash reproduction. [Original source and jar pins](https://github.com/AuramMods/Cubism/blob/e56835a/distribution/auram.json) · [Original development archive](../build/distributions/Auram-Planet-Forge-1.20.1-a981fa5-09135e0-core386.zip)
