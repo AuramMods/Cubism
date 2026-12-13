@@ -10,28 +10,49 @@ import me.jellysquid.mods.sodium.client.render.viewport.Viewport;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @Pseudo
 @Mixin(targets = "me.jellysquid.mods.sodium.client.render.SodiumWorldRenderer", remap = false)
 public abstract class FoldedBlockEntityMixin {
-    @Shadow private Viewport currentViewport;
+    @Unique private static final String CULL_PARAMETERS =
+        "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/RenderBuffers;"
+            + "Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;FLnet/minecraft/client/renderer/MultiBufferSource$BufferSource;"
+            + "DDDLnet/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher;)V";
 
-    @Redirect(method = {"renderBlockEntities", "renderGlobalBlockEntities"}, at = @At(value = "INVOKE", target =
-        "Lnet/minecraft/world/level/block/entity/BlockEntity;getRenderBoundingBox()Lnet/minecraft/world/phys/AABB;"))
-    private AABB cubism$cullBounds(BlockEntity block) {
-        var box = block.getRenderBoundingBox();
-        var pos = block.getBlockPos();
-        var camera = currentViewport.getTransform();
-        var view = StorageView.between(block.getLevel(), pos.getX(), pos.getZ(), camera.x, camera.z);
+    @Shadow @Final private static boolean ENABLE_BLOCKENTITY_CULLING;
+    @Shadow private Viewport currentViewport;
+    @Unique private StorageView cubism$cullView;
+
+    @ModifyVariable(method = {"renderBlockEntities" + CULL_PARAMETERS, "renderGlobalBlockEntities" + CULL_PARAMETERS},
+        at = @At("STORE"), ordinal = 0)
+    private BlockEntity cubism$cullOwner(BlockEntity block) {
+        if (ENABLE_BLOCKENTITY_CULLING) {
+            var pos = block.getBlockPos();
+            var camera = currentViewport.getTransform();
+            cubism$cullView = StorageView.between(block.getLevel(), pos.getX(), pos.getZ(), camera.x, camera.z);
+        }
+        return block;
+    }
+
+    // Swinging Lanterns expands the bounds before Embeddium tests them against the viewport.
+    @ModifyArg(method = {"renderBlockEntities" + CULL_PARAMETERS, "renderGlobalBlockEntities" + CULL_PARAMETERS},
+        at = @At(value = "INVOKE", target =
+            "Lme/jellysquid/mods/sodium/client/render/viewport/Viewport;isBoxVisible(Lnet/minecraft/world/phys/AABB;)Z"))
+    private AABB cubism$cullBounds(AABB box) {
+        var view = cubism$cullView;
+        cubism$cullView = null;
         return view == null ? box : view.bounds(box);
     }
 
