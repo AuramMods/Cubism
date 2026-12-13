@@ -2,30 +2,43 @@ package dev.cubism.worldgen;
 
 import dev.cubism.cube.PlanetLayout;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CancellationException;
 import java.util.function.BooleanSupplier;
 import net.minecraft.core.QuartPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.SimpleBitStorage;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** A low resolution radial height and biome color for each orbital surface cell. */
+/** A low resolution survey of radial heights and biomes for the orbital view. */
 public final class OrbitalSurface {
     public static final int SIDE = 16;
     private static final int SIZE = 6 * SIDE * SIDE;
-    private final int[] cells;
-    private final short[] heightsByCell;
+    private final Sample[] cells;
 
-    private OrbitalSurface(int[] cells, short[] heightsByCell) {
+    private OrbitalSurface(Sample[] cells) {
         this.cells = cells;
-        this.heightsByCell = heightsByCell;
+    }
+
+    public record Sample(short height, ResourceKey<Biome> biome, int x, int z, boolean water) {
+        public int color(Registry<Biome> biomes) {
+            var value = biomes.get(biome);
+            if (value == null) value = biomes.getOrThrow(Biomes.PLAINS);
+            int rgb = water ? value.getWaterColor() : value.getGrassColor(x, z);
+            return rgb & 0xffffff;
+        }
     }
 
     public static OrbitalSurface sample(ServerLevel level, PlanetLayout layout, int samples, BooleanSupplier closed) {
@@ -33,11 +46,10 @@ public final class OrbitalSurface {
         var source = level.getChunkSource();
         var generator = source.getGenerator();
         var random = source.randomState();
+        var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
         int minimum = level.getMinBuildHeight();
         int stride = SIDE / samples;
-        int[] cells = new int[SIZE];
-        short[] heightsByCell = new short[SIZE];
-        java.util.Arrays.fill(heightsByCell, Short.MIN_VALUE);
+        Sample[] cells = new Sample[SIZE];
         for (var face : PlanetLayout.Face.values()) {
             if (face == PlanetLayout.Face.SPACE) continue;
             for (int i = 0; i < samples; i++) {
@@ -64,18 +76,18 @@ public final class OrbitalSurface {
                     var biome = generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x),
                         QuartPos.fromBlock(top - 1), QuartPos.fromBlock(z), random.sampler()).value();
                     int floor = columns.height(x, z, false);
-                    int rgb = floor < top ? biome.getWaterColor() : biome.getGrassColor(x, z);
+                    // The grass colormap is loaded by the client from its resource packs.
+                    var sample = new Sample((short)(top - 1 - PlanetLayout.SURFACE_Y),
+                        biomes.getResourceKey(biome).orElse(Biomes.PLAINS), x, z, floor < top);
                     for (int column = i * stride; column < (i + 1) * stride; column++) {
                         for (int row = j * stride; row < (j + 1) * stride; row++) {
-                            int n = index(face, column, row);
-                            cells[n] = rgb & 0xffffff;
-                            heightsByCell[n] = (short)(top - 1 - PlanetLayout.SURFACE_Y);
+                            cells[index(face, column, row)] = sample;
                         }
                     }
                 }
             }
         }
-        return new OrbitalSurface(cells, heightsByCell);
+        return new OrbitalSurface(cells);
     }
 
     // Read each surveyed chunk once without acquiring tickets or touching live chunks on the worker.
@@ -125,28 +137,38 @@ public final class OrbitalSurface {
         return (face.ordinal() * SIDE + i) * SIDE + j;
     }
 
-    public int color(PlanetLayout.Face face, int i, int j) {
+    public Sample cell(PlanetLayout.Face face, int i, int j) {
         return cells[index(face, i, j)];
     }
 
-    public int height(PlanetLayout.Face face, int i, int j) {
-        return heightsByCell[index(face, i, j)];
-    }
-
     public void write(FriendlyByteBuf buf) {
-        for (int n = 0; n < SIZE; n++) {
-            buf.writeShort(heightsByCell[n]);
-            buf.writeMedium(cells[n]);
+        var palette = new LinkedHashMap<ResourceKey<Biome>, Integer>();
+        for (var sample : cells) {
+            if (sample != null) palette.putIfAbsent(sample.biome(), palette.size());
+        }
+        buf.writeCollection(palette.keySet(), (bytes, biome) -> bytes.writeResourceLocation(biome.location()));
+        for (var sample : cells) {
+            if (sample == null) {
+                buf.writeShort(Short.MIN_VALUE);
+                continue;
+            }
+            buf.writeShort(sample.height());
+            buf.writeVarInt(palette.get(sample.biome()));
+            buf.writeInt(sample.x());
+            buf.writeInt(sample.z());
+            buf.writeBoolean(sample.water());
         }
     }
 
     public static OrbitalSurface read(FriendlyByteBuf buf) {
-        int[] colors = new int[SIZE];
-        short[] heights = new short[SIZE];
+        var palette = buf.readList(bytes -> ResourceKey.create(Registries.BIOME, bytes.readResourceLocation()));
+        Sample[] cells = new Sample[SIZE];
         for (int n = 0; n < SIZE; n++) {
-            heights[n] = buf.readShort();
-            colors[n] = buf.readUnsignedMedium();
+            short height = buf.readShort();
+            if (height == Short.MIN_VALUE) continue;
+            var biome = palette.get(buf.readVarInt());
+            cells[n] = new Sample(height, biome, buf.readInt(), buf.readInt(), buf.readBoolean());
         }
-        return new OrbitalSurface(colors, heights);
+        return new OrbitalSurface(cells);
     }
 }
