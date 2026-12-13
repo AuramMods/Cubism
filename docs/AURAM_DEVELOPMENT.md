@@ -5,7 +5,7 @@
 Use the hashes in `sources.json` to identify the matched builds of Core, Neo-Voxy, and Optics. The stock jars can have the same filenames. The archive carries the matching AuramBliss tree. Keep the instance's `AuramBliss.txt` when replacing the shader tree. [Archive installation and rollback](../distribution/INSTALL.md)
 
 1. In a disposable copy of the current full mod set, install the matched archive together and keep the selected shader settings. Verify ordinary Overworld, Nether and custom-dimension controls while another player uses the opt-in planet. Replay fold travel, entry and return, regular-to-Voxy terrain handoff, and the combined smoke and colored-light route on that stack.
-2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. Reduced replays covered both save types on Core 1.0.409 and dedicated restart on Core 1.0.404. Repeat them with the full mod set.
+2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. Reduced Core 1.0.409 replays covered both save types, dedicated restart and client reconnect. Repeat them with the full mod set.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
 ## Development archive for Auram `35c9c75e`
@@ -19,6 +19,10 @@ The `core409-candidate-kit-ordinary` replay started with the pack's stock jars a
 The `core409-candidate-kit-planet` replay upgraded an existing seven-chunk planet from the patched Core 1.0.404 preview. All fifteen original barrel inventories and the new test barrel survived reopening. Rollback restored 3,610 file hashes, including 200 Voxy paths. The restored client found the original inventories, an empty upgrade site and the same saved planet generator. All nine Voxy databases passed SQLite `quick_check`. The two save rehearsals produced 30 hidden snapshots with GL error zero.
 
 The ordinary-world captures used the same camera and different distant-generation settings. The upgrade ran with distant generation disabled. The restored stock profile enabled it.
+
+In `dedicated-core409-restart`, the traveler walked across UP/EAST in both directions with one EAST furnace source and the same Vapor session. Reconnecting recovered that source in a new session. The observer visited Twilight Forest, the Nether and the Overworld while the traveler stayed on the planet. Each ordinary level kept its own sources and received neither the planet layout nor the orbital surface data.
+
+Both clients rejoined after the dedicated restart. The traveler recovered the planet and furnace, returned to the saved Overworld departure, then respawned in the Overworld after dying on a second trip. The saved seven-chunk planet, both player dimensions and both furnace inventories matched the replay. Both planet Voxy databases passed SQLite `quick_check`. The stopped clients recorded 19 snapshots with GL error zero on GLA 4.6 Metal, and all 2,025 deployed file copies matched the archive and base jar hashes.
 
 The disposable optional-profile preview `036082d5` verified all 996 shader files and staged Cubism and the matching Neo-Voxy under `optional/planet/mods`. Auram's release script previewed build 1973.
 
