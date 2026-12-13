@@ -20,7 +20,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -33,7 +32,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 @Mod.EventBusSubscriber(modid = Cubism.ID)
 public final class PlanetLayouts {
-    private static final String VERSION = "5";
+    private static final String VERSION = "6";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(Cubism.ID, "planet_layouts"), () -> VERSION, VERSION::equals, VERSION::equals);
     private static volatile Map<ResourceLocation, PlanetLayout> client = Map.of();
@@ -111,6 +110,11 @@ public final class PlanetLayouts {
             return level == null ? null : of(level);
         }
         return client.get(dimension.location());
+    }
+
+    public static ResourceLocation shaderDimension(ResourceLocation dimension) {
+        var layout = client.get(dimension);
+        return layout == null ? dimension : layout.mirrorSource().orElse(dimension);
     }
 
     public static void clearClient() {
@@ -203,11 +207,7 @@ public final class PlanetLayouts {
         }
     }
 
-    @SubscribeEvent
-    public static void syncLayouts(OnDatapackSyncEvent event) {
-        // The client needs the layout before it stores the initial terrain packets.
-        var player = event.getPlayer();
-        if (player == null) return;
+    public static void syncLayouts(ServerPlayer player) {
         var layouts = new HashMap<ResourceLocation, PlanetLayout>();
         for (ServerLevel level : player.serverLevel().getServer().getAllLevels()) {
             PlanetLayout layout = of(level);
@@ -224,12 +224,17 @@ public final class PlanetLayouts {
     private record Snapshot(Map<ResourceLocation, PlanetLayout> layouts) {
         void write(FriendlyByteBuf buf) {
             buf.writeMap(layouts, FriendlyByteBuf::writeResourceLocation,
-                (buffer, layout) -> buffer.writeVarInt(layout.diameterChunks()));
+                (buffer, layout) -> {
+                    buffer.writeVarInt(layout.diameterChunks());
+                    buffer.writeVarInt(layout.rounding());
+                    buffer.writeOptional(layout.mirrorSource(), FriendlyByteBuf::writeResourceLocation);
+                });
         }
 
         static Snapshot read(FriendlyByteBuf buf) {
             return new Snapshot(buf.readMap(FriendlyByteBuf::readResourceLocation,
-                buffer -> new PlanetLayout(buffer.readVarInt())));
+                buffer -> new PlanetLayout(buffer.readVarInt(), buffer.readVarInt(),
+                    buffer.readOptional(FriendlyByteBuf::readResourceLocation))));
         }
 
         void install(Supplier<NetworkEvent.Context> context) {

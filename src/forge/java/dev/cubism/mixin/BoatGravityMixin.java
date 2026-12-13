@@ -1,7 +1,6 @@
 package dev.cubism.mixin;
 
 import dev.cubism.cube.PlanetGravity;
-import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
 import dev.cubism.network.PlanetLayouts;
 import net.minecraft.core.BlockPos;
@@ -35,7 +34,7 @@ public abstract class BoatGravityMixin {
         var face = layout.region(boat.getBlockX(), boat.getBlockZ());
         if (face == null || face == Face.SPACE) return;
         int distance = Math.max(Math.abs(boat.getBlockX() - layout.offsetX(face)), Math.abs(boat.getBlockZ()));
-        if (distance <= layout.radius() - PlanetLayout.TERRAIN_ROUNDING) return;
+        if (distance <= layout.radius() - layout.rounding()) return;
 
         // A rising step under the bow should lift the boat without submerging the whole hull.
         double top = boat.getBoundingBox().maxY;

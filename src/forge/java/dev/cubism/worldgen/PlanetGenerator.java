@@ -6,6 +6,7 @@ import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.MapLike;
 import com.mojang.serialization.codecs.OptionalFieldCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
 import java.util.Optional;
@@ -13,21 +14,36 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
 public interface PlanetGenerator {
+    MapCodec<PlanetLayout> LAYOUT = RecordCodecBuilder.mapCodec(instance -> instance.group(
+        Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(PlanetLayout::diameterChunks),
+        setting("edge_rounding", Codec.intRange(1, 128), PlanetLayout.TERRAIN_ROUNDING).forGetter(PlanetLayout::rounding),
+        optionalSetting("mirror_source", ResourceLocation.CODEC).forGetter(PlanetLayout::mirrorSource)
+    ).apply(instance, PlanetLayout::new));
     MapCodec<Face> SPAWN_FACE = setting("spawn_face", Direction.CODEC, Direction.UP)
         .xmap(direction -> Face.valueOf(direction.name()), face -> Direction.valueOf(face.name()));
     MapCodec<Boolean> FOLD_JIGSAWS = setting("fold_jigsaws", Codec.BOOL, false);
 
     static <A> MapCodec<A> setting(String name, Codec<A> codec, A fallback) {
+        return optionalSetting(name, codec).xmap(value -> value.orElse(fallback),
+            value -> value.equals(fallback) ? Optional.empty() : Optional.of(value));
+    }
+
+    private static <A> MapCodec<Optional<A>> optionalSetting(String name, Codec<A> codec) {
         return new OptionalFieldCodec<A>(name, codec) {
             @Override
             public <T> DataResult<Optional<A>> decode(DynamicOps<T> ops, MapLike<T> input) {
@@ -35,7 +51,7 @@ public interface PlanetGenerator {
                 T value = input.get(name);
                 return value == null ? DataResult.success(Optional.empty()) : codec.parse(ops, value).map(Optional::of);
             }
-        }.xmap(value -> value.orElse(fallback), value -> value.equals(fallback) ? Optional.empty() : Optional.of(value));
+        };
     }
 
     PlanetLayout layout();
@@ -48,6 +64,18 @@ public interface PlanetGenerator {
 
     default ChunkPos arrivalChunk() {
         return new ChunkPos(layout().offsetX(spawnFace()) >> 4, 0);
+    }
+
+    default void placeWaterLanding(WorldGenLevel level, int y, BlockState deck) {
+        int x = layout().offsetX(spawnFace());
+        if (y < level.getMinBuildHeight() || y + 2 >= level.getMaxBuildHeight()) return;
+        // Leave shorelines, vegetation, structures and non-water fluids in place.
+        for (BlockPos pos : BlockPos.betweenClosed(x, y, 0, x + 2, y, 2)) {
+            var water = level.getFluidState(pos.below());
+            if (!level.getBlockState(pos.below()).is(Blocks.WATER) || !water.is(FluidTags.WATER) || !water.isSource()
+                || !level.isEmptyBlock(pos) || !level.isEmptyBlock(pos.above()) || !level.isEmptyBlock(pos.above(2))) return;
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(x, y, 0, x + 2, y, 2)) level.setBlock(pos, deck, 2);
     }
 
     default boolean emptyRegion(ChunkPos position) {

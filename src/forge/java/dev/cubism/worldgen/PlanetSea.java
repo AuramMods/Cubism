@@ -19,6 +19,7 @@ public final class PlanetSea {
     private final PlanetLayout layout;
     private final BlockState fluid;
     private final int seaLevel;
+    private final int barrierRange;
     private final int coreRadius;
     private final double contour;
 
@@ -26,8 +27,9 @@ public final class PlanetSea {
         this.layout = layout;
         fluid = settings.defaultFluid();
         seaLevel = settings.seaLevel();
-        coreRadius = layout.radius() - PlanetLayout.TERRAIN_ROUNDING;
-        contour = PlanetLayout.TERRAIN_ROUNDING + (double)seaLevel - PlanetLayout.SURFACE_Y;
+        barrierRange = Math.max(BARRIER_RANGE, layout.rounding());
+        coreRadius = layout.radius() - layout.rounding();
+        contour = layout.rounding() + (double)seaLevel - PlanetLayout.SURFACE_Y;
     }
 
     private int levelAt(int u, int v) {
@@ -52,7 +54,7 @@ public final class PlanetSea {
 
         public BlockState correct(DensityFunction.FunctionContext pos, double density, BlockState original) {
             int y = pos.blockY();
-            if (density > 0 || y < sea.seaLevel - BARRIER_RANGE || y >= sea.seaLevel
+            if (density > 0 || y < sea.seaLevel - sea.barrierRange || y >= sea.seaLevel
                 || original != null && original.is(Blocks.LAVA) && !sea.fluid.is(Blocks.LAVA)) return original;
             int x = pos.blockX(), v = Math.abs(pos.blockZ());
             Face face = sea.layout.region(x, pos.blockZ());

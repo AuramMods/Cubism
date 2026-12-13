@@ -50,9 +50,9 @@ public final class RoundedTerrainShade {
         if (face == null || face == Face.SPACE) return false;
         int height = y - layout.centerY();
         int across = Math.max(Math.abs(x - layout.offsetX(face)), Math.abs(z));
-        if (height >= across + PlanetLayout.TERRAIN_ROUNDING || height > layout.atmosphereTop()) return false;
+        if (height >= across + layout.rounding() || height > layout.atmosphereTop()) return false;
 
-        var pull = PlanetGravity.pull(layout, new Vec3(x + .5, y + .5, z + .5), PlanetLayout.TERRAIN_ROUNDING);
+        var pull = PlanetGravity.pull(layout, new Vec3(x + .5, y + .5, z + .5), layout.rounding());
         if (pull.horizontalDistanceSqr() < 1.0E-6) return false;
         float vertical = (float)-pull.y;
         toSurface.rotationTo(0, 1, 0, (float)-pull.x, vertical, (float)-pull.z).conjugate();

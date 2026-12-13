@@ -7,16 +7,10 @@ import com.mojang.serialization.JsonOps;
 import dev.cubism.cube.PlanetLayout.Face;
 import dev.cubism.mixin.PlanetCreationAccess;
 import dev.cubism.worldgen.PlanetGenerator;
+import dev.cubism.worldgen.PlanetPack;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipOutputStream;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
@@ -161,7 +155,10 @@ public final class PlanetCreationScreen extends Screen {
             var json = currentStem();
             if (editedGenerator != null) json.add("generator", editedGenerator.deepCopy());
             writeSettings(json.getAsJsonObject("generator"));
-            String pack = writeOverride(packs.getFirst(), selected, new GsonBuilder().setPrettyPrinting().create().toJson(json));
+            // A smaller face may no longer fit a previously edited rounding radius.
+            var ops = RegistryOps.create(JsonOps.INSTANCE, context.worldgenLoadContext());
+            LevelStem.CODEC.parse(ops, json).getOrThrow(false, LogUtils.getLogger()::error);
+            String pack = PlanetPack.writeOverride(packs.getFirst(), selected, new GsonBuilder().setPrettyPrinting().create().toJson(json));
             var repo = packs.getSecond();
             var enabled = new ArrayList<>(repo.getSelectedIds());
             enabled.remove(pack);
@@ -175,28 +172,6 @@ public final class PlanetCreationScreen extends Screen {
             LogUtils.getLogger().error("Could not save planet settings for {}", selected, failure);
             error = Component.translatable("cubism.create.error");
         }
-    }
-
-    private static String writeOverride(Path packs, ResourceLocation id, String json) throws IOException {
-        // A per-dimension pack survives Re-Create and keeps the original dimension definition editable.
-        String name = "cubism-" + UUID.nameUUIDFromBytes(id.toString().getBytes(StandardCharsets.UTF_8)) + ".zip";
-        Path staged = Files.createTempFile(packs, "cubism-settings-", ".tmp");
-        try {
-            try (var zip = new ZipOutputStream(Files.newOutputStream(staged))) {
-                write(zip, "pack.mcmeta", "{\"pack\":{\"pack_format\":15,\"description\":\"Planet settings for " + id + "\"}}");
-                write(zip, "data/" + id.getNamespace() + "/dimension/" + id.getPath() + ".json", json);
-            }
-            Files.move(staged, packs.resolve(name), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-        } finally {
-            Files.deleteIfExists(staged);
-        }
-        return "file/" + name;
-    }
-
-    private static void write(ZipOutputStream zip, String name, String contents) throws IOException {
-        zip.putNextEntry(new ZipEntry(name));
-        zip.write(contents.getBytes(StandardCharsets.UTF_8));
-        zip.closeEntry();
     }
 
     @Override
