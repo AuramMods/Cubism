@@ -5,7 +5,7 @@
 Use the hashes in `sources.json` to identify the matched builds of Core, Neo-Voxy, and Optics. The stock jars can have the same filenames. The archive carries the matching AuramBliss tree. Keep the instance's `AuramBliss.txt` when replacing the shader tree. [Archive installation and rollback](../distribution/INSTALL.md)
 
 1. In a disposable copy of the current full mod set, install the matched archive together and keep the selected shader settings. Verify ordinary Overworld, Nether and custom-dimension controls while another player uses the opt-in planet. Replay fold travel, entry and return, regular-to-Voxy terrain handoff, and the combined smoke and colored-light route on that stack.
-2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced Core 1.0.404 rehearsals passed the upgrade and restore checks. The reduced Core 1.0.401 archive also passed dedicated restart and reconnect. Repeat them with the full mod set.
+2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced Core 1.0.404 rehearsals below passed these checks. Repeat them with the full mod set.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
 ## Development archive for Auram `6a43a94e`
@@ -21,6 +21,18 @@ The disposable optional-profile preview `d1ddf95c` verified all 996 shader files
 The `core404-kit-planet` replay upgraded a stopped seven-chunk planet from the Core 1.0.401 archive. After reopening, the planet retained its generator and thirteen original barrel inventories. The new barrel held 37 diamonds. Rollback restored 3,595 file hashes, including 185 Voxy paths. A fresh client reopened the restored planet and found the original barrels and an empty upgrade site. All nine checked Voxy databases passed SQLite `quick_check`.
 
 The `core404-kit-ordinary` replay added the opt-in planet to an ordinary save with the stock Core 1.0.404 and Neo-Voxy 0.4.81 jars as its starting point. The new barrel survived reopening. Rollback restored 1,056 file hashes, including 46 Voxy paths, and recovered the original Overworld generator and barrel. All five checked Voxy databases passed SQLite `quick_check`. The restored stock client logged its known Forge config cast exception after all dimensions saved. All 30 Bliss snapshots across both save rehearsals reported GL error zero.
+
+### Regular and cached terrain under Bliss
+
+In `reduced-core404-roof-handoff`, the roof disappeared when Voxy ingestion was disabled and its regular mesh was withheld. Releasing the regular mesh restored it. After Voxy ingested the scene, both renderers placed the roof about 33 blocks away. Cutting the roof exposed a floor about 48.5 blocks away.
+
+The mixed capture retained 8,079 of 8,080 sampled roof pixels and all 3,099 sampled floor pixels shared by the regular-only and cached-only captures. No sampled roof pixel showed the floor color. Voxy drew the repainted floor after the block edit, and regular terrain drew the same blue floor after a Bliss reload. The hidden client returned to the Overworld with GL error zero and 1,010 matching runtime file hashes. The separate water replay below used the Core 1.0.401 archive.
+
+### Dedicated restart and ordinary dimensions
+
+In `dedicated-core404-restart`, a player walked across UP/EAST in both directions and kept one EAST furnace source in the same Vapor session. Reconnecting in the same client recovered the source in a fresh session. The second player visited Twilight Forest and the Nether while the traveler stayed on the planet. The ordinary levels received only their own sources and neither planet layout nor orbital surface data.
+
+Both players rejoined after a dedicated restart. The traveler recovered the planet and furnace, returned to the saved Overworld departure, and respawned in the Overworld after dying on a later trip. The stopped save preserved the seven-chunk planet and both furnace inventories. Both planet Voxy databases passed SQLite `quick_check`. All 18 snapshots reported GL error zero on GLA 4.6, and all 2,025 runtime file copies matched the archive and its base jars after shutdown.
 
 ## Earlier development archive for Auram `20cd8311`
 
