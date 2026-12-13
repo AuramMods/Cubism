@@ -3,24 +3,24 @@
   "forge": "47.4.10",
   "java": 17,
   "revisions": {
-    "Cubism": "45441f1752a6b32c4a2eb33b1dc5d286935c43a9",
-    "AuramCore": "be469838036c797d101a3019f494029ba35340af",
+    "Cubism": "4b8125452bddf0f613948d1520434648d2905285",
+    "AuramCore": "d8ca9a947e42919e3f038cc279e0d1c0ef74eceb",
     "Neo-Voxy": "2b9542ab8fe09fed2ddae02156fac1d51bd71ec7",
     "lighting companion": "e23229710a57deaee02ed661a68b314ad9456d1d",
     "AuramBliss": "35c9c75e6be25d7dce1058f40a1ff639bba292d2",
     "Optics": "b46f357fe33276b69f277373b2fef23be41bfe2a",
-    "AuramAdapt": "4392bef507a250221a2b7b3d9777789e72c25c23"
+    "AuramAdapt": "770ff5089b7f01b21dcae18ffb0d903f5bcb93d9"
   },
   "mods": {
-    "cubism-0.4.0-auram.1.jar": "d3033974d08a1f2c6e305156592ba24c5350a2241589e2346de14e160a850b3f",
+    "cubism-0.4.0-auram.1.jar": "79572ac2efa624762f47acb2a3abd7e29bac7d6590d9411568ab684d27323672",
     "neo-voxy-0.4.81-beta.1.jar": "543816a3bc41d48da71f9a1a50cdff8e2d7fa3cc3b41bc793dde311388208082",
-    "AuramCore-1.0.409.jar": "d49b517f9409097fb06745bc6c5f32e7828957362a7b35870d40c18728385338",
+    "AuramCore-1.0.409.jar": "bec688e386be55e1ee24ecd7a590144d264807c3aeec01b125d5ddb57f5b9e4b",
     "auramphoton-compat-0.1.0-dh333.jar": "2b44c835af8b9dd8eabe0f755b3a89a820c8d86eb40d2a3ef06f66b8cfa26ea9",
     "OpticsPortals-0.1.15.jar": "dca8998fa491ae3668b974c2da393c573f9b7e2670238abc0b8a6a68c021276b"
   },
-  "auramBase": "35c9c75e6be25d7dce1058f40a1ff639bba292d2",
+  "auramBase": "6ba3a15fe2d988e9476d069f151c0172fd6bfb50",
   "baseMods": {
-    "AuramAdapt-3.0.10.jar": "d6edaef673f19ff746b607f88916cd2421c4dc61b24b900f77855c0e08232a1e",
+    "AuramAdapt-3.0.11.jar": "5328f312ac1c1f087a4b20e834bdb7e4986fe3c9dfbc314e610235d779dca67e",
     "curios-forge-5.14.1+1.20.1.jar": "1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f",
     "lodestone-1.20.1-1.6.4.1.jar": "e9f8b7bc70ba99d97005f2acee2061b149785fbae3c1e37db08c79197bcc7c2d",
     "malum-1.20.1-1.6.7.jar": "ceda6ce4cc19de21ff6c21a732d8f9270ecc83cdae69027b13aaa24b536307f8",
