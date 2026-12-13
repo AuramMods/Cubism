@@ -14,6 +14,9 @@ import java.util.Map;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
@@ -48,19 +51,19 @@ public final class OrbitalView {
         return new BlockPos((int)key.x, (int)key.y, (int)key.z);
     }
 
-    private static void bake(OrbitalSurface surface, PlanetLayout layout) {
+    private static void bake(OrbitalSurface surface, PlanetLayout layout, Registry<Biome> biomes) {
         clear();
         Map<BlockPos, int[]> corners = new HashMap<>();
         for (var face : PlanetLayout.Face.values()) {
             if (face == PlanetLayout.Face.SPACE) continue;
             for (int i = 0; i < SIDE; i++) {
                 for (int j = 0; j < SIDE; j++) {
-                    int height = surface.height(face, i, j);
-                    if (height == Short.MIN_VALUE) continue;
+                    var sample = surface.cell(face, i, j);
+                    if (sample == null) continue;
                     for (int di = 0; di <= 1; di++) {
                         for (int dj = 0; dj <= 1; dj++) {
                             var shared = corners.computeIfAbsent(corner(face, i + di, j + dj), k -> new int[2]);
-                            shared[0] += height;
+                            shared[0] += sample.height();
                             shared[1]++;
                         }
                     }
@@ -81,8 +84,9 @@ public final class OrbitalView {
             };
             for (int i = 0; i < SIDE; i++) {
                 for (int j = 0; j < SIDE; j++) {
-                    if (surface.height(face, i, j) == Short.MIN_VALUE) continue;
-                    int rgb = surface.color(face, i, j);
+                    var sample = surface.cell(face, i, j);
+                    if (sample == null) continue;
+                    int rgb = sample.color(biomes);
                     for (int k = 0; k < 4; k++) {
                         var node = corner(face, i + (k >= 2 ? 1 : 0), j + (k == 1 || k == 2 ? 1 : 0));
                         var shared = corners.get(node);
@@ -113,7 +117,7 @@ public final class OrbitalView {
         if (layout == null || layout.region(camera.getBlockPosition().getX(), camera.getBlockPosition().getZ()) != PlanetLayout.Face.SPACE) return;
         var surface = PlanetLayouts.surface(level);
         if (surface == null) return;
-        if (baked != surface) bake(surface, layout);
+        if (baked != surface) bake(surface, layout, level.registryAccess().registryOrThrow(Registries.BIOME));
         if (mesh == null) return;
         Vec3 eye = layout.toCube(PlanetLayout.Face.SPACE, camera.getPosition());
         // Keep the sky mesh inside the projection even when the terrain far plane is close.
