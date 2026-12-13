@@ -5,8 +5,10 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.LongConsumer;
 import java.util.function.LongUnaryOperator;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,15 +19,22 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4d;
 import org.joml.Matrix4dc;
 
-public record PlanetLayout(int diameterChunks) {
+public record PlanetLayout(int diameterChunks, int rounding, Optional<ResourceLocation> mirrorSource) {
     public static final int SURFACE_Y = 64;
     public static final int TERRAIN_ROUNDING = 16;
     public static final int SPACE_X = -10_000_000;
     public static final int SPACE_HALF = 8_000_000;
 
+    public PlanetLayout(int diameterChunks) {
+        this(diameterChunks, TERRAIN_ROUNDING, Optional.empty());
+    }
+
     public PlanetLayout {
         if (diameterChunks < 7 || diameterChunks > 62500) {
             throw new IllegalArgumentException("Planet diameter must be between 7 and 62500 chunks");
+        }
+        if (rounding < 1 || rounding > Math.min(128, diameterChunks * 8)) {
+            throw new IllegalArgumentException("Edge rounding must fit within the planet radius and be between 1 and 128 blocks");
         }
     }
 

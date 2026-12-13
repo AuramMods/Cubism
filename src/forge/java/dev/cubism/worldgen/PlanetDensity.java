@@ -39,7 +39,7 @@ record PlanetDensity(PlanetLayout layout, PlanetLayers layers, DensityFunction i
             Vec3 nearest = nearestCore(cube);
             double outer = cube.distanceTo(nearest);
             double inner = Math.min(0, Math.max(Math.abs(u), Math.max(Math.abs(h), Math.abs(z))) - roundedCore());
-            double depth = PlanetLayout.TERRAIN_ROUNDING - outer - inner;
+            double depth = layout.rounding() - outer - inner;
             double virtualDepth = depth;
             // Preserve shallow rivers and squeeze the rest of the vanilla crust toward the core on small planets.
             int shallow = Math.min(16, crust / 4);
@@ -84,7 +84,7 @@ record PlanetDensity(PlanetLayout layout, PlanetLayers layers, DensityFunction i
     }
 
     private int roundedCore() {
-        return layout.radius() - PlanetLayout.TERRAIN_ROUNDING;
+        return layout.radius() - layout.rounding();
     }
 
     private Vec3 surface(Face face, int u, int h, int z) {
@@ -92,7 +92,7 @@ record PlanetDensity(PlanetLayout layout, PlanetLayers layers, DensityFunction i
         Vec3 core = nearestCore(cube);
         Vec3 delta = cube.subtract(core);
         double length = delta.length();
-        if (length > 0) return core.add(delta.scale(PlanetLayout.TERRAIN_ROUNDING / length));
+        if (length > 0) return core.add(delta.scale(layout.rounding() / length));
         Face nearestFace = PlanetLayout.owner(cube.x, cube.y, cube.z);
         Vec3 local = nearestFace.unrotate(cube);
         return nearestFace.rotate(new Vec3(local.x, layout.radius(), local.z));

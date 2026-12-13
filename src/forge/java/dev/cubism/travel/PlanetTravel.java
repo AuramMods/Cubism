@@ -3,6 +3,7 @@ package dev.cubism.travel;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import dev.cubism.Cubism;
+import dev.cubism.cube.PlanetLayout;
 import dev.cubism.network.PlanetLayouts;
 import dev.cubism.worldgen.PlanetGenerator;
 import java.util.HashMap;
@@ -235,6 +236,20 @@ public final class PlanetTravel {
     }
 
     private static Vec3 findPlanetLanding(ServerPlayer player, ServerLevel level, ChunkPos chunk) {
+        if (level.dimensionType().hasCeiling()) {
+            // The motion heightmap selects the top of the Nether roof. Search inside the playable band.
+            int bottom = level.getMinBuildHeight() + 1;
+            int top = Math.min(level.getMaxBuildHeight(), level.getMinBuildHeight() + level.dimensionType().logicalHeight()) - 3;
+            int middle = Math.max(bottom, Math.min(top, PlanetLayout.SURFACE_Y));
+            var center = new BlockPos(chunk.getMinBlockX(), middle, chunk.getMinBlockZ());
+            for (var feet : BlockPos.withinManhattan(center, 15, Math.max(middle - bottom, top - middle), 15)) {
+                if (feet.getY() < bottom || feet.getY() > top || !level.isEmptyBlock(feet)
+                    || level.isEmptyBlock(feet.below())) continue;
+                var landing = Vec3.atBottomCenterOf(feet);
+                if (safe(player, level, landing, true)) return landing;
+            }
+            return null;
+        }
         // Consider the nearest columns first, starting at the face center.
         for (int distance = 0; distance <= 30; distance++) {
             for (int x = Math.max(0, distance - 15); x <= Math.min(15, distance); x++) {

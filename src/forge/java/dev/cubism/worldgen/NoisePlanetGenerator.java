@@ -21,7 +21,6 @@ import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.WorldGenRegion;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
@@ -61,7 +60,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         return RecordCodecBuilder.create(instance -> instance.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(NoisePlanetGenerator::getBiomeSource),
             NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoisePlanetGenerator::generatorSettings),
-            Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks()),
+            LAYOUT.forGetter(NoisePlanetGenerator::layout),
             RegistryCodecs.homogeneousList(Registries.STRUCTURE_SET).optionalFieldOf("structure_overrides").forGetter(g -> g.structures),
             BlockState.CODEC.optionalFieldOf("water_landing_block").forGetter(g -> g.waterLanding),
             Codec.intRange(2, 512).optionalFieldOf("core_depth").forGetter(g -> g.coreDepth),
@@ -72,8 +71,8 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
             PlanetGenerator.setting("surface_strongholds", Codec.BOOL, false).forGetter(g -> g.surfaceStrongholds),
             FOLD_JIGSAWS.forGetter(NoisePlanetGenerator::foldJigsaws),
             FOLD_MINESHAFTS.forGetter(g -> g.foldMineshafts)
-        ).apply(instance, (biomes, settings, size, structures, landing, core, deepslate, spawnFace, climate, sets, strongholds, jigsaws, mines) ->
-            new NoisePlanetGenerator(biomes, settings, new PlanetLayout(size), terrain, structures, landing, core, deepslate,
+        ).apply(instance, (biomes, settings, layout, structures, landing, core, deepslate, spawnFace, climate, sets, strongholds, jigsaws, mines) ->
+            new NoisePlanetGenerator(biomes, settings, layout, terrain, structures, landing, core, deepslate,
                 spawnFace, climate, sets, strongholds, jigsaws, mines)));
     }
 
@@ -92,6 +91,16 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
     private final boolean foldMineshafts;
     private final PlanetLayers layers;
     private final int coreTop;
+
+    static NoisePlanetGenerator mirror(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, PlanetLayout layout,
+                                       boolean approximate) {
+        var landing = settings.value().defaultFluid().is(Blocks.WATER)
+            ? Optional.of(Blocks.OAK_PLANKS.defaultBlockState()) : Optional.<BlockState>empty();
+        // Custom generators can require their own structure placement and piece data.
+        Optional<HolderSet<StructureSet>> structures = approximate ? Optional.of(HolderSet.direct(List.of())) : Optional.empty();
+        return new NoisePlanetGenerator(biomes, settings, layout, Terrain.ROUNDED_SEA, structures, landing,
+            Optional.empty(), Optional.empty(), Face.UP, PlanetClimate.DEFAULT, Map.of(), false, false, false);
+    }
 
     private NoisePlanetGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, PlanetLayout layout, Terrain terrain,
                                  Optional<HolderSet<StructureSet>> structures, Optional<BlockState> waterLanding, Optional<Integer> coreDepth,
@@ -131,7 +140,7 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
 
     @Override
     public int terrainRounding() {
-        return terrain == Terrain.STORAGE ? 0 : PlanetLayout.TERRAIN_ROUNDING;
+        return terrain == Terrain.STORAGE ? 0 : layout.rounding();
     }
 
     @Override
@@ -323,21 +332,8 @@ public final class NoisePlanetGenerator extends NoiseBasedChunkGenerator impleme
         if (!intersectsWedge(chunk)) return;
         super.applyBiomeDecoration(level, chunk, structures);
         if (waterLanding.isPresent() && chunk.getPos().equals(arrivalChunk())) {
-            placeWaterLanding(level, waterLanding.get());
+            placeWaterLanding(level, getSeaLevel(), waterLanding.get());
         }
-    }
-
-    private void placeWaterLanding(WorldGenLevel level, BlockState deck) {
-        int x = layout.offsetX(spawnFace);
-        int y = getSeaLevel();
-        if (y < level.getMinBuildHeight() || y + 2 >= level.getMaxBuildHeight()) return;
-        // Leave shorelines, vegetation, structures and non-water fluids in place.
-        for (BlockPos pos : BlockPos.betweenClosed(x, y, 0, x + 2, y, 2)) {
-            var water = level.getFluidState(pos.below());
-            if (!level.getBlockState(pos.below()).is(Blocks.WATER) || !water.is(FluidTags.WATER) || !water.isSource()
-                || !level.isEmptyBlock(pos) || !level.isEmptyBlock(pos.above()) || !level.isEmptyBlock(pos.above(2))) return;
-        }
-        for (BlockPos pos : BlockPos.betweenClosed(x, y, 0, x + 2, y, 2)) level.setBlock(pos, deck, 2);
     }
 
     @Override

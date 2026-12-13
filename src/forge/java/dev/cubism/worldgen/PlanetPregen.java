@@ -12,6 +12,7 @@ import java.util.Map;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.DimensionArgument;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
@@ -35,10 +36,37 @@ public final class PlanetPregen {
         event.getDispatcher().register(Commands.literal("cubism")
             .then(Commands.literal("pregen").requires(source -> source.hasPermission(2))
                 .then(Commands.argument("planet", DimensionArgument.dimension())
+                    .then(Commands.literal("chunky").executes(PlanetPregen::chunky))
                     .then(Commands.literal("surface").executes(ctx -> start(ctx, false)))
                     .then(Commands.literal("full").executes(ctx -> start(ctx, true)))
                     .then(Commands.literal("status").executes(ctx -> report(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet"))))
                     .then(Commands.literal("cancel").executes(ctx -> cancel(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet")))))));
+    }
+
+    private static int chunky(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        var source = ctx.getSource();
+        var level = DimensionArgument.getDimension(ctx, "planet");
+        var layout = PlanetLayouts.of(level);
+        if (layout == null) {
+            source.sendFailure(Component.literal("This dimension has no planet generator."));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal("Select the world and square shape. Start each face separately and wait for it to finish."), false);
+        suggest(source, "", "/chunky world " + level.dimension().location());
+        suggest(source, "", "/chunky shape square");
+        int edge = layout.radius();
+        for (var face : PlanetLayout.Face.values()) {
+            if (face == PlanetLayout.Face.SPACE) continue;
+            int center = layout.offsetX(face);
+            suggest(source, face.name() + " ", "/chunky corners " + (center - edge) + " " + -edge + " " + (center + edge) + " " + edge);
+        }
+        suggest(source, "", "/chunky start");
+        return 1;
+    }
+
+    private static void suggest(CommandSourceStack source, String prefix, String command) {
+        source.sendSuccess(() -> Component.literal(prefix + command).withStyle(style -> style.withUnderlined(true)
+            .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, command))), false);
     }
 
     private static int start(CommandContext<CommandSourceStack> ctx, boolean full) throws CommandSyntaxException {

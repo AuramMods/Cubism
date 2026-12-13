@@ -1,6 +1,5 @@
 package dev.cubism.mixin;
 
-import dev.cubism.cube.PlanetLayout;
 import dev.cubism.worldgen.PlanetSurfaceColumn;
 import net.minecraft.core.Registry;
 import net.minecraft.util.Mth;
@@ -42,7 +41,7 @@ public abstract class PlanetHoodooMixin {
         if (height <= floor) return;
         int u = x - layout.offsetX(layout.region(x, z));
         int distance = Math.max(Math.abs(u), Math.abs(z));
-        double taper = Mth.clamp((layout.radius() - distance) / (double)PlanetLayout.TERRAIN_ROUNDING, 0, 1);
+        double taper = Mth.clamp((layout.radius() - distance) / (double)layout.rounding(), 0, 1);
         if (taper > 0) erodedBadlandsExtension(new PlanetSurfaceColumn(column, floor, taper), x, z, height, heights);
     }
 

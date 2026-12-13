@@ -8,6 +8,31 @@ Use the hashes in `sources.json` to identify the matched builds of Core, Neo-Vox
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. Reduced Core 1.0.410 replays covered both save types, dedicated restart and client reconnect. Repeat them with the full mod set.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. The reduced replays and optional-profile dry run cover the developer preview. Full-pack verification precedes the pack release.
 
+## Dimension mirrors and larger faces
+
+[Create a mirror and select the Chunky regions](../README.md#make-a-planet-from-an-existing-dimension). The network protocol is 6. A player saved inside a mirror needs its source shader profile before Oculus builds the first pipeline. On a direct login to `auram:inferno`, the client installed the layout before Oculus opened the Nether programs. Existing planets without the new fields use 16 blocks of rounding and their own shader lookup.
+
+With seed `472001`, a dedicated Forge 47.4.10 server created and reopened four mirrors alongside their sources. The Overworld supplied Tectonic, Terralith and Biomes O’ Plenty terrain, the Nether produced soul sand valleys, and Midnight produced nightstone and fungi forest. Twilight Forest supplied its biomes on Overworld noise. Its custom generator and structure placement do not run on the mirror. A separate water-flat save retained the source layers after restart and generated a dry arrival deck on its mirror.
+
+### Chunky and Neo-Voxy
+
+`auram:terra35` has 560-block face edges and a 64-block rounding radius. The six square Chunky tasks used X centers 0, 1088, 2176, 3264, 4352 and 5440, Z center 0, and a 280-block radius. On four logical processors with a 3.5 GB heap, the tasks took 19 minutes 14 seconds in total while other clients were active. The saved regions contained 8,214 full chunks and 35 biome IDs including underground biomes. The separate seven-chunk run used extra padding and produced 1,350 full chunks. Both planet Voxy databases passed SQLite integrity checks.
+
+Those six squares cover the nominal faces. A view near a fold also needs the adjacent strips and a border of terrain outside each square. A cold direct teleport to orbit stalled the seven-chunk server for 289 seconds while generating terrain. On the large planet, a partially loaded edge initially exposed caves through the sea. At 3 seconds the client had 1 of 121 nearby chunks, at 15 seconds 116, and at 45 seconds 117. The view filled in as chunks arrived. Use `/cubism enter` for the prepared landing and allow time for the first visit to new terrain.
+
+### Warm moving frame times
+
+The reduced M4 Max replay used 1280 × 720, three logical processors, a 5 GB heap, view and simulation distances of 5, GLA 4.6 Metal, AuramBliss, and Neo-Voxy at 64 sections with server distant generation disabled. Each 90-frame sample followed 32 seconds at the view and moved four blocks with a 12-degree turn. Values are median / p95 milliseconds. The two planets sampled different terrain. The large face was mostly ocean and the small face was forested.
+
+| View | 7 chunks, 16-block rounding | 35 chunks, 64-block rounding |
+| --- | ---: | ---: |
+| Center | 11.76 / 17.97 | 14.91 / 26.42 |
+| Edge | 13.28 / 17.66 | 13.73 / 21.79 |
+| Corner | 12.27 / 19.37 | 16.36 / 29.34 |
+| Orbit | 7.51 / 14.30 | 5.78 / 9.14 |
+
+The ordinary Overworld measured 9.72 / 16.68 ms. Other views on the 35-chunk planet measured 20.31 / 31.87 ms at a river, 10.04 / 14.96 ms over highlands and 20.16 / 28.62 ms on the coast. All sampled frames reported zero GL errors. Host load, terrain, diagnostic readbacks and cache coverage vary between runs.
+
 ## Development archive for Auram `04a262c7`
 
 The preview pairs Cubism `9249cb3`, Neo-Voxy `2b9542ab`, AuramCore 1.0.410 (`91a138da`), Optics 0.1.15, AuramAdapt 3.0.11 and JEI 15.20.0.129. Core includes the Nature's Aura and JEI tooltip fixes. Cubism includes the Blueprint, AsyncParticles, Swinging Lanterns and Smooth Third Person Camera fixes and the revised mouse controls. Two assemblies from the pinned files matched SHA-256 `3244373cba14615ce194182bc68ef4dbb6d9a2cb6e1c9d9f00bcd56cc6a2668e`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-9249cb3-2b9542ab-91a138da-preview.zip)

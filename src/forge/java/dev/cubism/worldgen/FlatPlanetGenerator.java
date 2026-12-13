@@ -31,7 +31,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public final class FlatPlanetGenerator extends FlatLevelSource implements PlanetGenerator {
     public static final Codec<FlatPlanetGenerator> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         FlatLevelGeneratorSettings.CODEC.fieldOf("settings").forGetter(FlatPlanetGenerator::settings),
-        Codec.intRange(7, 62500).fieldOf("diameter_chunks").forGetter(g -> g.layout.diameterChunks()),
+        LAYOUT.forGetter(FlatPlanetGenerator::layout),
         SPAWN_FACE.forGetter(FlatPlanetGenerator::spawnFace),
         FOLD_JIGSAWS.forGetter(FlatPlanetGenerator::foldJigsaws)
     ).apply(instance, FlatPlanetGenerator::new));
@@ -43,14 +43,14 @@ public final class FlatPlanetGenerator extends FlatLevelSource implements Planet
     private final List<BlockState> layers;
 
     public FlatPlanetGenerator(FlatLevelGeneratorSettings settings, int diameterChunks) {
-        this(settings, diameterChunks, Face.UP, false);
+        this(settings, new PlanetLayout(diameterChunks), Face.UP, false);
     }
 
-    private FlatPlanetGenerator(FlatLevelGeneratorSettings settings, int diameterChunks, Face spawnFace, boolean foldJigsaws) {
+    FlatPlanetGenerator(FlatLevelGeneratorSettings settings, PlanetLayout layout, Face spawnFace, boolean foldJigsaws) {
         super(decorationSettings(settings));
         this.settings = settings;
         layers = List.copyOf(settings.getLayers());
-        layout = new PlanetLayout(diameterChunks);
+        this.layout = layout;
         this.spawnFace = spawnFace;
         this.foldJigsaws = foldJigsaws;
     }
@@ -162,7 +162,11 @@ public final class FlatPlanetGenerator extends FlatLevelSource implements Planet
 
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
-        if (intersectsWedge(chunk)) super.applyBiomeDecoration(level, chunk, structures);
+        if (!intersectsWedge(chunk)) return;
+        super.applyBiomeDecoration(level, chunk, structures);
+        if (layout.mirrorSource().isPresent() && chunk.getPos().equals(arrivalChunk())) {
+            placeWaterLanding(level, PlanetLayout.SURFACE_Y + 1, Blocks.OAK_PLANKS.defaultBlockState());
+        }
     }
 
     @Override
