@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
 import dev.cubism.time.PlanetTime;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -35,7 +36,9 @@ public final class PlanetRainColumns {
         return Math.max(0, across - radius) <= Mth.floor(eye.y) - layout.centerY();
     }
 
-    public int ground(Level level, Heightmap.Types type, int x, int z) {
+    public int ground(Level level, BlockPos position, int height) {
+        int x = position.getX();
+        int z = position.getZ();
         int top = anchor + radius;
         if (anchor < layout.firstOwnedY(x, z)) return top;
         double inner = layout.radius() - PlanetTime.EDGE_BLEND;
@@ -43,13 +46,14 @@ public final class PlanetRainColumns {
         double localX = x - layout.offsetX(face);
         slopeX = up > 0 ? (localX - Mth.clamp(localX, -inner, inner)) / up : 0;
         slopeZ = up > 0 ? (z - Mth.clamp(z, -inner, inner)) / up : 0;
-        if (slopeX == 0 && slopeZ == 0) return level.getHeight(type, x, z);
+        if (slopeX == 0 && slopeZ == 0) return height;
 
         // Trace the slanted column from the sky so overhangs and wedge boundaries stop the rain.
         for (int y = top; y >= anchor - radius; y--) {
             int columnX = Mth.floor(x + 0.5 + slopeX * (y - anchor));
             int columnZ = Mth.floor(z + 0.5 + slopeZ * (y - anchor));
-            if (y < layout.firstOwnedY(columnX, columnZ) || y < level.getHeight(type, columnX, columnZ))
+            if (y < layout.firstOwnedY(columnX, columnZ)
+                    || y < level.getHeight(Heightmap.Types.MOTION_BLOCKING, columnX, columnZ))
                 return Math.min(y + 1, top);
         }
         return anchor - radius;

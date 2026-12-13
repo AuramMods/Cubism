@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 public final class ForgeMixinPlugin implements IMixinConfigPlugin {
     private static final String CRACK_MAP = "it/unimi/dsi/fastutil/longs/Long2ObjectMap";
+    private static final String ASYNC_PARTICLES_CONFIG = "forge/fun/qu_an/minecraft/asyncparticles/client/config/ConfigHelper";
 
     @Override public void onLoad(String mixinPackage) {}
     @Override public String getRefMapperConfig() { return null; }
@@ -28,6 +29,23 @@ public final class ForgeMixinPlugin implements IMixinConfigPlugin {
     public void postApply(String targetClassName, ClassNode target, String mixinClassName, IMixinInfo mixin) {
         if (mixinClassName.equals("dev.cubism.mixin.PlanetSkyLightMixin")) foldFleroviumSoundRange(target);
         if (mixinClassName.equals("dev.cubism.mixin.BlockFeedbackViewMixin")) restoreFoldedCrackDraw(target);
+        if (mixinClassName.equals("dev.cubism.mixin.PlanetRainColumnsMixin")) preserveFoldedRain(target);
+    }
+
+    private static void preserveFoldedRain(ClassNode target) {
+        for (var method : target.methods) {
+            if (!method.name.endsWith("$beforeRenderSnowAndRain")) continue;
+            for (var instruction : method.instructions.toArray()) {
+                if (!(instruction instanceof MethodInsnNode call) || call.getOpcode() != Opcodes.INVOKESTATIC
+                        || !call.owner.equals(ASYNC_PARTICLES_CONFIG) || !call.name.equals("isCullWeathers")
+                        || !call.desc.equals("()Z")) continue;
+
+                // AsyncParticles tests columns against the main camera frustum before Cubism folds them.
+                method.instructions.insertBefore(call, new VarInsnNode(Opcodes.ALOAD, 0));
+                method.instructions.insert(call, new MethodInsnNode(Opcodes.INVOKESPECIAL, target.name,
+                    "cubism$cullRain", "(Z)Z", false));
+            }
+        }
     }
 
     private static void restoreFoldedCrackDraw(ClassNode target) {
