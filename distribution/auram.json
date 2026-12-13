@@ -3,7 +3,7 @@
   "forge": "47.4.10",
   "java": 17,
   "revisions": {
-    "Cubism": "51637c11c1374e53ecf29ea5b3094a98d9fddb05",
+    "Cubism": "4601d6f1ab26b400b9c838576207c8502d0c0717",
     "AuramCore": "d8ca9a947e42919e3f038cc279e0d1c0ef74eceb",
     "Neo-Voxy": "2b9542ab8fe09fed2ddae02156fac1d51bd71ec7",
     "lighting companion": "e23229710a57deaee02ed661a68b314ad9456d1d",
@@ -12,7 +12,7 @@
     "AuramAdapt": "770ff5089b7f01b21dcae18ffb0d903f5bcb93d9"
   },
   "mods": {
-    "cubism-0.4.0-auram.1.jar": "8a9d5c4f595a6dfda1779c0b298a0948340eb535117dbbd39d7056895b776796",
+    "cubism-0.4.0-auram.1.jar": "a186cdfec70fd2f4c9261706ceb5c3f95ecd91c22a134e567d5fe2c8e8339d97",
     "neo-voxy-0.4.81-beta.1.jar": "543816a3bc41d48da71f9a1a50cdff8e2d7fa3cc3b41bc793dde311388208082",
     "AuramCore-1.0.409.jar": "bec688e386be55e1ee24ecd7a590144d264807c3aeec01b125d5ddb57f5b9e4b",
     "auramphoton-compat-0.1.0-dh333.jar": "2b44c835af8b9dd8eabe0f755b3a89a820c8d86eb40d2a3ef06f66b8cfa26ea9",
