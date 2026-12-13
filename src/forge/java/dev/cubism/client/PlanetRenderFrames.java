@@ -6,6 +6,7 @@ import dev.cubism.cube.PlanetLayout;
 import dev.cubism.network.PlanetLayouts;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.ToIntFunction;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
@@ -26,6 +27,8 @@ public final class PlanetRenderFrames {
     public static void connect(InterModEnqueueEvent event) {
         Function<ClientLevel, List<Pair<AABB, Matrix4dc>>> frames = PlanetRenderFrames::frames;
         InterModComms.sendTo("voxy", "cubism_storage_frames_v1", () -> frames);
+        ToIntFunction<ClientLevel> lightmapAtlas = PlanetLightmaps::nativeAtlas;
+        InterModComms.sendTo("voxy", "cubism_native_lightmap_atlas_v1", () -> lightmapAtlas);
         InterModComms.sendTo("auram", "cubism_storage_frames_v1", () -> frames);
         InterModComms.sendTo("auramphoton_compat", "cubism_storage_frames_v1", () -> frames);
     }

@@ -1,5 +1,6 @@
 package dev.cubism.client.embeddium;
 
+import dev.cubism.client.PlanetLightmaps;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -104,14 +105,24 @@ public final class FoldedSections {
                 basis.setColumn(axis, new org.joml.Vector4f((float)r.x, (float)r.y, (float)r.z, 0));
             }
             var modelView = new Matrix4f(matrices.modelView()).mul(basis);
-            renderer.render(new ChunkRenderMatrices(matrices.projection(), modelView), commands,
+            drawFace(face, renderer, new ChunkRenderMatrices(matrices.projection(), modelView), commands,
                 entry.getValue().auxiliary, pass, new CameraTransform(p.x, p.y, p.z));
         }
         if (pass == DefaultTerrainRenderPasses.CUTOUT) {
             // Voxy composites once, after all near depth writers, even from orbit with no near sections.
             var primary = faces.get(from);
-            renderer.render(matrices, commands, reverse -> primary == null ? Collections.emptyIterator()
+            drawFace(from, renderer, matrices, commands, reverse -> primary == null ? Collections.emptyIterator()
                 : new ReversibleObjectArrayIterator<>(primary.sorted, reverse), pass, camera);
+        }
+    }
+
+    private static void drawFace(Face face, ChunkRenderer renderer, ChunkRenderMatrices matrices, CommandList commands,
+                                 ChunkRenderListIterable sections, TerrainRenderPass pass, CameraTransform camera) {
+        Face previous = PlanetLightmaps.selectFace(face);
+        try {
+            renderer.render(matrices, commands, sections, pass, camera);
+        } finally {
+            PlanetLightmaps.selectFace(previous);
         }
     }
 }
