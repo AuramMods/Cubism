@@ -1,18 +1,81 @@
 # Building the Auram planet fixture
 
-## Remaining acceptance for the current Auram pack
+## AuramCore 1.0.413 mirror preview
 
-Use the hashes in `sources.json` to identify the matched builds of Core, Neo-Voxy, and Optics. The stock jars can have the same filenames. The archive carries the matching AuramBliss tree. Keep the instance's `AuramBliss.txt` when replacing the shader tree. [Archive installation and rollback](../distribution/INSTALL.md)
+Use [the archive instructions](../distribution/INSTALL.md) for installation, weather commands, server setup and rollback. The [build manifest](../distribution/auram.json) lists the full Git revisions and SHA-256 digests. This preview uses Auram `caccffcf`. From the original test base `723c62b9`, the only changes were two AuramBliss includes and the Limited Chunks configuration. The jars and shader tree must travel together. Two different Core builds can both display 1.0.413.
 
-1. In a disposable copy of the current full mod set, install the matched archive together and keep the selected shader settings. Verify ordinary Overworld, Nether and custom-dimension controls while another player uses the opt-in planet. Replay fold travel, entry and return, regular-to-Voxy terrain handoff, and the combined smoke and colored-light route on that stack.
-2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. Reduced Core 1.0.410 replays covered both save types, dedicated restart and client reconnect. Repeat them with the full mod set.
-3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. The reduced replays and optional-profile dry run cover the developer preview. Full-pack verification precedes the pack release.
+| Component | Source | Build or input |
+| --- | --- | --- |
+| Cubism | `32e5e3d` | `./gradlew --offline build` on Java 17. See [the build instructions](../README.md) for Sable. |
+| AuramCore | `85455ae1` | Run `./gradlew --offline jarJar test "-PauramAdaptJar=$PACK/minecraft/mods/AuramAdapt-3.0.11.jar"`. Copy `build/libs/auram-1.0.413-all.jar` as `AuramCore-1.0.413.jar`. |
+| Neo-Voxy | `5515a5d3` | Use the 0.4.82-beta.1 jar from the base pack. To rebuild it, run `./gradlew --offline test slimJar` in `editions/forge-1.20.1-client`. |
+| Lighting companion and Optics | `e2322971` and `b46f357f` | The base pack supplies `auramphoton-compat-0.1.0-dh333.jar` and `OpticsPortals-0.1.15.jar`. |
+| AuramBliss and planet datapacks | `88d68158` and `32e5e3d` | The assembler reads the shader tree from Auram and the two optional datapacks from Cubism at the pinned commits. |
+
+Set `PACK` to the Auram Git checkout containing `minecraft` and `MODS` to the folder with the five jars named under `mods` in the manifest. Run these commands from Cubism. If a rebuilt jar has a different hash, use `--profile` with a copy of the manifest that records the new sources and hashes. Test that combination on a copy before using it in a save.
+
+```sh
+python3 distribution/package.py --pack "$PACK" --mods "$MODS" --output build/distributions/planet.zip
+shasum -a 256 build/distributions/planet.zip
+```
+
+Two assemblies of the pinned inputs produced SHA-256 `60465a2642009b9d33f904c07bba7027f97412cc7ee943a44c52660a757ec93b`. The archive contains 1,008 checksummed files. The optional-profile dry run for Auram build 2004 verified 996 shader files, 1,005 inherited files and nine staged files in a disposable checkout. The local preview installs the jars directly. The dry run staged Cubism and the updated Core jar as optional downloads. The installer, source manifest and checksums are the only archive entries that changed after the in-game runs.
+
+### Full-pack save and rendering checks
+
+The ordinary control started with seed `84756342`, three vanilla dimension definitions and a barrel holding 37 diamonds in the Overworld. The full pack expands the dimension registry on load. After two loads, all 37 ordinary definitions matched the control without Cubism, including the Witchery dream biome settings. The upgraded save also had `auram:planet` and `auram:noise_folded`. The rollback restored 13,880 file hashes, including 90 Voxy paths. The original barrel survived and the temporary planet barrel disappeared. The run covered 17 hidden snapshots and three Voxy databases.
+
+The existing planet save included a seven-chunk flat planet and four generated mirrors. The upgrade added a barrel containing 37 diamonds, reopened the save and checked its contents. The rollback restored 52,244 files, including 1,507 Voxy paths. The restored client entered the flat planet and `auram:terra35` and returned home. The saved seed, original generators and four mirror ZIPs survived. The temporary barrel was absent. The client reported zero GL errors in 28 in-world snapshots and one snapshot taken between closing and reopening the save. All 132 Voxy SQLite databases across the backup, upgraded copy and restored copy passed `quick_check`.
+
+### A player across the fold during chunk cleanup
+
+On the dedicated server, seed `792056235`, a player at (59.10, 81, 0.5) on UP received smoke from the EAST furnace at (578, 71, 0). Limited Chunks 4.1 scheduled cleanup when the furnace chunk loaded before login. Five minutes later it removed the `cubism_face_view`, `cubism_face_simulation` and `forced` tickets for chunk (36, 0). The server reported the block position unloaded even though `/forceload query` still showed it marked. Toggling force loading by hand recovered the first run. A separate one-client control reproduced the loss with ticket logging enabled.
+
+Auram `cf1b3fa3` excludes both player-owned face tickets from that sweep. The two-client replay used this configuration with ticket logging enabled. The traveler walked from UP to EAST and back in survival, disconnected and rejoined. While the traveler stood still on UP, the server removed the forced ticket. The furnace advanced from 12 ingots just before cleanup to 22 at the last stationary check, 387 seconds and 7,296 game ticks after server readiness. The traveler kept the same Vapor session and exactly one furnace source throughout those checks.
+
+The observer visited the ordinary Twilight Forest, Nether and Overworld. Each visit showed only local sources and cleared the planet layout and surface. The traveler kept the EAST source. The server restarted with 25 ingots in each of the planet and Overworld furnaces. Both clients rejoined. The traveler returned to (55.5, 122, 0.5), entered the planet again and died there. The final save placed both players in the Overworld with 30 ingots in each furnace. Both planet cache databases passed SQLite checks. The audit verified 2,028 installed file copies and 18 hidden snapshots with zero GL errors. Both clients used AuramBliss, the Iris Voxy pipeline, compute Vapor and GLA 4.6 Metal at 800 × 450. The server used view and simulation distances of three. Each client used a view distance of three and a simulation setting of two.
+
+### Water and world shutdown
+
+On Core `85455ae1`, the packed depth and stencil copies matched pixel for pixel at 870 × 490 and 979 × 551. With the near mesh delayed, translucent water changed 2,141 and 2,719 depth samples during compositing. Draining the water reduced the difference to zero. The client released the mesh, reloaded AuramBliss, returned to the Overworld, closed the world, reopened it and closed it again. All 1,011 runtime files matched their expected hashes.
+
+That route previously crashed on exit with a `ConcurrentModificationException` in `JeiSearchCatalog.prepare`. Opening the title screen could start an item registry scan while Forge was still restoring the registries. Core now prepares the JEI catalog and plugins at the end of a client tick with the level closed and the title visible. On both exits the server logged that it had saved all dimensions before JEI prepared 75,385 ingredient IDs.
+
+The stock client and this replay each logged one `GL_INVALID_VALUE` from `glTexImage2D` and 19 from `glGetUniformLocation` before the first playable snapshot. The in-world depth probes reported GL error zero. Two separate launches failed earlier, one in KubeJS `GeneratedData.get` with a null buffer on the server and one while rendering a system toast during client resource loading. Both launches succeeded on retry. The successful runs used `-Dmax.bg.threads=3`. The cause of those intermittent startup failures is unresolved.
+
+### Roof, smoke and colored lighting
+
+The following checks used Core `2ce1df25`, the build immediately before the JEI change.
+
+With the near roof mesh held back for 994 server ticks, empty cache depth was 1.0. The restored near roof was 33.20 blocks away and the cached roof was 33.06. After opening the roof, both views showed the yellow floor at 48.32 and 48.42 blocks respectively. The mixed sample contained 2,959 regular pixels and 4,595 Voxy pixels with zero overlap. All 17,472 roof pixels and 3,003 floor pixels in the visibility masks stayed visible. Both renderers picked up the new blue floor after the edit.
+
+The three-face corner replay compared four images of a burning furnace with a green lamp on SOUTH. Switching Vapor on and off isolated the smoke from lamp bloom. A concrete shade screened the lamp. Across 24,976 plume pixels, the lamp increased green relative to red by 5.56 levels. Among 479 plume pixels where the background varied by less than three levels per channel, green increased by 2.91. The wider crop got darker as the plume moved. Two earlier unshaded views had too few stable pixels to measure the effect reliably.
+
+After a resize and a switch from compute to raster FloodFill, the client moved beyond regular chunk range. Voxy supplied the furnace, lamp and wall. Removing and replacing the lamp changed the cached material from 196 to 0 to 196 on both CPU and GPU. Compute Vapor reported 433, 430 and 431 occupied cells. With regular depth clear and cached terrain present, 149 pixels around the plume changed by more than 16 levels when Vapor was toggled. The sky control had zero. Direct and packed depths came from different frames, with a maximum difference of 0.00936. All 1,011 installed file hashes matched after return to the Overworld.
+
+### Local storms
+
+The regional weather replay used the full client on the regional Core build `462e4877` and a reduced client for the zero-density daily cloud setting. Regional precipitation rose from 0 to 1 on the flat planet, stayed at 1 across a fold, and returned to 0 after `/weather affect reset` followed by `/weather affect precipitation -100 10 90`. Hiding rain affected the local view while the server field stayed at 1. At Y 188 and 304 the camera cleared the rain streaks. The Overworld and Twilight mirrors accepted the storm. Nether and Midnight returned the unsupported value of −1 and kept their dry skies. Use the regional reading to distinguish these cases even when vanilla reports rain globally.
 
 ## Dimension mirrors and larger faces
 
 [Create a mirror and select the Chunky regions](../README.md#make-a-planet-from-an-existing-dimension). The network protocol is 6. A player saved inside a mirror needs its source shader profile before Oculus builds the first pipeline. On a direct login to `auram:inferno`, the client installed the layout before Oculus opened the Nether programs. Existing planets without the new fields use 16 blocks of rounding and their own shader lookup.
 
 With seed `472001`, a dedicated Forge 47.4.10 server created and reopened four mirrors alongside their sources. The Overworld supplied Tectonic, Terralith and Biomes O’ Plenty terrain, the Nether produced soul sand valleys, and Midnight produced nightstone and fungi forest. Twilight Forest supplied its biomes on Overworld noise. Its custom generator and structure placement do not run on the mirror. A separate water-flat save retained the source layers after restart and generated a dry arrival deck on its mirror.
+
+### Full Auram client
+
+A disposable copy of an existing Auram save loaded 609 mods plus the capture probe. It visited the original dimensions and their four mirrors with AuramBliss, GLA 4.6 Metal, Neo-Voxy and compute Vapor. The initial landings took about 40 seconds for the Overworld, 12 for the Nether, two for Midnight and three for Twilight Forest. The same local coordinates and camera angles can show different terrain in the two views. World generation samples the folded layout.
+
+The client used 1280 × 720, six logical processors, a 20 GB heap, view distance 3 and simulation distance 2. Each moving sample covered 90 frames. Times are milliseconds. Other processes were active on the M4 Max. These samples describe the mirror preview before the regional weather changes. The compute timer reported zero, so the table gives frame time and render-thread CPU time.
+
+| Mirror | Frame median / p95 | Render CPU median / p95 | Mean server tick |
+| --- | ---: | ---: | ---: |
+| Overworld, 35 chunks | 17.56 / 29.96 | 17.44 / 27.01 | 29.40 |
+| Midnight, 17 chunks | 12.02 / 26.05 | 11.75 / 20.78 | 9.57 |
+| Twilight Forest, 17 chunks | 13.61 / 23.22 | 12.87 / 20.11 | 55.91 |
+
+The Twilight Forest sample fell below 20 TPS. No fixed performance budget was set for the shared host. [Earlier cold and warm measurements and isolated effect costs](AURAM_PLANET_PERFORMANCE.md)
 
 ### Chunky and Neo-Voxy
 
@@ -33,7 +96,7 @@ The reduced M4 Max replay used 1280 × 720, three logical processors, a 5 GB hea
 
 The ordinary Overworld measured 9.72 / 16.68 ms. Other views on the 35-chunk planet measured 20.31 / 31.87 ms at a river, 10.04 / 14.96 ms over highlands and 20.16 / 28.62 ms on the coast. All sampled frames reported zero GL errors. Host load, terrain, diagnostic readbacks and cache coverage vary between runs.
 
-## Development archive for Auram `04a262c7`
+## Earlier development archive for Auram `04a262c7`
 
 The preview pairs Cubism `9249cb3`, Neo-Voxy `2b9542ab`, AuramCore 1.0.410 (`91a138da`), Optics 0.1.15, AuramAdapt 3.0.11 and JEI 15.20.0.129. Core includes the Nature's Aura and JEI tooltip fixes. Cubism includes the Blueprint, AsyncParticles, Swinging Lanterns and Smooth Third Person Camera fixes and the revised mouse controls. Two assemblies from the pinned files matched SHA-256 `3244373cba14615ce194182bc68ef4dbb6d9a2cb6e1c9d9f00bcd56cc6a2668e`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-9249cb3-2b9542ab-91a138da-preview.zip)
 
