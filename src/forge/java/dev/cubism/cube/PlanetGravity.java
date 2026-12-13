@@ -15,10 +15,20 @@ public final class PlanetGravity {
     }
 
     public static Vec3 pull(PlanetLayout layout, Vec3 storage, double turnRadius) {
+        return pull(layout, storage, turnRadius, false);
+    }
+
+    public static Vec3 playerUp(PlanetLayout layout, Vec3 center, boolean flying) {
+        return pull(layout, center, TURN_RADIUS, flying).normalize().scale(-1);
+    }
+
+    private static Vec3 pull(PlanetLayout layout, Vec3 storage, double turnRadius, boolean flying) {
         Face face = layout.region(Mth.floor(storage.x), Mth.floor(storage.z));
         if (face == null) return DOWN;
         Vec3 cube = layout.toCube(face, storage);
         double max = Math.max(Math.abs(cube.x), Math.max(Math.abs(cube.y), Math.abs(cube.z)));
+        // Widen the turn with altitude so creative flight follows a gentle arc over a corner.
+        if (flying) turnRadius += 0.5 * Math.max(0, max - layout.radius());
         double top = layout.atmosphereTop();
         double core = levelCore(Math.abs(cube.x), Math.abs(cube.y), Math.abs(cube.z), turnRadius);
         Vec3 normal = new Vec3(inward(cube.x, core), inward(cube.y, core), inward(cube.z, core)).normalize();
