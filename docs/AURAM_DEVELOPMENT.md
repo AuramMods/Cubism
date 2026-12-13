@@ -42,6 +42,18 @@ In `reduced-voxy081-opaque-handoff-water`, both renderers put the water front ab
 
 In `reduced-voxy081-opaque-handoff-fields`, the colored lamp raised green relative to red in the isolated three-face plume by 6.188 display values under compute FloodFill. With raster FloodFill and the furnace column outside regular chunk residency, the cached lamp material changed from 196 to 0 and back on both CPU and GPU. Voxy supplied the center depth for all three samples. The rendered smoke changed 113 sampled plume pixels by more than 16 color levels and zero pixels in the comparison crop. The hidden client returned to the Overworld with GL error zero, and all 1,010 installed file hashes matched after shutdown.
 
+The optional-profile dry run `fb281841` staged the corrected shader tree and Cubism in a disposable checkout of Auram `9eaa49fe`. All 996 shader files in the resulting tree matched the corrected archive. The checkout kept its original active jars and `AuramBliss.txt`, and staged Cubism under `optional/planet/mods`. Auram's release script previewed build 1911 in dry-run mode.
+
+### Movement and Voxy history on the corrected archive
+
+The `reduced-core386-voxy081-motion-retry` client used the corrected archive and the captured AuramBliss settings on GLA OpenGL 4.6 Metal. Survival walking and creative flight crossed UP/EAST in both directions. A separate continuous flight moved the EAST furnace out of the regular chunk cache. The field still contained 129 occupied smoke cells at the far camera, where both Voxy depth attachments contained 87,317 depth pixels. Voxy terrain depth stayed populated after resizing the viewport and reloading AuramBliss.
+
+Compute FloodFill covered all four initial turns, and raster FloodFill covered a second pair of walking turns. Each turn kept one furnace source and the same Vapor session, with both density channels populated. The three fixed-cell light samples retained identical RGB bytes before, during, and after each turn on its selected backend.
+
+The linked Bliss history pass retained the preceding face when the flight crossed from UP to NORTH, with a physical camera displacement of 0.089 blocks. The previous Voxy projection differed from the preceding frame's reconstructed projection by at most 0.00000494 across 3,476 consecutive-frame comparisons during flight, resize, and shader reload.
+
+The first test used a 3 GB heap cap and exhausted it during a Vapor terrain upload after the four initial crossings. The retry restored the movement fixture's 6 GB cap and updated its diagnostic depth readback for the pinned Voxy build. It returned to the Overworld with GL error zero, saved and exited without taking focus, and verified all 1,010 installed file hashes after play.
+
 ## Dedicated orbital tint update
 
 The `a981fa5` development archive pairs the new Cubism jar with Neo-Voxy 0.4.77-beta.1, AuramCore 1.0.382, and AuramBliss from the `a2d73ac8` profile. The server sends each orbital sample's height, biome, and storage coordinates. The client resolves the tint when it builds the orbital mesh. The earlier dedicated build sampled grass color on the server, where Minecraft's grass colormap had no texture data. Use the same Cubism build on the server and its clients because this changes the orbital packet format. The archive includes exact source revisions and jar hashes in `sources.json`. [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-a981fa5-00143a42-core382.zip)
