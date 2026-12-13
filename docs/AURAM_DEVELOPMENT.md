@@ -8,9 +8,29 @@ Use the hashes in `sources.json` to identify the matched builds of Core, Neo-Vox
 2. Reopen an ordinary save and an existing planet from copies with the approved build. Rehearse a dedicated restart and reconnect, then restore the paired save and cache backup. The reduced-pack save drills below cover the mechanics of upgrade and restore.
 3. Measure frame and server budgets once the host is available for repeatable runs. Record the current pack baseline and cold and warm planet routes before tuning. Finish the pack release preview after the full-mod-set checks. Current testing uses reduced copies and leaves live Auram without Cubism.
 
-## Current development archive
+## Development archive for Auram `a2d73ac8`
 
-This archive pins Cubism `493387c` and Optics `97c93dc`. Clean builds from both merged revisions reproduced the exact jars used in the dedicated crossing replays. Neo-Voxy 0.4.71, AuramCore 1.0.363, AuramBliss, and the lighting companion retain their verified pins. Two assemblies reproduced SHA-256 `d7f6da16e6c29e6e881915f22428120474079bd2f7f9e6c5ad9c27433eedac23`. [Source and jar pins](../distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-493387c-97c93dc-core363.zip)
+The reduced fixture uses Cubism `493387c`, Neo-Voxy 0.4.77-beta.1 at `00143a42`, and AuramCore 1.0.382 at `ca9393d9`. The Neo-Voxy and Core jars from the pack match their GitHub release checksums. The archive also carries AuramBliss `5b14cbe2`, the lighting companion at `e093942`, and the optional Optics patch at `97c93dc`. [Source and jar pins](../distribution/auram.json)
+
+The `reduced-a2d73ac8-planet-fields` replay used the copied AuramBliss options on GLA OpenGL 4.6 Metal. With compute FloodFill and OpenGL compute Vapor, the green lamp raised green relative to red by 6.249 display values in the isolated three-face plume. After switching to raster FloodFill, the furnace column was outside the full client chunk cache and Neo-Voxy supplied the center depth. Direct and packed depth samples from separate frames differed by at most 0.000206. The cached lamp material changed from 196 to 0 and back on both CPU and GPU. Each read contained 94 occupied Vapor cells. Hiding Vapor reduced visible color around the furnace in the paired cached captures. The client returned to the Overworld with GL error zero, and all 1,010 runtime file hashes matched after shutdown.
+
+The ordinary save copy entered the planet, saved a new barrel with 37 diamonds, and recovered it after returning to the title screen. The upgrade retained all 1,010 runtime hashes. Rollback restored 1,049 files, including 45 Voxy paths. A fresh client reopened the restored Overworld. The stopped save kept its original generator and barrel. The rollback restored the previous Core and Neo-Voxy jars, and the planet was absent from the restored save.
+
+The existing planet reopened with ten original barrel inventories and its new 37-diamond barrel. All 1,010 installed files matched after the upgrade. Rollback restored 3,566 files, including 156 Voxy paths, and the restored planet reopened with all ten original inventories. Its generator matched the backup and the new barrel was absent. Both copies saved the player in the Overworld. All 12 copied Voxy databases checked across both rehearsals passed SQLite `quick_check`. See `kit-core382-voxy077-ordinary` and `kit-core382-voxy077-planet`.
+
+In the first dedicated attempt, the traveler joined with the planet layout, orbital surface, and EAST furnace source. Adapt disconnected the observer while its client was starting. The server and both clients used the same Adapt 3.0.7 jar hash. The run stopped before the crossing and restart assertions.
+
+In `dedicated-core382-voxy077-planet-retry`, the traveler crossed UP/EAST in both directions with the same planet Vapor session and furnace source. Reconnecting the same client restored the layout, surface, and furnace in a new field session. The observer kept only the local furnace in the Overworld and Twilight Forest, and no sources in the Nether. The observer received no planet layout or surface in those dimensions. The traveler kept the planet source during those visits.
+
+After the server restarted, both clients rejoined and recovered their respective furnace sources. Return and death both sent the traveler back to the Overworld. All 19 snapshots reported GL error zero and all 2,025 deployed file copies matched after shutdown. Both players saved at their Overworld departure, the seven-chunk layout and seed remained intact, and both planet Voxy databases passed SQLite `quick_check`.
+
+Two assemblies of `Auram-Planet-Forge-1.20.1-493387c-00143a42-core382.zip` produced SHA-256 `00c3ebc74c5efca5008edd9ca7c7790955c2bec0ce438c1483da72ddfc2d7f9a`. The packaged installer uses the current server config path. Its runtime files and source manifest match the archive used in the replays.
+
+The optional-profile dry run `16e9ae46` checked 1,002 shared files and 11 optional files against Auram `a2d73ac8` and previewed build 1873. The preview staged the jars under `optional/planet/mods`. The active mod and shader paths matched the pack snapshot. [Archive installation and rollback](../distribution/INSTALL.md)
+
+## Previous development archive with Core 1.0.363
+
+This archive pins Cubism `493387c` and Optics `97c93dc`. Clean builds from both merged revisions reproduced the exact jars used in the dedicated crossing replays. Neo-Voxy 0.4.71, AuramCore 1.0.363, AuramBliss, and the lighting companion retain their verified pins. Two assemblies reproduced SHA-256 `d7f6da16e6c29e6e881915f22428120474079bd2f7f9e6c5ad9c27433eedac23`. [Source and jar pins](https://github.com/AuramMods/Cubism/blob/504c085/distribution/auram.json) · [Development archive](../build/distributions/Auram-Planet-Forge-1.20.1-493387c-97c93dc-core363.zip)
 
 ### Planet travel and save recovery
 
