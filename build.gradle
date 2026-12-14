@@ -20,9 +20,17 @@ minecraft {
 mixin {
     add sourceSets.main, 'cubism.refmap.json'
     config 'cubism.forge.mixins.json'
+    config 'cubism.compat.ftbchunks.mixins.json'
 }
 
 repositories {
+    maven {
+        url = 'https://maven.ftb.dev/releases'
+        content {
+            includeModule 'dev.ftb.mods', 'ftb-chunks-forge'
+            includeModule 'dev.ftb.mods', 'ftb-library-forge'
+        }
+    }
     maven {
         url = 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
@@ -36,6 +44,8 @@ def sableJar = providers.gradleProperty('sableJar').orElse(provider {
 })
 
 dependencies {
+    compileOnly("dev.ftb.mods:ftb-chunks-forge:${ftbChunksVersion}") { transitive = false }
+    compileOnly("dev.ftb.mods:ftb-library-forge:${ftbLibraryVersion}") { transitive = false }
     compileOnly 'maven.modrinth:terrablender:zGconCHG'
     compileOnly 'maven.modrinth:create:8amzvn9x'
     compileOnly 'maven.modrinth:embeddium:UTbfe5d1'
@@ -52,6 +62,6 @@ jar {
     preserveFileTimestamps = false
     reproducibleFileOrder = true
     from('LICENSE')
-    manifest.attributes('Implementation-Version': project.version, 'MixinConfigs': 'cubism.forge.mixins.json')
+    manifest.attributes('Implementation-Version': project.version, 'MixinConfigs': 'cubism.forge.mixins.json,cubism.compat.ftbchunks.mixins.json')
     finalizedBy 'reobfJar'
 }

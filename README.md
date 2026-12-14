@@ -41,6 +41,12 @@ Cubism also provides `/cubism enter <planet>` at permission level 2. Anyone with
 
 The camera interpolates gravity turns on each rendered frame. Shoulder Surfing Reloaded and Smooth Third Person Camera (Smooth F5) follow the same horizon across face boundaries.
 
+### Read a planet map
+
+The FTB Chunks fullscreen map unfolds a planet into six squares. Read the middle row from left to right as West, Up, East and Down. North sits above Up and South sits below it. Press Space to center the map on your player. Waypoints and Auram chunk claims use the original world coordinates, so existing markers stay on their blocks.
+
+Press F3 to see the current face and cube coordinates when full debug information is available.
+
 ### Pregenerate a planet
 
 Run `/cubism pregen auram:terra35 chunky` once to queue all six faces with Chunky. Cubism starts each face when the preceding one finishes. It leaves existing active or paused Chunky jobs alone. Use `/cubism pregen auram:terra35 status` to check progress or `/cubism pregen auram:terra35 cancel` to stop the queue. For built-in pregeneration, use `/cubism pregen auram:terra35 surface`. The six squares cover the nominal surface. Flying past it can load more chunks, and Voxy converts saved chunks to distant terrain separately.

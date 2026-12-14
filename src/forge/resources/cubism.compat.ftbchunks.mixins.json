@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.cubism.client.compat.ftbchunks.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["LargeMapScreenMixin", "RegionMapPanelMixin", "MapIconWidgetMixin",
+    "FullscreenMapTransformMixin", "FullscreenChunkClaimsMixin",
+    "FtbChunksSurfaceMixin", "SurfaceOverviewClientMixin", "MapTileFadeRendererMixin"],
+  "injectors": {"defaultRequire": 1}
+}
