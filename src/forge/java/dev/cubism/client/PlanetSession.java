@@ -38,8 +38,9 @@ public final class PlanetSession {
 
     @SubscribeEvent
     public static void debugPosition(CustomizeGuiOverlayEvent.DebugText event) {
-        var player = Minecraft.getInstance().player;
-        if (player == null) return;
+        var client = Minecraft.getInstance();
+        var player = client.player;
+        if (player == null || !client.options.renderDebug || client.showOnlyReducedInfo()) return;
         var layout = PlanetLayouts.of(player.level());
         if (layout == null) return;
         var face = layout.region(player.getBlockX(), player.getBlockZ());
