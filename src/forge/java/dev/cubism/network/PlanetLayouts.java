@@ -7,9 +7,12 @@ import dev.cubism.mixin.PlanetMovementAccess;
 import dev.cubism.seam.PlanetCrossing;
 import dev.cubism.worldgen.OrbitalSurface;
 import dev.cubism.worldgen.PlanetGenerator;
+import dev.cubism.worldgen.PendingPlanets;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
@@ -32,9 +35,10 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 @Mod.EventBusSubscriber(modid = Cubism.ID)
 public final class PlanetLayouts {
-    private static final String VERSION = "6";
+    private static final String VERSION = "7";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(Cubism.ID, "planet_layouts"), () -> VERSION, VERSION::equals, VERSION::equals);
+    private static volatile Set<ResourceLocation> destinations = Set.of();
     private static volatile Map<ResourceLocation, PlanetLayout> client = Map.of();
 
     private static final Map<ServerLevel, OrbitalMaps> surfaces = new IdentityHashMap<>();
@@ -119,6 +123,7 @@ public final class PlanetLayouts {
 
     public static void clearClient() {
         client = Map.of();
+        destinations = Set.of();
         clientSurfaces.clear();
     }
 
@@ -213,7 +218,7 @@ public final class PlanetLayouts {
             PlanetLayout layout = of(level);
             if (layout != null) layouts.put(level.dimension().location(), layout);
         }
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Snapshot(layouts));
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Snapshot(layouts, PendingPlanets.ids(player.serverLevel().getServer())));
     }
 
     @SubscribeEvent
@@ -221,7 +226,11 @@ public final class PlanetLayouts {
         if (event.getEntity() instanceof ServerPlayer player) sendSurface(player);
     }
 
-    private record Snapshot(Map<ResourceLocation, PlanetLayout> layouts) {
+    public static Set<ResourceLocation> clientDestinations() {
+        return destinations;
+    }
+
+    private record Snapshot(Map<ResourceLocation, PlanetLayout> layouts, Set<ResourceLocation> pending) {
         void write(FriendlyByteBuf buf) {
             buf.writeMap(layouts, FriendlyByteBuf::writeResourceLocation,
                 (buffer, layout) -> {
@@ -229,16 +238,21 @@ public final class PlanetLayouts {
                     buffer.writeVarInt(layout.rounding());
                     buffer.writeOptional(layout.mirrorSource(), FriendlyByteBuf::writeResourceLocation);
                 });
+            buf.writeCollection(pending, FriendlyByteBuf::writeResourceLocation);
         }
 
         static Snapshot read(FriendlyByteBuf buf) {
             return new Snapshot(buf.readMap(FriendlyByteBuf::readResourceLocation,
                 buffer -> new PlanetLayout(buffer.readVarInt(), buffer.readVarInt(),
-                    buffer.readOptional(FriendlyByteBuf::readResourceLocation))));
+                    buffer.readOptional(FriendlyByteBuf::readResourceLocation))),
+                buf.readCollection(HashSet::new, FriendlyByteBuf::readResourceLocation));
         }
 
         void install(Supplier<NetworkEvent.Context> context) {
             client = Map.copyOf(layouts);
+            var ids = new HashSet<>(pending);
+            ids.addAll(layouts.keySet());
+            destinations = Set.copyOf(ids);
             LogUtils.getLogger().debug("Received planet layouts {}", layouts);
             context.get().setPacketHandled(true);
         }

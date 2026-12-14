@@ -12,8 +12,8 @@ import java.util.Map;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.DimensionArgument;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
@@ -21,6 +21,7 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = Cubism.ID)
@@ -36,67 +37,65 @@ public final class PlanetPregen {
         event.getDispatcher().register(Commands.literal("cubism")
             .then(Commands.literal("pregen").requires(source -> source.hasPermission(2))
                 .then(Commands.argument("planet", DimensionArgument.dimension())
-                    .then(Commands.literal("chunky").executes(PlanetPregen::chunky))
-                    .then(Commands.literal("surface").executes(ctx -> start(ctx, false)))
-                    .then(Commands.literal("full").executes(ctx -> start(ctx, true)))
-                    .then(Commands.literal("status").executes(ctx -> report(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet"))))
-                    .then(Commands.literal("cancel").executes(ctx -> cancel(ctx.getSource(), DimensionArgument.getDimension(ctx, "planet")))))));
+                    .then(Commands.literal("chunky").executes(ctx -> start(ctx, Mode.CHUNKY)))
+                    .then(Commands.literal("surface").executes(ctx -> start(ctx, Mode.SURFACE)))
+                    .then(Commands.literal("full").executes(ctx -> start(ctx, Mode.FULL)))
+                    .then(Commands.literal("status").executes(ctx -> inspect(ctx, false)))
+                    .then(Commands.literal("cancel").executes(ctx -> inspect(ctx, true))))));
     }
 
-    private static int chunky(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+    private enum Mode { CHUNKY, SURFACE, FULL }
+
+    private static int start(CommandContext<CommandSourceStack> ctx, Mode mode) throws CommandSyntaxException {
         var source = ctx.getSource();
+        if (mode == Mode.CHUNKY && !ModList.get().isLoaded("chunky")) {
+            source.sendFailure(Component.literal("Chunky is unavailable. Use surface for built-in pregeneration."));
+            return 0;
+        }
         var level = DimensionArgument.getDimension(ctx, "planet");
         var layout = PlanetLayouts.of(level);
         if (layout == null) {
             source.sendFailure(Component.literal("This dimension has no planet generator."));
             return 0;
         }
-        source.sendSuccess(() -> Component.literal("Select the world and square shape. Start each face separately and wait for it to finish."), false);
-        suggest(source, "", "/chunky world " + level.dimension().location());
-        suggest(source, "", "/chunky shape square");
-        int edge = layout.radius();
-        for (var face : PlanetLayout.Face.values()) {
-            if (face == PlanetLayout.Face.SPACE) continue;
-            int center = layout.offsetX(face);
-            suggest(source, face.name() + " ", "/chunky corners " + (center - edge) + " " + -edge + " " + (center + edge) + " " + edge);
+        var previous = jobs.get(level);
+        if (previous != null && !previous.complete()) return report(source, level);
+        if (mode == Mode.CHUNKY) {
+            var job = ChunkyPregen.start(level, layout, source);
+            if (job == null) return 0;
+            jobs.put(level, job);
+        } else {
+            jobs.put(level, new TicketJob(layout, mode == Mode.FULL));
         }
-        suggest(source, "", "/chunky start");
-        return 1;
+        return report(source, level);
     }
 
-    private static void suggest(CommandSourceStack source, String prefix, String command) {
-        source.sendSuccess(() -> Component.literal(prefix + command).withStyle(style -> style.withUnderlined(true)
-            .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, command))), false);
-    }
-
-    private static int start(CommandContext<CommandSourceStack> ctx, boolean full) throws CommandSyntaxException {
-        var level = DimensionArgument.getDimension(ctx, "planet");
-        var layout = PlanetLayouts.of(level);
-        if (layout == null) {
-            ctx.getSource().sendFailure(Component.literal("This dimension has no planet generator."));
+    private static int inspect(CommandContext<CommandSourceStack> ctx, boolean cancel) throws CommandSyntaxException {
+        var source = ctx.getSource();
+        var id = ctx.getArgument("planet", ResourceLocation.class);
+        if (PendingPlanets.waiting(source.getServer(), id)) {
+            source.sendSuccess(() -> Component.literal(id + " is dormant. No pregeneration job."), false);
             return 0;
         }
-        var previous = jobs.get(level);
-        if (previous == null || previous.complete()) jobs.put(level, new Job(layout, full));
-        return report(ctx.getSource(), level);
+        var level = DimensionArgument.getDimension(ctx, "planet");
+        if (cancel && jobs.containsKey(level)) {
+            release(level);
+            source.sendSuccess(() -> Component.literal("Cleared pregeneration for " + level.dimension().location()), false);
+            return 1;
+        }
+        return report(source, level);
     }
 
     private static int report(CommandSourceStack source, ServerLevel level) {
         var job = jobs.get(level);
-        String status = job == null ? "No pregeneration job" : (job.full ? "Full strips" : "Surface")
-            + " " + job.ready + "/" + job.total + " columns, " + job.pending.size() + " pending";
+        String status = job == null ? "No pregeneration job" : job.status();
         source.sendSuccess(() -> Component.literal(level.dimension().location() + " — " + status), false);
         return job == null ? 0 : 1;
     }
 
-    private static int cancel(CommandSourceStack source, ServerLevel level) {
-        release(level);
-        return report(source, level);
-    }
-
     private static void release(ServerLevel level) {
         var job = jobs.remove(level);
-        if (job != null) for (var pos : job.pending) level.getChunkSource().removeRegionTicket(TICKET, pos, 1, pos);
+        if (job != null) job.cancel(level);
     }
 
     @SubscribeEvent
@@ -111,7 +110,14 @@ public final class PlanetPregen {
         if (job != null && !job.complete()) job.advance(level);
     }
 
-    private static final class Job {
+    interface Job {
+        String status();
+        boolean complete();
+        void advance(ServerLevel level);
+        void cancel(ServerLevel level);
+    }
+
+    private static final class TicketJob implements Job {
         final PlanetLayout layout;
         final boolean full;
         final int first, side;
@@ -119,7 +125,7 @@ public final class PlanetPregen {
         final List<ChunkPos> pending = new ArrayList<>(IN_FLIGHT);
         long next, ready;
 
-        Job(PlanetLayout layout, boolean full) {
+        TicketJob(PlanetLayout layout, boolean full) {
             this.layout = layout;
             this.full = full;
             int edge = full ? layout.spacing() / 2 : layout.radius();
@@ -129,11 +135,19 @@ public final class PlanetPregen {
             total = 6 * perFace;
         }
 
-        boolean complete() {
+        public String status() {
+            return (full ? "Full strips" : "Surface") + " " + ready + "/" + total + " columns, " + pending.size() + " pending";
+        }
+
+        public void cancel(ServerLevel level) {
+            for (var pos : pending) level.getChunkSource().removeRegionTicket(TICKET, pos, 1, pos);
+        }
+
+        public boolean complete() {
             return ready == total;
         }
 
-        void advance(ServerLevel level) {
+        public void advance(ServerLevel level) {
             var chunks = level.getChunkSource();
             pending.removeIf(pos -> {
                 if (!chunks.isPositionTicking(pos.toLong())) return false;

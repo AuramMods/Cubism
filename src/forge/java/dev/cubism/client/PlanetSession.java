@@ -31,13 +31,9 @@ public final class PlanetSession {
         if (region == null || region == PlanetLayout.Face.SPACE) return;
         // Use the same horizon as mouse input even when the camera eye is pushed away from a wall.
         Vec3 up = entity instanceof LocalPlayer player && !player.isPassenger() && !player.isSleeping()
-            ? PlanetLook.up(player, layout, player.position()) : PlanetGravity.pull(layout, pos).scale(-1);
+            ? PlanetLook.frameUp(player, layout, (float)event.getPartialTick()) : PlanetGravity.pull(layout, pos).scale(-1);
         if (up.x == 0 && up.z == 0 && up.y >= 0) return;
-        double left = up.dot(new Vec3(camera.getLeftVector()));
-        double vertical = up.dot(new Vec3(camera.getUpVector()));
-        if (left * left + vertical * vertical > PlanetLook.POLE_EPSILON_SQUARED) {
-            event.setRoll(event.getRoll() - (float)Math.toDegrees(Math.atan2(left, vertical)));
-        }
+        event.setRoll(event.getRoll() + (float)Math.toDegrees(PlanetLook.roll(camera, up)));
     }
 
     @SubscribeEvent

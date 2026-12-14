@@ -19,11 +19,14 @@ public final class PlanetPack {
         return save(packs, id, json, name, true);
     }
 
+    static Path path(Path packs, ResourceLocation id) {
+        // Neither separator is legal in an ID. Distinct paths must not share a pack name.
+        return packs.resolve("cubism-" + id.getNamespace() + "=" + id.getPath().replace('/', '+') + ".zip");
+    }
+
     static void create(Path packs, ResourceLocation id, String json) throws IOException {
         Files.createDirectories(packs);
-        // Neither separator is legal in an ID. Distinct paths must not share a pack name.
-        String name = "cubism-" + id.getNamespace() + "=" + id.getPath().replace('/', '+') + ".zip";
-        save(packs, id, json, name, false);
+        save(packs, id, json, path(packs, id).getFileName().toString(), false);
     }
 
     private static String save(Path packs, ResourceLocation id, String json, String name, boolean replace) throws IOException {
