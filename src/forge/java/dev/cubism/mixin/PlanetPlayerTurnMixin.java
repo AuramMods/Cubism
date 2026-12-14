@@ -1,9 +1,11 @@
 package dev.cubism.mixin;
 
 import dev.cubism.client.PlanetLook;
+import dev.cubism.client.ShoulderView;
 import dev.cubism.network.PlanetLayouts;
 import dev.cubism.seam.PlanetCrossing;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraftforge.fml.ModList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,7 +28,12 @@ public abstract class PlanetPlayerTurnMixin {
         PlanetLayouts.sendPlayerCrossing(player);
         float yaw = player.getYRot();
         float pitch = player.getXRot();
+        var from = layout.region(player.getBlockX(), player.getBlockZ());
         turn.apply(true);
+        if (ModList.get().isLoaded("shouldersurfing")) {
+            var to = layout.region(player.getBlockX(), player.getBlockZ());
+            ShoulderView.cross(from, to);
+        }
         PlanetLook.shiftHand(player, player.getYRot() - yaw, player.getXRot() - pitch);
     }
 }

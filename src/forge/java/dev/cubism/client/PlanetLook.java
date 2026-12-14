@@ -5,18 +5,20 @@ import dev.cubism.cube.PlanetGravity;
 import dev.cubism.cube.PlanetLayout;
 import dev.cubism.cube.PlanetLayout.Face;
 import dev.cubism.network.PlanetLayouts;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.fml.ModList;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
 
 public final class PlanetLook {
     // Leave a small horizontal component to carry the screen heading through vanilla yaw and pitch.
     private static final double MAX_PITCH = 89.9;
-    static final double POLE_EPSILON_SQUARED = 1.0E-6;
-    private static final double TELEPORT_DISTANCE = 8;
+    private static final double POLE_EPSILON_SQUARED = 1.0E-6;
+    static final double TELEPORT_DISTANCE_SQUARED = 8 * 8;
     private static final double MIN_CARRY_COS = Math.cos(Math.toRadians(30));
 
     private PlanetLook() {}
@@ -38,7 +40,7 @@ public final class PlanetLook {
     }
 
     // The game's sine table loses small mouse movements when a direction is converted back to angles.
-    private static Vec3 look(float yaw, float pitch) {
+    public static Vec3 look(float yaw, float pitch) {
         double y = Math.toRadians(yaw);
         double p = Math.toRadians(pitch);
         return new Vec3(-Math.sin(y) * Math.cos(p), -Math.sin(p), Math.cos(y) * Math.cos(p));
@@ -66,13 +68,56 @@ public final class PlanetLook {
 
         Vec3 look = look(player.getYRot(), player.getXRot());
         Vec3 left = left(player.getYRot(), look, up);
-        double pitch = Math.toDegrees(Math.atan2(-look.dot(up), look.dot(left.cross(up))));
+        double pitch = localPitch(look, up, left);
         float yawChange = (float)dx * 0.15F;
         double pitchChange = Mth.clamp(pitch + (float)dy * 0.15F, -MAX_PITCH, MAX_PITCH) - pitch;
-        Quaterniond turn = new Quaterniond().rotationAxis(-Math.toRadians(yawChange), up.x, up.y, up.z)
-            .rotateAxis(Math.toRadians(pitchChange), left.x, left.y, left.z);
-        rotate(player, look, turn, yawChange, (float)pitchChange);
+        rotate(player, look, mouseTurn(up, left, yawChange, pitchChange), yawChange, (float)pitchChange);
         return true;
+    }
+
+    private static double localPitch(Vec3 look, Vec3 up, Vec3 left) {
+        return Math.toDegrees(Math.atan2(-look.dot(up), look.dot(left.cross(up))));
+    }
+
+    private static Quaterniond mouseTurn(Vec3 up, Vec3 left, double yaw, double pitch) {
+        return new Quaterniond().rotationAxis(-Math.toRadians(yaw), up.x, up.y, up.z)
+            .rotateAxis(Math.toRadians(pitch), left.x, left.y, left.z);
+    }
+
+    public static Vector3d shoulderTurn(LocalPlayer player, float yaw, float pitch, float dx, float dy) {
+        var layout = PlanetLayouts.of(player.level());
+        if (layout == null || !controls(player, layout)) return null;
+        Vec3 up = up(player, layout, player.position());
+        if (up.x == 0 && up.z == 0 && up.y >= 0) return null;
+        Vec3 look = look(yaw, pitch);
+        Vec3 left = left(yaw, look, up);
+        double local = localPitch(look, up, left);
+        double change = Mth.clamp(local + dy, -MAX_PITCH, MAX_PITCH) - local;
+        return rotate(mouseTurn(up, left, dx, change), look);
+    }
+
+    // The player already faces the new tick's horizon. Undo only the unrendered part of that turn,
+    // leaving mouse input since the tick at full strength. Crossings have rebased both positions.
+    public static Vector3d frameLook(LocalPlayer player, PlanetLayout layout, Camera camera, Vec3 frame) {
+        if (!controls(player, layout)) return null;
+        Vec3 current = up(player, layout, player.position());
+        if (current.distanceToSqr(frame) < 1.0E-16 || current.dot(frame) < MIN_CARRY_COS) return null;
+        var correction = new Quaterniond().rotationTo(current.x, current.y, current.z, frame.x, frame.y, frame.z);
+        return rotate(correction, look(camera.getYRot(), camera.getXRot()));
+    }
+
+    public static Vec3 frameUp(LocalPlayer player, PlanetLayout layout, float partial) {
+        var previous = player.getPosition(0);
+        if (previous.distanceToSqr(player.position()) > TELEPORT_DISTANCE_SQUARED) {
+            return up(player, layout, player.position());
+        }
+        return up(player, layout, player.getPosition(partial));
+    }
+
+    public static float roll(Camera camera, Vec3 up) {
+        double left = up.dot(new Vec3(camera.getLeftVector()));
+        double vertical = up.dot(new Vec3(camera.getUpVector()));
+        return left * left + vertical * vertical > POLE_EPSILON_SQUARED ? (float)-Math.atan2(left, vertical) : 0;
     }
 
     public static float walkYaw(LocalPlayer player, float yaw) {
@@ -90,7 +135,7 @@ public final class PlanetLook {
         if (!controls(player, layout)) return;
         Vec3 previous = player.getPosition(0);
         double distance = previous.distanceToSqr(player.position());
-        if (distance == 0 || distance > TELEPORT_DISTANCE * TELEPORT_DISTANCE) return;
+        if (distance == 0 || distance > TELEPORT_DISTANCE_SQUARED) return;
         Vec3 before = up(player, layout, previous);
         Vec3 after = up(player, layout, player.position());
         if (before.distanceToSqr(after) < 1.0E-16 || before.dot(after) < MIN_CARRY_COS) return;
@@ -104,6 +149,7 @@ public final class PlanetLook {
             double change = Mth.clamp(pitch, -MAX_PITCH, MAX_PITCH) - pitch;
             carry.rotateAxis(Math.toRadians(change), left.x, left.y, left.z);
         }
+        if (ModList.get().isLoaded("shouldersurfing")) ShoulderView.rotate(direction -> rotate(carry, direction));
         rotate(player, look, carry, 0, 0);
     }
 
@@ -123,12 +169,12 @@ public final class PlanetLook {
         return rotation.transform(new Vector3d(look.x, look.y, look.z));
     }
 
-    private static float yaw(Vector3d look, float near) {
+    public static float yaw(Vector3d look, float near) {
         if (look.x * look.x + look.z * look.z < 1.0E-16) return near;
         return near + (float)Mth.wrapDegrees(Math.toDegrees(Math.atan2(-look.x, look.z)) - near);
     }
 
-    private static float pitch(Vector3d look) {
+    public static float pitch(Vector3d look) {
         return (float)Math.toDegrees(Math.atan2(-look.y, Math.hypot(look.x, look.z)));
     }
 

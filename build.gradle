@@ -40,6 +40,9 @@ dependencies {
     compileOnly 'maven.modrinth:create:8amzvn9x'
     compileOnly 'maven.modrinth:embeddium:UTbfe5d1'
     compileOnly 'maven.modrinth:oculus:iQ1SwGc3'
+    compileOnly 'maven.modrinth:chunky:4FTDk9wv'
+    compileOnly 'maven.modrinth:shoulder-surfing-reloaded:NyjIxasR'
+    compileOnly 'maven.modrinth:3iFwlaWN:vTXbV664'
     compileOnly files(sableJar)
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.10'

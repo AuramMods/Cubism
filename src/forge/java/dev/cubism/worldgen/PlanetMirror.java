@@ -7,8 +7,7 @@ import com.mojang.logging.LogUtils;
 import com.mojang.serialization.JsonOps;
 import dev.cubism.Cubism;
 import dev.cubism.cube.PlanetLayout;
-import java.io.IOException;
-import java.nio.file.FileAlreadyExistsException;
+import dev.cubism.network.PlanetLayouts;
 import java.nio.file.Files;
 import java.util.Optional;
 import net.minecraft.FileUtil;
@@ -58,6 +57,9 @@ public final class PlanetMirror {
     private static int create(CommandContext<CommandSourceStack> ctx, int rounding) throws CommandSyntaxException {
         var source = ctx.getSource();
         var server = source.getServer();
+        if (PendingPlanets.waiting(server, ctx.getArgument("source", ResourceLocation.class))) {
+            return fail(source, "Choose the original dimension as the source.");
+        }
         var level = DimensionArgument.getDimension(ctx, "source");
         var generator = level.getChunkSource().getGenerator();
         var id = ResourceLocationArgument.getId(ctx, "destination");
@@ -82,16 +84,18 @@ public final class PlanetMirror {
             var ops = RegistryOps.create(JsonOps.INSTANCE, server.registryAccess());
             var json = LevelStem.CODEC.encodeStart(ops, stem).getOrThrow(false, LogUtils.getLogger()::error);
             LevelStem.CODEC.parse(ops, json).getOrThrow(false, LogUtils.getLogger()::error);
-            PlanetPack.create(server.getWorldPath(LevelResource.DATAPACK_DIR), id, json.toString());
-        } catch (FileAlreadyExistsException e) {
-            return fail(source, "A mirror pack for " + id + " already exists. Reopen the world or choose a fresh ID.");
-        } catch (IOException | RuntimeException e) {
+            if (Files.exists(PlanetPack.path(server.getWorldPath(LevelResource.DATAPACK_DIR), id))
+                    || !PendingPlanets.of(server).add(id, json.toString())) {
+                return fail(source, "A mirror for " + id + " already exists. Choose a fresh ID.");
+            }
+        } catch (RuntimeException e) {
             LogUtils.getLogger().error("Creating planet {} from {}", id, level.dimension().location(), e);
             return fail(source, "Could not create " + id + ". " + e.getMessage());
         }
+        server.getPlayerList().getPlayers().forEach(PlanetLayouts::syncLayouts);
         String terrain = approximate ? "Source biomes on Overworld terrain, custom structures omitted. " : "";
         source.sendSuccess(() -> Component.literal("Created " + id + " from " + level.dimension().location()
-            + " with " + diameter + " chunks per face edge. " + terrain + "Reopen the world or restart the server, then run /cubism enter " + id), true);
+            + " with " + diameter + " chunks per face edge. " + terrain + "Ready for dimension travel."), true);
         return 1;
     }
 
