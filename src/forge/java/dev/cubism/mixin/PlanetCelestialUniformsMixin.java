@@ -1,6 +1,7 @@
 package dev.cubism.mixin;
 
 import dev.cubism.client.PlanetCelestial;
+import net.irisshaders.iris.uniforms.CapturedRenderingState;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,6 +18,14 @@ public abstract class PlanetCelestialUniformsMixin {
     private static void cubism$localAngle(CallbackInfoReturnable<Float> cir) {
         var frame = PlanetCelestial.atCamera();
         if (frame != null) cir.setReturnValue(frame.localPhase());
+    }
+
+    // Packs take the sun's elevation over this direction. Storage up would change the time of day at a seam.
+    @Inject(method = "getUpPosition", at = @At("HEAD"), cancellable = true)
+    private static void cubism$skyUp(CallbackInfoReturnable<Vector4f> cir) {
+        var frame = PlanetCelestial.atCamera();
+        if (frame == null) return;
+        cir.setReturnValue(CapturedRenderingState.INSTANCE.getGbufferModelView().transform(new Vector4f(frame.up(100), 0)));
     }
 
     @Inject(method = "getCelestialPositionInWorldSpace", at = @At("HEAD"), cancellable = true)
