@@ -8,6 +8,7 @@ import dev.ftb.mods.ftbchunks.client.gui.RegionMapPanel;
 import dev.ftb.mods.ftblibrary.ui.Theme;
 import dev.ftb.mods.ftblibrary.ui.Widget;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.util.Mth;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -32,9 +33,11 @@ public abstract class RegionMapPanelMixin {
         var map = ((PlanetMap.View)largeMap).cubism$map();
         if (map == null) return;
         int radius = map.layout.radius();
-        regionMinX = regionMinZ = Math.floorDiv(-3 * radius, REGION) - 100;
-        regionMaxX = 5 * radius / REGION + 101;
-        regionMaxZ = 3 * radius / REGION + 101;
+        int viewport = Math.max(largeMap.width, largeMap.height);
+        int padding = Math.max(100, Mth.positiveCeilDiv(viewport, largeMap.getRegionTileSize()));
+        regionMinX = regionMinZ = Math.floorDiv(-3 * radius, REGION) - padding;
+        regionMaxX = 5 * radius / REGION + 1 + padding;
+        regionMaxZ = 3 * radius / REGION + 1 + padding;
         ci.cancel();
     }
 
